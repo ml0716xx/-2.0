@@ -66,7 +66,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
         '算法推理',
         {
           name: '系统监控',
-          items: ['储能监控', '三相不平衡监控'],
+          // 充电桩监控排在储能监控之后，与线上菜单顺序一致
+          items: ['储能监控', '充电桩监控', '三相不平衡监控'],
         },
       ]
     },

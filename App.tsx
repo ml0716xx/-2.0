@@ -12,6 +12,7 @@ import WeatherPanel from './components/WeatherPanel';
 import EnergyRevenueSection from './components/EnergyRevenueSection';
 import StrategyMonitorPage from './components/StrategyMonitorPage';
 import DeviceMonitorPage from './components/DeviceMonitorPage';
+import ChargerMonitorPage from './components/ChargerMonitorPage';
 import PhaseImbalanceMonitorPage from './components/PhaseImbalanceMonitorPage';
 import SocialContributionSection from './components/SocialContributionSection';
 import StrategyConfigPage from './components/StrategyConfigPage';
@@ -161,6 +162,9 @@ const App: React.FC = () => {
     }
     if (currentPage === '储能监控') {
       return <StorageMonitoringPage />;
+    }
+    if (currentPage === '充电桩监控') {
+      return <ChargerMonitorPage />;
     }
     if (currentPage === '算法推理') {
       return <AlgorithmPredictionPage onNavigate={setCurrentPage} />;
