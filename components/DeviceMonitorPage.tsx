@@ -88,6 +88,7 @@ const KIND_ICON: Record<DeviceKind, React.ReactNode> = {
   cabinet: <Battery size={26} />,
   pcs: <Cpu size={26} />,
   charger: <BatteryCharging size={26} />,
+  gun: <PlugZap size={26} />,
 };
 
 const KIND_ICON_SM: Record<DeviceKind, React.ReactNode> = {
@@ -98,6 +99,7 @@ const KIND_ICON_SM: Record<DeviceKind, React.ReactNode> = {
   cabinet: <Battery size={12} />,
   pcs: <Cpu size={12} />,
   charger: <BatteryCharging size={12} />,
+  gun: <PlugZap size={12} />,
 };
 
 /* ---------- 小件 ---------- */
@@ -183,9 +185,12 @@ const EmptyState: React.FC<{ icon: React.ReactNode; title: string; hint?: string
   </div>
 );
 
-/* ---------- 充电桩 ---------- */
+/* ---------- 充电枪 ---------- */
 
-/** 充/放电功率弹窗：留空 = 按额定功率全功率执行 */
+/**
+ * 充/放电功率弹窗：留空 = 按额定功率全功率执行。
+ * 本期不限制输入功率，只拦「非数字 / 负数 / 0」这类明显填错的
+ */
 const PowerModal: React.FC<{
   mode: 'charge' | 'discharge';
   ratedKw: number;
@@ -205,10 +210,6 @@ const PowerModal: React.FC<{
     const n = Number(t);
     if (!Number.isFinite(n) || n <= 0) {
       setErr('功率要大于 0');
-      return;
-    }
-    if (n > ratedKw) {
-      setErr(`不能超过额定功率 ${ratedKw} kW`);
       return;
     }
     onSubmit(n);
@@ -276,14 +277,17 @@ const PowerModal: React.FC<{
   );
 };
 
-/** 充电桩操作条：开始充电 / 开始放电（都先弹功率）· 停止（充放电共用） */
-const ChargerControl: React.FC<{ device: DeviceNode; flash: (msg: string, tone?: 'ok' | 'warn') => void }> = ({
-  device,
-  flash,
-}) => {
-  const ratedKw = device.ratedPowerKw ?? 60;
-  /** idle / charging / discharging；初始 idle，工作状态测点跟着它变 */
-  const [workState, setWorkState] = useState<ChargerWorkState>('idle');
+/**
+ * 充电枪操作条：开始充电 / 开始放电 / 停止，三个按钮本期互相不限制，任何时候都能直接下发。
+ * 工作状态按枪 id 记在页面级（DeviceDataPanel），切到别的枪再回来不丢。
+ */
+const GunControl: React.FC<{
+  device: DeviceNode;
+  workState: ChargerWorkState;
+  lastPower: number | null;
+  onCommand: (gunId: string, cmd: 'charge' | 'discharge' | 'stop', kw: number | null) => void;
+  ratedKw: number;
+}> = ({ device, workState, lastPower, onCommand, ratedKw }) => {
   /** null = 弹层关着；'charge' / 'discharge' = 对应模式的功率输入 */
   const [sheet, setSheet] = useState<'charge' | 'discharge' | null>(null);
 
@@ -294,20 +298,12 @@ const ChargerControl: React.FC<{ device: DeviceNode; flash: (msg: string, tone?:
   };
 
   const submitPower = (mode: 'charge' | 'discharge', kw: number | null) => {
-    setWorkState(mode === 'charge' ? 'charging' : 'discharging');
     setSheet(null);
-    const label = mode === 'charge' ? '充电' : '放电';
-    flash(kw ? `已下发「开始${label}」· 功率 ${kw} kW` : `已下发「开始${label}」· 默认全功率 ${ratedKw} kW`);
+    onCommand(device.id, mode, kw);
   };
 
-  const stop = () => {
-    const prev =
-      workState === 'charging' ? '充电' : workState === 'discharging' ? '放电' : '';
-    setWorkState('idle');
-    flash(prev ? `已下发「停止」，结束${prev}` : '已下发「停止」');
-  };
+  const stop = () => onCommand(device.id, 'stop', null);
 
-  const busy = workState !== 'idle';
   const meta = STATE_META[workState];
 
   return (
@@ -319,7 +315,7 @@ const ChargerControl: React.FC<{ device: DeviceNode; flash: (msg: string, tone?:
         </span>
         {workState !== 'idle' && (
           <span className="text-label text-slate-400 truncate">
-            按上次下发功率运行（原型示意，数值不动）
+            按下发功率 {lastPower ?? ratedKw} kW 运行（原型示意，数值不动）
           </span>
         )}
       </div>
@@ -327,36 +323,21 @@ const ChargerControl: React.FC<{ device: DeviceNode; flash: (msg: string, tone?:
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={() => setSheet('charge')}
-          disabled={busy}
-          className={`h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border transition-colors ${
-            busy
-              ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-white'
-              : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'
-          }`}
+          className="h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors"
         >
           <BatteryCharging size={12} />
           开始充电
         </button>
         <button
           onClick={() => setSheet('discharge')}
-          disabled={busy}
-          className={`h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border transition-colors ${
-            busy
-              ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-white'
-              : 'border-sky-200 text-sky-700 hover:bg-sky-50'
-          }`}
+          className="h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border border-sky-200 text-sky-700 hover:bg-sky-50 transition-colors"
         >
           <PlugZap size={12} />
           开始放电
         </button>
         <button
           onClick={stop}
-          disabled={!busy}
-          className={`h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border transition-colors ${
-            busy
-              ? 'border-rose-200 text-rose-600 hover:bg-rose-50'
-              : 'border-slate-200 text-slate-300 cursor-not-allowed bg-white'
-          }`}
+          className="h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors"
         >
           <CircleStop size={12} />
           停止
@@ -463,6 +444,28 @@ const DeviceDataPanel: React.FC = () => {
     window.setTimeout(() => setChargerHint(null), 2600);
   };
 
+  /**
+   * 各枪的工作状态 + 上次下发功率。挂在页面级，切枪再回来不丢。
+   * 本期充放电互不限制：充电中也能直接下发放电或停止，不做互斥
+   */
+  const [gunStates, setGunStates] = useState<Record<string, { state: ChargerWorkState; kw: number | null }>>({});
+
+  const handleGunCommand = (gunId: string, cmd: 'charge' | 'discharge' | 'stop', kw: number | null) => {
+    if (cmd === 'stop') {
+      const prev = gunStates[gunId]?.state;
+      setGunStates((s) => ({ ...s, [gunId]: { state: 'idle', kw: s[gunId]?.kw ?? null } }));
+      const prevText = prev === 'charging' ? '充电' : prev === 'discharging' ? '放电' : '';
+      chargerFlash(prevText ? `已下发「停止」，结束${prevText}` : '已下发「停止」');
+      return;
+    }
+    const label = cmd === 'charge' ? '充电' : '放电';
+    const path = pathToDevice(gunId);
+    const parent = path.length >= 2 ? findDevice(path[path.length - 2]) : undefined;
+    const ratedKw = parent?.ratedPowerKw ?? 60;
+    setGunStates((s) => ({ ...s, [gunId]: { state: cmd === 'charge' ? 'charging' : 'discharging', kw } }));
+    chargerFlash(kw ? `已下发「开始${label}」· 功率 ${kw} kW` : `已下发「开始${label}」· 默认全功率 ${ratedKw} kW`);
+  };
+
   const handlePickDevice = (id: string) => {
     setDeviceId(id);
     setSelected(defaultPoints(id));
@@ -475,6 +478,18 @@ const DeviceDataPanel: React.FC = () => {
 
   const activePoints = chartPoints.filter((p) => selected.includes(p.key));
   const chartData = useMemo(() => buildHistoryData(activePoints, date, DAY_BUCKETS), [activePoints, date]);
+
+  /** 枪的所属桩额定功率，给功率弹窗当默认值文案 */
+  const gunPath = pathToDevice(device.id);
+  const parentRatedKw = gunPath.length >= 2 ? findDevice(gunPath[gunPath.length - 2]).ratedPowerKw ?? 60 : 60;
+  /** 枪的最新值：工作状态 / 输出功率跟控制条联动，其他测点照常 */
+  const gunLive = device.kind === 'gun' ? gunStates[device.id] : undefined;
+  const liveText = (p: DevicePoint): string => {
+    if (!gunLive) return latestText(p);
+    if (p.key === 'workState') return gunLive.state === 'charging' ? '充电中' : gunLive.state === 'discharging' ? '放电中' : '待机';
+    if (p.key === 'chP') return gunLive.state === 'idle' ? '0.0' : String(gunLive.kw ?? parentRatedKw);
+    return latestText(p);
+  };
 
   const shiftDate = (delta: number) => {
     const d = new Date(`${date}T00:00:00`);
@@ -537,7 +552,7 @@ const DeviceDataPanel: React.FC = () => {
               </div>
             ))}
           </div>
-          {device.kind !== 'charger' && (
+          {device.kind !== 'charger' && device.kind !== 'gun' && (
             <button
               className="p-1.5 rounded-lg text-slate-300 hover:text-slate-500 hover:bg-slate-50 transition-colors shrink-0"
               title="编辑设备信息"
@@ -547,8 +562,22 @@ const DeviceDataPanel: React.FC = () => {
           )}
         </div>
 
-        {/* 充电桩：设备卡片下方挂充放电控制条（开始充电/放电先弹功率，停止充放电共用） */}
-        {device.kind === 'charger' && <ChargerControl device={device} flash={chargerFlash} />}
+        {/* 充电桩本身不放控制条，只提示去枪上操作；每把枪各有一套充放电控制 */}
+        {device.kind === 'charger' && (
+          <div className="shrink-0 mx-4 mt-3 rounded-xl border border-slate-100 bg-slate-50/40 px-4 py-2.5 flex items-center gap-2 text-label text-slate-500">
+            <BatteryCharging size={12} className="text-emerald-500" />
+            充放电控制已下沉到充电枪，在左侧设备树展开本桩，选择具体充电枪操作
+          </div>
+        )}
+        {device.kind === 'gun' && (
+          <GunControl
+            device={device}
+            workState={gunStates[device.id]?.state ?? 'idle'}
+            lastPower={gunStates[device.id]?.kw ?? null}
+            onCommand={handleGunCommand}
+            ratedKw={parentRatedKw}
+          />
+        )}
 
         {/* 数据区 */}
         <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col">
@@ -703,10 +732,10 @@ const DeviceDataPanel: React.FC = () => {
                     <span className="flex items-baseline gap-1 shrink-0">
                       <span
                         className={`font-mono text-sub font-bold ${
-                          latestText(p) === '--' ? 'text-slate-300' : 'text-slate-800'
+                          liveText(p) === '--' ? 'text-slate-300' : 'text-slate-800'
                         }`}
                       >
-                        {latestText(p)}
+                        {liveText(p)}
                       </span>
                       {pointUnit(p) && <span className="text-label text-slate-400">{pointUnit(p)}</span>}
                     </span>
