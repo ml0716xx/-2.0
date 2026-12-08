@@ -13,6 +13,9 @@ import EnergyRevenueSection from './components/EnergyRevenueSection';
 import StrategyMonitorPage from './components/StrategyMonitorPage';
 import DeviceMonitorPage from './components/DeviceMonitorPage';
 import ChargerMonitorPage from './components/ChargerMonitorPage';
+import SiteOverviewPage from './components/SiteOverviewPage';
+import SiteDetailPage from './components/SiteDetailPage';
+import MicrogridScreenPage from './components/MicrogridScreenPage';
 import PhaseImbalanceMonitorPage from './components/PhaseImbalanceMonitorPage';
 import SocialContributionSection from './components/SocialContributionSection';
 import StrategyConfigPage from './components/StrategyConfigPage';
@@ -214,6 +217,12 @@ const App: React.FC = () => {
     if (currentPage === '三相不平衡监控') {
       return <PhaseImbalanceMonitorPage />;
     }
+    if (currentPage === '单站总览') {
+      return <SiteOverviewPage />;
+    }
+    if (currentPage === '站点概览') {
+      return <SiteDetailPage />;
+    }
 
     return (
       <>
@@ -361,6 +370,11 @@ const App: React.FC = () => {
       </>
     );
   };
+
+  // 监控大屏是独立全屏深色页，不走侧栏 + 顶栏的外壳
+  if (currentPage === '监控大屏') {
+    return <MicrogridScreenPage onExit={() => setCurrentPage('单站总览')} />;
+  }
 
   return (
     <div className="flex min-h-screen bg-[#f8fafc]">

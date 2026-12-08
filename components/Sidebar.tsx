@@ -1,9 +1,9 @@
 
 import React, { useState } from 'react';
 import { 
-  Activity, Settings, LayoutDashboard, Database, 
+  Activity, Settings, Database, 
   FileText, Bell, ClipboardList, Share2, 
-  ChevronDown, HelpCircle, ShieldCheck
+  ChevronDown, HelpCircle, ShieldCheck, Globe
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -24,6 +24,7 @@ const isBranch = (s: SubItem): s is MenuBranch => typeof s !== 'string';
 
 const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({
+    '微网总览': true,
     '监控中心': true,
     '策略管理': true,
     '统计报表': true,
@@ -34,6 +35,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
   /** 三级菜单展开状态，键用「父级/子级」拼，避免和一级重名 */
   const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({
     '监控中心/系统监控': true,
+    '微网总览/多站总览': true,
   });
 
   const toggleMenu = (menuName: string) => {
@@ -53,6 +55,17 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
     hasSub?: boolean;
     subItems?: SubItem[];
   }[] = [
+    {
+      name: '微网总览',
+      icon: <Globe className="w-5 h-5" />,
+      hasSub: true,
+      // 与线上左侧菜单顺序一致：多站总览 → 单站总览 → 监控大屏
+      subItems: [
+        { name: '多站总览', items: ['站点概览'] },
+        '单站总览',
+        '监控大屏',
+      ]
+    },
     { 
       name: '监控中心', 
       icon: <Activity className="w-5 h-5" />,
@@ -78,7 +91,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
       subItems: ['策略运行', '策略配置']
     },
     { name: '运营中心', icon: <Share2 className="w-5 h-5" /> },
-    { name: '多站概览', icon: <LayoutDashboard className="w-5 h-5" /> },
     { 
       name: '智能报告', 
       icon: <FileText className="w-5 h-5" />,
