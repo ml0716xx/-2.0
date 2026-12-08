@@ -4,12 +4,13 @@
    页面两块：
      实时监控 —— 一张三层拓扑：充电桩群 → 各充电桩 → 各充电枪。每层一张卡片，
                  指标取「上一个整 1min 刻度内最新一笔遥测」。
-     数据分析 —— 分时启动次数饼图、功率趋势双轴图、按时段颗粒度的统计表。
+     数据分析 —— 充 / 放电启动次数分时饼图、功率趋势双轴图、按时段颗粒度的统计表。
 
    口径依据《【监控中心】【系统监控】【充电桩监控】充电站设备运行数据监控》：
      · 实时功率 / 需求功率只统计 GunSta = 3（充电中）的枪，非充电状态记 NULL
      · 功率达成率 = 实时功率 / 需求功率，算不出来展示 --
      · 今日充电量 / 今日放电量按设备层级各自统计
+     · 放电（V2G 反送）只在尖峰 / 高峰电价高时发生，曲线里用 disP > 0 的正数表示，与充电功率分开统计
      · 数值四舍五入保留两位小数，不足两位不补 0
 
    曲线用确定性种子生成：同一天刷新多次结果一致，方便截图和演示。
@@ -202,22 +203,35 @@ export interface HistoryRow {
   outP: number | null;
   needP: number | null;
   rate: number | null;
-  /** 1min 区间内由非 3 切到 3 的次数，用来在缩略轴上标出启动点 */
+  /** 放电功率（正数），本分钟没有枪在放电时为 null */
+  disP: number | null;
+  /** 1min 区间内由非 3 切到 3 的次数（逐枪），用来在缩略轴上标出启动点 */
   starts: number;
+  /** 1min 区间内由 3 切到非 3 的次数（逐枪） */
+  stops: number;
+  /** 1min 区间内由非 10 切到 10 的次数（逐枪） */
+  disStarts: number;
+  /** 1min 区间内由 10 切到非 10 的次数（逐枪） */
+  disStops: number;
 }
 
 interface Session {
   from: number;
   to: number;
+  /** 充电时为输出功率，放电时为放电功率（正数） */
   outP: number;
   needP: number;
+  /** charge = 充电，discharge = V2G 反送 */
+  kind: 'charge' | 'discharge';
   /** 稳定的种子，让同一时段内的功率抖动可复现 */
   seed: string;
 }
 
 /**
- * 各枪一天的充电时段（分钟）。种子不同形状略有差异，但都有谷 / 峰 / 平 / 尖四波，
- * 起点落在 TOU_PERIODS 对应时段内，这样分时饼图四段都有量
+ * 各枪一天的充 / 放电时段（分钟）。
+ * 充电：种子不同形状略有差异，但都有谷 / 峰 / 平 / 尖四波，起点落在 TOU_PERIODS 对应时段内，分时饼图四段都有量。
+ * 放电：V2G 反送只在电价高的尖峰 / 高峰发生，每把枪各一段，功率 20 ~ 45 kW。
+ * 放电和充电在尖峰时段有可能是同一把枪，所以放电起点错开充电时段之后，避免同一分钟既充又放。
  */
 const sessionsFor = (key: string): Session[] => {
   const r = (i: number) => noise(hash(key) + i * 7);
@@ -227,11 +241,22 @@ const sessionsFor = (key: string): Session[] => {
     [13 * 60 + 10, 14 * 60 + 40], // 平段
     [19 * 60 + 20, 20 * 60 + 30], // 尖峰
   ];
-  return base.map(([a, b], i) => {
+  const charge: Session[] = base.map(([a, b], i) => {
     const from = a + Math.round(r(i) * 40);
     const to = from + Math.round((b - a) * (0.6 + r(i + 3) * 0.5));
-    return { from, to, outP: 30 + r(i + 6) * 30, needP: 36 + r(i + 9) * 30, seed: `${key}-${i}` };
+    return { from, to, outP: 30 + r(i + 6) * 30, needP: 36 + r(i + 9) * 30, kind: 'charge', seed: `${key}-${i}` };
   });
+  // 放电：尖峰一段（19:00 后、充电尖峰段之后）、高峰一段（10:00 后，充电高峰段 09:40 前结束，天然错开）
+  const disBase: [number, number][] = [
+    [20 * 60 + 40, 22 * 60 + 30],
+    [10 * 60 + 10, 11 * 60 + 30],
+  ];
+  const discharge: Session[] = disBase.map(([a, b], i) => {
+    const from = a + Math.round(r(i + 20) * 20);
+    const to = from + Math.round((b - a) * (0.5 + r(i + 23) * 0.4));
+    return { from, to, outP: 20 + r(i + 26) * 25, needP: 0, kind: 'discharge', seed: `${key}-d${i}` };
+  });
+  return [...charge, ...discharge];
 };
 
 /** 按 1min 粒度生成某一天的曲线。trend > 0 时整体功率略高，用来区分不同日期 */
@@ -246,17 +271,30 @@ export function buildDayHistory(date: string): HistoryRow[] {
   for (let m = 0; m < DAY_MINUTES; m += 1) {
     let outP = 0;
     let needP = 0;
+    let disP = 0;
     let active = 0;
+    let disActive = 0;
     let starts = 0;
+    let stops = 0;
+    let disStarts = 0;
+    let disStops = 0;
     sessions.forEach((s) => {
       if (m >= s.from && m <= s.to) {
         const ramp = Math.min(1, (m - s.from + 1) / 3);
         const wob = 1 + (noise(hash(s.seed) + m) - 0.5) * 0.08;
+        if (s.kind === 'discharge') {
+          disP += s.outP * ramp * wob * (0.85 + trend * 0.3);
+          disActive += 1;
+          if (m === s.from) disStarts += 1;
+          if (m === s.to) disStops += 1;
+          return;
+        }
         outP += s.outP * ramp * wob * (0.85 + trend * 0.3);
         needP += s.needP * (0.85 + trend * 0.3);
         active += 1;
+        if (m === s.from) starts += 1;
+        if (m === s.to) stops += 1;
       }
-      if (m === s.from) starts += 1;
     });
     out.push({
       m,
@@ -264,7 +302,11 @@ export function buildDayHistory(date: string): HistoryRow[] {
       outP: active ? outP : null,
       needP: active ? needP : null,
       rate: active && needP ? (outP / needP) * 100 : null,
+      disP: disActive ? disP : null,
       starts,
+      stops,
+      disStarts,
+      disStops,
     });
   }
   return out;
@@ -298,16 +340,25 @@ export interface StartStat {
   value: number;
 }
 
-/** 启动充电次数分时统计：统计周期内每天、每把枪「由非 3 切到 3」的次数按分时归类 */
-export function buildStartStats(range: string[]): { total: number; list: StartStat[] } {
+const touAcc = (range: string[], pick: (row: HistoryRow) => number): { total: number; list: StartStat[] } => {
   const acc: Record<string, number> = { sharp: 0, peak: 0, flat: 0, valley: 0 };
   range.forEach((d) => {
     buildDayHistory(d).forEach((row) => {
-      acc[touOf(row.m)] += row.starts;
+      acc[touOf(row.m)] += pick(row);
     });
   });
   const list = TOU_PERIODS.map((p) => ({ key: p.key, label: p.label, color: p.color, value: acc[p.key] }));
   return { total: list.reduce((a, b) => a + b.value, 0), list };
+};
+
+/** 启动充电次数分时统计：统计周期内每天、每把枪「由非 3 切到 3」的次数按分时归类 */
+export function buildStartStats(range: string[]): { total: number; list: StartStat[] } {
+  return touAcc(range, (row) => row.starts);
+}
+
+/** 启动放电次数分时统计：「由非 10 切到 10」的次数按分时归类，只有尖峰 / 高峰有量 */
+export function buildDischargeStartStats(range: string[]): { total: number; list: StartStat[] } {
+  return touAcc(range, (row) => row.disStarts);
 }
 
 export interface TrendRow {
@@ -318,6 +369,7 @@ export interface TrendRow {
   rate: number | null;
   /** 峰额比 = 输出功率 / 站点额定功率 */
   peakRatio: number | null;
+  disP: number | null;
 }
 
 /** 统计周期的功率趋势。多天时按 15min 抽稀，单日保持 1min */
@@ -334,6 +386,7 @@ export function buildTrend(range: string[]): TrendRow[] {
         needP: r.needP,
         rate: r.rate,
         peakRatio: r.outP === null ? null : (r.outP / SITE.ratedKw) * 100,
+        disP: r.disP,
       });
     });
   });
@@ -351,10 +404,14 @@ export interface StatRow {
   minNeedP: number | null;
   maxOutP: number | null;
   minOutP: number | null;
+  disStarts: number;
+  disStops: number;
+  maxDisP: number | null;
+  minDisP: number | null;
 }
 
 /**
- * 充电数据统计：按时段颗粒度切一天，统计每格的启动 / 停止次数与功率极值。
+ * 充放电数据统计：按时段颗粒度切一天，统计每格的充 / 放电启停次数与功率极值。
  * NULL 不参与极值统计，整格都没数则展示 --。
  */
 export function buildStats(range: string[], gran: Granularity): StatRow[] {
@@ -364,18 +421,23 @@ export function buildStats(range: string[], gran: Granularity): StatRow[] {
     const to = from + gran;
     let starts = 0;
     let stops = 0;
+    let disStarts = 0;
+    let disStops = 0;
     const ratios: number[] = [];
     const needPs: number[] = [];
     const outPs: number[] = [];
+    const disPs: number[] = [];
     days.forEach((day) => {
       for (let m = from; m < to; m += 1) {
         const cur = day[m];
-        const prev = m > 0 ? day[m - 1] : cur;
-        if (prev.outP === null && cur.outP !== null) starts += 1;
-        if (prev.outP !== null && cur.outP === null) stops += 1;
+        starts += cur.starts;
+        stops += cur.stops;
+        disStarts += cur.disStarts;
+        disStops += cur.disStops;
         if (cur.rate !== null) ratios.push(cur.rate);
         if (cur.needP !== null) needPs.push(cur.needP);
         if (cur.outP !== null) outPs.push(cur.outP);
+        if (cur.disP !== null) disPs.push(cur.disP);
       }
     });
     const max = (a: number[]) => (a.length ? Math.max(...a) : null);
@@ -391,6 +453,10 @@ export function buildStats(range: string[], gran: Granularity): StatRow[] {
       minNeedP: min(needPs),
       maxOutP: max(outPs),
       minOutP: min(outPs),
+      disStarts,
+      disStops,
+      maxDisP: max(disPs),
+      minDisP: min(disPs),
     });
   }
   return rows;

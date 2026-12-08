@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    两个 tab：
      实时监控 —— 充电桩群 → 充电桩 → 充电枪 三层拓扑，每张卡片带指标与历史入口
-     数据分析 —— 启动次数分时饼图、功率趋势双轴图、按时段颗粒度的统计表
+     数据分析 —— 充 / 放电启动次数分时饼图、功率趋势双轴图、按时段颗粒度的统计表
 
    为什么拓扑用「绝对定位 + 手画连线」而不是现成的流程图库：
    这个拓扑是严格的 1 → N → M 树，层级和每层卡片的尺寸都固定，
@@ -42,6 +42,8 @@ import {
   TOU_PERIODS,
   achieveRate,
   buildDayHistory,
+  buildDischargeStartStats,
+  type StartStat,
   buildStartStats,
   buildStats,
   buildTrend,
@@ -174,6 +176,8 @@ const C_OUT = '#F97316';
 const C_NEED = '#3B82F6';
 const C_RATE = '#8B5CF6';
 const C_PEAK = '#22C55E';
+/** 放电功率。和 STATE_LEGEND 里「放电中」同色 */
+const C_DIS = '#3B82F6';
 
 const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title, onClose }) => {
   const today = ymd(new Date());
@@ -228,6 +232,7 @@ const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title,
         <div className="px-5 pt-3 flex items-center justify-center gap-6">
           <Legend color={C_OUT} label="输出功率" dashed />
           <Legend color={C_NEED} label="需求功率" />
+          <Legend color={C_DIS} label="放电功率" />
           <Legend color={C_RATE} label="功率达成率" />
         </div>
 
@@ -263,6 +268,17 @@ const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title,
                 tickFormatter={(v: number) => String(Math.round(v))}
               />
               <Tooltip content={<HistoryTooltip />} />
+              <Line
+                yAxisId="kw"
+                type="monotone"
+                dataKey="disP"
+                name="放电功率"
+                stroke={C_DIS}
+                strokeWidth={1.6}
+                dot={false}
+                connectNulls
+                isAnimationActive={false}
+              />
               <Line
                 yAxisId="kw"
                 type="monotone"
@@ -414,6 +430,40 @@ const Brush: React.FC<{
   );
 };
 
+/** 启动次数分时环图。充电 / 放电各一张，配色沿用 TOU_PERIODS，中心文字区分 */
+const StartPie: React.FC<{ title: string; total: number; list: StartStat[]; tone: string }> = ({ title, total, list, tone }) => {
+  // 没量的段不画、不进图例：放电只有尖峰 / 峰段有量，平 / 谷留空只会让环看着缺一块
+  const has = list.filter((s) => s.value > 0);
+  return (
+  <div>
+    <div className="relative h-[240px]">
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          <Pie data={has} dataKey="value" nameKey="label" cx="50%" cy="50%" innerRadius={54} outerRadius={84} paddingAngle={2} isAnimationActive={false}
+            label={({ label, value }) => `${label} ${value}`}
+            labelLine={{ stroke: '#CBD5E1' }}>
+            {has.map((s) => <Cell key={s.key} fill={s.color} />)}
+          </Pie>
+          <Tooltip formatter={(v: number, n: string) => [`${v} 次`, n]} />
+        </PieChart>
+      </ResponsiveContainer>
+      <div className="pointer-events-none absolute left-1/2 top-[106px] -translate-x-1/2 text-center">
+        <div className="font-mono text-[22px] font-black leading-none" style={{ color: tone }}>{total}</div>
+        <div className="text-[11px] text-slate-400 mt-1">累计启动{title}(次)</div>
+      </div>
+    </div>
+    <div className="flex items-center justify-center gap-3 text-[12px] text-slate-500">
+      {has.map((s) => (
+        <span key={s.key} className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-sm" style={{ background: s.color }} />
+          {s.label}
+        </span>
+      ))}
+    </div>
+  </div>
+  );
+};
+
 const Legend: React.FC<{ color: string; label: string; dashed?: boolean }> = ({ color, label, dashed }) => (
   <span className="flex items-center gap-1.5 text-[12px] text-slate-600">
     <span
@@ -435,6 +485,7 @@ const HistoryTooltip = ({ active, payload, label }: any) => {
   const rows: [string, string, string][] = [
     ['输出功率', fmt2(row.outP), 'kW'],
     ['需求功率', fmt2(row.needP), 'kW'],
+    ['放电功率', fmt2(row.disP), 'kW'],
     ['功率达成率', fmt2(row.rate), '%'],
   ];
   return (
@@ -762,7 +813,7 @@ const IconBadge: React.FC<{ children: React.ReactNode; small?: boolean; mid?: bo
    Tab 2 · 数据分析
    --------------------------------------------------------------------------
    筛选：充电桩 / 充电枪 多选，统计周期默认「前一日 ~ 前一日」、最长 31 天、不能选当日。
-   三块：启动次数分时饼图、功率趋势双轴图、按时段颗粒度的统计表。
+   三块：充 / 放电启动次数分时饼图、功率趋势双轴图、按时段颗粒度的统计表（充放电并列）。
    ========================================================================== */
 
 /** 多选下拉。空数组 = 全部 */
@@ -866,6 +917,7 @@ const AnalysisPanel: React.FC = () => {
   const range = useMemo(() => eachDay(applied.from, applied.to), [applied]);
 
   const startStats = useMemo(() => buildStartStats(range), [range]);
+  const disStartStats = useMemo(() => buildDischargeStartStats(range), [range]);
   const trend = useMemo(() => buildTrend(range), [range]);
   const stats = useMemo(() => buildStats(range, gran), [range, gran]);
 
@@ -920,25 +972,30 @@ const AnalysisPanel: React.FC = () => {
   const th = (label: string, k: keyof typeof stats[number], unit?: string, right = true) => (
     <th
       onClick={() => toggleSort(k)}
-      className={`px-4 py-2.5 font-bold text-slate-500 whitespace-nowrap text-[12px] ${right ? 'text-right' : 'text-left'} cursor-pointer select-none`}
+      className={`px-2 py-2 font-bold text-slate-500 whitespace-nowrap text-[12px] ${right ? 'text-right' : 'text-left'} cursor-pointer select-none`}
     >
-      {label}
-      {unit && <span className="text-slate-300 font-normal">({unit})</span>}
+      <span className="block leading-4">{label}</span>
+      {unit && <span className="block leading-4 text-slate-300 font-normal">({unit})</span>}
       {sortKey === k && (
-        <span className="ml-1 text-emerald-500">{sortAsc ? '↑' : '↓'}</span>
+        <span className="text-emerald-500">{sortAsc ? '↑' : '↓'}</span>
       )}
     </th>
   );
 
-  const COLUMNS: { label: string; key: keyof typeof stats[number]; unit?: string }[] = [
+  /** group 用来做两层表头：充电 7 列 / 放电 4 列，二级表头不再重复「充电 / 放电」 */
+  const COLUMNS: { label: string; key: keyof typeof stats[number]; unit?: string; group?: 'charge' | 'discharge' }[] = [
     { label: '时段', key: 'from' },
-    { label: '启动充电次数', key: 'starts', unit: '次' },
-    { label: '停止充电次数', key: 'stops', unit: '次' },
-    { label: '最大峰额比', key: 'maxPeakRatio', unit: '%' },
-    { label: '最大需求功率', key: 'maxNeedP', unit: 'kW' },
-    { label: '最小需求功率', key: 'minNeedP', unit: 'kW' },
-    { label: '最大输出功率', key: 'maxOutP', unit: 'kW' },
-    { label: '最小输出功率', key: 'minOutP', unit: 'kW' },
+    { label: '启动次数', key: 'starts', unit: '次', group: 'charge' },
+    { label: '停止次数', key: 'stops', unit: '次', group: 'charge' },
+    { label: '最大峰额比', key: 'maxPeakRatio', unit: '%', group: 'charge' },
+    { label: '最大需求功率', key: 'maxNeedP', unit: 'kW', group: 'charge' },
+    { label: '最小需求功率', key: 'minNeedP', unit: 'kW', group: 'charge' },
+    { label: '最大输出功率', key: 'maxOutP', unit: 'kW', group: 'charge' },
+    { label: '最小输出功率', key: 'minOutP', unit: 'kW', group: 'charge' },
+    { label: '启动次数', key: 'disStarts', unit: '次', group: 'discharge' },
+    { label: '停止次数', key: 'disStops', unit: '次', group: 'discharge' },
+    { label: '最大功率', key: 'maxDisP', unit: 'kW', group: 'discharge' },
+    { label: '最小功率', key: 'minDisP', unit: 'kW', group: 'discharge' },
   ];
 
   return (
@@ -986,54 +1043,22 @@ const AnalysisPanel: React.FC = () => {
       </CardShell>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        {/* 启动充电次数分时统计 */}
+        {/* 启动充 / 放电次数分时统计 */}
         <CardShell className="p-4">
-          <div className="text-[13px] font-bold text-slate-700 mb-1">启动充电次数分时统计</div>
-          <div className="relative h-[260px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={startStats.list}
-                  dataKey="value"
-                  nameKey="label"
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={58}
-                  outerRadius={88}
-                  paddingAngle={2}
-                  isAnimationActive={false}
-                  label={({ label, value }) => `${label} ${value}`}
-                  labelLine={{ stroke: '#CBD5E1' }}
-                >
-                  {startStats.list.map((s) => (
-                    <Cell key={s.key} fill={s.color} />
-                  ))}
-                </Pie>
-                <Tooltip formatter={(v: number, n: string) => [`${v} 次`, n]} />
-              </PieChart>
-            </ResponsiveContainer>
-            {/* 中心文字用绝对定位盖在环上 */}
-            <div className="pointer-events-none absolute left-1/2 top-[118px] -translate-x-1/2 text-center">
-              <div className="font-mono text-[24px] font-black text-slate-800 leading-none">{startStats.total}</div>
-              <div className="text-[11px] text-slate-400 mt-1">累计启动(次)</div>
-            </div>
-          </div>
-          <div className="flex items-center justify-center gap-4 text-[12px] text-slate-500">
-            {startStats.list.map((s) => (
-              <span key={s.key} className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm" style={{ background: s.color }} />
-                {s.label}
-              </span>
-            ))}
+          <div className="text-[13px] font-bold text-slate-700 mb-1">启动充 / 放电次数分时统计</div>
+          <div className="grid grid-cols-2 gap-2">
+            <StartPie title="充电" total={startStats.total} list={startStats.list} tone={C_OUT} />
+            <StartPie title="放电" total={disStartStats.total} list={disStartStats.list} tone={C_DIS} />
           </div>
         </CardShell>
 
         {/* 充电功率趋势 */}
         <CardShell className="p-4">
-          <div className="text-[13px] font-bold text-slate-700 mb-1">充电功率趋势</div>
+          <div className="text-[13px] font-bold text-slate-700 mb-1">充放电功率趋势</div>
           <div className="flex items-center justify-center gap-5 mb-1">
             <Legend color={C_OUT} label="输出功率" />
             <Legend color={C_NEED} label="需求功率" />
+            <Legend color={C_DIS} label="放电功率" />
             <Legend color={C_RATE} label="功率达成率" />
             <Legend color={C_PEAK} label="峰额比" />
           </div>
@@ -1044,6 +1069,7 @@ const AnalysisPanel: React.FC = () => {
                 <YAxis yAxisId="kw" tick={{ fontSize: 10, fill: '#94A3B8' }} axisLine={false} tickLine={false} width={44} domain={[0, 'auto']} tickFormatter={(v: number) => String(Math.round(v))} />
                 <YAxis yAxisId="pct" orientation="right" domain={[0, 100]} tick={{ fontSize: 10, fill: '#94A3B8' }} axisLine={false} tickLine={false} width={40} tickFormatter={(v: number) => String(Math.round(v))} />
                 <Tooltip content={<TrendTooltip />} />
+                <Line yAxisId="kw" type="monotone" dataKey="disP" name="放电功率" stroke={C_DIS} strokeWidth={1.6} dot={false} connectNulls isAnimationActive={false} />
                 <Line yAxisId="kw" type="monotone" dataKey="outP" name="输出功率" stroke={C_OUT} strokeWidth={1.6} dot={false} connectNulls isAnimationActive={false} />
                 <Line yAxisId="kw" type="monotone" dataKey="needP" name="需求功率" stroke={C_NEED} strokeWidth={1.6} dot={false} connectNulls isAnimationActive={false} />
                 <Line yAxisId="pct" type="monotone" dataKey="rate" name="功率达成率" stroke={C_RATE} strokeWidth={1.4} dot={false} connectNulls isAnimationActive={false} />
@@ -1057,7 +1083,7 @@ const AnalysisPanel: React.FC = () => {
       {/* 充电数据统计 */}
       <CardShell className="pb-2">
         <div className="px-4 pt-3 pb-3 flex items-center justify-between">
-          <span className="text-[13px] font-bold text-slate-700">充电数据统计</span>
+          <span className="text-[13px] font-bold text-slate-700">充放电数据统计</span>
           <div className="flex items-center gap-2">
             <span className="text-[12px] text-slate-500">时间颗粒度</span>
             <select
@@ -1076,33 +1102,31 @@ const AnalysisPanel: React.FC = () => {
           <table className="w-full text-[12px]">
             <thead className="sticky top-0 bg-slate-50/80 backdrop-blur">
               <tr>
-                {COLUMNS.map((c) =>
-                  c.key === 'from' ? (
-                    <th key={c.key} className="px-4 py-2.5 text-left font-bold text-slate-500 whitespace-nowrap">
-                      时段
-                    </th>
-                  ) : (
-                    th(c.label, c.key, c.unit) as React.ReactElement
-                  ),
-                )}
+                <th rowSpan={2} className="px-3 py-2.5 text-left font-bold text-slate-500 whitespace-nowrap">
+                  时段
+                </th>
+                <th colSpan={7} className="px-2 pt-2.5 pb-1 text-center font-bold whitespace-nowrap border-b border-slate-100" style={{ color: C_OUT }}>
+                  充电
+                </th>
+                <th colSpan={4} className="px-2 pt-2.5 pb-1 text-center font-bold whitespace-nowrap border-b border-slate-100" style={{ color: C_DIS }}>
+                  放电
+                </th>
+              </tr>
+              <tr>
+                {COLUMNS.filter((c) => c.key !== 'from').map((c) => th(c.label, c.key, c.unit) as React.ReactElement)}
               </tr>
             </thead>
             <tbody>
               {pageRows.map((r) => (
                 <tr key={r.label} className="border-t border-slate-50 hover:bg-slate-50/50">
-                  <td className="px-4 py-2 text-slate-600 font-mono whitespace-nowrap">{r.label}</td>
-                  {[
-                    String(r.starts),
-                    String(r.stops),
-                    fmt2(r.maxPeakRatio),
-                    fmt2(r.maxNeedP),
-                    fmt2(r.minNeedP),
-                    fmt2(r.maxOutP),
-                    fmt2(r.minOutP),
-                  ].map((v, i) => (
+                  <td className="px-3 py-2 text-slate-600 font-mono whitespace-nowrap">{r.label}</td>
+                  {COLUMNS.filter((c) => c.key !== 'from').map((c) => {
+                    const v = r[c.key];
+                    return typeof v === 'number' && c.unit === '次' ? String(v) : fmt2(v as number | null);
+                  }).map((v, i) => (
                     <td
                       key={i}
-                      className={`px-4 py-2 text-right font-mono whitespace-nowrap ${
+                      className={`px-2 py-2 text-right font-mono whitespace-nowrap ${
                         v === '--' ? 'text-slate-300' : 'text-slate-700'
                       }`}
                     >
@@ -1151,6 +1175,7 @@ const TrendTooltip = ({ active, payload, label }: any) => {
   const rows: [string, string, string][] = [
     ['输出功率', fmt2(r.outP), 'kW'],
     ['需求功率', fmt2(r.needP), 'kW'],
+    ['放电功率', fmt2(r.disP), 'kW'],
     ['功率达成率', fmt2(r.rate), '%'],
     ['峰额比', fmt2(r.peakRatio), '%'],
   ];
