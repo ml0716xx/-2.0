@@ -13,9 +13,11 @@ interface TotalRevenueRecord {
   essChargeKwh: number;
   essDischargeKwh: number;
   essRevenue: number;
-  // 充电收益
+  // 充电站收益
   evChargeKwh: number | null;
-  evRevenue: number | null;
+  evDischargeKwh: number | null;
+  evChargeRevenue: number | null;
+  evDischargeRevenue: number | null;
   // 总收益
   totalRevenue: number;
 }
@@ -79,48 +81,50 @@ interface EssRevenueRecord {
   totalEssRevenue: number;
 }
 
-// Tab 4: 充电收益 Data Item
+// Tab 4: 充电站收益 Data Item
 interface EvRevenueRecord {
   time: string;
   // 尖峰
   sharpChargeKwh: number;
-  sharpChargeCost: number;
+  sharpDischargeKwh: number;
   // 高峰
   peakChargeKwh: number;
-  peakChargeCost: number;
+  peakDischargeKwh: number;
   // 平段
   flatChargeKwh: number;
-  flatChargeCost: number;
+  flatDischargeKwh: number;
   // 低谷
   valleyChargeKwh: number;
-  valleyChargeCost: number;
-  // 售电收入
+  valleyDischargeKwh: number;
+  // 售电收入（车主充电付的电费）
   salesIncome: number;
   // 充电收益
   totalEvRevenue: number;
+  // 放电收益（V2G 反送电，站方拿到的钱）
+  dischargeIncome: number;
 }
 
 // Mock Data for Tab 1: 总收益 (From Image 1)
 const mockTotalRevenueDaily: TotalRevenueRecord[] = [
-  { time: '2026-08-01', pvGridExportKwh: 2058.0, pvGridExportRevenue: 381.91, pvSelfUseKwh: 5743.7, pvSelfUseRevenue: 2600.24, essChargeKwh: 1103.0, essDischargeKwh: 1109.0, essRevenue: 274.32, evChargeKwh: null, evRevenue: null, totalRevenue: 3256.46 },
-  { time: '2026-08-02', pvGridExportKwh: 0.0, pvGridExportRevenue: 0.00, pvSelfUseKwh: 2301.7, pvSelfUseRevenue: 1148.35, essChargeKwh: 977.0, essDischargeKwh: 377.0, essRevenue: -87.06, evChargeKwh: null, evRevenue: null, totalRevenue: 1061.29 },
-  { time: '2026-08-03', pvGridExportKwh: 1092.0, pvGridExportRevenue: 554.53, pvSelfUseKwh: 5627.6, pvSelfUseRevenue: 4221.13, essChargeKwh: 682.0, essDischargeKwh: 1138.0, essRevenue: 596.28, evChargeKwh: null, evRevenue: null, totalRevenue: 5371.94 },
-  { time: '2026-08-04', pvGridExportKwh: 1827.0, pvGridExportRevenue: 811.94, pvSelfUseKwh: 7534.5, pvSelfUseRevenue: 5474.38, essChargeKwh: 1199.0, essDischargeKwh: 1102.0, essRevenue: 231.44, evChargeKwh: null, evRevenue: null, totalRevenue: 6517.76 },
-  { time: '2026-08-05', pvGridExportKwh: 154.0, pvGridExportRevenue: 61.69, pvSelfUseKwh: 9285.1, pvSelfUseRevenue: 6298.56, essChargeKwh: 1112.0, essDischargeKwh: 1027.0, essRevenue: 228.66, evChargeKwh: null, evRevenue: null, totalRevenue: 6588.91 },
-  { time: '2026-08-06', pvGridExportKwh: 1491.0, pvGridExportRevenue: 655.20, pvSelfUseKwh: 8281.8, pvSelfUseRevenue: 5792.87, essChargeKwh: 1074.0, essDischargeKwh: 973.0, essRevenue: 160.74, evChargeKwh: null, evRevenue: null, totalRevenue: 6608.81 },
-  { time: '2026-08-07', pvGridExportKwh: 1498.0, pvGridExportRevenue: 644.50, pvSelfUseKwh: 7713.8, pvSelfUseRevenue: 5283.78, essChargeKwh: 1076.0, essDischargeKwh: 877.0, essRevenue: 10.33, evChargeKwh: null, evRevenue: null, totalRevenue: 5938.61 },
-  { time: '2026-08-08', pvGridExportKwh: 189.0, pvGridExportRevenue: 3.91, pvSelfUseKwh: 8910.0, pvSelfUseRevenue: 2320.00, essChargeKwh: 987.0, essDischargeKwh: 920.0, essRevenue: 326.62, evChargeKwh: null, evRevenue: null, totalRevenue: 2650.53 },
-  { time: '2026-08-09', pvGridExportKwh: 0.0, pvGridExportRevenue: 0.00, pvSelfUseKwh: 4316.2, pvSelfUseRevenue: 1471.03, essChargeKwh: 976.0, essDischargeKwh: 1025.0, essRevenue: 457.74, evChargeKwh: null, evRevenue: null, totalRevenue: 1928.77 },
-  { time: '2026-08-10', pvGridExportKwh: 357.0, pvGridExportRevenue: 135.12, pvSelfUseKwh: 7865.8, pvSelfUseRevenue: 5136.99, essChargeKwh: 1105.0, essDischargeKwh: 960.0, essRevenue: 12.55, evChargeKwh: null, evRevenue: null, totalRevenue: 5284.66 },
-  { time: '2026-08-11', pvGridExportKwh: 480.0, pvGridExportRevenue: 192.00, pvSelfUseKwh: 8220.0, pvSelfUseRevenue: 5310.20, essChargeKwh: 1120.0, essDischargeKwh: 980.0, essRevenue: 135.40, evChargeKwh: null, evRevenue: null, totalRevenue: 5637.60 },
-  { time: '2026-08-12', pvGridExportKwh: 320.0, pvGridExportRevenue: 128.00, pvSelfUseKwh: 8580.0, pvSelfUseRevenue: 5520.10, essChargeKwh: 1090.0, essDischargeKwh: 990.0, essRevenue: 154.20, evChargeKwh: null, evRevenue: null, totalRevenue: 5802.30 },
-  { time: '2026-08-13', pvGridExportKwh: 210.0, pvGridExportRevenue: 84.00, pvSelfUseKwh: 7890.0, pvSelfUseRevenue: 5120.40, essChargeKwh: 1080.0, essDischargeKwh: 950.0, essRevenue: 142.30, evChargeKwh: null, evRevenue: null, totalRevenue: 5346.70 },
-  { time: '2026-08-14', pvGridExportKwh: 190.0, pvGridExportRevenue: 76.00, pvSelfUseKwh: 8260.0, pvSelfUseRevenue: 5380.00, essChargeKwh: 1110.0, essDischargeKwh: 970.0, essRevenue: 151.80, evChargeKwh: null, evRevenue: null, totalRevenue: 5607.80 },
-  { time: '2026-08-15', pvGridExportKwh: 85.0, pvGridExportRevenue: 34.00, pvSelfUseKwh: 7715.0, pvSelfUseRevenue: 5010.50, essChargeKwh: 1050.0, essDischargeKwh: 940.0, essRevenue: 128.60, evChargeKwh: null, evRevenue: null, totalRevenue: 5173.10 },
-  { time: '2026-08-16', pvGridExportKwh: 0.0, pvGridExportRevenue: 0.00, pvSelfUseKwh: 4300.0, pvSelfUseRevenue: 1820.00, essChargeKwh: 950.0, essDischargeKwh: 910.0, essRevenue: 280.40, evChargeKwh: null, evRevenue: null, totalRevenue: 2100.40 },
-  { time: '2026-08-17', pvGridExportKwh: 230.0, pvGridExportRevenue: 92.00, pvSelfUseKwh: 8170.0, pvSelfUseRevenue: 5310.00, essChargeKwh: 1100.0, essDischargeKwh: 960.0, essRevenue: 145.00, evChargeKwh: null, evRevenue: null, totalRevenue: 5547.00 },
-  { time: '2026-08-18', pvGridExportKwh: 310.0, pvGridExportRevenue: 124.00, pvSelfUseKwh: 8440.0, pvSelfUseRevenue: 5460.00, essChargeKwh: 1090.0, essDischargeKwh: 980.0, essRevenue: 152.00, evChargeKwh: null, evRevenue: null, totalRevenue: 5736.00 },
-  { time: '2026-08-19', pvGridExportKwh: 215.0, pvGridExportRevenue: 86.00, pvSelfUseKwh: 8135.0, pvSelfUseRevenue: 5290.00, essChargeKwh: 1080.0, essDischargeKwh: 960.0, essRevenue: 148.00, evChargeKwh: null, evRevenue: null, totalRevenue: 5524.00 }
+  { time: '2026-08-01', pvGridExportKwh: 2058.0, pvGridExportRevenue: 381.91, pvSelfUseKwh: 5743.7, pvSelfUseRevenue: 2600.24, essChargeKwh: 1103.0, essDischargeKwh: 1109.0, essRevenue: 274.32, evChargeKwh: 2447.3, evDischargeKwh: 733.7, evChargeRevenue: 837.55, evDischargeRevenue: 743.39, totalRevenue: 4837.41 },
+  { time: '2026-08-02', pvGridExportKwh: 0.0, pvGridExportRevenue: 0.00, pvSelfUseKwh: 2301.7, pvSelfUseRevenue: 1148.35, essChargeKwh: 977.0, essDischargeKwh: 377.0, essRevenue: -87.06, evChargeKwh: 2473.0, evDischargeKwh: 755.1, evChargeRevenue: 844.47, evDischargeRevenue: 761.26, totalRevenue: 2667.02 },
+  { time: '2026-08-03', pvGridExportKwh: 1092.0, pvGridExportRevenue: 554.53, pvSelfUseKwh: 5627.6, pvSelfUseRevenue: 4221.13, essChargeKwh: 682.0, essDischargeKwh: 1138.0, essRevenue: 596.28, evChargeKwh: 2394.0, evDischargeKwh: 793.1, evChargeRevenue: 817.86, evDischargeRevenue: 797.00, totalRevenue: 6986.80 },
+  { time: '2026-08-04', pvGridExportKwh: 1827.0, pvGridExportRevenue: 811.94, pvSelfUseKwh: 7534.5, pvSelfUseRevenue: 5474.38, essChargeKwh: 1199.0, essDischargeKwh: 1102.0, essRevenue: 231.44, evChargeKwh: 2161.7, evDischargeKwh: 626.0, evChargeRevenue: 742.33, evDischargeRevenue: 630.10, totalRevenue: 7890.19 },
+  { time: '2026-08-05', pvGridExportKwh: 154.0, pvGridExportRevenue: 61.69, pvSelfUseKwh: 9285.1, pvSelfUseRevenue: 6298.56, essChargeKwh: 1112.0, essDischargeKwh: 1027.0, essRevenue: 228.66, evChargeKwh: 2512.8, evDischargeKwh: 815.6, evChargeRevenue: 858.47, evDischargeRevenue: 818.34, totalRevenue: 8265.72 },
+  { time: '2026-08-06', pvGridExportKwh: 1491.0, pvGridExportRevenue: 655.20, pvSelfUseKwh: 8281.8, pvSelfUseRevenue: 5792.87, essChargeKwh: 1074.0, essDischargeKwh: 973.0, essRevenue: 160.74, evChargeKwh: 2188.1, evDischargeKwh: 673.2, evChargeRevenue: 750.01, evDischargeRevenue: 676.86, totalRevenue: 8035.68 },
+  { time: '2026-08-07', pvGridExportKwh: 1498.0, pvGridExportRevenue: 644.50, pvSelfUseKwh: 7713.8, pvSelfUseRevenue: 5283.78, essChargeKwh: 1076.0, essDischargeKwh: 877.0, essRevenue: 10.33, evChargeKwh: 1809.5, evDischargeKwh: 580.0, evChargeRevenue: 613.43, evDischargeRevenue: 581.75, totalRevenue: 7133.79 },
+  { time: '2026-08-08', pvGridExportKwh: 189.0, pvGridExportRevenue: 3.91, pvSelfUseKwh: 8910.0, pvSelfUseRevenue: 2320.00, essChargeKwh: 987.0, essDischargeKwh: 920.0, essRevenue: 326.62, evChargeKwh: 2287.3, evDischargeKwh: 665.1, evChargeRevenue: 781.27, evDischargeRevenue: 672.77, totalRevenue: 4104.57 },
+  { time: '2026-08-09', pvGridExportKwh: 0.0, pvGridExportRevenue: 0.00, pvSelfUseKwh: 4316.2, pvSelfUseRevenue: 1471.03, essChargeKwh: 976.0, essDischargeKwh: 1025.0, essRevenue: 457.74, evChargeKwh: 2447.3, evDischargeKwh: 767.2, evChargeRevenue: 836.51, evDischargeRevenue: 773.19, totalRevenue: 3538.47 },
+  { time: '2026-08-10', pvGridExportKwh: 357.0, pvGridExportRevenue: 135.12, pvSelfUseKwh: 7865.8, pvSelfUseRevenue: 5136.99, essChargeKwh: 1105.0, essDischargeKwh: 960.0, essRevenue: 12.55, evChargeKwh: 2403.4, evDischargeKwh: 755.5, evChargeRevenue: 825.04, evDischargeRevenue: 767.82, totalRevenue: 6877.52 },
+  { time: '2026-08-11', pvGridExportKwh: 480.0, pvGridExportRevenue: 192.00, pvSelfUseKwh: 8220.0, pvSelfUseRevenue: 5310.20, essChargeKwh: 1120.0, essDischargeKwh: 980.0, essRevenue: 135.40, evChargeKwh: 2037.8, evDischargeKwh: 644.8, evChargeRevenue: 696.68, evDischargeRevenue: 656.36, totalRevenue: 6990.64 },
+  { time: '2026-08-12', pvGridExportKwh: 320.0, pvGridExportRevenue: 128.00, pvSelfUseKwh: 8580.0, pvSelfUseRevenue: 5520.10, essChargeKwh: 1090.0, essDischargeKwh: 990.0, essRevenue: 154.20, evChargeKwh: 2317.3, evDischargeKwh: 677.1, evChargeRevenue: 794.30, evDischargeRevenue: 681.88, totalRevenue: 7278.48 },
+  { time: '2026-08-13', pvGridExportKwh: 210.0, pvGridExportRevenue: 84.00, pvSelfUseKwh: 7890.0, pvSelfUseRevenue: 5120.40, essChargeKwh: 1080.0, essDischargeKwh: 950.0, essRevenue: 142.30, evChargeKwh: 1819.7, evDischargeKwh: 573.5, evChargeRevenue: 620.38, evDischargeRevenue: 580.02, totalRevenue: 6547.10 },
+  { time: '2026-08-14', pvGridExportKwh: 190.0, pvGridExportRevenue: 76.00, pvSelfUseKwh: 8260.0, pvSelfUseRevenue: 5380.00, essChargeKwh: 1110.0, essDischargeKwh: 970.0, essRevenue: 151.80, evChargeKwh: 1912.8, evDischargeKwh: 556.9, evChargeRevenue: 651.08, evDischargeRevenue: 562.43, totalRevenue: 6821.31 },
+  { time: '2026-08-15', pvGridExportKwh: 85.0, pvGridExportRevenue: 34.00, pvSelfUseKwh: 7715.0, pvSelfUseRevenue: 5010.50, essChargeKwh: 1050.0, essDischargeKwh: 940.0, essRevenue: 128.60, evChargeKwh: 2170.6, evDischargeKwh: 635.4, evChargeRevenue: 739.66, evDischargeRevenue: 640.80, totalRevenue: 6553.56 },
+  { time: '2026-08-16', pvGridExportKwh: 0.0, pvGridExportRevenue: 0.00, pvSelfUseKwh: 4300.0, pvSelfUseRevenue: 1820.00, essChargeKwh: 950.0, essDischargeKwh: 910.0, essRevenue: 280.40, evChargeKwh: 2573.2, evDischargeKwh: 833.5, evChargeRevenue: 874.03, evDischargeRevenue: 843.52, totalRevenue: 3817.95 },
+  { time: '2026-08-17', pvGridExportKwh: 230.0, pvGridExportRevenue: 92.00, pvSelfUseKwh: 8170.0, pvSelfUseRevenue: 5310.00, essChargeKwh: 1100.0, essDischargeKwh: 960.0, essRevenue: 145.00, evChargeKwh: 2243.4, evDischargeKwh: 684.2, evChargeRevenue: 768.11, evDischargeRevenue: 692.85, totalRevenue: 7007.96 },
+  { time: '2026-08-18', pvGridExportKwh: 310.0, pvGridExportRevenue: 124.00, pvSelfUseKwh: 8440.0, pvSelfUseRevenue: 5460.00, essChargeKwh: 1090.0, essDischargeKwh: 980.0, essRevenue: 152.00, evChargeKwh: 2426.8, evDischargeKwh: 800.0, evChargeRevenue: 825.84, evDischargeRevenue: 809.63, totalRevenue: 7371.47 },
+  { time: '2026-08-19', pvGridExportKwh: 215.0, pvGridExportRevenue: 86.00, pvSelfUseKwh: 8135.0, pvSelfUseRevenue: 5290.00, essChargeKwh: 1080.0, essDischargeKwh: 960.0, essRevenue: 148.00, evChargeKwh: 2153.2, evDischargeKwh: 622.0, evChargeRevenue: 736.29, evDischargeRevenue: 628.92, totalRevenue: 6889.21 }
 ];
 
 // Mock Data for Tab 2: 光伏收益 (From Image 2)
@@ -149,18 +153,30 @@ const mockEssRevenueMonthly: EssRevenueRecord[] = [
   { time: '2026-08', sharpChargeKwh: 5800.0, sharpChargeCost: 2030.00, sharpDischargeKwh: 11500.0, sharpDischargeIncome: 16675.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, peakDischargeKwh: 7874.0, peakDischargeIncome: 9055.10, flatChargeKwh: 0.0, flatChargeCost: 0.00, flatDischargeKwh: 0.0, flatDischargeIncome: 0.00, valleyChargeKwh: 15214.0, valleyChargeCost: 5324.90, valleyDischargeKwh: 0.0, valleyDischargeIncome: 0.00, deepValleyChargeKwh: 0.0, deepValleyChargeCost: 0.00, deepValleyDischargeKwh: 0.0, deepValleyDischargeIncome: 0.00, totalEssRevenue: 18375.20 }
 ];
 
-// Mock Data for Tab 4: 充电收益 (From Image 4)
+// Mock Data for Tab 4: 充电站收益
+// 仿真口径：4 把 60kW 双向枪，日均充电约 2,250 kWh，V2G 只在尖峰 / 高峰反送（约 690 kWh）
+// 售电单价 尖1.65/峰1.42/平0.98/谷0.52，购电单价 尖1.245/峰1.034/平0.651/谷0.276，反送电结算 尖1.12/峰0.93
+// 充电收益 = 售电收入 - 购电成本；放电收益 = 放电量 × 反送电结算价
 const mockEvRevenueDaily: EvRevenueRecord[] = [
-  { time: '2026-08-01', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-02', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-03', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-04', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-05', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-06', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-07', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-08', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-09', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 },
-  { time: '2026-08-10', sharpChargeKwh: 0.0, sharpChargeCost: 0.00, peakChargeKwh: 0.0, peakChargeCost: 0.00, flatChargeKwh: 0.0, flatChargeCost: 0.00, valleyChargeKwh: 0.0, valleyChargeCost: 0.00, salesIncome: 0.00, totalEvRevenue: 0.00 }
+  { time: '2026-08-01', sharpChargeKwh: 539.5, peakChargeKwh: 702.4, flatChargeKwh: 633.0, valleyChargeKwh: 572.4, sharpDischargeKwh: 321.3, peakDischargeKwh: 412.4, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2805.57, totalEvRevenue: 837.55, dischargeIncome: 743.39 },
+  { time: '2026-08-02', sharpChargeKwh: 535.0, peakChargeKwh: 714.3, flatChargeKwh: 629.3, valleyChargeKwh: 594.4, sharpDischargeKwh: 310.6, peakDischargeKwh: 444.5, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2822.86, totalEvRevenue: 844.47, dischargeIncome: 761.26 },
+  { time: '2026-08-03', sharpChargeKwh: 533.1, peakChargeKwh: 675.9, flatChargeKwh: 610.8, valleyChargeKwh: 574.2, sharpDischargeKwh: 312.7, peakDischargeKwh: 480.4, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2736.56, totalEvRevenue: 817.86, dischargeIncome: 797.00 },
+  { time: '2026-08-04', sharpChargeKwh: 485.2, peakChargeKwh: 627.9, flatChargeKwh: 560.0, valleyChargeKwh: 488.6, sharpDischargeKwh: 252.2, peakDischargeKwh: 373.8, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2495.07, totalEvRevenue: 742.33, dischargeIncome: 630.10 },
+  { time: '2026-08-05', sharpChargeKwh: 581.8, peakChargeKwh: 695.5, flatChargeKwh: 622.6, valleyChargeKwh: 612.9, sharpDischargeKwh: 314.9, peakDischargeKwh: 500.7, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2876.44, totalEvRevenue: 858.47, dischargeIncome: 818.34 },
+  { time: '2026-08-06', sharpChargeKwh: 496.9, peakChargeKwh: 607.4, flatChargeKwh: 586.6, valleyChargeKwh: 497.2, sharpDischargeKwh: 267.3, peakDischargeKwh: 405.9, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2515.80, totalEvRevenue: 750.01, dischargeIncome: 676.86 },
+  { time: '2026-08-07', sharpChargeKwh: 373.5, peakChargeKwh: 517.6, flatChargeKwh: 450.4, valleyChargeKwh: 468.0, sharpDischargeKwh: 222.9, peakDischargeKwh: 357.1, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2036.02, totalEvRevenue: 613.43, dischargeIncome: 581.75 },
+  { time: '2026-08-08', sharpChargeKwh: 488.5, peakChargeKwh: 684.2, flatChargeKwh: 557.2, valleyChargeKwh: 557.4, sharpDischargeKwh: 285.4, peakDischargeKwh: 379.7, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2613.49, totalEvRevenue: 781.27, dischargeIncome: 672.77 },
+  { time: '2026-08-09', sharpChargeKwh: 525.9, peakChargeKwh: 712.2, flatChargeKwh: 630.2, valleyChargeKwh: 579.0, sharpDischargeKwh: 314.2, peakDischargeKwh: 453.0, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2797.74, totalEvRevenue: 836.51, dischargeIncome: 773.19 },
+  { time: '2026-08-10', sharpChargeKwh: 539.8, peakChargeKwh: 716.0, flatChargeKwh: 588.6, valleyChargeKwh: 559.0, sharpDischargeKwh: 343.2, peakDischargeKwh: 412.3, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2774.90, totalEvRevenue: 825.04, dischargeIncome: 767.82 },
+  { time: '2026-08-11', sharpChargeKwh: 433.6, peakChargeKwh: 592.5, flatChargeKwh: 535.4, valleyChargeKwh: 476.3, sharpDischargeKwh: 298.4, peakDischargeKwh: 346.4, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2329.16, totalEvRevenue: 696.68, dischargeIncome: 656.36 },
+  { time: '2026-08-12', sharpChargeKwh: 483.6, peakChargeKwh: 695.6, flatChargeKwh: 614.6, valleyChargeKwh: 523.5, sharpDischargeKwh: 274.6, peakDischargeKwh: 402.5, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2660.22, totalEvRevenue: 794.30, dischargeIncome: 681.88 },
+  { time: '2026-08-13', sharpChargeKwh: 375.0, peakChargeKwh: 546.4, flatChargeKwh: 451.9, valleyChargeKwh: 446.4, sharpDischargeKwh: 245.6, peakDischargeKwh: 327.9, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2069.63, totalEvRevenue: 620.38, dischargeIncome: 580.02 },
+  { time: '2026-08-14', sharpChargeKwh: 385.6, peakChargeKwh: 568.8, flatChargeKwh: 488.3, valleyChargeKwh: 470.1, sharpDischargeKwh: 234.3, peakDischargeKwh: 322.6, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2166.92, totalEvRevenue: 651.08, dischargeIncome: 562.43 },
+  { time: '2026-08-15', sharpChargeKwh: 454.0, peakChargeKwh: 645.7, flatChargeKwh: 532.4, valleyChargeKwh: 538.5, sharpDischargeKwh: 262.5, peakDischargeKwh: 372.9, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2467.77, totalEvRevenue: 739.66, dischargeIncome: 640.80 },
+  { time: '2026-08-16', sharpChargeKwh: 549.7, peakChargeKwh: 730.2, flatChargeKwh: 635.1, valleyChargeKwh: 658.2, sharpDischargeKwh: 359.8, peakDischargeKwh: 473.7, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2908.55, totalEvRevenue: 874.03, dischargeIncome: 843.52 },
+  { time: '2026-08-17', sharpChargeKwh: 495.5, peakChargeKwh: 647.3, flatChargeKwh: 576.8, valleyChargeKwh: 523.8, sharpDischargeKwh: 297.6, peakDischargeKwh: 386.6, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2574.38, totalEvRevenue: 768.11, dischargeIncome: 692.85 },
+  { time: '2026-08-18', sharpChargeKwh: 507.1, peakChargeKwh: 684.9, flatChargeKwh: 644.7, valleyChargeKwh: 590.1, sharpDischargeKwh: 345.4, peakDischargeKwh: 454.6, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2747.93, totalEvRevenue: 825.84, dischargeIncome: 809.63 },
+  { time: '2026-08-19', sharpChargeKwh: 442.1, peakChargeKwh: 638.7, flatChargeKwh: 576.9, valleyChargeKwh: 495.5, sharpDischargeKwh: 265.6, peakDischargeKwh: 356.4, flatDischargeKwh: 0.0, valleyDischargeKwh: 0.0, salesIncome: 2459.44, totalEvRevenue: 736.29, dischargeIncome: 628.92 },
 ];
 
 export const RevenueReportPage: React.FC = () => {
@@ -227,7 +243,7 @@ export const RevenueReportPage: React.FC = () => {
   };
 
   const handleExport = () => {
-    const tabName = activeTab === 'total' ? '总收益' : activeTab === 'pv' ? '光伏收益' : activeTab === 'ess' ? '储能收益' : '充电收益';
+    const tabName = activeTab === 'total' ? '总收益' : activeTab === 'pv' ? '光伏收益' : activeTab === 'ess' ? '储能收益' : '充电站收益';
     let headers: string[] = [];
     let rows: (string | number)[][] = [];
 
@@ -236,7 +252,7 @@ export const RevenueReportPage: React.FC = () => {
         '时间',
         '光伏上网电量(kWh)', '光伏上网收益(元)', '光伏自用电量(kWh)', '光伏自用收益(元)',
         '储能充电量(kWh)', '储能放电量(kWh)', '储能收益(元)',
-        '充电站充电量(kWh)', '充电站充电收益(元)',
+        '充电站充电量(kWh)', '充电站放电量(kWh)', '充电站充电收益(元)', '充电站放电收益(元)',
         '总收益(元)'
       ];
       rows = mockTotalRevenueDaily.map(r => [
@@ -249,7 +265,9 @@ export const RevenueReportPage: React.FC = () => {
         r.essDischargeKwh.toFixed(1),
         r.essRevenue.toFixed(2),
         r.evChargeKwh !== null ? r.evChargeKwh.toFixed(1) : '--',
-        r.evRevenue !== null ? r.evRevenue.toFixed(2) : '--',
+        r.evDischargeKwh !== null ? r.evDischargeKwh.toFixed(1) : '--',
+        r.evChargeRevenue !== null ? r.evChargeRevenue.toFixed(2) : '--',
+        r.evDischargeRevenue !== null ? r.evDischargeRevenue.toFixed(2) : '--',
         r.totalRevenue.toFixed(2)
       ]);
     } else if (activeTab === 'pv') {
@@ -290,14 +308,14 @@ export const RevenueReportPage: React.FC = () => {
       headers = [
         '时间',
         '充电量-尖峰(kWh)', '充电量-高峰(kWh)', '充电量-平段(kWh)', '充电量-低谷(kWh)',
-        '充电成本-尖峰(元)', '充电成本-高峰(元)', '充电成本-平段(元)', '充电成本-低谷(元)',
-        '售电收入(元)', '充电收益(元)'
+        '放电量-尖峰(kWh)', '放电量-高峰(kWh)', '放电量-平段(kWh)', '放电量-低谷(kWh)',
+        '售电收入(元)', '充电收益(元)', '放电收益(元)'
       ];
       rows = mockEvRevenueDaily.map(r => [
         `"${r.time}"`,
         r.sharpChargeKwh, r.peakChargeKwh, r.flatChargeKwh, r.valleyChargeKwh,
-        r.sharpChargeCost, r.peakChargeCost, r.flatChargeCost, r.valleyChargeCost,
-        r.salesIncome, r.totalEvRevenue
+        r.sharpDischargeKwh, r.peakDischargeKwh, r.flatDischargeKwh, r.valleyDischargeKwh,
+        r.salesIncome, r.totalEvRevenue, r.dischargeIncome
       ]);
     }
 
@@ -326,6 +344,10 @@ export const RevenueReportPage: React.FC = () => {
       essChargeKwh: acc.essChargeKwh + r.essChargeKwh,
       essDischargeKwh: acc.essDischargeKwh + r.essDischargeKwh,
       essRevenue: acc.essRevenue + r.essRevenue,
+      evChargeKwh: acc.evChargeKwh + (r.evChargeKwh ?? 0),
+      evDischargeKwh: acc.evDischargeKwh + (r.evDischargeKwh ?? 0),
+      evChargeRevenue: acc.evChargeRevenue + (r.evChargeRevenue ?? 0),
+      evDischargeRevenue: acc.evDischargeRevenue + (r.evDischargeRevenue ?? 0),
       totalRevenue: acc.totalRevenue + r.totalRevenue
     }), {
       pvGridExportKwh: 0,
@@ -335,6 +357,10 @@ export const RevenueReportPage: React.FC = () => {
       essChargeKwh: 0,
       essDischargeKwh: 0,
       essRevenue: 0,
+      evChargeKwh: 0,
+      evDischargeKwh: 0,
+      evChargeRevenue: 0,
+      evDischargeRevenue: 0,
       totalRevenue: 0
     });
   }, []);
@@ -405,11 +431,21 @@ export const RevenueReportPage: React.FC = () => {
   // Compute Total Row for Tab 4
   const totalSummaryTab4 = useMemo(() => {
     return mockEvRevenueDaily.reduce((acc, r) => ({
+      sharpChargeKwh: acc.sharpChargeKwh + r.sharpChargeKwh,
+      peakChargeKwh: acc.peakChargeKwh + r.peakChargeKwh,
+      flatChargeKwh: acc.flatChargeKwh + r.flatChargeKwh,
+      valleyChargeKwh: acc.valleyChargeKwh + r.valleyChargeKwh,
+      sharpDischargeKwh: acc.sharpDischargeKwh + r.sharpDischargeKwh,
+      peakDischargeKwh: acc.peakDischargeKwh + r.peakDischargeKwh,
+      flatDischargeKwh: acc.flatDischargeKwh + r.flatDischargeKwh,
+      valleyDischargeKwh: acc.valleyDischargeKwh + r.valleyDischargeKwh,
       salesIncome: acc.salesIncome + r.salesIncome,
-      totalEvRevenue: acc.totalEvRevenue + r.totalEvRevenue
+      totalEvRevenue: acc.totalEvRevenue + r.totalEvRevenue,
+      dischargeIncome: acc.dischargeIncome + r.dischargeIncome
     }), {
-      salesIncome: 0,
-      totalEvRevenue: 0
+      sharpChargeKwh: 0, peakChargeKwh: 0, flatChargeKwh: 0, valleyChargeKwh: 0,
+      sharpDischargeKwh: 0, peakDischargeKwh: 0, flatDischargeKwh: 0, valleyDischargeKwh: 0,
+      salesIncome: 0, totalEvRevenue: 0, dischargeIncome: 0
     });
   }, []);
 
@@ -482,7 +518,7 @@ export const RevenueReportPage: React.FC = () => {
               : 'text-[#595959] hover:text-[#262626]'
           }`}
         >
-          充电收益
+          充电站收益
         </button>
       </div>
 
@@ -503,7 +539,7 @@ export const RevenueReportPage: React.FC = () => {
               <option value="全部">全部</option>
               <option value="光伏收益">光伏收益</option>
               <option value="储能收益">储能收益</option>
-              <option value="充电收益">充电收益</option>
+              <option value="充电站收益">充电站收益</option>
             </select>
           </div>
 
@@ -580,65 +616,71 @@ export const RevenueReportPage: React.FC = () => {
       <div className="overflow-x-auto border-t border-[#e8e8e8]">
         {/* ===================== TAB 1: 总收益 ===================== */}
         {activeTab === 'total' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1200px]">
+          <table className="w-full text-xs text-left border-collapse">
             <thead>
               {/* Row 1 */}
               <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 border-r border-[#e8e8e8] w-36 text-center">时间</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">光伏收益</th>
-                <th colSpan={3} className="py-2 px-3 text-center border-r border-[#e8e8e8]">储能收益</th>
-                <th colSpan={2} className="py-2 px-3 text-center border-r border-[#e8e8e8]">充电收益</th>
-                <th rowSpan={2} className="py-2.5 px-3 text-right">总收益(元)</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">光伏收益</th>
+                <th colSpan={3} className="py-2 px-2 text-center border-r border-[#e8e8e8]">储能收益</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">充电站收益</th>
+                <th rowSpan={2} className="py-2.5 px-2 text-right">总收益(元)</th>
               </tr>
               {/* Row 2 */}
               <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
                 {/* 光伏收益 */}
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">上网电量(kWh)</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">上网收益(元)</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">自用电量(kWh)</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">自用收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">上网电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">上网收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">自用电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">自用收益(元)</th>
                 {/* 储能收益 */}
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">放电量(kWh)</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">收益(元)</th>
-                {/* 充电收益 */}
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">充电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">放电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">收益(元)</th>
+                {/* 充电站收益 */}
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">充电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">放电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">充电收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">放电收益(元)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
               {displayedTab1Rows.map((row, idx) => (
                 <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
                   <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.pvGridExportKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.pvGridExportRevenue, 2)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.pvSelfUseKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.pvSelfUseRevenue, 2)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.essChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.essDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.essRevenue, 2)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-3 text-right">{fmt(row.totalRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvGridExportKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvGridExportRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvSelfUseKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvSelfUseRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.essChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.essDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.essRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evChargeKwh !== null ? fmt(row.evChargeKwh, 1) : '--'}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evDischargeKwh !== null ? fmt(row.evDischargeKwh, 1) : '--'}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evChargeRevenue !== null ? fmt(row.evChargeRevenue, 2) : '--'}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evDischargeRevenue !== null ? fmt(row.evDischargeRevenue, 2) : '--'}</td>
+                  <td className="py-2.5 px-2 text-right">{fmt(row.totalRevenue, 2)}</td>
                 </tr>
               ))}
 
               {/* Total Row */}
               <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
                   <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
                 </td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvGridExportKwh, 1)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvGridExportRevenue, 2)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvSelfUseKwh, 1)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvSelfUseRevenue, 2)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essChargeKwh, 1)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essRevenue, 2)}</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-3 text-right">{fmt(totalSummaryTab1.totalRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvGridExportKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvGridExportRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvSelfUseKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvSelfUseRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evChargeRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evDischargeRevenue, 2)}</td>
+                <td className="py-2.5 px-2 text-right">{fmt(totalSummaryTab1.totalRevenue, 2)}</td>
               </tr>
             </tbody>
           </table>
@@ -854,30 +896,31 @@ export const RevenueReportPage: React.FC = () => {
           </table>
         )}
 
-        {/* ===================== TAB 4: 充电收益 ===================== */}
+        {/* ===================== TAB 4: 充电站收益 ===================== */}
         {activeTab === 'ev' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1200px]">
+          <table className="w-full text-xs text-left border-collapse">
             <thead>
               {/* Row 1: 明细项目 */}
               <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 border-r border-[#e8e8e8] w-36 text-center">时间</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">充电成本(元)</th>
-                <th rowSpan={2} className="py-2.5 px-3 text-right border-r border-[#e8e8e8]">售电收入(元)</th>
-                <th rowSpan={2} className="py-2.5 px-3 text-right">充电收益(元)</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">充电量(kWh)</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">放电量(kWh)</th>
+                <th rowSpan={2} className="py-2.5 px-2 text-right border-r border-[#e8e8e8]">售电收入(元)</th>
+                <th rowSpan={2} className="py-2.5 px-2 text-right border-r border-[#e8e8e8]">充电收益(元)</th>
+                <th rowSpan={2} className="py-2.5 px-2 text-right">放电收益(元)</th>
               </tr>
               {/* Row 2: 尖峰平谷时段 */}
               <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
                 {/* 充电量(kWh) */}
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">低谷</th>
-                {/* 充电成本(元) */}
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-3 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">尖峰</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">高峰</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">平段</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">低谷</th>
+                {/* 放电量(kWh) */}
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">尖峰</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">高峰</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">平段</th>
+                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">低谷</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
@@ -885,40 +928,42 @@ export const RevenueReportPage: React.FC = () => {
                 <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
                   <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
                   {/* 充电量(kWh) */}
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.sharpChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.peakChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.flatChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.valleyChargeKwh, 1)}</td>
-                  {/* 充电成本(元) */}
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.sharpChargeCost, 2)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.peakChargeCost, 2)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.flatChargeCost, 2)}</td>
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.valleyChargeCost, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.sharpChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.peakChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.flatChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.valleyChargeKwh, 1)}</td>
+                  {/* 放电量(kWh) */}
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.sharpDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.peakDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.flatDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.valleyDischargeKwh, 1)}</td>
                   {/* 售电收入 & 收益 */}
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(row.salesIncome, 2)}</td>
-                  <td className="py-2.5 px-3 text-right">{fmt(row.totalEvRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.salesIncome, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.totalEvRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 text-right">{fmt(row.dischargeIncome, 2)}</td>
                 </tr>
               ))}
 
               {/* Total Row */}
               <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
                   <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
                 </td>
                 {/* 充电量(kWh) */}
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.0</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.0</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.0</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.0</td>
-                {/* 充电成本(元) */}
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.00</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.00</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.00</td>
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">0.00</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.sharpChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.peakChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.flatChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.valleyChargeKwh, 1)}</td>
+                {/* 放电量(kWh) */}
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.sharpDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.peakDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.flatDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.valleyDischargeKwh, 1)}</td>
                 {/* 售电收入 & 收益 */}
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.salesIncome, 2)}</td>
-                <td className="py-2.5 px-3 text-right">{fmt(totalSummaryTab4.totalEvRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.salesIncome, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.totalEvRevenue, 2)}</td>
+                <td className="py-2.5 px-2 text-right">{fmt(totalSummaryTab4.dischargeIncome, 2)}</td>
               </tr>
             </tbody>
           </table>
