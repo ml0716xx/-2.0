@@ -1,329 +1,359 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ResponsiveContainer, LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, AreaChart, Area,
-} from 'recharts';
-import {
-  Sun, BatteryCharging, PlugZap, PlugZap as PlugDis, Leaf, TreePine, Flame, Zap, ArrowUpFromLine, ArrowDownToLine, MapPin, Plus, Minus,
-} from 'lucide-react';
-import { REVENUE, revenueSum, METRICS, SOCIAL, DAYS_30, type Period, thousands } from './overviewData';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, AreaChart, Area } from 'recharts';
+import { Sun, BatteryCharging, PlugZap, Leaf, TreePine, Flame, MapPin, Plus, Minus, TrendingUp } from 'lucide-react';
+import { REVENUE, revenueSum, DAYS_30 } from './overviewData';
+import { Card, CardTitle, PillTabs, LegendLine, C, AXIS, GRID, TOOLTIP, num } from './overviewUI';
 
 /* ==========================================================================
-   站点概览（线上「微网总览 → 多站总览 → 站点概览」复刻）
+   站点概览（对齐线上「微网总览 → 多站总览 → 站点概览」）
    --------------------------------------------------------------------------
-   顶部：绿色横条 5 项并网统计
-   左列：充储收益（今日 / 累计 + 储能·光伏·充电三列 + 近七日收益曲线）、社会贡献
-   中间：站点地图（原型用占位）
-   右列：光伏概览 / 储能概览 / 充电站概览（今日 / 累计）
-   底部：充储收益柱图（微网 / 光伏 / 储能 / 充电站，日 / 周 / 月）
-   充电站按收益报表口径补入，线上为 0。
+   左列：今日/累计总收益 → 储能·光伏·充电三个列头 → 今日总收益三格 → 累计总收益三格
+         → 近七日收益三格 → 社会贡献
+   中列：绿色并网横条 → 站点地图 → 充储收益柱图（日/周/月）
+   右列：光伏概览 / 储能概览 / 充电站概览，每张卡里「今日 / 累计」是列头
+   充电站在线上为 0，这里按收益报表口径补入，并同时给出充电与放电两行。
    ========================================================================== */
 
-const CardShell: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`bg-white rounded-xl border border-slate-100 shadow-sm ${className}`}>{children}</div>
+const SOCIAL = [
+  { label: '等效减排', value: '1101.04', unit: '吨', bg: '#DBEAFE', fg: '#3B82F6', icon: <Leaf size={52} strokeWidth={1.2} /> },
+  { label: '等效植树', value: '1484', unit: '棵', bg: '#DCFCE7', fg: '#22C55E', icon: <TreePine size={52} strokeWidth={1.2} /> },
+  { label: '等效节煤', value: '566.25', unit: '吨', bg: '#FFEDD5', fg: '#F97316', icon: <Flame size={52} strokeWidth={1.2} /> },
+];
+
+/** 左列小卡：标签 / 数值 / 可选环比 */
+const MiniStat: React.FC<{ label: string; value: string; unit: string; delta?: string; up?: boolean }> = ({ label, value, unit, delta, up = true }) => (
+  <Card className="px-2.5 py-2.5 min-w-0">
+    <div className="text-[11px] text-slate-500 leading-4 whitespace-nowrap">{label}</div>
+    <div className="mt-1 font-mono text-[15px] font-bold text-slate-800 leading-5 whitespace-nowrap">
+      {value}
+      <span className="text-[10px] font-normal text-slate-400 ml-0.5">{unit}</span>
+    </div>
+    {delta && (
+      <div className="mt-1 text-[10px] leading-4 whitespace-nowrap">
+        <span className="text-slate-400">较昨日 </span>
+        <span className={up ? 'text-emerald-500' : 'text-rose-500'}>{delta}</span>
+      </div>
+    )}
+  </Card>
 );
 
-const C_PV = '#22C55E';
-const C_ESS = '#3B82F6';
-const C_EV = '#F97316';
-const C_EV_DIS = '#8B5CF6';
-const GREEN = '#00B578';
+/** 右列概览卡里的数据格：标签左上、右上图标、数值在下 */
+const Cell: React.FC<{ label: string; value: string; unit: string; icon?: React.ReactNode }> = ({ label, value, unit, icon }) => (
+  <div className="relative bg-[#F7F8FA] rounded-lg px-2.5 py-2 min-w-0">
+    <div className="text-[11px] text-slate-500 leading-4 pr-4 whitespace-nowrap">{label}</div>
+    <div className="mt-1.5 font-mono text-[13.5px] font-bold text-slate-800 leading-5 whitespace-nowrap">
+      {value}
+      <span className="text-[9.5px] font-normal text-slate-400 ml-0.5">{unit}</span>
+    </div>
+    {icon && <span className="absolute right-2 top-2 text-emerald-400/80">{icon}</span>}
+  </div>
+);
 
-/* ---------- 顶部绿条 ---------- */
+/** 右列概览卡：今日 / 累计 是列头 */
+const OverviewCard: React.FC<{
+  title: string; accent: string; icon: React.ReactNode;
+  cells: { label: string; value: string; unit: string }[];
+  rows: { label: string; icon: React.ReactNode; today: string; total: string }[];
+}> = ({ title, accent, icon, cells, rows }) => (
+  <div className="flex flex-col gap-1.5">
+    <div className="text-[12.5px] font-bold text-slate-700 px-0.5">{title}</div>
+    <div className="grid grid-cols-2 gap-2">
+      {cells.map((c) => <Cell key={c.label} label={c.label} value={c.value} unit={c.unit} icon={icon} />)}
+    </div>
+    {rows.length > 0 && (
+      <Card className="px-2.5 py-2">
+        {/* 列头 */}
+        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 text-[10.5px] text-slate-400 pb-1">
+          <span />
+          <span className="w-[74px] text-right">今日</span>
+          <span className="w-[74px] text-right">累计</span>
+        </div>
+        {rows.map((r) => (
+          <div key={r.label} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 py-1.5 border-t border-[#F1F4F8]">
+            <span className="flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: accent }}>
+              {r.icon}{r.label}
+            </span>
+            <span className="w-[74px] text-right font-mono text-[11.5px] text-slate-800 whitespace-nowrap">{r.today}</span>
+            <span className="w-[74px] text-right font-mono text-[11.5px] text-slate-800 whitespace-nowrap">{r.total}</span>
+          </div>
+        ))}
+      </Card>
+    )}
+  </div>
+);
 
-const TopBar: React.FC = () => {
+/* ---------- 中列 ---------- */
+
+const GreenBar: React.FC = () => {
   const items = [
-    { label: '并网上网(kWh)', value: '7' },
-    { label: '今日上网(kWh)', value: '8,758' },
-    { label: '今日下网(kWh)', value: '1' },
-    { label: '累计上网(kWh)', value: '17.22 万' },
-    { label: '累计下网(kWh)', value: '156.21 万' },
+    { v: '7', l: '并网上网(kWh)' },
+    { v: '8,758', l: '今日上网(kWh)' },
+    { v: '1', l: '今日下网(kWh)' },
+    { v: '17.22 万', l: '累计上网(kWh)' },
+    { v: '156.21 万', l: '累计下网(kWh)' },
   ];
   return (
-    <div className="rounded-xl text-white px-6 py-3 flex items-center" style={{ background: 'linear-gradient(90deg, #00A870 0%, #00C389 100%)' }}>
+    <div className="rounded-lg overflow-hidden flex" style={{ background: 'linear-gradient(90deg,#0FB86B 0%,#12C578 50%,#0FB86B 100%)' }}>
       {items.map((it, i) => (
-        <div key={it.label} className={`flex-1 text-center ${i > 0 ? 'border-l border-white/25' : ''}`}>
-          <div className="font-mono text-[20px] font-black leading-none">{it.value}</div>
-          <div className="text-[11px] opacity-85 mt-1">{it.label}</div>
+        <div key={it.l} className={`flex-1 text-center text-white py-3 ${i > 0 ? 'border-l border-white/25' : ''}`}>
+          <div className="font-mono text-[22px] font-black leading-none">{it.v}</div>
+          <div className="text-[11px] opacity-90 mt-1.5">{it.l}</div>
         </div>
       ))}
     </div>
   );
 };
 
-/* ---------- 右列：三张概览卡 ---------- */
-
-const OverviewCard: React.FC<{ title: string; icon: React.ReactNode; accent: string; rows: { label: string; today: string; total: string }[] }> = ({
-  title, icon, accent, rows,
-}) => {
-  const [p, setP] = useState<Period>('today');
-  return (
-    <CardShell className="p-3">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[13px] font-bold text-slate-700 flex items-center gap-1.5">
-          <span style={{ color: accent }}>{icon}</span>
-          {title}
-        </span>
-        <div className="inline-flex rounded border border-slate-200 overflow-hidden text-[11px]">
-          {(['today', 'total'] as Period[]).map((k) => (
-            <button
-              key={k}
-              onClick={() => setP(k)}
-              className={`px-2 py-0.5 ${p === k ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600'}`}
-            >
-              {k === 'today' ? '今日' : '累计'}
-            </button>
-          ))}
-        </div>
+/** 站点地图占位：浅灰道路 + 绿地 + 定位点 */
+const MapCard: React.FC = () => (
+  <Card className="relative h-[300px] 2xl:h-[340px] overflow-hidden">
+    <div className="absolute inset-0" style={{ background: '#F1F4F2' }}>
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 800 300" preserveAspectRatio="none">
+        <rect x="0" y="0" width="800" height="300" fill="#F1F4F2" />
+        <path d="M0 210 C160 186, 300 250, 460 214 S700 168, 800 186" stroke="#FFFFFF" strokeWidth="16" fill="none" />
+        <path d="M0 252 C170 228, 320 288, 500 250 S720 206, 800 222" stroke="#E6EAE7" strokeWidth="9" fill="none" />
+        <path d="M175 0 C186 90, 150 190, 196 300" stroke="#FFFFFF" strokeWidth="11" fill="none" />
+        <path d="M470 0 C482 96, 448 196, 492 300" stroke="#FFFFFF" strokeWidth="13" fill="none" />
+        <path d="M636 0 C644 80, 620 170, 652 300" stroke="#E6EAE7" strokeWidth="7" fill="none" />
+        <path d="M212 96 L470 96" stroke="#FFFFFF" strokeWidth="8" fill="none" />
+        <path d="M492 150 L800 150" stroke="#FFFFFF" strokeWidth="8" fill="none" />
+        {/* 绿地 */}
+        <path d="M0 0 L164 0 L150 92 L0 78 Z" fill="#DFEBDA" opacity="0.9" />
+        <path d="M505 210 L800 196 L800 300 L520 300 Z" fill="#DFEBDA" opacity="0.9" />
+        <rect x="300" y="20" width="150" height="66" rx="6" fill="#E4EAE5" />
+        <rect x="660" y="24" width="120" height="60" rx="6" fill="#E4EAE5" />
+        <rect x="24" y="120" width="120" height="62" rx="6" fill="#E4EAE5" />
+      </svg>
+      <div className="absolute left-[58%] top-1/2 -translate-x-1/2 -translate-y-full flex flex-col items-center">
+        <div className="px-2 py-0.5 rounded bg-white/95 border border-emerald-200 shadow-sm text-[11px] text-emerald-700 font-bold whitespace-nowrap mb-1">孚瑞克森 1# 站</div>
+        <MapPin size={24} className="text-emerald-500 drop-shadow" fill="#22C55E" stroke="white" strokeWidth={2} />
       </div>
-      <div className="flex flex-col gap-1.5">
-        {rows.map((r) => (
-          <div key={r.label} className="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-2">
-            <span className="text-[12px] text-slate-500">{r.label}</span>
-            <span className="font-mono text-[13px] font-bold text-slate-800">{p === 'today' ? r.today : r.total}</span>
-          </div>
-        ))}
-      </div>
-    </CardShell>
-  );
-};
-
-/* ---------- 近七日 ---------- */
-
-const last7 = DAYS_30.slice(-7);
-
-/* ---------- 页面 ---------- */
+    </div>
+    <div className="absolute right-2.5 bottom-3 flex flex-col rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <button className="w-7 h-7 flex items-center justify-center text-slate-500 hover:bg-slate-50"><Plus size={14} /></button>
+      <div className="h-px bg-slate-200" />
+      <button className="w-7 h-7 flex items-center justify-center text-slate-500 hover:bg-slate-50"><Minus size={14} /></button>
+    </div>
+    <div className="absolute left-2.5 bottom-2 text-[10px] text-slate-400">高德地图 · GS(2025)5996号</div>
+  </Card>
+);
 
 type Gran = 'day' | 'week' | 'month';
-type RevTab = 'all' | 'pv' | 'ess' | 'ev';
+type Tab = 'all' | 'pv' | 'ess' | 'ev';
 
-const SiteDetailPage: React.FC = () => {
+const RevenueBars: React.FC = () => {
   const [gran, setGran] = useState<Gran>('day');
-  const [tab, setTab] = useState<RevTab>('all');
+  const [tab, setTab] = useState<Tab>('all');
 
-  // 底部柱图：按颗粒度聚合
   const data = useMemo(() => {
     if (gran === 'day') return DAYS_30;
     const size = gran === 'week' ? 7 : 30;
-    const out: (typeof DAYS_30)[number][] = [];
+    const out: typeof DAYS_30 = [];
     for (let i = 0; i < DAYS_30.length; i += size) {
       const chunk = DAYS_30.slice(i, i + size);
       const sum = (k: keyof (typeof DAYS_30)[number]) => chunk.reduce((a, b) => a + (b[k] as number), 0);
-      out.push({ d: `${chunk[0].d}~${chunk[chunk.length - 1].d}`, pvRev: sum('pvRev'), essRev: sum('essRev'), evChargeRev: sum('evChargeRev'), evDisRev: sum('evDisRev'),
-        gridDown: sum('gridDown'), pvGen: sum('pvGen'), essDis: sum('essDis'), essChg: sum('essChg'), evChg: sum('evChg'), evDis: sum('evDis') });
+      out.push({
+        d: gran === 'week' ? `${chunk[0].d}` : `${chunk[0].d}~`, pvRev: sum('pvRev'), essRev: sum('essRev'),
+        evChargeRev: sum('evChargeRev'), evDisRev: sum('evDisRev'), gridDown: sum('gridDown'), pvGen: sum('pvGen'),
+        essDis: sum('essDis'), essChg: sum('essChg'), evChg: sum('evChg'), evDis: sum('evDis'),
+      });
     }
     return out;
   }, [gran]);
 
   const bars: { key: string; name: string; color: string }[] = [];
-  if (tab === 'all' || tab === 'pv') bars.push({ key: 'pvRev', name: '光伏收益', color: C_PV });
-  if (tab === 'all' || tab === 'ess') bars.push({ key: 'essRev', name: '储能收益', color: C_ESS });
+  if (tab === 'all' || tab === 'pv') bars.push({ key: 'pvRev', name: '光伏收益', color: C.pv });
+  if (tab === 'all' || tab === 'ess') bars.push({ key: 'essRev', name: '储能收益', color: C.ess });
   if (tab === 'all' || tab === 'ev') {
-    bars.push({ key: 'evChargeRev', name: '充电收益', color: C_EV });
-    bars.push({ key: 'evDisRev', name: '放电收益', color: C_EV_DIS });
+    bars.push({ key: 'evChargeRev', name: '充电收益', color: C.ev });
+    bars.push({ key: 'evDisRev', name: '放电收益', color: C.evDis });
   }
 
-  const m = METRICS;
-  const revToday = REVENUE.today;
-  const revTotal = REVENUE.total;
+  return (
+    <Card className="px-4 pt-3 pb-3">
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <div className="flex flex-col gap-2">
+          <CardTitle>充储收益</CardTitle>
+          <PillTabs
+            tabs={[{ key: 'all', label: '微网' }, { key: 'pv', label: '光伏' }, { key: 'ess', label: '储能' }, { key: 'ev', label: '充电站' }]}
+            value={tab}
+            onChange={(k) => setTab(k as Tab)}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 rounded border border-[#E9EDF2] p-0.5">
+            {([{ k: 'day', l: '日' }, { k: 'week', l: '周' }, { k: 'month', l: '月' }] as { k: Gran; l: string }[]).map((g) => (
+              <button
+                key={g.k}
+                onClick={() => setGran(g.k)}
+                className={`px-2 py-[2px] text-[11px] rounded ${gran === g.k ? 'font-medium' : 'text-slate-500'}`}
+                style={gran === g.k ? { background: C.brandBg, color: C.brand } : undefined}
+              >
+                {g.l}
+              </button>
+            ))}
+          </div>
+          <span className="text-[11px] text-slate-500 border border-[#E9EDF2] rounded px-2 py-[2px] font-mono">{gran === 'month' ? '2026' : '2026-11'}</span>
+          <div className="flex items-center gap-3 ml-1">
+            {bars.map((b) => <LegendLine key={b.key} color={b.color} label={b.name} />)}
+          </div>
+        </div>
+      </div>
+      <div className="relative mt-1.5">
+        <span className="absolute left-1 top-0 text-[10px] text-slate-400 leading-none">元</span>
+        <div className="pt-3 h-[196px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 4, right: 4, left: -8, bottom: 0 }} barCategoryGap="26%">
+              <CartesianGrid {...GRID} />
+              <XAxis dataKey="d" {...AXIS} interval={gran === 'day' ? 2 : 0} tickMargin={6} />
+              <YAxis {...AXIS} width={48} tickFormatter={(v: number) => num(v, 0)} />
+              <Tooltip {...TOOLTIP} cursor={{ fill: 'rgba(148,163,184,0.06)' }} formatter={(v: number, n: string) => [`${num(v)} 元`, n]} />
+              {bars.map((b) => (
+                <Bar key={b.key} dataKey={b.key} name={b.name} stackId="r" fill={b.color} isAnimationActive={false} maxBarSize={gran === 'day' ? 13 : 40} radius={[2, 2, 0, 0]} />
+              ))}
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+    </Card>
+  );
+};
+
+/** 近七日收益迷你曲线 */
+const Spark: React.FC<{ color: string; data: { v: number }[] }> = ({ color, data }) => (
+  <div className="h-[52px]">
+    <ResponsiveContainer width="100%" height="100%">
+      <AreaChart data={data} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
+        <defs>
+          <linearGradient id={`g-${color.replace('#', '')}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity={0.35} />
+            <stop offset="100%" stopColor={color} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <Area type="monotone" dataKey="v" stroke={color} strokeWidth={1.4} fill={`url(#g-${color.replace('#', '')})`} isAnimationActive={false} />
+        <YAxis hide domain={[0, 'auto']} />
+      </AreaChart>
+    </ResponsiveContainer>
+  </div>
+);
+
+const last7 = DAYS_30.slice(-7);
+
+const SiteDetailPage: React.FC = () => {
+  const rev = REVENUE.today;
+  const revT = REVENUE.total;
+  const evToday = rev.evCharge + rev.evDischarge;
+  const evTotal = revT.evCharge + revT.evDischarge;
+
+  const cols = [
+    { name: '储能', color: C.ess, icon: <BatteryCharging size={13} />, today: rev.ess, total: revT.ess, delta: '▲ 889.60', spark: last7.map((d) => ({ v: d.essRev })) },
+    { name: '光伏', color: C.pv, icon: <Sun size={13} />, today: rev.pv, total: revT.pv, delta: '▲ 355.20', spark: last7.map((d) => ({ v: d.pvRev })) },
+    { name: '充电', color: C.ev, icon: <PlugZap size={13} />, today: evToday, total: evTotal, delta: '▲ 48.60', spark: last7.map((d) => ({ v: d.evChargeRev + d.evDisRev })) },
+  ];
 
   return (
-    <div className="flex flex-col gap-3">
-      <TopBar />
-
-      {/* 主体三列：左 收益+社会贡献 | 中 地图+底部图 | 右 三张概览 */}
-      <div className="grid grid-cols-[290px_1fr_280px] gap-3">
-        {/* ---- 左列 ---- */}
-        <div className="flex flex-col gap-3">
-          <CardShell className="p-3">
-            <div className="text-[13px] font-bold text-slate-700 mb-2">充储收益</div>
-            <div className="grid grid-cols-2 gap-2 mb-2">
-              <div className="bg-emerald-50 rounded-lg px-2.5 py-2">
-                <div className="text-[11px] text-slate-500">今日总收益</div>
-                <div className="font-mono text-[15px] font-bold text-emerald-700 mt-0.5">{thousands(revenueSum('today'))}<span className="text-[10px] font-normal ml-0.5">元</span></div>
-              </div>
-              <div className="bg-emerald-50 rounded-lg px-2.5 py-2">
-                <div className="text-[11px] text-slate-500">累计总收益</div>
-                <div className="font-mono text-[15px] font-bold text-emerald-700 mt-0.5">{thousands(revenueSum('total'))}<span className="text-[10px] font-normal ml-0.5">万元</span></div>
-              </div>
-            </div>
-            {/* 储能 / 光伏 / 充电 三列 */}
-            <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-              {[
-                { name: '储能', color: C_ESS, today: revToday.ess, total: revTotal.ess },
-                { name: '光伏', color: C_PV, today: revToday.pv, total: revTotal.pv },
-                { name: '充电', color: C_EV, today: revToday.evCharge + revToday.evDischarge, total: revTotal.evCharge + revTotal.evDischarge },
-              ].map((s) => (
-                <div key={s.name} className="rounded-lg px-2 py-1.5" style={{ background: `${s.color}14` }}>
-                  <div className="flex items-center gap-1 font-bold" style={{ color: s.color }}>
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: s.color }} />
-                    {s.name}
-                  </div>
-                  <div className="text-slate-500 mt-1 whitespace-nowrap">今日总收益</div>
-                  <div className="font-mono font-bold text-slate-800 whitespace-nowrap text-[11px]">{thousands(s.today)}</div>
-                  <div className="text-slate-500 mt-1 whitespace-nowrap">累计总收益</div>
-                  <div className="font-mono font-bold text-slate-800 whitespace-nowrap text-[11px]">{thousands(s.total)}<span className="text-[9px] font-normal ml-0.5">万</span></div>
-                  <div className="text-slate-500 mt-1 whitespace-nowrap">较昨日</div>
-                  <div className="font-mono font-bold" style={{ color: s.color }}>
-                    {s.name === '储能' ? '−274.91' : s.name === '光伏' ? '+355.20' : '+48.60'}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="text-[11px] text-slate-500 mt-2 mb-1">近七日收益</div>
-            <div className="h-[70px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={last7} margin={{ top: 2, right: 0, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="g7" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={GREEN} stopOpacity={0.35} />
-                      <stop offset="100%" stopColor={GREEN} stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <Area type="monotone" dataKey="pvRev" stroke={GREEN} strokeWidth={1.5} fill="url(#g7)" isAnimationActive={false} />
-                  <XAxis dataKey="d" hide />
-                  <YAxis hide domain={[0, 'auto']} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </CardShell>
-
-          <CardShell className="p-3">
-            <div className="text-[13px] font-bold text-slate-700 mb-2">社会贡献</div>
-            <div className="flex flex-col gap-1.5">
-              {SOCIAL.map((s) => (
-                <div key={s.label} className={`rounded-lg px-3 py-2 flex items-center justify-between ${s.icon === 'co2' ? 'bg-sky-50' : s.icon === 'tree' ? 'bg-emerald-50' : 'bg-orange-50'}`}>
-                  <div>
-                    <div className="text-[11px] text-slate-500">{s.label}</div>
-                    <div className="font-mono text-[14px] font-bold text-slate-800">
-                      {s.value}<span className="text-[10px] text-slate-400 font-normal ml-0.5">{s.unit}</span>
-                    </div>
-                  </div>
-                  <div className="opacity-70">
-                    {s.icon === 'co2' ? <Leaf size={18} className="text-sky-500" /> : s.icon === 'tree' ? <TreePine size={18} className="text-emerald-500" /> : <Flame size={18} className="text-orange-500" />}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardShell>
+    <div className="grid grid-cols-1 xl:grid-cols-[minmax(280px,19%)_minmax(0,1fr)_minmax(242px,15%)] gap-3 items-start">
+      {/* ---------- 左列 ---------- */}
+      <div className="flex flex-col gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
+          <MiniStat label="今日总收益" value={num(revenueSum('today'))} unit="元" delta="▲ 209.19" />
+          <MiniStat label="累计总收益" value={num(revenueSum('total'))} unit="万元" />
         </div>
 
-        {/* ---- 中列 ---- */}
-        <div className="flex flex-col gap-3 min-w-0">
-          {/* 地图占位 */}
-          <CardShell className="relative h-[300px] overflow-hidden">
-            <MapPlaceholder />
-            <div className="absolute right-2 bottom-3 flex flex-col rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden">
-              <button className="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-50"><Plus size={14} /></button>
-              <div className="h-px bg-slate-200" />
-              <button className="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-50"><Minus size={14} /></button>
+        {/* 三个列头 */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {cols.map((c) => (
+            <div key={c.name} className="flex items-center gap-1.5 py-1 text-[11.5px] font-medium" style={{ color: c.color }}>
+              {c.icon}{c.name}
             </div>
-            <div className="absolute left-3 bottom-2 text-[10px] text-slate-400">高德地图 · GS(2025)5996号</div>
-          </CardShell>
-
-          {/* 底部充储收益 */}
-          <CardShell className="p-4 flex-1">
-            <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-              <div className="flex items-center gap-3">
-                <span className="text-[13px] font-bold text-slate-700 whitespace-nowrap">充储收益</span>
-                <div className="inline-flex rounded-md border border-slate-200 overflow-hidden text-[12px] whitespace-nowrap">
-                  {([
-                    { key: 'all', label: '微网' }, { key: 'pv', label: '光伏' }, { key: 'ess', label: '储能' }, { key: 'ev', label: '充电站' },
-                  ] as { key: RevTab; label: string }[]).map((t) => (
-                    <button key={t.key} onClick={() => setTab(t.key)} className={`px-2.5 py-1 whitespace-nowrap ${tab === t.key ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}>
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="inline-flex rounded-md border border-slate-200 overflow-hidden text-[12px] whitespace-nowrap">
-                  {([
-                    { key: 'day', label: '日' }, { key: 'week', label: '周' }, { key: 'month', label: '月' },
-                  ] as { key: Gran; label: string }[]).map((t) => (
-                    <button key={t.key} onClick={() => setGran(t.key)} className={`px-2.5 py-1 whitespace-nowrap ${gran === t.key ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}>
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-                <span className="text-[12px] text-slate-500 border border-slate-200 rounded-md px-2 py-1 font-mono whitespace-nowrap">{gran === 'month' ? '2026' : '2026-11'}</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-center gap-5 mb-1">
-              {bars.map((b) => (
-                <span key={b.key} className="inline-flex items-center gap-1.5 text-[12px] text-slate-600">
-                  <span className="w-3 h-[3px] rounded-full" style={{ background: b.color }} />
-                  {b.name}
-                </span>
-              ))}
-            </div>
-            <div className="h-[220px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap="25%">
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
-                  <XAxis dataKey="d" tick={{ fontSize: 10, fill: '#94A3B8' }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis tick={{ fontSize: 10, fill: '#94A3B8' }} axisLine={false} tickLine={false} width={48} domain={[0, 'auto']} tickFormatter={(v: number) => thousands(v, 0)} />
-                  <Tooltip formatter={(v: number, n: string) => [`${thousands(v)} 元`, n]} labelStyle={{ color: '#475569', fontWeight: 600 }} />
-                  {bars.map((b) => (
-                    <Bar key={b.key} dataKey={b.key} name={b.name} stackId="rev" fill={b.color} isAnimationActive={false} />
-                  ))}
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </CardShell>
+          ))}
         </div>
 
-        {/* ---- 右列 ---- */}
-        <div className="flex flex-col gap-3">
-          <OverviewCard
-            title="光伏概览" accent={C_PV} icon={<Sun size={14} />}
-            rows={[
-              { label: '装机容量', today: '1.6 MWp', total: '1.6 MWp' },
-              { label: '逆变器数量', today: '1 台', total: '1 台' },
-              { label: '今日发电', today: `${thousands(m.pv.today, 1)} kWh`, total: `${thousands(m.pv.total)} 万kWh` },
-            ]}
-          />
-          <OverviewCard
-            title="储能概览" accent={C_ESS} icon={<BatteryCharging size={14} />}
-            rows={[
-              { label: '装机容量', today: '1.04 MWh', total: '1.04 MWh' },
-              { label: '总数量', today: '4 台', total: '4 台' },
-              { label: '今日充电', today: `${thousands(m.essChg.today, 0)} kWh`, total: `${thousands(m.essChg.total)} 万kWh` },
-              { label: '放电', today: `${thousands(m.essDis.today, 0)} kWh`, total: `${thousands(m.essDis.total)} 万kWh` },
-            ]}
-          />
-          <OverviewCard
-            title="充电站概览" accent={C_EV} icon={<PlugZap size={14} />}
-            rows={[
-              { label: '交流桩', today: '0 台', total: '0 台' },
-              { label: '直流桩', today: '2 台', total: '2 台' },
-              { label: '充电', today: `${thousands(m.evChg.today, 1)} kWh`, total: `${thousands(m.evChg.total)} 万kWh` },
-              { label: '放电', today: `${thousands(m.evDis.today, 1)} kWh`, total: `${thousands(m.evDis.total)} 万kWh` },
-            ]}
-          />
+        {/* 今日总收益 */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {cols.map((c) => (
+            <MiniStat key={`t-${c.name}`} label="今日总收益" value={num(c.today)} unit="元" delta={c.delta} />
+          ))}
         </div>
+
+        {/* 累计总收益 */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {cols.map((c) => (
+            <MiniStat key={`a-${c.name}`} label="累计总收益" value={num(c.total)} unit="万元" />
+          ))}
+        </div>
+
+        {/* 近七日收益 */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {cols.map((c) => (
+            <Card key={`s-${c.name}`} className="px-2 pt-2 pb-1.5">
+              <div className="text-[11px] text-slate-500 leading-4 whitespace-nowrap">近七日收益</div>
+              <Spark color={c.color} data={c.spark} />
+            </Card>
+          ))}
+        </div>
+
+        {/* 社会贡献 */}
+        <Card className="px-3 pt-3 pb-3">
+          <CardTitle className="mb-2.5">社会贡献</CardTitle>
+          <div className="flex flex-col gap-2">
+            {SOCIAL.map((s) => (
+              <div key={s.label} className="relative overflow-hidden rounded-lg px-3 py-2" style={{ background: s.bg }}>
+                <div className="text-[11px] leading-4" style={{ color: s.fg }}>{s.label}</div>
+                <div className="mt-0.5 font-mono text-[15px] font-bold leading-5" style={{ color: s.fg }}>
+                  {s.value}<span className="text-[9.5px] font-normal ml-0.5">{s.unit}</span>
+                </div>
+                <div className="absolute right-1 bottom-0 opacity-30" style={{ color: s.fg }}>{s.icon}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
+
+      {/* ---------- 中列 ---------- */}
+      <div className="flex flex-col gap-3 min-w-0">
+        <GreenBar />
+        <MapCard />
+        <RevenueBars />
+      </div>
+
+      {/* ---------- 右列 ---------- */}
+      <div className="flex flex-col gap-4">
+        <OverviewCard
+          title="光伏概览" accent={C.ess} icon={<Sun size={12} />}
+          cells={[
+            { label: '装机容量', value: '1.6', unit: 'MWp' },
+            { label: '逆变器', value: '1', unit: '台' },
+            { label: '今日发电', value: '1623.70', unit: 'kWh' },
+            { label: '累计发电', value: '157.29', unit: '万kWh' },
+          ]}
+          rows={[]}
+        />
+        <OverviewCard
+          title="储能概览" accent={C.ess} icon={<BatteryCharging size={12} />}
+          cells={[
+            { label: '装机容量', value: '1.04', unit: 'MWh' },
+            { label: '总数量', value: '4', unit: '台' },
+          ]}
+          rows={[
+            { label: '充电', icon: <PlugZap size={12} />, today: '1033.00kWh', total: '36.90万kWh' },
+            { label: '放电', icon: <TrendingUp size={12} />, today: '305.00kWh', total: '33.93万kWh' },
+          ]}
+        />
+        <OverviewCard
+          title="充电站概览" accent={C.ev} icon={<PlugZap size={12} />}
+          cells={[
+            { label: '交流桩', value: '0', unit: '台' },
+            { label: '直流桩', value: '2', unit: '台' },
+          ]}
+          rows={[
+            { label: '充电', icon: <PlugZap size={12} />, today: '2251.50kWh', total: '24.53万kWh' },
+            { label: '放电', icon: <TrendingUp size={12} />, today: '694.30kWh', total: '7.57万kWh' },
+          ]}
+        />
       </div>
     </div>
   );
 };
-
-/** 站点地图占位：浅色底 + 几条道路 + 站点定位点 */
-const MapPlaceholder: React.FC = () => (
-  <div className="absolute inset-0" style={{ background: '#EEF3EC' }}>
-    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 600 300" preserveAspectRatio="none">
-      <path d="M0 190 C120 170, 220 240, 360 210 S560 150, 600 170" stroke="#FFFFFF" strokeWidth="14" fill="none" />
-      <path d="M0 230 C150 210, 260 280, 400 250 S580 190, 600 205" stroke="#D9E5D6" strokeWidth="8" fill="none" />
-      <path d="M140 0 C150 80, 120 180, 160 300" stroke="#FFFFFF" strokeWidth="10" fill="none" />
-      <path d="M420 0 C430 90, 400 200, 440 300" stroke="#FFFFFF" strokeWidth="12" fill="none" />
-      <path d="M250 0 C255 70, 240 160, 270 300" stroke="#E3EDE0" strokeWidth="6" fill="none" />
-      <rect x="440" y="200" width="120" height="80" rx="10" fill="#CFE6C8" />
-      <rect x="30" y="40" width="90" height="60" rx="6" fill="#DDE8DA" />
-      <rect x="470" y="30" width="80" height="50" rx="6" fill="#DDE8DA" />
-    </svg>
-    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full flex flex-col items-center">
-      <div className="px-2 py-0.5 rounded bg-white border border-emerald-200 shadow-sm text-[11px] text-emerald-700 font-bold whitespace-nowrap mb-1">孚瑞克森 1# 站</div>
-      <MapPin size={26} className="text-emerald-500 drop-shadow" fill="#22C55E" stroke="white" strokeWidth={2} />
-    </div>
-  </div>
-);
 
 export default SiteDetailPage;

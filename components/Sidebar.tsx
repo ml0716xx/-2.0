@@ -9,6 +9,9 @@ import {
 interface SidebarProps {
   onNavigate: (page: string) => void;
   activePage: string;
+  /** 紧凑模式：只显示图标栏（宽 72），悬停出 tooltip，点任意图标展开 */
+  compact?: boolean;
+  onToggleCompact?: (v: boolean) => void;
 }
 
 /**
@@ -22,7 +25,7 @@ type SubItem = MenuLeaf | MenuBranch;
 
 const isBranch = (s: SubItem): s is MenuBranch => typeof s !== 'string';
 
-const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
+const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = false, onToggleCompact }) => {
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({
     '微网总览': true,
     '监控中心': true,
@@ -113,6 +116,57 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
     { name: '系统日志', icon: <ShieldCheck className="w-5 h-5" /> },
   ];
 
+  /** 紧凑栏点击图标：有子项的展开侧栏，无子项的直接跳转 */
+  const onRailClick = (item: { name: string; hasSub?: boolean; subItems?: SubItem[] }) => {
+    if (item.hasSub) {
+      onToggleCompact?.(false);
+      setOpenMenus((prev) => ({ ...prev, [item.name]: true }));
+      return;
+    }
+    onNavigate(item.name);
+  };
+
+  /** 当前一级菜单是否含有激活页，用于图标高亮 */
+  const itemActive = (item: { name: string; hasSub?: boolean; subItems?: SubItem[] }) => {
+    if (activePage === item.name) return true;
+    return (item.subItems ?? []).some((sub) => (typeof sub === 'string' ? sub === activePage : sub.items.includes(activePage)));
+  };
+
+  if (compact) {
+    return (
+      <aside className="w-[72px] bg-white border-r border-slate-100 flex flex-col h-screen sticky top-0 shrink-0 items-center py-3 gap-1">
+        <div className="w-9 h-9 bg-blue-500 rounded-lg flex items-center justify-center text-white shrink-0 mb-1">
+          <Settings className="w-5 h-5" />
+        </div>
+        <button
+          onClick={() => onToggleCompact?.(false)}
+          title="展开菜单"
+          className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-50 flex items-center justify-center"
+        >
+          <ChevronDown className="w-4 h-4 -rotate-90" />
+        </button>
+        <div className="w-8 h-px bg-slate-100 my-1" />
+        <nav className="flex flex-col items-center gap-1 flex-1 overflow-y-auto scrollbar-none">
+          {menuItems.map((item) => {
+            const on = itemActive(item);
+            return (
+              <button
+                key={item.name}
+                onClick={() => onRailClick(item)}
+                title={item.name}
+                className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
+                  on ? 'bg-emerald-50 text-emerald-600' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                {item.icon}
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+    );
+  }
+
   return (
     <aside className="w-64 bg-white border-r border-slate-100 flex flex-col h-screen sticky top-0 shrink-0">
       <div className="p-6 flex items-center gap-3">
@@ -120,6 +174,15 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage }) => {
           <Settings className="w-5 h-5 animate-spin-slow" />
         </div>
         <span className="text-lg font-bold text-blue-600 tracking-tight">智能微网</span>
+        {onToggleCompact && (
+          <button
+            onClick={() => onToggleCompact(true)}
+            title="收起为图标栏"
+            className="ml-auto w-7 h-7 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-50 flex items-center justify-center"
+          >
+            <ChevronDown className="w-4 h-4 rotate-90" />
+          </button>
+        )}
       </div>
 
       <div className="px-4 py-2 flex-1 overflow-y-auto min-h-0 scrollbar-none">

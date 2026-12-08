@@ -48,6 +48,8 @@ let simAutoShown = false;
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'today' | 'yesterday' | 'total'>('today');
   const [currentPage, setCurrentPage] = useState('监控概览');
+  /** 微网总览类页面用紧凑图标栏，把宽度让给图表（贴近线上版式） */
+  const [navCompact, setNavCompact] = useState(true);
   const [isLeftPanelOpen, setIsLeftPanelOpen] = useState(true);
   const [isRightPanelOpen, setIsRightPanelOpen] = useState(true);
   /** 监控概览默认展示能流图（原 3D 光储能流图） */
@@ -379,7 +381,12 @@ const App: React.FC = () => {
   return (
     <div className="flex min-h-screen bg-[#f8fafc]">
       {/* Left Sidebar */}
-      <Sidebar onNavigate={setCurrentPage} activePage={currentPage} />
+      <Sidebar
+        onNavigate={setCurrentPage}
+        activePage={currentPage}
+        compact={navCompact && ['单站总览', '站点概览'].includes(currentPage)}
+        onToggleCompact={setNavCompact}
+      />
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col p-4 sm:p-5 gap-4 sm:gap-5 overflow-y-auto max-w-[1920px] mx-auto w-full">
