@@ -38,7 +38,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
   /** 三级菜单展开状态，键用「父级/子级」拼，避免和一级重名 */
   const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({
     '监控中心/系统监控': true,
-    '微网总览/多站总览': true,
   });
 
   const toggleMenu = (menuName: string) => {
@@ -63,11 +62,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
       icon: <Globe className="w-5 h-5" />,
       hasSub: true,
       // 与线上左侧菜单顺序一致：多站总览 → 单站总览 → 监控大屏
-      subItems: [
-        { name: '多站总览', items: ['站点概览'] },
-        '单站总览',
-        '监控大屏',
-      ]
+      // 多站总览点进去就是站点概览的内容，不再挂二级
+      subItems: ['多站总览', '单站总览', '监控大屏']
     },
     { 
       name: '监控中心', 

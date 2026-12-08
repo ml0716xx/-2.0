@@ -222,7 +222,8 @@ const App: React.FC = () => {
     if (currentPage === '单站总览') {
       return <SiteOverviewPage />;
     }
-    if (currentPage === '站点概览') {
+    // 多站总览点击后直接展示站点概览内容（不再有二级菜单）
+    if (currentPage === '多站总览' || currentPage === '站点概览') {
       return <SiteDetailPage />;
     }
 
@@ -384,7 +385,7 @@ const App: React.FC = () => {
       <Sidebar
         onNavigate={setCurrentPage}
         activePage={currentPage}
-        compact={navCompact && ['单站总览', '站点概览'].includes(currentPage)}
+        compact={navCompact && ['单站总览', '多站总览', '站点概览'].includes(currentPage)}
         onToggleCompact={setNavCompact}
       />
 
