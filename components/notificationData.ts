@@ -18,7 +18,7 @@ export type NotifyKind = 'ai-report' | 'lifecycle' | 'expiry' | 'report';
 
 /** 类型外观。图标在组件里按 kind 映射，这里只管标签与配色 */
 export const NOTIFY_KIND_META: Record<NotifyKind, { label: string; color: string; bg: string }> = {
-  'ai-report': { label: '收益分析', color: '#1E9C7E', bg: '#E8F7F1' },
+  'ai-report': { label: '策略体检', color: '#1E9C7E', bg: '#E8F7F1' },
   lifecycle: { label: '状态变更', color: '#3B82F6', bg: '#EFF6FF' },
   expiry: { label: '到期提醒', color: '#B45309', bg: '#FEF3C7' },
   report: { label: '报告生成', color: '#6366F1', bg: '#EEF2FF' },
@@ -82,8 +82,8 @@ export const NOTIFY_ITEMS: NotifyItem[] = [
   {
     id: 'sim-report',
     kind: 'ai-report',
-    title: '天盈AI收益分析报告',
-    body: '本期收益分析已完成，点击查看收益变化与 AI 策略对比明细。',
+    title: '天盈 AI 策略体检分析报告',
+    body: '本期策略体检已完成，点击查看收益变化与 AI 策略对比明细。',
     at: '2026-10-08T10:30',
     defaultUnread: true,
     lifecycles: ['presale'],
