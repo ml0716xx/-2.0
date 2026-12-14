@@ -82,7 +82,7 @@ export const NOTIFY_ITEMS: NotifyItem[] = [
   {
     id: 'sim-report',
     kind: 'ai-report',
-    title: '天盈 AI 策略体检分析报告',
+    title: '天盈 AI 策略体检报告',
     body: '本期策略体检已完成，点击查看收益变化与 AI 策略对比明细。',
     at: '2026-10-08T10:30',
     defaultUnread: true,
