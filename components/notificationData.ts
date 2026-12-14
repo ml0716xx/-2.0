@@ -67,6 +67,13 @@ const FORMAL_SERVICE_DAYS = 52;
 /** 正式运行服务到期日 */
 export const FORMAL_EXPIRE_DATE = plusDays(FORMAL_SERVICE_DAYS);
 
+/**
+ * 体检报告所属账期（报告针对哪一年哪一个月）。
+ * 送达通知的正文按这个账期生成，换期只改这里，不要散落到文案里。
+ */
+const REPORT_PERIOD = { year: 2026, month: 9 } as const;
+const REPORT_PERIOD_LABEL = `${REPORT_PERIOD.year} 年 ${pad(REPORT_PERIOD.month)} 月`;
+
 export const NOTIFY_ITEMS: NotifyItem[] = [
   {
     id: 'formal-expiring',
@@ -83,7 +90,7 @@ export const NOTIFY_ITEMS: NotifyItem[] = [
     id: 'sim-report',
     kind: 'ai-report',
     title: '天盈 AI 策略体检报告',
-    body: '本期策略体检已完成，点击查看收益变化与 AI 策略对比明细。',
+    body: `${REPORT_PERIOD_LABEL}策略体检已完成，点击查看收益变化与 AI 策略对比明细。`,
     at: '2026-10-08T10:30',
     defaultUnread: true,
     lifecycles: ['presale'],
