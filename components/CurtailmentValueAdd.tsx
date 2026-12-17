@@ -7,7 +7,7 @@
 
    内容三层：
      1 营销头（金色渐变）—— 本月减少损失金额、止损电量、日均减亏、触发天数 + 能力清单
-     2 明细卡片 —— 逐日限电止损组合图 + 31 天明细表（可展开）
+     2 明细卡片 —— 逐日限电止损组合图（点柱进 96 点穿透）
      3 96 点穿透弹窗 —— 单日逐 15min 出力与电价穿透 + Excel 导出
 
    数据全部取自 curtailmentData.ts，组件内不写死任何数值。
@@ -18,8 +18,6 @@ import {
   Sparkles,
   ShieldCheck,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   FileSpreadsheet,
   Sun,
   X,
@@ -82,8 +80,6 @@ export default function CurtailmentValueAdd() {
   const [selectedCurtailDay, setSelectedCurtailDay] = useState<string>('15日');
   /** 穿透弹窗开关 */
   const [isCurtailModalOpen, setIsCurtailModalOpen] = useState<boolean>(false);
-  /** 31 天明细表展开状态 */
-  const [isTableExpanded, setIsTableExpanded] = useState<boolean>(false);
   /** 导出成功提示 */
   const [showExportToast, setShowExportToast] = useState<boolean>(false);
 
@@ -119,7 +115,7 @@ export default function CurtailmentValueAdd() {
               </div>
               <div className="mt-2 text-[11px] text-white/70 leading-relaxed">
                 全月 {curtailmentActiveDays} 天触发限电 / 负电价场景。AI 自动把光伏余电导向储能充能，
-                避开逆功率罚款与负电价上网损失；点击下方记录可查看逐日明细与 96 点穿透曲线。
+                避开逆功率罚款与负电价上网损失；点击下方柱条可查看 96 点穿透曲线。
               </div>
             </div>
             <div className="shrink-0 rounded-xl bg-white/8 border border-white/15 px-4 py-3 w-full lg:w-[210px]">
@@ -316,59 +312,6 @@ export default function CurtailmentValueAdd() {
         </ResponsiveContainer>
       </div>
 
-      {/* 展开/收起 31 天限电止损明细数据表 */}
-      <div className="mt-4 pt-3 border-t border-[#EAEDF2]">
-        <div className="flex items-center justify-between">
-          <button
-            onClick={() => setIsTableExpanded(!isTableExpanded)}
-            className="flex items-center gap-1.5 text-xs font-bold text-[#2C3E50] hover:text-[#1A2A3A] transition-colors cursor-pointer"
-          >
-            <span>{isTableExpanded ? "收起 31 天限电明细表" : "展开查看 31 天限电止损明细数据"}</span>
-            {isTableExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-        </div>
-
-        {isTableExpanded && (
-          <div className="mt-3 overflow-x-auto rounded-xl border border-[#EAEDF2]">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-[#7F8C8D] font-bold border-b border-[#EAEDF2]">
-                <tr>
-                  <th className="py-2.5 px-3">日期</th>
-                  <th className="py-2.5 px-3">限电止损金额 (元)</th>
-                  <th className="py-2.5 px-3">限电电量 (kWh)</th>
-                  <th className="py-2.5 px-3">调度策略</th>
-                  <th className="py-2.5 px-3 text-right">操作</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EAEDF2]">
-                {curtailmentDataList.map((row) => (
-                  <tr key={`table-curtail-${row.day}`} className="hover:bg-[#F8FAFC] transition-colors">
-                    <td className="py-2 px-3 font-bold text-[#1A2A3A]">{row.day}</td>
-                    <td className={`py-2 px-3 font-mono font-bold ${row.lossSaved > 0 ? "text-[#10B981]" : row.lossSaved < 0 ? "text-[#EF4444]" : "text-[#7F8C8D]"}`}>
-                      {row.lossSaved > 0 ? `+¥${row.lossSaved.toFixed(2)}` : row.lossSaved < 0 ? `-¥${Math.abs(row.lossSaved).toFixed(2)}` : "¥0.00"}
-                    </td>
-                    <td className="py-2 px-3 font-mono text-[#D97706]">{row.curtailedEnergy.toFixed(1)} kWh</td>
-                    <td className="py-2 px-3 text-[#2C3E50]">
-                      {row.lossSaved > 0 ? "光伏入储消纳 / 避免负电价" : row.lossSaved < 0 ? "考核策略微调" : "全额直接消纳"}
-                    </td>
-                    <td className="py-2 px-3 text-right">
-                      <button
-                        onClick={() => {
-                          setSelectedCurtailDay(row.day);
-                          setIsCurtailModalOpen(true);
-                        }}
-                        className="text-[11px] font-bold text-[#D97706] hover:text-[#B45309] hover:underline cursor-pointer"
-                      >
-                        96点穿透
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
     </div>
         </div>
       </div>

@@ -30,7 +30,6 @@ import {
   ArrowRight,
   QrCode,
   PlugZap,
-  Info,
   CheckCircle2,
   TrendingUp,
   Gift,
@@ -639,19 +638,6 @@ function AiDailyChart() {
   );
 }
 
-/** 口径说明条 */
-function CaliberNote() {
-  return (
-    <div className="flex items-start gap-2 rounded-xl bg-white border border-[#EAEDF2] px-4 py-3">
-      <Info size={13} className="text-[#93A1B0] mt-0.5 shrink-0" />
-      <p className="text-[11px] text-[#7F8C8D] leading-relaxed">
-        <span className="font-bold text-[#5A6B7C]">口径说明：</span>
-        {AI_GAIN.caliberNote}
-      </p>
-    </div>
-  );
-}
-
 /* ==========================================================================
    增值服务 · 章节装配
    --------------------------------------------------------------------------
@@ -743,7 +729,6 @@ function ValueAddTab({ lifecycle, onActivate, onOpenSimReport }: BusinessReportP
           <AiCoreCards />
           <AiWings />
           <AiDailyChart />
-          <CaliberNote />
         </>
       ),
     },
