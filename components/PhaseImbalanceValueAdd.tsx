@@ -179,8 +179,9 @@ const PhaseImbalanceValueAdd: React.FC = () => {
         </div>
         <p className="text-[11px] text-[#7F8C8D] leading-relaxed mt-2 pt-2 border-t border-[#F1F4F7]">
           <span className="font-bold text-[#5A6B7C]">分析：</span>
-          收益不是每天都一样。阴天光伏出力不足、储能不动，防逆流边界碰不到，当天就没有额外收益 ——
-          全月 30 天里真正吃到裕量的只有 {month.activeDays} 天，其余接近 0。
+          本月有效治理天数 {month.activeDays} 天，累计释放电量{' '}
+          <span className="font-mono font-bold text-[#1A2A3A]">{month.totalEnergy.toFixed(0)}</span> 度，共累计节约电费{' '}
+          <span className="font-mono font-bold text-[#1A2A3A]">{month.totalSaving.toLocaleString()}</span> 元。
         </p>
       </div>
 

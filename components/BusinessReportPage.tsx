@@ -382,20 +382,21 @@ function AiHeroPresale({
               ¥{fmt(g.aiBoost, 0)}
             </span>
             <span className="px-2 py-0.5 rounded-md bg-[#7BE0C0]/20 text-[#9DECD3] text-[12px] font-bold font-mono">
-              +{fmt(g.aiBoostPct, 1)}%
+              提升 {fmt(g.aiBoostPct, 1)}%
             </span>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-white/75">
             <span>
               综合度电成本 <span className="font-bold text-white">¥{fmt(g.unitCost, 3)}</span>
-              <span className="text-[#9DECD3] ml-1">再降 ¥{fmt(g.unitCostDelta, 3)}</span>
-            </span>
-            <span>
-              AI 运行 <span className="font-bold text-white">{g.aiDays}</span> / {g.days} 天
+              <span className="text-[#9DECD3] ml-1">
+                降低 <span className="font-bold">¥{fmt(g.unitCostDelta, 3)}</span>
+              </span>
             </span>
             <span>
               光伏消纳率 <span className="font-bold text-white">{fmt(g.pv.consumptionRate, 1)}%</span>
-              <span className="text-[#9DECD3] ml-1">+{fmt(g.pv.consumptionDelta, 1)} pct</span>
+              <span className="text-[#9DECD3] ml-1">
+                提升 <span className="font-bold">{fmt(g.pv.consumptionDelta, 1)} pct</span>
+              </span>
             </span>
           </div>
         </div>
@@ -478,7 +479,6 @@ function AiCoreCards() {
             +{fmt(g.aiBoostPct, 1)}%
           </span>
         </div>
-        <div className="text-[11px] text-[#93A1B0] mt-1.5">较基准策略（同输入条件）</div>
       </div>
 
       <div className="bg-white rounded-xl border border-[#EAEDF2] p-4">
@@ -713,7 +713,7 @@ function VaChapterHead({
       <span className="text-[13px] font-bold text-[#1A2A3A]">
         {no}、{title}
       </span>
-      <span className="text-[11px] text-[#93A1B0]">{hint}</span>
+      {hint && <span className="text-[11px] text-[#93A1B0]">{hint}</span>}
     </div>
   );
 }
@@ -728,7 +728,7 @@ function ValueAddTab({ lifecycle, onActivate, onOpenSimReport }: BusinessReportP
   const defs: Record<VaChapterKey, { title: string; hint: string; tone: string; body: React.ReactNode }> = {
     ai_sim: {
       title: 'AI 测算结果',
-      hint: '《天盈 AI 站点策略&收益体检报告》· 售前测算口径',
+      hint: '',
       tone: '#1E9C7E',
       /* 不传 onOpenSimReport：顶部主视觉已有「查看体检报告」，
          底部引导条再挂一个就成了同一页两个入口 */

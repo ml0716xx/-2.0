@@ -77,11 +77,9 @@ const SIM_GROUPS = ['电量类', '收益类'] as const;
  */
 function CaseDayCurveChart({
   points,
-  date,
   metrics,
 }: {
   points: CaseDayPoint[];
-  date: string;
   /** 图表头右侧关键指标：标签 + 仿真相对实际的差值 */
   metrics: { label: string; diff: number }[];
 }) {
@@ -94,7 +92,6 @@ function CaseDayCurveChart({
     TY_PRICE.tou.map(t => [t.key, t.price]),
   );
   const SALE_PRICE = TY_PRICE.salePrice;
-  const PRICE_MIN = Math.min(...Object.values(TOU_PRICE));
   const PRICE_MAX = Math.max(...Object.values(TOU_PRICE));
   const PRICE_TOP = PRICE_MAX * 1.12;
 
@@ -123,7 +120,7 @@ function CaseDayCurveChart({
       <div className="px-5 py-3 border-b border-[#EAEDF2] bg-[#FBFCFD] flex items-start justify-between flex-wrap gap-3">
         <div>
           <h4 className="text-[13px] font-bold text-[#1A2A3A]">
-            {T.chartTitle} · {date}
+            {T.chartTitle}
           </h4>
         </div>
         <div className="flex items-center gap-4 shrink-0">
@@ -228,46 +225,38 @@ function CaseDayCurveChart({
               <Tooltip
                 content={({ active, payload, label }: any) => {
                   if (!active || !payload || !payload.length) return null;
-                  const p: CaseDayPoint = payload[0].payload;
+                  const p: CaseDayPoint & { buy: number; sell: number } = payload[0].payload;
                   const tier = TIER_META[p.tier] ?? TIER_META.flat;
+                  /* 平铺展示，顺序与图例一致：两条电价 → 两条功率 → 两条 SOC */
+                  const rows: { label: string; value: string; tag?: string; color?: string }[] = [
+                    { label: '下网购电价格', value: `${p.buy.toFixed(4)} 元/kWh` },
+                    { label: '上网电价', value: `${p.sell.toFixed(4)} 元/kWh` },
+                    { label: T.legend.realPower, value: `${pw(p.real)} kW`, tag: pwTag(p.real) },
+                    { label: T.legend.simPower, value: `${pw(p.sim)} kW`, tag: pwTag(p.sim), color: C.blue },
+                    { label: T.legend.realSoc, value: `${p.socReal.toFixed(1)} %` },
+                    { label: T.legend.simSoc, value: `${p.socSim.toFixed(1)} %` },
+                  ];
                   return (
-                    <div className="bg-white p-3 border border-[#EAEDF2] shadow-xl rounded-lg text-[11px] space-y-1">
-                      <div className="font-bold text-[#1A2A3A] flex items-center gap-1.5">
+                    <div className="bg-white p-3 border border-[#EAEDF2] shadow-xl rounded-lg text-[11px]">
+                      <div className="font-bold text-[#1A2A3A] flex items-center gap-1.5 mb-1.5">
                         {label}
                         <span className="flex items-center gap-1 font-normal text-[#8A98A6]">
                           <span className="w-2 h-2 rounded-sm" style={{ background: tier.color }} />
                           {tier.label}段
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-5">
-                        <span className="text-[#7F8C8D]">{T.legend.realPower}</span>
-                        <span className="font-mono font-bold text-[#7F8C8D]">
-                          {pw(p.real)} kW
-                          <span className="ml-1 text-[10px] font-normal text-[#9AA7B4]">{pwTag(p.real)}</span>
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between gap-5">
-                        <span className="text-[#7F8C8D]">{T.legend.simPower}</span>
-                        <span className="font-mono font-bold" style={{ color: C.blue }}>
-                          {pw(p.sim)} kW
-                          <span className="ml-1 text-[10px] font-normal text-[#9AA7B4]">{pwTag(p.sim)}</span>
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between gap-5 pt-1 border-t border-[#F1F4F7]">
-                        <span className="text-[#7F8C8D]">SOC</span>
-                        <span className="font-mono font-bold text-[#1A2A3A]">
-                          {p.socReal.toFixed(1)} % <span className="text-[#D5DBE2]">/</span> {p.socSim.toFixed(1)} %
-                        </span>
-                      </div>
-                      {/* 电价轴不出刻度，具体价位放在这里看 */}
-                      <div className="flex items-center justify-between gap-5 pt-1 border-t border-[#F1F4F7]">
-                        <span className="text-[#7F8C8D]">下网购电 / 上网电价</span>
-                        <span className="font-mono font-bold text-[#1A2A3A]">
-                          {(p as CaseDayPoint & { buy: number }).buy.toFixed(4)}
-                          <span className="text-[#D5DBE2] mx-0.5">/</span>
-                          {(p as CaseDayPoint & { sell: number }).sell.toFixed(4)}
-                          <span className="ml-1 text-[10px] font-normal text-[#9AA7B4]">元/kWh</span>
-                        </span>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                        {rows.map((r) => (
+                          <div key={r.label} className="flex items-center justify-between gap-2 whitespace-nowrap">
+                            <span className="text-[#7F8C8D]">{r.label}</span>
+                            <span className="font-mono font-bold" style={{ color: r.color ?? '#1A2A3A' }}>
+                              {r.value}
+                              {r.tag && (
+                                <span className="ml-1 text-[10px] font-normal text-[#9AA7B4]">{r.tag}</span>
+                              )}
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   );
@@ -321,14 +310,10 @@ function CaseDayCurveChart({
         <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
           <span className="w-3 h-3 rounded-sm bg-[#94A3B8]/25 border border-[#94A3B8]/60" />
           下网购电价格
-          <span className="font-mono text-[#8A98A6]">
-            {fmt(PRICE_MIN, 4)}–{fmt(PRICE_MAX, 4)} 元/kWh
-          </span>
         </span>
         <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
           <span className="w-3 h-3 rounded-sm bg-[#1E9C7E]/20 border border-[#1E9C7E]/60" />
           上网电价
-          <span className="font-mono text-[#8A98A6]">{fmt(SALE_PRICE, 4)} 元/kWh</span>
         </span>
         <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
           <span className="w-4 h-0.5 bg-[#94A3B8]" />
@@ -445,7 +430,6 @@ export default function TianyingSimReportBody({
         <div className="mb-3">
           <CaseDayCurveChart
             points={TY_CASE_CURVES[caseDay.date] ?? []}
-            date={caseDay.date}
             metrics={[
               { label: '这一天可多赚', diff: caseDay.totalDiff },
               { label: '储能多赚', diff: caseDay.storageDiff },
@@ -548,28 +532,26 @@ export default function TianyingSimReportBody({
         <div className="rounded-xl border border-[#EAEDF2] overflow-hidden">
           <div className="px-4 py-2.5 bg-[#FBFCFD] border-b border-[#EAEDF2] flex items-baseline gap-2 flex-wrap">
             <span className="text-[11px] font-bold text-[#5A6B7C]">增量来源</span>
-            <span className="text-[10px] text-[#9AA7B4]">储能多赚的、光伏少赚的，抵完才是净增</span>
+            <span className="text-[10px] text-[#9AA7B4]">单位：元 / 月，全月口径</span>
           </div>
-          <div className="divide-y divide-[#EAEDF2]">
+          <div className="px-4 py-3 flex flex-wrap items-center gap-x-8 gap-y-2">
             {TY_SIM_WHY.map(w => (
-              <div key={w.title} className="px-4 py-2.5 flex items-start gap-3">
-                <span className="text-[11px] font-bold text-[#5A6B7C] w-9 shrink-0">{w.title}</span>
+              <div key={w.title} className="flex items-baseline gap-1.5">
+                <span className="text-[11px] font-bold text-[#5A6B7C]">{w.title}</span>
                 <span
-                  className={`text-[12px] font-mono font-bold w-16 shrink-0 ${
+                  className={`text-[13px] font-mono font-bold ${
                     w.tone === 'up' ? 'text-[#E5484D]' : 'text-[#1E9C7E]'
                   }`}
                 >
                   {w.amount}
                 </span>
-                <span className="text-[11px] text-[#5A6B7C] leading-relaxed">{w.brief}</span>
               </div>
             ))}
-            <div className="px-4 py-2.5 flex items-center gap-3 bg-[#FBFCFD]">
-              <span className="text-[11px] font-bold text-[#1A2A3A] w-9 shrink-0">合计</span>
-              <span className="text-[12px] font-mono font-bold text-[#E5484D] w-16 shrink-0">
+            <div className="flex items-baseline gap-1.5 pl-6 border-l border-[#EAEDF2]">
+              <span className="text-[11px] font-bold text-[#1A2A3A]">合计</span>
+              <span className="text-[13px] font-mono font-bold text-[#E5484D]">
                 {fmtSigned(TY_SIM_DELTA.net, 0)}
               </span>
-              <span className="text-[11px] text-[#8A98A6]">元 / 月，全月口径</span>
             </div>
           </div>
         </div>
