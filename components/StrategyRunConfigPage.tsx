@@ -720,7 +720,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
 
               <div className="border-t border-slate-100 pt-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-bold text-slate-500">传输给大数据 · 当月初始 SOC</span>
+                  <span className="text-[11px] font-bold text-slate-500">当月初始 SOC</span>
                   <span className="text-base font-black font-mono text-slate-800 shrink-0">
                     {firstSoc ? `${firstSoc.soc.toFixed(1)} %` : "—"}
                   </span>
