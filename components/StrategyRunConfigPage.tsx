@@ -142,6 +142,9 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
   const [pvMode, setPvMode] = useState<PvDataMode>("actual");
   const firstSoc = getMonthFirstSoc(initialMonth);
 
+  /** 左侧 tab：策略列表 / 仿真参数配置（全月参数） */
+  const [leftTab, setLeftTab] = useState<"strategies" | "simParams">("strategies");
+
   // 默认预置一条：七八月休息日模版 · 自定义日期（默认选中整月，可用「全部」一键恢复）
   const defaultItem = (): ScopeStrategyItem => ({
     id: `sl_${Date.now()}`,
@@ -506,241 +509,246 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
         </div>
       </div>
 
-      {/* 全月配置：公共参数与光伏/初始 SOC 按月全局生效，不属于单条策略详情 */}
-      <div className="w-full max-w-[1440px] mx-auto px-5 pt-5 space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="w-1 h-3.5 rounded-full bg-emerald-500" />
-          <h2 className="text-sm font-bold text-slate-900">全月配置</h2>
-          <span className="text-[11px] text-slate-400">作用于 {fullMonthLabel} 全月，与下方各条策略无关</span>
-        </div>
-        <div className="grid grid-cols-1 xl:grid-cols-2 items-start gap-4">
-          {/* Card 5: 公共参数（默认取当月最早一条） */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="text-sm font-bold text-slate-900">
-                  公共参数（{initialMonth} 全月）
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  默认加载「策略配置 · 公共配置」{initialMonth} 最早一条记录（{defaultParams.at}），按月全局生效，不随单条策略变化
-                </p>
-              </div>
-              <button
-                onClick={resetSimParams}
-                className="flex items-center gap-1 text-[11px] font-bold text-slate-500 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" />
-                恢复默认
-              </button>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {([
-                { key: "overCapacity" as SimParamKey, label: "超容阈值", unit: "kW" },
-                { key: "overLimit" as SimParamKey, label: "超限阈值", unit: "kW" },
-                { key: "socUpper" as SimParamKey, label: "SOC 上限", unit: "%" },
-                { key: "socLower" as SimParamKey, label: "SOC 下限", unit: "%" },
-              ]).map((f) => (
-                <label key={f.key} className="block">
-                  <span className="text-[11px] font-medium text-slate-500 block mb-1.5">{f.label}</span>
-                  <span className="flex items-center gap-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white px-3 py-2 shadow-2xs focus-within:border-emerald-400">
-                    <input
-                      type="number"
-                      value={simParams[f.key]}
-                      onChange={(e) => setSimParams((prev) => ({ ...prev, [f.key]: e.target.value }))}
-                      className="w-full min-w-0 text-xs font-bold text-slate-800 outline-none bg-transparent"
-                    />
-                    <span className="text-[10px] text-slate-400 shrink-0">{f.unit}</span>
-                  </span>
-                </label>
-              ))}
-            </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-50/70 border border-slate-100 rounded-lg px-3 py-2">
-              <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              这些值随本次模拟下发到全月；公共配置里的原始记录不被修改。
-            </div>
-          </div>
-
-          {/* 光伏数据模式 + 推送大数据的小月初始 SOC */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">光伏数据与初始 SOC</h3>
-              <p className="text-xs text-slate-400 mt-0.5">选择本次仿真的光伏输入口径；初始 SOC 固定取当月第一笔采样</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {([
-                { key: "actual" as PvDataMode, title: "当月真实数据仿真", desc: "按本月实际采集的光伏出力回算" },
-                { key: "theory" as PvDataMode, title: "当月理论数据仿真", desc: "按组件理论发电曲线回算" },
-              ]).map((m) => (
-                <button
-                  key={m.key}
-                  onClick={() => setPvMode(m.key)}
-                  className={`text-left rounded-xl border px-4 py-3 transition-all cursor-pointer ${
-                    pvMode === m.key
-                      ? "border-emerald-500 bg-emerald-50/70 shadow-xs"
-                      : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                      pvMode === m.key ? "border-emerald-500" : "border-slate-300"
-                    }`}>
-                      {pvMode === m.key && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
-                    </span>
-                    <span className={`text-xs font-bold ${pvMode === m.key ? "text-emerald-700" : "text-slate-700"}`}>{m.title}</span>
-                  </div>
-                  <div className="text-[11px] text-slate-400 mt-1.5 pl-[22px]">{m.desc}</div>
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <CalendarDays className="w-4 h-4 text-slate-400 shrink-0" />
-                <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-slate-500">传输给大数据 · 当月初始 SOC</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    {firstSoc
-                      ? `取数：${firstSoc.at} 当月第一笔 SOC 数据（不用上月月末值）`
-                      : "当月暂无 SOC 采样，初始化不写入"}
-                  </div>
-                </div>
-              </div>
-              <div className="text-lg font-black font-mono text-slate-800 shrink-0">
-                {firstSoc ? `${firstSoc.soc.toFixed(1)} %` : "—"}
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
       {/* Main Two-Column Body */}
       <div className="flex-1 w-full max-w-[1440px] mx-auto px-5 py-5 flex items-start gap-5 pb-28">
         {/* ============ LEFT: 本次需要模拟的策略列表 ============ */}
         <aside className="w-[310px] shrink-0 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
-          <div className="px-4 pt-4 pb-3 border-b border-slate-100">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-600" />
-                策略列表
-              </h2>
-              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                {strategyList.length} 条
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-              本次模拟的基准策略集合，可新增或删除
-            </p>
+          <div className="flex items-center gap-1 border-b border-slate-100 px-3 py-2">
+            {([
+              { key: "strategies" as const, label: "策略列表" },
+              { key: "simParams" as const, label: "仿真参数配置" },
+            ]).map((t) => (
+              <button
+                key={t.key}
+                onClick={() => setLeftTab(t.key)}
+                className={`flex-1 px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
+                  leftTab === t.key
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "text-slate-500 hover:bg-slate-50 border-transparent"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
 
-          {/* Items */}
-          <div className="flex-1 px-3 py-3 space-y-2 overflow-y-auto max-h-[calc(100vh-320px)] min-h-[240px]">
-            {strategyList.length === 0 && (
-              <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
-                  <Layers className="w-5 h-5 stroke-[1.5]" />
-                </div>
-                <p className="text-xs font-bold text-slate-600">暂无模拟策略</p>
-                <p className="text-[11px] text-slate-400">点击下方「新增策略」添加基准策略，空列表将按无策略模拟</p>
+          {leftTab === "strategies" && (
+            <>
+            <div className="px-4 pt-4 pb-3 border-b border-slate-100">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-emerald-600" />
+                  策略列表
+                </h2>
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {strategyList.length} 条
+                </span>
               </div>
-            )}
+              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                本次模拟的基准策略集合，可新增或删除
+              </p>
+            </div>
 
-            {strategyList.map((item) => {
-              const isSel = item.id === selectedId;
-              const covered = datesCoveredBy(item).length;
-              const scope = SCOPE_META[item.scopeType];
-              const isNone = item.sourceType === "template" && item.templateId === "tpl_none";
-              const dirty = isDirty(item);
-              return (
-                <div
-                  key={item.id}
-                  onClick={() => setSelectedId(item.id)}
-                  className={`group rounded-xl border-2 px-3 py-2.5 cursor-pointer transition-all relative ${
-                    isSel
-                      ? "border-emerald-500 bg-emerald-50/40 shadow-xs"
-                      : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                      item.sourceType === "manual"
-                        ? "bg-violet-50 text-violet-600"
-                        : isNone
-                        ? "bg-slate-100 text-slate-400"
-                        : "bg-emerald-50 text-emerald-600"
-                    }`}>
-                      {item.sourceType === "manual" ? (
-                        <Settings2 className="w-3.5 h-3.5" />
-                      ) : isNone ? (
-                        <RotateCcw className="w-3.5 h-3.5" />
-                      ) : (
-                        <Zap className="w-3.5 h-3.5 fill-current" />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs font-bold text-slate-800 truncate leading-tight">
-                        {item.name || "未命名策略"}
-                      </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5 leading-none">
-                        {item.sourceType === "manual" ? "手动自定义策略" : "已有模版策略"}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 shrink-0">
-                      {dirty && (
-                        <span
-                          className="w-2 h-2 rounded-full bg-amber-400 shadow-sm"
-                          title="有未保存的修改"
-                        />
-                      )}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          removeItem(item.id);
-                        }}
-                        className="opacity-0 group-hover:opacity-100 text-slate-300 hover:text-rose-600 hover:bg-rose-50 p-1 rounded-md transition-all shrink-0 cursor-pointer"
-                        title="删除该策略"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+            {/* Items */}
+            <div className="flex-1 px-3 py-3 space-y-2 overflow-y-auto max-h-[calc(100vh-320px)] min-h-[240px]">
+              {strategyList.length === 0 && (
+                <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8">
+                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                    <Layers className="w-5 h-5 stroke-[1.5]" />
                   </div>
-
-                  <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100/90">
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${
-                      item.scopeType === "all"
-                        ? "border-slate-300 bg-slate-100 text-slate-600"
-                        : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                    }`}>
-                      {scope.label}
-                    </span>
-                    <span className="text-[10px] font-mono text-slate-400">
-                      覆盖 {covered} 天
-                    </span>
-                  </div>
+                  <p className="text-xs font-bold text-slate-600">暂无模拟策略</p>
+                  <p className="text-[11px] text-slate-400">点击下方「新增策略」添加基准策略，空列表将按无策略模拟</p>
                 </div>
-              );
-            })}
-          </div>
+              )}
 
-          {/* Add Buttons */}
-          <div className="border-t border-slate-100 p-3 space-y-1.5">
-            <button
-              onClick={addBlankStrategy}
-              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#00B06B] hover:bg-emerald-50 rounded-lg border-2 border-dashed border-emerald-300 hover:border-emerald-400 transition-all cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              新增策略
-            </button>
-            <p className="text-[10px] text-slate-400 leading-relaxed px-1">
-              <Info className="w-3 h-3 inline -mt-0.5 mr-0.5" />
-              新增后在右侧详情中选择已有策略模版或手动自定义
-            </p>
-          </div>
+              {strategyList.map((item) => {
+                const isSel = item.id === selectedId;
+                const covered = datesCoveredBy(item).length;
+                const scope = SCOPE_META[item.scopeType];
+                const isNone = item.sourceType === "template" && item.templateId === "tpl_none";
+                const dirty = isDirty(item);
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => setSelectedId(item.id)}
+                    className={`group rounded-xl border-2 px-3 py-2.5 cursor-pointer transition-all relative ${
+                      isSel
+                        ? "border-emerald-500 bg-emerald-50/40 shadow-xs"
+                        : "border-slate-200 bg-white hover:border-slate-300"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        item.sourceType === "manual"
+                          ? "bg-violet-50 text-violet-600"
+                          : isNone
+                          ? "bg-slate-100 text-slate-400"
+                          : "bg-emerald-50 text-emerald-600"
+                      }`}>
+                        {item.sourceType === "manual" ? (
+                          <Settings2 className="w-3.5 h-3.5" />
+                        ) : isNone ? (
+                          <RotateCcw className="w-3.5 h-3.5" />
+                        ) : (
+                          <Zap className="w-3.5 h-3.5 fill-current" />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-bold text-slate-800 truncate leading-tight">
+                          {item.name || "未命名策略"}
+                        </div>
+                        <div className="text-[10px] text-slate-400 mt-0.5 leading-none">
+                          {item.sourceType === "manual" ? "手动自定义策略" : "已有模版策略"}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        {dirty && (
+                          <span
+                            className="w-2 h-2 rounded-full bg-amber-400 shadow-sm"
+                            title="有未保存的修改"
+                          />
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeItem(item.id);
+                          }}
+                          className="opacity-0 group-hover:opacity-100 text-slate-300 hover:text-rose-600 hover:bg-rose-50 p-1 rounded-md transition-all shrink-0 cursor-pointer"
+                          title="删除该策略"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100/90">
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${
+                        item.scopeType === "all"
+                          ? "border-slate-300 bg-slate-100 text-slate-600"
+                          : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                      }`}>
+                        {scope.label}
+                      </span>
+                      <span className="text-[10px] font-mono text-slate-400">
+                        覆盖 {covered} 天
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Add Buttons */}
+            <div className="border-t border-slate-100 p-3 space-y-1.5">
+              <button
+                onClick={addBlankStrategy}
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#00B06B] hover:bg-emerald-50 rounded-lg border-2 border-dashed border-emerald-300 hover:border-emerald-400 transition-all cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                新增策略
+              </button>
+              <p className="text-[10px] text-slate-400 leading-relaxed px-1">
+                <Info className="w-3 h-3 inline -mt-0.5 mr-0.5" />
+                新增后在右侧详情中选择已有策略模版或手动自定义
+              </p>
+            </div>
+            </>
+          )}
         </aside>
 
         {/* ============ RIGHT: 策略详情 ============ */}
         <section className="flex-1 min-w-0 space-y-4">
-          {!selected ? (
+          {leftTab === "simParams" ? (
+            <>
+              {/* 公共参数（默认取当月最早一条） */}
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">
+                      公共参数（{initialMonth}）
+                    </h3>
+                    <span className="text-[10px] text-slate-400">{defaultParams.at} · 当月最早</span>
+                  </div>
+                  <button
+                    onClick={resetSimParams}
+                    className="flex items-center gap-1 text-[11px] font-bold text-slate-500 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    恢复默认
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {([
+                    { key: "overCapacity" as SimParamKey, label: "超容阈值", unit: "kW" },
+                    { key: "overLimit" as SimParamKey, label: "超限阈值", unit: "kW" },
+                    { key: "socUpper" as SimParamKey, label: "SOC 上限", unit: "%" },
+                    { key: "socLower" as SimParamKey, label: "SOC 下限", unit: "%" },
+                  ]).map((f) => (
+                    <label key={f.key} className="block">
+                      <span className="text-[11px] font-medium text-slate-500 block mb-1.5">{f.label}</span>
+                      <span className="flex items-center gap-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white px-3 py-2 shadow-2xs focus-within:border-emerald-400">
+                        <input
+                          type="number"
+                          value={simParams[f.key]}
+                          onChange={(e) => setSimParams((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                          className="w-full min-w-0 text-xs font-bold text-slate-800 outline-none bg-transparent"
+                        />
+                        <span className="text-[10px] text-slate-400 shrink-0">{f.unit}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* 光伏数据模式 + 推送大数据的小月初始 SOC */}
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+                <h3 className="text-sm font-bold text-slate-900">光伏数据与初始 SOC</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {([
+                    { key: "actual" as PvDataMode, title: "当月真实数据仿真" },
+                    { key: "theory" as PvDataMode, title: "当月理论数据仿真" },
+                  ]).map((m) => (
+                    <button
+                      key={m.key}
+                      onClick={() => setPvMode(m.key)}
+                      className={`text-left rounded-xl border px-4 py-3 transition-all cursor-pointer ${
+                        pvMode === m.key
+                          ? "border-emerald-500 bg-emerald-50/70 shadow-xs"
+                          : "border-slate-200 bg-white hover:border-slate-300"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                          pvMode === m.key ? "border-emerald-500" : "border-slate-300"
+                        }`}>
+                          {pvMode === m.key && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                        </span>
+                        <span className={`text-xs font-bold ${pvMode === m.key ? "text-emerald-700" : "text-slate-700"}`}>{m.title}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CalendarDays className="w-4 h-4 text-slate-400 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-bold text-slate-500">传输给大数据 · 当月初始 SOC</div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        {firstSoc
+                          ? `${firstSoc.at} · 当月第一笔 SOC`
+                          : "当月暂无 SOC 采样"}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-lg font-black font-mono text-slate-800 shrink-0">
+                    {firstSoc ? `${firstSoc.soc.toFixed(1)} %` : "—"}
+                  </div>
+                </div>
+              </div>
+
+            </>
+          ) : !selected ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white/60 min-h-[420px] flex flex-col items-center justify-center gap-3 text-center p-10">
               <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
                 <Settings2 className="w-7 h-7 stroke-[1.5]" />
