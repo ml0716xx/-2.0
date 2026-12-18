@@ -119,20 +119,20 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
   const fullMonthLabel = `${initialMonth} · ${monthLabel}`;
 
   /** 公共参数默认取「策略配置 · 公共配置」当月最早一条；本次模拟可临时改 */
-  type SimParamKey = "overCapacity" | "overLimit" | "socUpper" | "socLower";
+  type SimParamKey = "overLimit" | "reverseFlow" | "socUpper" | "socLower";
   const defaultParams = getEarliestCommonParams(initialMonth);
   const [simParams, setSimParams] = useState<Record<SimParamKey, string>>(() => {
     const p = getEarliestCommonParams(initialMonth);
     return {
-      overCapacity: String(p.overCapacity),
       overLimit: String(p.overLimit),
+      reverseFlow: String(p.reverseFlow),
       socUpper: String(p.socUpper),
       socLower: String(p.socLower),
     };
   });
   const resetSimParams = () => setSimParams({
-    overCapacity: String(defaultParams.overCapacity),
     overLimit: String(defaultParams.overLimit),
+    reverseFlow: String(defaultParams.reverseFlow),
     socUpper: String(defaultParams.socUpper),
     socLower: String(defaultParams.socLower),
   });
@@ -669,8 +669,8 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                 </div>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {([
-                    { key: "overCapacity" as SimParamKey, label: "超容阈值", unit: "kW" },
                     { key: "overLimit" as SimParamKey, label: "超限阈值", unit: "kW" },
+                    { key: "reverseFlow" as SimParamKey, label: "逆流阈值", unit: "kW" },
                     { key: "socUpper" as SimParamKey, label: "SOC 上限", unit: "%" },
                     { key: "socLower" as SimParamKey, label: "SOC 下限", unit: "%" },
                   ]).map((f) => (
