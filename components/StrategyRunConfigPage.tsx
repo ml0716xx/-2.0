@@ -6,6 +6,10 @@ import {
   RotateCcw, CheckCircle2, Info, Sparkles
 } from "lucide-react";
 import {
+  getEarliestCommonParams,
+  getMonthFirstSoc,
+} from "./commonParamsData";
+import {
   MonthlyStrategyDayConfig,
   StrategyPeriodItem,
   StrategyTemplate,
@@ -113,6 +117,30 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
 }) => {
   const monthLabel = initialMonth.split("-")[1] ? `${initialMonth.split("-")[1]}月` : initialMonth;
   const fullMonthLabel = `${initialMonth} · ${monthLabel}`;
+
+  /** 公共参数默认取「策略配置 · 公共配置」当月最早一条；本次模拟可临时改 */
+  type SimParamKey = "overCapacity" | "overLimit" | "socUpper" | "socLower";
+  const defaultParams = getEarliestCommonParams(initialMonth);
+  const [simParams, setSimParams] = useState<Record<SimParamKey, string>>(() => {
+    const p = getEarliestCommonParams(initialMonth);
+    return {
+      overCapacity: String(p.overCapacity),
+      overLimit: String(p.overLimit),
+      socUpper: String(p.socUpper),
+      socLower: String(p.socLower),
+    };
+  });
+  const resetSimParams = () => setSimParams({
+    overCapacity: String(defaultParams.overCapacity),
+    overLimit: String(defaultParams.overLimit),
+    socUpper: String(defaultParams.socUpper),
+    socLower: String(defaultParams.socLower),
+  });
+
+  /** 光伏数据源：真实出力 or 理论出力；传给大数据的初始 SOC 取当月第一笔采样 */
+  type PvDataMode = "actual" | "theory";
+  const [pvMode, setPvMode] = useState<PvDataMode>("actual");
+  const firstSoc = getMonthFirstSoc(initialMonth);
 
   // 默认预置一条：七八月休息日模版 · 当月全部（保持与既有默认行为一致）
   const defaultItem = (): ScopeStrategyItem => ({
@@ -1058,6 +1086,106 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                 )}
               </div>
 
+              {/* Card 5: 公共参数（默认取当月最早一条） */}
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                      <span className="font-mono text-slate-400 text-xs">5</span>
+                      公共参数（{monthLabel}）
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      默认加载「策略配置 · 公共配置」{initialMonth} 最早一条记录（{defaultParams.at}），可在本次模拟中单独调整
+                    </p>
+                  </div>
+                  <button
+                    onClick={resetSimParams}
+                    className="flex items-center gap-1 text-[11px] font-bold text-slate-500 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    恢复默认
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {([
+                    { key: "overCapacity" as SimParamKey, label: "超容阈值", unit: "kW" },
+                    { key: "overLimit" as SimParamKey, label: "超限阈值", unit: "kW" },
+                    { key: "socUpper" as SimParamKey, label: "SOC 上限", unit: "%" },
+                    { key: "socLower" as SimParamKey, label: "SOC 下限", unit: "%" },
+                  ]).map((f) => (
+                    <label key={f.key} className="block">
+                      <span className="text-[11px] font-medium text-slate-500 block mb-1.5">{f.label}</span>
+                      <span className="flex items-center gap-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white px-3 py-2 shadow-2xs focus-within:border-emerald-400">
+                        <input
+                          type="number"
+                          value={simParams[f.key]}
+                          onChange={(e) => setSimParams((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                          className="w-full min-w-0 text-xs font-bold text-slate-800 outline-none bg-transparent"
+                        />
+                        <span className="text-[10px] text-slate-400 shrink-0">{f.unit}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-50/70 border border-slate-100 rounded-lg px-3 py-2">
+                  <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  这些值随本次模拟下发；公共配置里的原始记录不被修改。
+                </div>
+              </div>
+
+              {/* Card 6: 光伏数据模式 + 推送大数据的小月初始 SOC */}
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span className="font-mono text-slate-400 text-xs">6</span>
+                    光伏数据与初始 SOC
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">选择本次仿真的光伏输入口径；初始 SOC 固定取当月第一笔采样</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {([
+                    { key: "actual" as PvDataMode, title: "当月真实数据仿真", desc: "按本月实际采集的光伏出力回算" },
+                    { key: "theory" as PvDataMode, title: "当月理论数据仿真", desc: "按组件理论发电曲线回算" },
+                  ]).map((m) => (
+                    <button
+                      key={m.key}
+                      onClick={() => setPvMode(m.key)}
+                      className={`text-left rounded-xl border px-4 py-3 transition-all cursor-pointer ${
+                        pvMode === m.key
+                          ? "border-emerald-500 bg-emerald-50/70 shadow-xs"
+                          : "border-slate-200 bg-white hover:border-slate-300"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                          pvMode === m.key ? "border-emerald-500" : "border-slate-300"
+                        }`}>
+                          {pvMode === m.key && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                        </span>
+                        <span className={`text-xs font-bold ${pvMode === m.key ? "text-emerald-700" : "text-slate-700"}`}>{m.title}</span>
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-1.5 pl-[22px]">{m.desc}</div>
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CalendarDays className="w-4 h-4 text-slate-400 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-bold text-slate-500">传输给大数据 · 当月初始 SOC</div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        {firstSoc
+                          ? `取数：${firstSoc.at} 当月第一笔 SOC 数据（不用上月月末值）`
+                          : "当月暂无 SOC 采样，初始化不写入"}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-lg font-black font-mono text-slate-800 shrink-0">
+                    {firstSoc ? `${firstSoc.soc.toFixed(1)} %` : "—"}
+                  </div>
+                </div>
+              </div>
+
               {/* 本条策略的保存/取消 */}
               {(() => {
                 const dirty = isDirty(selected);
@@ -1148,7 +1276,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-6 py-3 z-40 flex items-center justify-between shadow-lg">
         <div className="flex items-center gap-2 text-xs text-rose-500 font-medium">
           <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
-          <span>算法模拟回测将完全参考本站历史真实负荷及充放参数。</span>
+          <span>算法模拟回测将参考本站历史真实负荷，光伏输入采用{pvMode === "actual" ? "当月真实数据" : "当月理论数据"}。</span>
         </div>
         <div className="flex items-center gap-3">
           {dirtyCount > 0 && (
