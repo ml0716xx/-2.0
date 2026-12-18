@@ -3,7 +3,7 @@ import {
   ArrowLeft, Plus, Trash2, Check, AlertCircle,
   ChevronDown, Layers, CalendarDays,
   Zap, Settings2, Lock, Play,
-  RotateCcw, CheckCircle2, Info, Sparkles
+  RotateCcw, CheckCircle2, Info
 } from "lucide-react";
 import {
   getEarliestCommonParams,
@@ -404,10 +404,6 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
     }
     return schedule;
   };
-
-  // 覆盖统计：union 已覆盖天数
-  const coveredSet = new Set<number>();
-  strategyList.forEach((it) => datesCoveredBy(it).forEach((d) => coveredSet.add(d)));
 
   // ---------- 右侧当前策略详情 ----------
   const displayedTpl = selected
@@ -845,17 +841,6 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2 text-[11px] text-slate-500 bg-emerald-50/60 border border-emerald-100 rounded-lg px-3 py-2">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>
-                    本策略将覆盖 <strong className="text-emerald-700 font-bold">{datesCoveredBy(selected).length}</strong> 天
-                    {selected.scopeType !== "all" && coveredSet.size < DAYS_IN_MONTH
-                      ? "，未覆盖的日期将由其它策略或「无策略」兜底"
-                      : selected.scopeType === "all"
-                      ? "，若与更精确范围同时存在，则精确范围优先"
-                      : ""}
-                  </span>
-                </div>
               </div>
 
               {/* Card 2: 策略来源（紧贴时段详情） */}
