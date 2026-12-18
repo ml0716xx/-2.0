@@ -3,7 +3,7 @@ import { Sun, Droplets, Sunrise, Sunset, Thermometer } from 'lucide-react';
 
 const WeatherPanel: React.FC = () => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm p-6 flex flex-col border border-slate-100">
+    <div className="apple-card p-6 flex flex-col border border-slate-100">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-amber-100 rounded-xl">

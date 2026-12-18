@@ -35,7 +35,7 @@ const EnergyRevenueSection: React.FC = () => {
   const legend = getLegend();
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-4 border border-slate-50">
+    <div className="apple-card p-5 flex flex-col gap-4 border border-slate-50">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-5 bg-emerald-500 rounded-full"></div>

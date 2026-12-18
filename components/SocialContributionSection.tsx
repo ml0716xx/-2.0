@@ -4,7 +4,7 @@ import { Leaf, Cloud, TreePine, Fuel } from 'lucide-react';
 
 const SocialContributionSection: React.FC = () => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-4">
+    <div className="apple-card p-5 flex flex-col gap-4">
       <div className="flex items-center gap-2">
         <Leaf className="w-5 h-5 text-emerald-500" />
         <h2 className="text-base font-bold text-slate-800">社会贡献</h2>

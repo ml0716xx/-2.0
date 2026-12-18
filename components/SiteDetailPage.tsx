@@ -11,7 +11,7 @@ import { Card, CardTitle, PillTabs, LegendLine, C, AXIS, GRID, TOOLTIP, num } fr
          → 近七日收益三格 → 社会贡献
    中列：绿色并网横条 → 站点地图 → 充储收益柱图（日/周/月）
    右列：光伏概览 / 储能概览 / 充电站概览，每张卡里「今日 / 累计」是列头
-   充电站在线上为 0，这里按收益报表口径补入，并同时给出充电与放电两行。
+   充电站在线上为 0，这里按收益报表口径补入：展示充电收益与放电量。
    ========================================================================== */
 
 const SOCIAL = [
@@ -154,7 +154,7 @@ const RevenueBars: React.FC = () => {
       const sum = (k: keyof (typeof DAYS_30)[number]) => chunk.reduce((a, b) => a + (b[k] as number), 0);
       out.push({
         d: gran === 'week' ? `${chunk[0].d}` : `${chunk[0].d}~`, pvRev: sum('pvRev'), essRev: sum('essRev'),
-        evChargeRev: sum('evChargeRev'), evDisRev: sum('evDisRev'), gridDown: sum('gridDown'), pvGen: sum('pvGen'),
+        evChargeRev: sum('evChargeRev'), gridDown: sum('gridDown'), pvGen: sum('pvGen'),
         essDis: sum('essDis'), essChg: sum('essChg'), evChg: sum('evChg'), evDis: sum('evDis'),
       });
     }
@@ -164,10 +164,7 @@ const RevenueBars: React.FC = () => {
   const bars: { key: string; name: string; color: string }[] = [];
   if (tab === 'all' || tab === 'pv') bars.push({ key: 'pvRev', name: '光伏收益', color: C.pv });
   if (tab === 'all' || tab === 'ess') bars.push({ key: 'essRev', name: '储能收益', color: C.ess });
-  if (tab === 'all' || tab === 'ev') {
-    bars.push({ key: 'evChargeRev', name: '充电收益', color: C.ev });
-    bars.push({ key: 'evDisRev', name: '放电收益', color: C.evDis });
-  }
+  if (tab === 'all' || tab === 'ev') bars.push({ key: 'evChargeRev', name: '充电收益', color: C.ev });
 
   return (
     <Card className="px-4 pt-3 pb-3">
@@ -181,19 +178,18 @@ const RevenueBars: React.FC = () => {
           />
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded border border-[#E9EDF2] p-0.5">
+          <div className="apple-segmented">
             {([{ k: 'day', l: '日' }, { k: 'week', l: '周' }, { k: 'month', l: '月' }] as { k: Gran; l: string }[]).map((g) => (
               <button
                 key={g.k}
                 onClick={() => setGran(g.k)}
-                className={`px-2 py-[2px] text-[11px] rounded ${gran === g.k ? 'font-medium' : 'text-slate-500'}`}
-                style={gran === g.k ? { background: C.brandBg, color: C.brand } : undefined}
+                className={`px-2.5 py-[4px] text-[11px] ${gran === g.k ? 'is-active' : ''}`}
               >
                 {g.l}
               </button>
             ))}
           </div>
-          <span className="text-[11px] text-slate-500 border border-[#E9EDF2] rounded px-2 py-[2px] font-mono">{gran === 'month' ? '2026' : '2026-11'}</span>
+          <span className="text-[11px] text-[#6e6e73] apple-inset px-2.5 py-[3px] font-mono">{gran === 'month' ? '2026' : '2026-11'}</span>
           <div className="flex items-center gap-3 ml-1">
             {bars.map((b) => <LegendLine key={b.key} color={b.color} label={b.name} />)}
           </div>
@@ -242,13 +238,13 @@ const last7 = DAYS_30.slice(-7);
 const SiteDetailPage: React.FC = () => {
   const rev = REVENUE.today;
   const revT = REVENUE.total;
-  const evToday = rev.evCharge + rev.evDischarge;
-  const evTotal = revT.evCharge + revT.evDischarge;
+  const evToday = rev.evCharge;
+  const evTotal = revT.evCharge;
 
   const cols = [
     { name: '储能', color: C.ess, icon: <BatteryCharging size={13} />, today: rev.ess, total: revT.ess, delta: '▲ 889.60', spark: last7.map((d) => ({ v: d.essRev })) },
     { name: '光伏', color: C.pv, icon: <Sun size={13} />, today: rev.pv, total: revT.pv, delta: '▲ 355.20', spark: last7.map((d) => ({ v: d.pvRev })) },
-    { name: '充电', color: C.ev, icon: <PlugZap size={13} />, today: evToday, total: evTotal, delta: '▲ 48.60', spark: last7.map((d) => ({ v: d.evChargeRev + d.evDisRev })) },
+    { name: '充电', color: C.ev, icon: <PlugZap size={13} />, today: evToday, total: evTotal, delta: '▲ 48.60', spark: last7.map((d) => ({ v: d.evChargeRev })) },
   ];
 
   return (

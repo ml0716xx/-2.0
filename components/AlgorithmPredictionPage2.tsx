@@ -857,7 +857,7 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
 
   return (
     <div className="p-6 h-full overflow-y-auto bg-slate-50">
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+      <div className="apple-card border border-slate-100 p-8">
         <div className="flex items-start justify-between mb-8">
           <div>
             <h1 className="text-2xl font-black text-slate-800 tracking-tight mb-2">

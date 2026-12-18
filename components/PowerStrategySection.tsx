@@ -68,7 +68,7 @@ const PowerStrategySection: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-5 border border-slate-50 relative overflow-hidden">
+    <div className="apple-card p-5 flex flex-col gap-5 border border-slate-50 relative overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-50 pb-4">
         <div className="flex items-center gap-3">

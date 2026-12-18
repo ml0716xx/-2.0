@@ -9,7 +9,7 @@ interface AlarmPanelProps {
 
 const AlarmPanel: React.FC<AlarmPanelProps> = ({ alarms }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm p-4 flex flex-col flex-1 border border-slate-100">
+    <div className="apple-card p-4 flex flex-col flex-1 border border-slate-100">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-medium text-slate-600 flex items-center gap-1.5">
           <AlertCircle className="w-4 h-4 text-slate-400" />

@@ -14,16 +14,16 @@ export default {
        */
       fontFamily: {
         sans: [
-          'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
+          'SF Pro Text',
           'PingFang SC',
           'Microsoft YaHei',
           'Helvetica Neue',
           'Arial',
           'sans-serif',
         ],
-        mono: ['SFMono-Regular', 'Menlo', 'Consolas', 'Liberation Mono', 'monospace'],
+        mono: ['SF Mono', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       /**
        * 字号规范（六档，别再用 8/8.5/9.5/10.5/11.5/12.5 这类半像素）：

@@ -8,8 +8,8 @@
      今日  总收益 314.11 元 · 光伏发电 1,623.7 kWh · 储能放电 305 kWh · 储能充电 1,033 kWh
      累计  总收益 79.06 万元 · 光伏发电 157.29 万 kWh · 储能放电 33.93 万 kWh · 储能充电 36.9 万 kWh
    充电站按《收益报表》口径补入（线上为 0）：
-     日均充电 2,251.5 kWh · 放电 694.3 kWh · 充电收益 769.12 元 · 放电收益 700.99 元
-   总收益 = 光伏 + 储能 + 充电收益 + 放电收益，充电站并入后今日 / 累计都相应抬高。
+     日均充电 2,251.5 kWh · 放电 694.3 kWh · 充电收益 769.12 元
+   充电站放电只保留电量展示；总收益 = 光伏 + 储能 + 充电收益。
    ========================================================================== */
 
 export type Period = 'today' | 'total';
@@ -33,7 +33,7 @@ export const thousands = (v: number, digits = 2): string =>
   v.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 export const METRICS: Record<'revenue' | 'pv' | 'essDis' | 'essChg' | 'evChg' | 'evDis', Metric> = {
-  revenue: { label: '总收益', today: 1784.22, total: 95.08, unitToday: '元', unitTotal: '万元', fmt: (v) => thousands(v, 2) },
+  revenue: { label: '总收益', today: 1083.23, total: 87.44, unitToday: '元', unitTotal: '万元', fmt: (v) => thousands(v, 2) },
   pv: { label: '光伏发电量', today: 1623.7, total: 157.29, unitToday: 'kWh', unitTotal: '万kWh', fmt: (v) => thousands(v, 2) },
   essDis: { label: '储能放电量', today: 305.0, total: 33.93, unitToday: 'kWh', unitTotal: '万kWh', fmt: (v) => thousands(v, 2) },
   essChg: { label: '储能充电量', today: 1033.0, total: 36.9, unitToday: 'kWh', unitTotal: '万kWh', fmt: (v) => thousands(v, 2) },
@@ -50,20 +50,18 @@ export interface RevenueParts {
   ess: number;
   /** 充电收益 = 售电收入 − 购电成本 */
   evCharge: number;
-  /** 放电收益 = 放电量 × 反送电结算价 */
-  evDischarge: number;
 }
 
 export const REVENUE: Record<Period, RevenueParts> = {
   // 今日：光伏 381.91 + 2600.24 为 8/1 口径，这里按线上 314.11 元的量级压缩到日内真实水平
-  today: { pv: 154.12, ess: 159.99, evCharge: 769.12, evDischarge: 700.99 },
+  today: { pv: 154.12, ess: 159.99, evCharge: 769.12 },
   // 累计：万元。光伏 52.31 + 储能 26.75 = 79.06（与线上一致），充电站并入后 95.08
-  total: { pv: 52.31, ess: 26.75, evCharge: 8.38, evDischarge: 7.64 },
+  total: { pv: 52.31, ess: 26.75, evCharge: 8.38 },
 };
 
 export const revenueSum = (p: Period): number => {
   const r = REVENUE[p];
-  return r.pv + r.ess + r.evCharge + r.evDischarge;
+  return r.pv + r.ess + r.evCharge;
 };
 
 /* ---------- 设备信息 ---------- */
@@ -117,7 +115,6 @@ export interface DayPoint {
   pvRev: number;
   essRev: number;
   evChargeRev: number;
-  evDisRev: number;
   /** 电量 kWh */
   gridDown: number;
   pvGen: number;
@@ -138,7 +135,6 @@ export const DAYS_30: DayPoint[] = Array.from({ length: 30 }, (_, i) => {
     pvRev: 150 + r(1) * 40,
     essRev: 120 + r(2) * 80,
     evChargeRev: 700 + r(3) * 140,
-    evDisRev: 620 + r(4) * 160,
     gridDown: 3500 + r(5) * 1800,
     pvGen: 1400 + r(6) * 400,
     essDis: 260 + r(7) * 90,

@@ -839,7 +839,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
   return (
     <div className="p-6 h-full overflow-y-auto bg-slate-50">
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+      <div className="apple-card border border-slate-100 p-8">
         {/* Header */}
         <div className="flex items-start justify-between mb-8">
           <div>

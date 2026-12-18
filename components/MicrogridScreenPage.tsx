@@ -503,7 +503,7 @@ const Topology: React.FC<{ onExit: () => void }> = ({ onExit }) => (
         <InfoCard x={40} y={240} w={214} title="市电" rows={[['上网电量', '7 kWh'], ['上网收益', '0.21 元'], ['购电电量', '8,736 kWh'], ['购电费用', '4,001 元']]} />
         <InfoCard x={988} y={252} w={214} title="光伏自消纳" color={GREEN} rows={[['电量', '1,623.7 kWh'], ['节费', '588.8 元']]} />
         <InfoCard x={300} y={470} w={214} title="储能" color={PURPLE} rows={[['储充电量', '1,033 kWh'], ['储放电量', '305 kWh'], ['收益', '-274.91 元']]} />
-        <InfoCard x={742} y={470} w={214} title="充电站" color={ORANGE} rows={[['日充电量', '0 kWh'], ['日放电量', '0 kWh'], ['日收益', '0 元']]} />
+        <InfoCard x={742} y={470} w={214} title="充电站" color={ORANGE} rows={[['日充电量', '0 kWh'], ['日放电量', '0 kWh'], ['充电收益', '0 元']]} />
         <InfoCard x={978} y={556} w={214} title="负荷" color={AMBER} rows={[['日用电量', '9,824.7 kWh']]} />
       </svg>
     </div>
@@ -521,7 +521,7 @@ const BottomCharts: React.FC = () => {
   const bars: { key: string; name: string; color: string }[] = [];
   if (l2 === 'all' || l2 === 'pv') bars.push({ key: 'pvRev', name: '光伏收益', color: GREEN });
   if (l2 === 'all' || l2 === 'ess') bars.push({ key: 'essRev', name: '储能收益', color: CYAN });
-  if (l2 === 'all' || l2 === 'ev') { bars.push({ key: 'evChargeRev', name: '充电收益', color: ORANGE }); bars.push({ key: 'evDisRev', name: '放电收益', color: PURPLE }); }
+  if (l2 === 'all' || l2 === 'ev') bars.push({ key: 'evChargeRev', name: '充电收益', color: ORANGE });
 
   const kwhBars: { key: string; name: string; color: string }[] = [];
   if (l2 === 'all' || l2 === 'pv') kwhBars.push({ key: 'pvGen', name: '光伏发电', color: GREEN });

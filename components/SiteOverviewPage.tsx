@@ -48,20 +48,16 @@ const MetricItem: React.FC<{ icon: React.ReactNode; value: string; unit: string;
 );
 
 const PeriodToggle: React.FC<{ value: Period; onChange: (p: Period) => void }> = ({ value, onChange }) => (
-  <div className="inline-flex items-center gap-1">
-    {(['today', 'total'] as Period[]).map((p) => {
-      const on = value === p;
-      return (
-        <button
-          key={p}
-          onClick={() => onChange(p)}
-          className={`px-3 py-[3px] rounded text-[11.5px] transition-colors ${on ? 'font-medium' : 'text-slate-500 hover:text-slate-700'}`}
-          style={on ? { background: C.brandBg, color: C.brand, border: `1px solid ${C.brandBorder}` } : { border: '1px solid transparent' }}
-        >
-          {p === 'today' ? '今日数据' : '累计数据'}
-        </button>
-      );
-    })}
+  <div className="apple-segmented">
+    {(['today', 'total'] as Period[]).map((p) => (
+      <button
+        key={p}
+        onClick={() => onChange(p)}
+        className={`px-3 py-[4px] text-[11.5px] ${value === p ? 'is-active' : 'hover:text-[#1d1d1f]'}`}
+      >
+        {p === 'today' ? '今日数据' : '累计数据'}
+      </button>
+    ))}
   </div>
 );
 
@@ -77,7 +73,7 @@ const ChartCard: React.FC<{
         <PillTabs tabs={tabs as { key: string; label: string }[]} value={tab} onChange={onTab} />
       </div>
       <div className="flex flex-col items-end gap-2">
-        <span className="text-[11px] text-slate-500 border border-[#E9EDF2] rounded px-2 py-[2px]">近 30 天</span>
+        <span className="text-[11px] text-[#6e6e73] apple-inset px-2.5 py-[3px]">近 30 天</span>
         <div className="flex items-center gap-3.5 flex-wrap justify-end">
           {legends.map((l) => <LegendLine key={l.label} color={l.color} label={l.label} />)}
         </div>
@@ -95,10 +91,7 @@ const RevenueChart: React.FC = () => {
   const bars: { key: string; name: string; color: string }[] = [];
   if (tab === 'all' || tab === 'pv') bars.push({ key: 'pvRev', name: '光伏收益', color: C.pv });
   if (tab === 'all' || tab === 'ess') bars.push({ key: 'essRev', name: '储能收益', color: C.ess });
-  if (tab === 'all' || tab === 'ev') {
-    bars.push({ key: 'evChargeRev', name: '充电收益', color: C.ev });
-    bars.push({ key: 'evDisRev', name: '放电收益', color: C.evDis });
-  }
+  if (tab === 'all' || tab === 'ev') bars.push({ key: 'evChargeRev', name: '充电收益', color: C.ev });
   return (
     <ChartCard title="收益明细" tabs={REV_TABS} tab={tab} onTab={(k) => setTab(k as RevTab)} legends={bars.map((b) => ({ color: b.color, label: b.name }))} unit="元">
       <div className="h-[228px]">
@@ -171,7 +164,6 @@ const SiteOverviewPage: React.FC = () => {
       { name: '光伏收益', value: rev.pv, color: C.pv },
       { name: '储能收益', value: rev.ess, color: C.ess },
       { name: '充电收益', value: rev.evCharge, color: C.ev },
-      { name: '放电收益', value: rev.evDischarge, color: C.evDis },
     ].filter((r) => r.value > 0),
     [rev],
   );
