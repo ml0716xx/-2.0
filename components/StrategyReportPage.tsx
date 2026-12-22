@@ -1009,14 +1009,15 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
 
                 {/* Right Ratio Visualization (7 cols) */}
                 <div className="lg:col-span-7 space-y-3">
+                  {/* 金额在上 */}
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-[#D97706] flex items-center gap-1.5">
                       <Sun className="w-4 h-4 text-[#F59E0B]" />
-                      光伏收益: ¥{(pvTotalRevenue / 10000).toFixed(2)}万元 ({pvSharePercent}%)
+                      光伏收益: ¥{(pvTotalRevenue / 10000).toFixed(2)}万元
                     </span>
                     <span className="text-[#2563EB] flex items-center gap-1.5">
                       <Zap className="w-4 h-4 text-[#2563EB]" />
-                      储能收益: ¥{(essTotalRevenue / 10000).toFixed(2)}万元 ({essSharePercent}%)
+                      储能收益: ¥{(essTotalRevenue / 10000).toFixed(2)}万元
                     </span>
                   </div>
 
@@ -1032,6 +1033,16 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       style={{ width: `${essSharePercent}%` }}
                       title={`储能收益: ${essSharePercent}%`}
                     />
+                  </div>
+
+                  {/* 比例在下 */}
+                  <div className="flex items-center justify-between text-[11px] text-[#7F8C8D]">
+                    <span>
+                      光伏收益占比 <strong className="text-[#B45309]">{pvSharePercent}%</strong>
+                    </span>
+                    <span>
+                      储能收益占比 <strong className="text-[#2563EB]">{essSharePercent}%</strong>
+                    </span>
                   </div>
 
                   <div className="flex items-center justify-between text-[11px] text-[#7F8C8D]">

@@ -11,7 +11,6 @@ import {
 import {
   ABNORMAL_COLOR,
   ABNORMAL_LABEL,
-  describeAbnormalDay,
   findAbnormalDay,
   getAbnormalDaySet,
 } from "./abnormalDayData";
@@ -763,10 +762,10 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                         const weekend = isWeekendOf(d);
                         const on = selected.customDates.includes(d);
                         const occupier = occupiedMap[d];
-                        /** 异常日：不限制勾选，只做标识。全站统一一个标识，类型只进 hover 说明 */
+                        /** 异常日：不限制勾选，只做标识。全站统一一个标识，暂不展示类型与原因 */
                         const abnormal = findAbnormalDay(initialMonth, d);
                         const abnormalTitle = abnormal
-                          ? `${describeAbnormalDay(abnormal)}${occupier ? `；当前由「${occupier}」应用` : ''}`
+                          ? `${ABNORMAL_LABEL}${occupier ? `；当前由「${occupier}」应用` : ''}`
                           : occupier ? `当前由「${occupier}」应用，选中后保存时将替换` : undefined;
                         return (
                           <button

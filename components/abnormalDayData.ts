@@ -10,7 +10,7 @@
      · 7 月 1 日为周三（4/5/11/12/18/19/25/26 为周末）
    ========================================================================== */
 
-/** 异常类型。只用于 hover 说明文案，**不参与标识配色**（异常日全站统一一个标识） */
+/** 异常类型。只用于数据层记录，**当前不在界面展示类型与原因**（领导明确：暂时不标类型和原因） */
 export type AbnormalKind = 'offline' | 'manual' | 'missing';
 
 export interface AbnormalDay {
@@ -19,9 +19,9 @@ export interface AbnormalDay {
   /** 当月第几天，1 起 */
   day: number;
   kind: AbnormalKind;
-  /** 给人看的原因 */
+  /** 给人看的原因。当前不展示，数据层保留 */
   reason: string;
-  /** 异常持续时长（小时），用于 hover 说明 */
+  /** 异常持续时长（小时）。当前不展示，数据层保留 */
   hours: number;
 }
 
@@ -32,20 +32,6 @@ export interface AbnormalDay {
  */
 export const ABNORMAL_COLOR = '#C0392B';
 export const ABNORMAL_LABEL = '异常';
-
-const ABNORMAL_KIND_LABEL: Record<AbnormalKind, string> = {
-  /** 通讯中断：EMS / 网关掉线，采集断档 */
-  offline: '通讯中断',
-  /** 人工干预：现场手动改了策略或旁路了 AI */
-  manual: '人工干预',
-  /** 数据缺失：负荷 / 光伏 / 电价等输入有缺口 */
-  missing: '数据缺失',
-};
-
-/** 拼 hover 说明：「异常日 · 人工干预：现场手动旁路 AI（持续 9 小时）」 */
-export function describeAbnormalDay(d: AbnormalDay): string {
-  return `异常日 · ${ABNORMAL_KIND_LABEL[d.kind]}：${d.reason}（持续 ${d.hours} 小时）`;
-}
 
 /** 原型示意数据：全月挑 4 天，三种类型都覆盖到，方便看效果 */
 export const ABNORMAL_DAYS: AbnormalDay[] = [
