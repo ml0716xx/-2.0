@@ -107,7 +107,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
       name: '微网管理', 
       icon: <Settings className="w-5 h-5" />,
       hasSub: true,
-      subItems: ['站点管理', '设备管理', '拓扑管理', '电价配置', '指标配置']
+      subItems: ['站点管理', '设备管理', '拓扑管理', '电价配置', '指标配置', '需求响应']
     },
     { name: '系统日志', icon: <ShieldCheck className="w-5 h-5" /> },
   ];

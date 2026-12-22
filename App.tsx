@@ -30,6 +30,7 @@ import StrategyReportPage from './components/StrategyReportPage';
 import AlgorithmMonitoringPage from './components/AlgorithmMonitoringPage';
 import ElectricityReportPage from './components/ElectricityReportPage';
 import RevenueReportPage from './components/RevenueReportPage';import TopologyManagementPage from './components/TopologyManagementPage';
+import DemandResponsePage from './components/DemandResponsePage';
 import BusinessReportPage, { type Lifecycle } from './components/BusinessReportPage';
 import TianyingSimReportModal from './components/TianyingSimReportModal';
 import ZeroCarbonQrModal from './components/ZeroCarbonQrModal';
@@ -203,6 +204,9 @@ const App: React.FC = () => {
     }
     if (currentPage === '收益报表') {
       return <RevenueReportPage />;
+    }
+    if (currentPage === '需求响应') {
+      return <DemandResponsePage />;
     }
     if (currentPage === '算法监控') {
       return <AlgorithmMonitoringPage />;
