@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import {
   getEarliestCommonParams,
-  getMonthFirstSoc,
 } from "./commonParamsData";
 import {
   MonthlyStrategyDayConfig,
@@ -137,10 +136,9 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
     socLower: String(defaultParams.socLower),
   });
 
-  /** 光伏数据源：真实出力 or 理论出力；传给大数据的初始 SOC 取当月第一笔采样 */
+  /** 光伏数据源：真实出力 or 理论出力 */
   type PvDataMode = "actual" | "theory";
   const [pvMode, setPvMode] = useState<PvDataMode>("actual");
-  const firstSoc = getMonthFirstSoc(initialMonth);
 
   /** 左侧 tab：策略列表 / 仿真参数配置（全月参数） */
   const [leftTab, setLeftTab] = useState<"strategies" | "simParams">("strategies");
@@ -714,17 +712,6 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-bold text-slate-500">当月初始 SOC</span>
-                  <span className="text-base font-black font-mono text-slate-800 shrink-0">
-                    {firstSoc ? `${firstSoc.soc.toFixed(1)} %` : "—"}
-                  </span>
-                </div>
-                <div className="mt-1 text-[10px] text-slate-400">
-                  {firstSoc ? `${firstSoc.at} · 当月第一笔 SOC` : "当月暂无 SOC 采样"}
-                </div>
-              </div>
             </div>
           )}
         </aside>
