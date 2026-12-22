@@ -3,11 +3,18 @@ import {
   ArrowLeft, Plus, Trash2, Check, AlertCircle,
   ChevronDown, Layers, CalendarDays,
   Zap, Settings2, Lock, Play,
-  RotateCcw, CheckCircle2, Info
+  RotateCcw, CheckCircle2, Info, AlertTriangle
 } from "lucide-react";
 import {
   getEarliestCommonParams,
 } from "./commonParamsData";
+import {
+  ABNORMAL_COLOR,
+  ABNORMAL_LABEL,
+  describeAbnormalDay,
+  findAbnormalDay,
+  getAbnormalDaySet,
+} from "./abnormalDayData";
 import {
   MonthlyStrategyDayConfig,
   StrategyPeriodItem,
@@ -142,6 +149,9 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
 
   /** 左侧 tab：策略列表 / 仿真参数配置（全月参数） */
   const [leftTab, setLeftTab] = useState<"strategies" | "simParams">("strategies");
+
+  /** 当月异常日集合：日期格只做标识，不限制勾选 */
+  const abnormalSet = getAbnormalDaySet(initialMonth);
 
   // 默认预置一条：七八月休息日模版 · 自定义日期（默认选中整月，可用「全部」一键恢复）
   const defaultItem = (): ScopeStrategyItem => ({
@@ -753,11 +763,16 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                         const weekend = isWeekendOf(d);
                         const on = selected.customDates.includes(d);
                         const occupier = occupiedMap[d];
+                        /** 异常日：不限制勾选，只做标识。全站统一一个标识，类型只进 hover 说明 */
+                        const abnormal = findAbnormalDay(initialMonth, d);
+                        const abnormalTitle = abnormal
+                          ? `${describeAbnormalDay(abnormal)}${occupier ? `；当前由「${occupier}」应用` : ''}`
+                          : occupier ? `当前由「${occupier}」应用，选中后保存时将替换` : undefined;
                         return (
                           <button
                             key={d}
                             onClick={() => toggleCustomDate(d)}
-                            title={occupier ? `当前由「${occupier}」应用，选中后保存时将替换` : undefined}
+                            title={abnormalTitle}
                             className={`relative flex flex-col items-center rounded-lg py-1 px-0.5 border transition-all ${
                               on
                                 ? "bg-emerald-600 border-emerald-600 text-white shadow-xs cursor-pointer"
@@ -768,6 +783,16 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                                 : "bg-white border-slate-200 text-slate-600 hover:border-emerald-300 cursor-pointer"
                             }`}
                           >
+                            {/* 异常角标：不占格子空间，选中态下换成白底保证可读 */}
+                            {abnormal && (
+                              <span
+                                className="absolute -top-1 -left-1 w-3.5 h-3.5 rounded-full flex items-center justify-center border border-white"
+                                style={{ background: ABNORMAL_COLOR }}
+                                title={ABNORMAL_LABEL}
+                              >
+                                <AlertTriangle className="w-2 h-2 text-white" strokeWidth={3} />
+                              </span>
+                            )}
                             {occupier && !on && (
                               <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-rose-400" title={`已被「${occupier}」占用`} />
                             )}
@@ -775,7 +800,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                             <span className={`text-[9px] leading-tight mt-0.5 max-w-full truncate ${
                               on ? "text-white/80" : occupier ? "text-rose-400/90" : "text-slate-400"
                             }`}>
-                              {occupier ? occupier.slice(0, 3) : `周${WEEKDAY_SHORT[(d - 1) % 7]}`}
+                              {abnormal ? ABNORMAL_LABEL : occupier ? occupier.slice(0, 3) : `周${WEEKDAY_SHORT[(d - 1) % 7]}`}
                             </span>
                           </button>
                         );
@@ -826,6 +851,22 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                         清空
                       </button>
                     </div>
+                    {/* 异常日说明：只提示，不阻止选择 */}
+                    {abnormalSet.size > 0 && (() => {
+                      const picked = selected.customDates.filter((x) => abnormalSet.has(x));
+                      return (
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-[10px] text-slate-500">
+                          <span className="inline-flex items-center gap-1">
+                            <span className="w-2 h-2 rounded-full" style={{ background: ABNORMAL_COLOR }} />
+                            异常日（可勾选，回测结果仅供参考）
+                          </span>
+                          <span className="text-slate-400">本月 {abnormalSet.size} 天</span>
+                          {picked.length > 0 && (
+                            <span className="font-bold" style={{ color: ABNORMAL_COLOR }}>已选 {picked.length} 天：{picked.map((x) => `${x}日`).join('、')}</span>
+                          )}
+                        </div>
+                      );
+                    })()}
                 </div>
 
               </div>

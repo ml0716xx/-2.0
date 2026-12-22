@@ -57,6 +57,7 @@ import { AI_GAIN, fmt as fmtNum } from "./tianyingReportData";
 import TianyingSimReportBody from "./TianyingSimReportBody";
 import CurtailmentValueAdd from "./CurtailmentValueAdd";
 import { curtailmentTotalSaved, curtailmentTotalEnergy } from "./curtailmentData";
+import { ABNORMAL_COLOR, findAbnormalDay } from "./abnormalDayData";
 
 const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
 
@@ -221,20 +222,38 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
     
     // Determine whether this day has AI active (either actual running or simulated with AI)
     const isAiDay = dayData ? (dayData.hasAi || isDaySimulatedWithAi(dayNum)) : false;
+    /** 异常日：日期数字标红 + 右上角叹号，不改变图表本身。全站统一一个标识 */
+    const abnormal = findAbnormalDay(selectedMonth, dayNum);
 
     return (
       <g transform={`translate(${x},${y})`}>
         <text
-          x={0}
+          x={abnormal ? -3 : 0}
           y={0}
           dy={14}
           textAnchor="middle"
-          fill={isAiDay ? "#1E9C7E" : "#7F8C8D"}
+          fill={abnormal ? ABNORMAL_COLOR : isAiDay ? "#1E9C7E" : "#7F8C8D"}
           fontSize={10}
-          fontWeight={isAiDay ? "bold" : "normal"}
+          fontWeight={abnormal || isAiDay ? "bold" : "normal"}
         >
           {payload.value}
         </text>
+        {abnormal && (
+          <g transform={`translate(8, 6)`}>
+            <circle r={4.5} fill={ABNORMAL_COLOR} stroke="#fff" strokeWidth={1} />
+            <text
+              x={0}
+              y={0}
+              dy={3}
+              textAnchor="middle"
+              fill="#fff"
+              fontSize={7}
+              fontWeight={900}
+            >
+              !
+            </text>
+          </g>
+        )}
       </g>
     );
   };
