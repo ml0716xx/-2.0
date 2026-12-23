@@ -53,21 +53,17 @@ const AiDemandAdjustCard: React.FC = () => {
 
   return (
     <div
-      className={`rounded-ds-pill border p-6 transition-colors ${
-        on ? 'border-indigo-100 bg-indigo-50/30' : 'border-slate-100 bg-ds-surface'
-      }`}
+      className={`rounded-ds-card border p-6 transition-colors ${ on ?'border-indigo-100 bg-indigo-50/30' :'border-slate-100 bg-ds-surface' }`}
     >
       <div className="flex items-start justify-between gap-6">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className={`w-7 h-7 rounded-ds-card border flex items-center justify-center shrink-0 ${
-                on ? 'bg-ds-secondary border-indigo-500' : 'bg-ds-secondary-soft border-indigo-100'
-              }`}
+              className={`w-7 h-7 rounded-ds-card border flex items-center justify-center shrink-0 ${ on ?'bg-ds-secondary border-indigo-500' :'bg-ds-secondary-soft border-indigo-100' }`}
             >
-              <Zap className={`w-3.5 h-3.5 ${on ? 'text-white' : 'text-ds-secondary-text'}`} />
+              <Zap className={`w-3.5 h-3.5 ${on ?'text-white' :'text-ds-secondary-text'}`} />
             </span>
-            <h3 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">AI 需量调整</h3>
+            <h3 className="text-ds-h3 font-semibold text-ds-text-primary">AI 需量调整</h3>
             <span className="px-1.5 py-0.5 rounded-ds-control bg-ds-surface border border-ds-border text-ds-caption font-semibold text-ds-text-secondary">
               与公共配置同步
             </span>
@@ -83,13 +79,11 @@ const AiDemandAdjustCard: React.FC = () => {
           role="switch"
           aria-checked={on}
           onClick={toggle}
-          className={`shrink-0 w-12 h-6 rounded-ds-pill p-0.5 transition-all flex ${
-            on ? 'bg-ds-secondary justify-end' : 'bg-ds-border-2 justify-start'
-          }`}
+          className={`shrink-0 w-12 h-6 rounded-ds-pill p-0.5 transition-all flex ${ on ?'bg-ds-secondary justify-end' :'bg-ds-border-2 justify-start' }`}
           title={on ? '关闭后回到动态追需' : '开启 AI 需量调整'}
         >
           <span className="w-5 h-5 bg-ds-surface rounded-ds-pill shadow-ds-1 flex items-center justify-center">
-            <span className={`w-1.5 h-1.5 rounded-ds-pill ${on ? 'bg-ds-secondary' : 'bg-ds-border-2'}`} />
+            <span className={`w-1.5 h-1.5 rounded-ds-pill ${on ?'bg-ds-secondary' :'bg-ds-border-2'}`} />
           </span>
         </button>
       </div>

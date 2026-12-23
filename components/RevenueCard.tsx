@@ -41,7 +41,7 @@ const RevenueCard: React.FC<RevenueCardProps> = ({ revenue, activeTab, onTabChan
             <button
               key={tab}
               onClick={() => onTabChange(tab)}
-              className={`px-2.5 py-[4px] text-ds-caption font-semibold ${activeTab === tab ? 'is-active' : ''}`}
+              className={`px-2.5 py-[4px] text-ds-caption font-semibold ${activeTab === tab ?'is-active' :''}`}
             >
               {tab === 'today' ? '今日' : tab === 'yesterday' ? '昨日' : '累计'}
             </button>
@@ -51,7 +51,7 @@ const RevenueCard: React.FC<RevenueCardProps> = ({ revenue, activeTab, onTabChan
 
       <div className="mb-6">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-ds-caption font-semibold text-[var(--ds-text-tertiary)] uppercase tracking-widest">{getLabel()}</span>
+          <span className="text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">{getLabel()}</span>
         </div>
         <div className="flex items-baseline gap-1">
           <span className="text-3xl font-semibold text-[var(--ds-text-primary)] font-mono transition-all">

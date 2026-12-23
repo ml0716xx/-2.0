@@ -105,7 +105,6 @@ const Header: React.FC<HeaderProps> = ({
         </div>
         <div>
           <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)] leading-none">微网站点运行概览</h1>
-          <p className="text-ds-secondary text-[var(--ds-text-secondary)] mt-1">智慧能源监控系统 · 实时在线</p>
         </div>
       </div>
 
@@ -125,9 +124,7 @@ const Header: React.FC<HeaderProps> = ({
                   if (onSiteChange) onSiteChange(site);
                   else setFallbackSite(site);
                 }}
-                className={`w-full text-left px-3 py-2 text-ds-h3 rounded-ds-card transition-colors ${
-                  site === currentSite ? 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold' : 'text-[var(--ds-text-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary-text)]'
-                }`}
+                className={`w-full text-left px-3 py-2 text-ds-h3 rounded-ds-card transition-colors ${ site === currentSite ?'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold' :'text-[var(--ds-text-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary-text)]' }`}
               >
                 {site}
               </button>
@@ -148,9 +145,7 @@ const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setIsNotifyOpen(v => !v)}
               aria-label="消息通知"
-              className={`p-2 rounded-ds-card transition-colors text-[var(--ds-text-primary)] relative cursor-pointer ${
-                isNotifyOpen ? 'bg-[var(--ds-bg-subtle)]' : 'hover:bg-[var(--ds-bg-subtle)]'
-              }`}
+              className={`p-2 rounded-ds-card transition-colors text-[var(--ds-text-primary)] relative cursor-pointer ${ isNotifyOpen ?'bg-[var(--ds-bg-subtle)]' :'hover:bg-[var(--ds-bg-subtle)]' }`}
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
@@ -203,9 +198,7 @@ const Header: React.FC<HeaderProps> = ({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
                             <span
-                              className={`text-ds-secondary truncate ${
-                                unread ? 'font-semibold text-[var(--ds-text-primary)]' : 'font-medium text-[var(--ds-text-secondary)]'
-                              }`}
+                              className={`text-ds-secondary truncate ${ unread ?'font-semibold text-[var(--ds-text-primary)]' :'font-medium text-[var(--ds-text-secondary)]' }`}
                             >
                               {n.title}
                             </span>

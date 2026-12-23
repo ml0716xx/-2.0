@@ -53,7 +53,7 @@ const PeriodToggle: React.FC<{ value: Period; onChange: (p: Period) => void }> =
       <button
         key={p}
         onClick={() => onChange(p)}
-        className={`px-3 py-[4px] text-ds-secondary ${value === p ? 'is-active' : 'hover:text-[var(--ds-text-primary)]'}`}
+        className={`px-3 py-[4px] text-ds-secondary ${value === p ?'is-active' :'hover:text-[var(--ds-text-primary)]'}`}
       >
         {p === 'today' ? '今日数据' : '累计数据'}
       </button>
@@ -196,7 +196,7 @@ const SiteOverviewPage: React.FC = () => {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <div className="font-mono font-semibold text-ds-text-primary leading-none tracking-tight" style={{ fontSize: total >= 1000 ? 17 : 20 }}>
+              <div className="font-mono font-semibold text-ds-text-primary leading-none" style={{ fontSize: total >= 1000 ? 17 : 20 }}>
                 {num(total)}
               </div>
               <div className="text-ds-caption text-ds-text-secondary mt-1">总收益（{unit}）</div>

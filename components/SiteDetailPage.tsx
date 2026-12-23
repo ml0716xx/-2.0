@@ -96,7 +96,7 @@ const GreenBar: React.FC = () => {
   return (
     <div className="rounded-ds-block overflow-hidden flex" style={{ background: 'linear-gradient(90deg,var(--ds-primary) 0%,var(--ds-primary-hover) 50%,var(--ds-primary) 100%)' }}>
       {items.map((it, i) => (
-        <div key={it.l} className={`flex-1 text-center text-white py-3 ${i > 0 ? 'border-l border-white/25' : ''}`}>
+        <div key={it.l} className={`flex-1 text-center text-white py-3 ${i > 0 ?'border-l border-white/25' :''}`}>
           <div className="font-mono text-ds-display font-semibold leading-none">{it.v}</div>
           <div className="text-ds-caption opacity-90 mt-1.5">{it.l}</div>
         </div>
@@ -184,7 +184,7 @@ const RevenueBars: React.FC = () => {
               <button
                 key={g.k}
                 onClick={() => setGran(g.k)}
-                className={`px-2.5 py-[4px] text-ds-caption ${gran === g.k ? 'is-active' : ''}`}
+                className={`px-2.5 py-[4px] text-ds-caption ${gran === g.k ?'is-active' :''}`}
               >
                 {g.l}
               </button>

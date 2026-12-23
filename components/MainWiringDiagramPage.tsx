@@ -1438,7 +1438,7 @@ const MainWiringDiagramPage: React.FC<MainWiringDiagramPageProps> = ({ isEmbedde
   const currentConfig = configsList.find(c => c.id === currentConfigId);
 
   return (
-    <div className={`flex flex-col h-full bg-slate-50 overflow-hidden ${isEmbedded ? 'rounded-[2.5rem] border border-slate-50 p-2' : 'rounded-2xl shadow-lg border border-slate-200'}`} id="wiring-diagram-page">
+    <div className={`flex flex-col h-full bg-slate-50 overflow-hidden ${isEmbedded ? 'rounded-ds-card border border-ds-border p-2' : 'rounded-2xl shadow-lg border border-slate-200'}`} id="wiring-diagram-page">
       {/* Toast Alert */}
       {showSaveToast && (
         <div className="absolute top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white font-bold text-sm py-2.5 px-6 rounded-full shadow-2xl flex items-center gap-2 z-50 animate-bounce">

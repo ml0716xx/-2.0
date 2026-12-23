@@ -47,7 +47,7 @@ const LegendGroup = ({
   items: { color: string; label: string; dash?: boolean }[];
 }) => (
   <div className="flex items-center gap-2.5">
-    {title && <span className="text-ds-caption font-semibold text-ds-disabled uppercase tracking-widest">{title}</span>}
+    {title && <span className="text-ds-caption font-semibold text-ds-disabled">{title}</span>}
     {items.map((it) => (
       <span key={it.label} className="flex items-center gap-1.5 text-ds-caption font-semibold text-ds-text-secondary">
         <span
@@ -164,7 +164,7 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
       {/* 顶部：标题 + 日期 */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">三相不平衡监控</h2>
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary">三相不平衡监控</h2>
           <span className="px-2 py-0.5 rounded-ds-pill bg-ds-warning-soft text-ds-warning-text text-ds-caption font-semibold border border-amber-100">
             增值服务
           </span>
@@ -331,15 +331,6 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
               </ResponsiveContainer>
             </div>
 
-            {/* 底部口径 */}
-            <div className="mt-3 pt-3 border-t border-slate-50 flex items-start gap-2">
-              <Info size={13} className="text-ds-disabled mt-0.5 shrink-0" />
-              <p className="text-ds-caption text-ds-text-secondary leading-relaxed">
-                <span className="font-semibold text-ds-text-secondary">口径说明：</span>
-                关口功率为正表示从电网取电；储能功率为正表示放电、为负表示充电。
-                不平衡度按国标最大偏差口径：取三相中偏离平均值最大的那一相，偏差 ÷ 三相平均 × 100%。
-              </p>
-            </div>
           </div>
 
           {/* 本月小结：把监控和经营分析的口径接上 */}

@@ -117,7 +117,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
       {/* 天气概览条：一排天气胶囊，点击切换（天气类型由后台维护） */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <span className="text-ds-secondary font-semibold text-ds-text-secondary tracking-wide">天气</span>
+          <span className="text-ds-secondary font-semibold text-ds-text-secondary">天气</span>
           <span className="text-ds-caption text-ds-text-tertiary">每种天气绑定一个自定义策略</span>
         </div>
         <div className="flex items-stretch gap-3 overflow-x-auto pb-1">
@@ -133,21 +133,17 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
               <button
                 key={w.key}
                 onClick={() => setSelectedKey(w.key)}
-                className={`w-[136px] shrink-0 rounded-ds-card border p-3 text-left transition-all ${
-                  isSelected
-                    ? 'border-[var(--ds-primary-border)] bg-emerald-50/60 shadow-ds-1'
-                    : 'border-slate-100 bg-ds-surface hover:border-ds-border hover:bg-ds-subtle'
-                }`}
+                className={`w-[136px] shrink-0 rounded-ds-card border p-3 text-left transition-all ${ isSelected ?'border-[var(--ds-primary-border)] bg-emerald-50/60 shadow-ds-1' :'border-slate-100 bg-ds-surface hover:border-ds-border hover:bg-ds-subtle' }`}
               >
                 <div className="flex items-center gap-2">
-                  <Icon className={`w-5 h-5 shrink-0 ${isSelected ? 'text-ds-primary-text' : 'text-ds-text-tertiary'}`} />
-                  <span className={`text-ds-body font-semibold truncate ${isSelected ? 'text-ds-primary-text' : 'text-ds-text-secondary'}`}>
+                  <Icon className={`w-5 h-5 shrink-0 ${isSelected ?'text-ds-primary-text' :'text-ds-text-tertiary'}`} />
+                  <span className={`text-ds-body font-semibold truncate ${isSelected ?'text-ds-primary-text' :'text-ds-text-secondary'}`}>
                     {w.label}
                   </span>
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 min-w-0">
-                  <span className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${tpl ? 'bg-ds-primary' : 'bg-ds-border-2'}`}></span>
-                  <span className={`text-ds-caption font-semibold truncate ${tpl ? 'text-ds-primary-text' : 'text-ds-text-tertiary'}`}>
+                  <span className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${tpl ?'bg-ds-primary' :'bg-ds-border-2'}`}></span>
+                  <span className={`text-ds-caption font-semibold truncate ${tpl ?'text-ds-primary-text' :'text-ds-text-tertiary'}`}>
                     {tpl ? tpl.name : '未绑定'}
                   </span>
                 </div>
@@ -159,19 +155,15 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
 
       {/* 详情卡：选中天气绑定哪个策略 */}
       <div>
-        <div className="text-ds-secondary font-semibold text-ds-text-secondary tracking-wide mb-3">天气策略绑定</div>
+        <div className="text-ds-secondary font-semibold text-ds-text-secondary mb-3">天气策略绑定</div>
         <div className="rounded-ds-card border border-slate-100 bg-ds-surface p-5">
           <div className="flex items-center gap-3 pb-4 border-b border-slate-50">
-            <div className={`w-9 h-9 rounded-ds-card flex items-center justify-center shrink-0 ${boundTemplate ? 'bg-ds-primary-soft' : 'bg-ds-subtle'}`}>
-              <SelectedIcon className={`w-4 h-4 ${boundTemplate ? 'text-ds-primary-text' : 'text-ds-text-tertiary'}`} />
+            <div className={`w-9 h-9 rounded-ds-card flex items-center justify-center shrink-0 ${boundTemplate ?'bg-ds-primary-soft' :'bg-ds-subtle'}`}>
+              <SelectedIcon className={`w-4 h-4 ${boundTemplate ?'text-ds-primary-text' :'text-ds-text-tertiary'}`} />
             </div>
             <span className="text-ds-h3 font-semibold text-ds-text-primary truncate">{selected.label}</span>
             <span
-              className={`ml-auto shrink-0 px-2 py-0.5 rounded-ds-control text-ds-caption font-semibold border ${
-                boundTemplate
-                  ? 'bg-ds-primary-soft text-ds-primary-text border-emerald-100'
-                  : 'bg-ds-subtle text-ds-text-tertiary border-slate-100'
-              }`}
+              className={`ml-auto shrink-0 px-2 py-0.5 rounded-ds-control text-ds-caption font-semibold border ${ boundTemplate ?'bg-ds-primary-soft text-ds-primary-text border-emerald-100' :'bg-ds-subtle text-ds-text-tertiary border-slate-100' }`}
             >
               {boundTemplate ? '已绑定' : '未绑定'}
             </span>
@@ -179,7 +171,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
 
           <div className="grid grid-cols-12 gap-5 pt-4">
             <div className="col-span-12 md:col-span-4 space-y-2">
-              <label className="block text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">配置类型</label>
+              <label className="block text-ds-caption font-semibold text-ds-text-tertiary">配置类型</label>
               <div className="inline-flex items-center gap-0.5 bg-ds-subtle p-1 rounded-ds-card">
                 {(
                   [
@@ -197,11 +189,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
                           : { mode: 'template', templateId: binding.templateId ?? customTemplates[0]?.id ?? null }
                       )
                     }
-                    className={`px-3.5 py-1.5 rounded-ds-block text-ds-secondary font-semibold transition-all ${
-                      binding.mode === k
-                        ? 'bg-ds-surface text-ds-primary-text shadow-ds-1 border border-emerald-100'
-                        : 'text-ds-text-secondary hover:text-ds-text-primary'
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-ds-block text-ds-secondary font-semibold transition-all ${ binding.mode === k ?'bg-ds-surface text-ds-primary-text shadow-ds-1 border border-emerald-100' :'text-ds-text-secondary hover:text-ds-text-primary' }`}
                   >
                     {label}
                   </button>
@@ -210,7 +198,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
             </div>
 
             <div className="col-span-12 md:col-span-8 space-y-2">
-              <label className="block text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">策略组合</label>
+              <label className="block text-ds-caption font-semibold text-ds-text-tertiary">策略组合</label>
               {creating ? (
                 <div className="flex items-center gap-2">
                   <Input

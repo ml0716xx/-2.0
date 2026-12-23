@@ -456,7 +456,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
         right={
           <div className="flex items-center gap-2 text-ds-secondary shrink-0">
             <Badge tone="primary" pill>{selectedSite.name}</Badge>
-            <span className={`font-mono font-semibold ${selectedSite.meterNo ? 'text-ds-secondary-text' : 'text-ds-danger-text'}`}>
+            <span className={`font-mono font-semibold ${selectedSite.meterNo ?'text-ds-secondary-text' :'text-ds-danger-text'}`}>
               {selectedSite.meterNo || '【未配置电表户号】'}
             </span>
           </div>

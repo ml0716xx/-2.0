@@ -486,61 +486,37 @@ export const ElectricityReportPage: React.FC = () => {
       <div className="flex items-center gap-8 px-6 pt-3 border-b border-[var(--ds-border-subtle)]">
         <button
           onClick={() => handleTabChange('microgrid')}
-          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
-            activeTab === 'microgrid'
-              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${ activeTab ==='microgrid' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           总电量
         </button>
         <button
           onClick={() => handleTabChange('grid')}
-          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
-            activeTab === 'grid'
-              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${ activeTab ==='grid' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           电网
         </button>
         <button
           onClick={() => handleTabChange('pv')}
-          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
-            activeTab === 'pv'
-              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${ activeTab ==='pv' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           光伏
         </button>
         <button
           onClick={() => handleTabChange('ess')}
-          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
-            activeTab === 'ess'
-              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${ activeTab ==='ess' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           储能
         </button>
         <button
           onClick={() => handleTabChange('ev')}
-          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
-            activeTab === 'ev'
-              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${ activeTab ==='ev' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           充电站
         </button>
         <button
           onClick={() => handleTabChange('load')}
-          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
-            activeTab === 'load'
-              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${ activeTab ==='load' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           负载
         </button>
@@ -1099,11 +1075,7 @@ export const ElectricityReportPage: React.FC = () => {
               <button
                 key={pageNum}
                 onClick={() => setCurrentPage(pageNum)}
-                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-ds-secondary transition-colors cursor-pointer ${
-                  currentPage === pageNum
-                    ? 'border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-medium bg-ds-surface'
-                    : 'border border-[var(--ds-border-default)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-primary-border)] bg-ds-surface'
-                }`}
+                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-ds-secondary transition-colors cursor-pointer ${ currentPage === pageNum ?'border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-medium bg-ds-surface' :'border border-[var(--ds-border-default)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-primary-border)] bg-ds-surface' }`}
               >
                 {pageNum}
               </button>

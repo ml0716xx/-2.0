@@ -39,12 +39,12 @@ const EnergyRevenueSection: React.FC = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-5 bg-ds-primary rounded-ds-pill"></div>
-          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">电量趋势与收益分析</h2>
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary">电量趋势与收益分析</h2>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex p-0.5 bg-ds-subtle rounded-ds-block border border-slate-100">
             {['7天', '30天', '本年'].map((t) => (
-              <button key={t} className={`px-4 py-1 text-ds-secondary font-semibold rounded-ds-control transition-all ${t === '30天' ? 'bg-ds-surface shadow-ds-1 text-ds-primary-text' : 'text-ds-text-tertiary hover:text-ds-text-secondary'}`}>{t}</button>
+              <button key={t} className={`px-4 py-1 text-ds-secondary font-semibold rounded-ds-control transition-all ${t ==='30天' ?'bg-ds-surface shadow-ds-1 text-ds-primary-text' :'text-ds-text-tertiary hover:text-ds-text-secondary'}`}>{t}</button>
             ))}
           </div>
         </div>
@@ -55,11 +55,7 @@ const EnergyRevenueSection: React.FC = () => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-5 py-1.5 rounded-ds-card text-ds-secondary font-semibold transition-all border ${
-              activeTab === tab 
-                ? 'bg-slate-900 border-slate-900 text-white shadow-ds-2' 
-                : 'bg-ds-surface border-slate-100 text-ds-text-tertiary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text'
-            }`}
+            className={`px-5 py-1.5 rounded-ds-card text-ds-secondary font-semibold transition-all border ${ activeTab === tab ?'bg-slate-900 border-slate-900 text-white shadow-ds-2' :'bg-ds-surface border-slate-100 text-ds-text-tertiary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text' }`}
           >
             {tab}
           </button>
@@ -69,14 +65,14 @@ const EnergyRevenueSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {metrics.map((metric, idx) => (
           <div key={idx} className={`${metric.bg} rounded-ds-card p-4 border border-white hover:shadow-ds-2 transition-all duration-300 cursor-pointer`}>
-            <div className="flex items-center gap-2 text-ds-caption font-semibold text-ds-text-tertiary mb-2 uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-ds-caption font-semibold text-ds-text-tertiary mb-2">
               <span className={metric.color}>{metric.icon}</span> {metric.label}
             </div>
-            <div className={`text-ds-display font-semibold ${metric.color.includes('slate') ? 'text-ds-text-primary' : metric.color}`}>
+            <div className={`text-ds-display font-semibold ${metric.color.includes('slate') ?'text-ds-text-primary' : metric.color}`}>
               {metric.value} <span className="text-ds-secondary font-normal text-ds-text-tertiary ml-0.5">{metric.unit || ''}</span>
             </div>
-            <div className={`text-ds-caption flex items-center gap-1 mt-2 font-semibold ${metric.trend.startsWith('+') ? 'text-ds-primary-text' : 'text-ds-danger-text'}`}>
-              <TrendingUp className={`w-3.5 h-3.5 ${metric.trend.startsWith('-') ? 'rotate-180' : ''}`} /> 同比上周期 {metric.trend}
+            <div className={`text-ds-caption flex items-center gap-1 mt-2 font-semibold ${metric.trend.startsWith('+') ?'text-ds-primary-text' :'text-ds-danger-text'}`}>
+              <TrendingUp className={`w-3.5 h-3.5 ${metric.trend.startsWith('-') ?'rotate-180' :''}`} /> 同比上周期 {metric.trend}
             </div>
           </div>
         ))}
@@ -111,14 +107,14 @@ const EnergyRevenueSection: React.FC = () => {
                   onMouseLeave={() => setHoveredDay(null)}
                 >
                   {/* 柱状图本体 - 移除 Scale 动效，仅在 Hover 时微调亮度 */}
-                  <div className={`w-full ${legend[0].color} rounded-t-sm transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h1}%` }}></div>
-                  {legend.length > 2 && <div className={`w-full ${legend[1].color} rounded-ds-tag transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h2}%` }}></div>}
+                  <div className={`w-full ${legend[0].color} rounded-t-sm transition-all duration-200 ${isHovered ?'brightness-110' :''}`} style={{ height: `${h1}%` }}></div>
+                  {legend.length > 2 && <div className={`w-full ${legend[1].color} rounded-ds-tag transition-all duration-200 ${isHovered ?'brightness-110' :''}`} style={{ height: `${h2}%` }}></div>}
                   
-                  <div className={`absolute -bottom-8 text-ds-caption font-semibold tracking-tighter ${isHovered ? 'text-ds-text-primary' : 'text-ds-disabled'}`}>{day}</div>
+                  <div className={`absolute -bottom-8 text-ds-caption font-semibold ${isHovered ?'text-ds-text-primary' :'text-ds-disabled'}`}>{day}</div>
 
                   {isHovered && (
                     <div className="absolute bottom-[105%] left-1/2 -translate-x-1/2 z-50 w-56 bg-slate-900/95 backdrop-blur-xs border border-slate-700 shadow-ds-2 rounded-ds-card p-4 pointer-events-none animate-in fade-in">
-                      <div className="text-ds-caption font-semibold text-ds-text-tertiary border-b border-slate-800 pb-2 mb-3 flex items-center justify-between uppercase tracking-widest">
+                      <div className="text-ds-caption font-semibold text-ds-text-tertiary border-b border-slate-800 pb-2 mb-3 flex items-center justify-between">
                         <span>3月{day} 详情报告</span>
                         <ChevronRight className="w-3 h-3 text-ds-primary-text" />
                       </div>
@@ -138,7 +134,7 @@ const EnergyRevenueSection: React.FC = () => {
                           </div>
                         )}
                         <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-ds-caption">
-                          <span className="text-ds-text-secondary uppercase tracking-tighter font-semibold italic">分析</span>
+                          <span className="text-ds-text-secondary font-semibold italic">分析</span>
                           <span className="text-ds-primary-text font-semibold">+4.2% ↑</span>
                         </div>
                       </div>
@@ -169,7 +165,7 @@ const EnergyRevenueSection: React.FC = () => {
               ) : (
                 <div className={`w-3.5 h-3.5 rounded-ds-tag ${item.color} shadow-ds-1`}></div>
               )}
-              <span className="text-ds-secondary text-ds-text-secondary font-semibold tracking-wide uppercase">{item.label}</span>
+              <span className="text-ds-secondary text-ds-text-secondary font-semibold">{item.label}</span>
             </div>
           ))}
         </div>

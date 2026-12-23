@@ -497,7 +497,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
           </Button>
           <div className="h-4 w-px bg-ds-border-2" />
           <div className="flex items-baseline gap-2">
-            <h1 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">
+            <h1 className="text-ds-h3 font-semibold text-ds-text-primary">
               策略配置
             </h1>
             <span className="text-ds-secondary text-ds-text-tertiary">
@@ -525,11 +525,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               <button
                 key={t.key}
                 onClick={() => setLeftTab(t.key)}
-                className={`flex-1 px-2 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-colors cursor-pointer border ${
-                  leftTab === t.key
-                    ? "bg-ds-primary-soft text-ds-primary-text border-[var(--ds-primary-border)]"
-                    : "text-ds-text-secondary hover:bg-ds-subtle border-transparent"
-                }`}
+                className={`flex-1 px-2 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-colors cursor-pointer border ${ leftTab === t.key ?"bg-ds-primary-soft text-ds-primary-text border-[var(--ds-primary-border)]" :"text-ds-text-secondary hover:bg-ds-subtle border-transparent" }`}
               >
                 {t.label}
               </button>
@@ -575,20 +571,10 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                   <div
                     key={item.id}
                     onClick={() => setSelectedId(item.id)}
-                    className={`group rounded-ds-card border-2 px-3 py-2.5 cursor-pointer transition-all relative ${
-                      isSel
-                        ? "border-emerald-500 bg-emerald-50/40 shadow-ds-1"
-                        : "border-ds-border bg-ds-surface hover:border-ds-border-2"
-                    }`}
+                    className={`group rounded-ds-card border-2 px-3 py-2.5 cursor-pointer transition-all relative ${ isSel ?"border-emerald-500 bg-emerald-50/40 shadow-ds-1" :"border-ds-border bg-ds-surface hover:border-ds-border-2" }`}
                   >
                     <div className="flex items-center gap-2">
-                      <div className={`w-7 h-7 rounded-ds-block flex items-center justify-center shrink-0 ${
-                        item.sourceType === "manual"
-                          ? "bg-ds-secondary-soft text-violet-600"
-                          : isNone
-                          ? "bg-ds-subtle text-ds-text-tertiary"
-                          : "bg-ds-primary-soft text-ds-primary-text"
-                      }`}>
+                      <div className={`w-7 h-7 rounded-ds-block flex items-center justify-center shrink-0 ${ item.sourceType ==="manual" ?"bg-ds-secondary-soft text-violet-600" : isNone ?"bg-ds-subtle text-ds-text-tertiary" :"bg-ds-primary-soft text-ds-primary-text" }`}>
                         {item.sourceType === "manual" ? (
                           <Settings2 className="w-3.5 h-3.5" />
                         ) : isNone ? (
@@ -627,11 +613,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100/90">
-                      <span className={`text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-control border ${
-                        item.scopeType === "all"
-                          ? "border-ds-border-2 bg-ds-subtle text-ds-text-secondary"
-                          : "border-[var(--ds-primary-border)] bg-ds-primary-soft text-ds-primary-text"
-                      }`}>
+                      <span className={`text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-control border ${ item.scopeType ==="all" ?"border-ds-border-2 bg-ds-subtle text-ds-text-secondary" :"border-[var(--ds-primary-border)] bg-ds-primary-soft text-ds-primary-text" }`}>
                         {scope.label}
                       </span>
                       <span className="text-ds-caption font-mono text-ds-text-tertiary">
@@ -705,15 +687,9 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     <button
                       key={m.key}
                       onClick={() => setPvMode(m.key)}
-                      className={`w-full flex items-center gap-2 rounded-ds-block border px-2.5 py-2 text-ds-caption font-semibold transition-colors cursor-pointer ${
-                        pvMode === m.key
-                          ? "border-[var(--ds-primary-border)] bg-ds-primary-soft text-ds-primary-text"
-                          : "border-ds-border bg-ds-surface text-ds-text-secondary hover:border-ds-border-2"
-                      }`}
+                      className={`w-full flex items-center gap-2 rounded-ds-block border px-2.5 py-2 text-ds-caption font-semibold transition-colors cursor-pointer ${ pvMode === m.key ?"border-[var(--ds-primary-border)] bg-ds-primary-soft text-ds-primary-text" :"border-ds-border bg-ds-surface text-ds-text-secondary hover:border-ds-border-2" }`}
                     >
-                      <span className={`w-3 h-3 rounded-ds-pill border-2 flex items-center justify-center shrink-0 ${
-                        pvMode === m.key ? "border-emerald-500" : "border-ds-border-2"
-                      }`}>
+                      <span className={`w-3 h-3 rounded-ds-pill border-2 flex items-center justify-center shrink-0 ${ pvMode === m.key ?"border-emerald-500" :"border-ds-border-2" }`}>
                         {pvMode === m.key && <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary" />}
                       </span>
                       {m.title}
@@ -773,15 +749,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                             key={d}
                             onClick={() => toggleCustomDate(d)}
                             title={abnormalTitle}
-                            className={`relative flex flex-col items-center rounded-ds-block py-1 px-0.5 border transition-all ${
-                              on
-                                ? "bg-ds-primary-hover border-emerald-600 text-white shadow-ds-1 cursor-pointer"
-                                : occupier
-                                ? "bg-ds-surface border-dashed border-rose-300 text-ds-text-secondary hover:border-rose-400 cursor-pointer"
-                                : weekend
-                                ? "bg-amber-50/70 border-amber-100 text-amber-600/80 hover:border-amber-300 cursor-pointer"
-                                : "bg-ds-surface border-ds-border text-ds-text-secondary hover:border-[var(--ds-primary-border)] cursor-pointer"
-                            }`}
+                            className={`relative flex flex-col items-center rounded-ds-block py-1 px-0.5 border transition-all ${ on ?"bg-ds-primary-hover border-emerald-600 text-white shadow-ds-1 cursor-pointer" : occupier ?"bg-ds-surface border-dashed border-rose-300 text-ds-text-secondary hover:border-rose-400 cursor-pointer" : weekend ?"bg-amber-50/70 border-amber-100 text-amber-600/80 hover:border-amber-300 cursor-pointer" :"bg-ds-surface border-ds-border text-ds-text-secondary hover:border-[var(--ds-primary-border)] cursor-pointer" }`}
                           >
                             {/* 异常角标：不占格子空间，选中态下换成白底保证可读 */}
                             {abnormal && (
@@ -797,9 +765,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                               <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-ds-pill bg-ds-danger" title={`已被「${occupier}」占用`} />
                             )}
                             <span className="text-ds-caption font-semibold leading-none">{d}</span>
-                            <span className={`text-ds-caption leading-tight mt-0.5 max-w-full truncate ${
-                              on ? "text-white/80" : occupier ? "text-rose-400/90" : "text-ds-text-tertiary"
-                            }`}>
+                            <span className={`text-ds-caption leading-tight mt-0.5 max-w-full truncate ${ on ?"text-white/80" : occupier ?"text-rose-400/90" :"text-ds-text-tertiary" }`}>
                               {abnormal ? ABNORMAL_LABEL : occupier ? occupier.slice(0, 3) : `周${WEEKDAY_SHORT[(d - 1) % 7]}`}
                             </span>
                           </button>
@@ -899,11 +865,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           name: tpl ? tpl.name : selected.name,
                         });
                       }}
-                      className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-semibold transition-all cursor-pointer ${
-                        selected.sourceType === "template"
-                          ? "bg-ds-surface text-ds-primary-text shadow-ds-1 border border-ds-border"
-                          : "text-ds-text-secondary hover:text-ds-text-primary"
-                      }`}
+                      className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-semibold transition-all cursor-pointer ${ selected.sourceType ==="template" ?"bg-ds-surface text-ds-primary-text shadow-ds-1 border border-ds-border" :"text-ds-text-secondary hover:text-ds-text-primary" }`}
                     >
                       <Zap className="w-3 h-3 inline -mt-0.5 mr-1" />
                       已有模版
@@ -917,11 +879,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           manualPeriods: displayedPeriods.length ? clonePeriods(displayedPeriods) : EMPTY_MANUAL_PERIODS(),
                         });
                       }}
-                      className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-semibold transition-all cursor-pointer ${
-                        selected.sourceType === "manual"
-                          ? "bg-ds-surface text-violet-700 shadow-ds-1 border border-ds-border"
-                          : "text-ds-text-secondary hover:text-ds-text-primary"
-                      }`}
+                      className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-semibold transition-all cursor-pointer ${ selected.sourceType ==="manual" ?"bg-ds-surface text-violet-700 shadow-ds-1 border border-ds-border" :"text-ds-text-secondary hover:text-ds-text-primary" }`}
                     >
                       <Settings2 className="w-3 h-3 inline -mt-0.5 mr-1" />
                       手动自定义
@@ -1167,11 +1125,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               {(() => {
                 const dirty = isDirty(selected);
                 return (
-                  <div className={`flex items-center justify-between rounded-ds-card border p-4 transition-all ${
-                    dirty
-                      ? "border-[var(--ds-warning-border)] bg-amber-50/60"
-                      : "border-ds-border bg-ds-surface"
-                  }`}>
+                  <div className={`flex items-center justify-between rounded-ds-card border p-4 transition-all ${ dirty ?"border-[var(--ds-warning-border)] bg-amber-50/60" :"border-ds-border bg-ds-surface" }`}>
                     <span className="text-ds-secondary font-medium text-ds-text-secondary flex items-center gap-1.5">
                       {dirty ? (
                         <>
@@ -1213,7 +1167,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
       {/* 日期冲突确认弹窗 */}
       {confirmBox && (
         <div
-          className="ds-overlay "
+          className="ds-overlay"
           onClick={() => setConfirmBox(null)}
         >
           <div

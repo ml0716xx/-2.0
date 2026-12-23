@@ -844,7 +844,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between mb-8">
           <div>
-            <h1 className="text-ds-display font-semibold text-ds-text-primary tracking-tight mb-2">
+            <h1 className="text-ds-display font-semibold text-ds-text-primary mb-2">
               AI算法推理预测
             </h1>
             <p className="text-ds-h3 text-ds-text-secondary mb-4">
@@ -853,13 +853,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
             <div className="flex gap-2">
               <button
                 onClick={() => setActiveScenario("standard")}
-                className={`px-4 py-2 rounded-ds-block text-ds-h3 font-semibold transition-colors ${activeScenario === "standard" ? "bg-ds-secondary text-white shadow-ds-2" : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"}`}
+                className={`px-4 py-2 rounded-ds-block text-ds-h3 font-semibold transition-colors ${activeScenario ==="standard" ?"bg-ds-secondary text-white shadow-ds-2" :"bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"}`}
               >
                 标准运营场景
               </button>
               <button
                 onClick={() => setActiveScenario("negativePrice")}
-                className={`px-4 py-2 rounded-ds-block text-ds-h3 font-semibold transition-colors ${activeScenario === "negativePrice" ? "bg-ds-secondary text-white shadow-ds-2" : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"}`}
+                className={`px-4 py-2 rounded-ds-block text-ds-h3 font-semibold transition-colors ${activeScenario ==="negativePrice" ?"bg-ds-secondary text-white shadow-ds-2" :"bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"}`}
               >
                 负电价场景
               </button>
@@ -944,7 +944,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
               {activeScenario === "standard" && (
                 <>
                   <div
-                    className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.dayAheadPrice ? "opacity-100" : "opacity-40"}`}
+                    className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.dayAheadPrice ?"opacity-100" :"opacity-40"}`}
                     onClick={() => togglePriceSeries("dayAheadPrice")}
                   >
                     <div className="w-3 h-1 bg-[var(--ds-warning)]"></div>
@@ -953,7 +953,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     </span>
                   </div>
                   <div
-                    className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.realTimePrice ? "opacity-100" : "opacity-40"}`}
+                    className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.realTimePrice ?"opacity-100" :"opacity-40"}`}
                     onClick={() => togglePriceSeries("realTimePrice")}
                   >
                     <div className="w-3 h-1 bg-[var(--ds-danger)]"></div>
@@ -962,7 +962,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     </span>
                   </div>
                   <div
-                    className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.forecastDayAheadPrice ? "opacity-100" : "opacity-40"}`}
+                    className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.forecastDayAheadPrice ?"opacity-100" :"opacity-40"}`}
                     onClick={() => togglePriceSeries("forecastDayAheadPrice")}
                   >
                     <div className="w-3 h-1 bg-[var(--ds-primary)]"></div>
@@ -973,7 +973,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 </>
               )}
               <div
-                className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.forecastRealTimePrice ? "opacity-100" : "opacity-40"}`}
+                className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.forecastRealTimePrice ?"opacity-100" :"opacity-40"}`}
                 onClick={() => togglePriceSeries("forecastRealTimePrice")}
               >
                 <div className="w-3 h-1 bg-[var(--ds-info)]"></div>
@@ -994,7 +994,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
               </div>
 
               <div
-                className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visibleSeries.grid ? "opacity-100" : "opacity-40"}`}
+                className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visibleSeries.grid ?"opacity-100" :"opacity-40"}`}
                 onClick={() => toggleSeries("grid")}
               >
                 <div className="w-3 h-1 bg-slate-900 border-b border-slate-400"></div>
@@ -1005,11 +1005,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
               <button
                 onClick={() => toggleSeries("pv")}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-tag text-ds-caption font-semibold transition-colors ml-1 ${
-                  visibleSeries.pv
-                    ? "bg-orange-100 text-orange-700"
-                    : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"
-                }`}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-tag text-ds-caption font-semibold transition-colors ml-1 ${ visibleSeries.pv ?"bg-orange-100 text-orange-700" :"bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2" }`}
               >
                 <Sun className="w-3.5 h-3.5" />
                 光伏效果
@@ -1017,11 +1013,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
               <button
                 onClick={() => toggleSeries("bess")}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-tag text-ds-caption font-semibold transition-colors ml-1 ${
-                  visibleSeries.bess
-                    ? "bg-ds-secondary-soft text-ds-secondary-text"
-                    : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"
-                }`}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-tag text-ds-caption font-semibold transition-colors ml-1 ${ visibleSeries.bess ?"bg-ds-secondary-soft text-ds-secondary-text" :"bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2" }`}
               >
                 <BrainCircuit className="w-3.5 h-3.5" />
                 AI调度效果
@@ -1053,7 +1045,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
           <div className="h-[180px] w-full mb-6 relative z-10">
             <div className="absolute left-[5px] top-0 bottom-[30px] w-[20px] flex items-center justify-center pointer-events-none text-center">
               <h3
-                className="text-ds-secondary font-semibold text-ds-text-secondary tracking-widest whitespace-nowrap"
+                className="text-ds-secondary font-semibold text-ds-text-secondary whitespace-nowrap"
                 style={{ writingMode: "vertical-rl" }}
               >
                 {activeScenario === "negativePrice"
@@ -1310,7 +1302,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
           <div className="h-[280px] w-full mt-1 relative z-10">
             <div className="absolute left-[5px] top-0 bottom-[60px] w-[20px] flex items-center justify-center pointer-events-none text-center">
               <h3
-                className="text-ds-secondary font-semibold text-ds-text-secondary tracking-widest whitespace-nowrap"
+                className="text-ds-secondary font-semibold text-ds-text-secondary whitespace-nowrap"
                 style={{ writingMode: "vertical-rl" }}
               >
                 功率曲线预测

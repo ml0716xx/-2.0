@@ -33,7 +33,7 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
       {/* 头部：这一档是什么、能放几条 */}
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-50">
         <div className="min-w-0">
-          <h2 className="text-ds-h1 font-semibold text-ds-text-primary tracking-tight flex items-center gap-2 whitespace-nowrap">
+          <h2 className="text-ds-h1 font-semibold text-ds-text-primary flex items-center gap-2 whitespace-nowrap">
             <Sparkles className="w-4 h-4 shrink-0 text-violet-500" aria-label="天盈 AI 策略" />
             天盈AI智控版
             <span className="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded-ds-control text-ds-caption font-semibold border bg-ds-secondary-soft text-violet-600 border-violet-100">
@@ -42,7 +42,7 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
           </h2>
           <div className="flex items-center gap-2 mt-1">
             <div className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary"></div>
-            <span className="text-ds-caption font-semibold uppercase tracking-widest text-ds-primary-text">
+            <span className="text-ds-caption font-semibold text-ds-primary-text">
               {strategies.length} 条策略
             </span>
           </div>
@@ -66,7 +66,7 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
           <div className="w-14 h-14 rounded-ds-card bg-ds-secondary-soft border border-violet-100 flex items-center justify-center">
             <Layers className="w-6 h-6 text-violet-400" />
           </div>
-          <div className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">还没有智控版策略</div>
+          <div className="text-ds-h2 font-semibold text-ds-text-primary">还没有智控版策略</div>
           <p className="text-ds-h3 text-ds-text-tertiary font-medium max-w-sm leading-relaxed">
             先建一条，把要接管的时段和参数配进去。之后想加第二条、第三条，同样在这里加。
           </p>
@@ -82,10 +82,10 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
           <Table className="w-full text-left">
             <THead>
               <TR className="bg-ds-subtle border-b border-slate-100">
-                <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest whitespace-nowrap">
+                <TH className="text-ds-caption font-semibold text-ds-text-tertiary whitespace-nowrap">
                   策略名称
                 </TH>
-                <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest whitespace-nowrap text-right">
+                <TH className="text-ds-caption font-semibold text-ds-text-tertiary whitespace-nowrap text-right">
                   操作
                 </TH>
               </TR>

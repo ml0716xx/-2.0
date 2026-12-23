@@ -740,7 +740,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between bg-ds-surface px-6 py-4 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] gap-4 shrink-0">
         <div className="flex flex-wrap items-center gap-4">
-          <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)] tracking-tight">
+          <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)]">
             策略运行报告
           </h1>
 
@@ -769,11 +769,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           <button 
             onClick={() => setIsConfigSubpageOpen(true)}
             disabled={isAnalyzing}
-            className={`flex items-center gap-1.5 px-4 py-1.5 text-ds-h3 font-semibold rounded-ds-control transition-all shadow-ds-1 ${
-              isAnalyzing 
-                ? "bg-[var(--ds-primary)]/70 text-white cursor-not-allowed opacity-90" 
-                : "bg-[var(--ds-primary)] hover:bg-[#2C7A6E] text-white cursor-pointer"
-            }`}
+            className={`flex items-center gap-1.5 px-4 py-1.5 text-ds-h3 font-semibold rounded-ds-control transition-all shadow-ds-1 ${ isAnalyzing ?"bg-[var(--ds-primary)]/70 text-white cursor-not-allowed opacity-90" :"bg-[var(--ds-primary)] hover:bg-[#2C7A6E] text-white cursor-pointer" }`}
           >
             {isAnalyzing ? (
               <>
@@ -834,22 +830,14 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
             <div className="flex items-center gap-8">
               <button
                 onClick={() => setActiveTab('report')}
-                className={`pb-2.5 text-ds-h3 font-medium transition-colors relative ${
-                  activeTab === 'report'
-                    ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-                    : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-                }`}
+                className={`pb-2.5 text-ds-h3 font-medium transition-colors relative ${ activeTab ==='report' ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
               >
                 策略运行报告
               </button>
 
               <button
                 onClick={() => setActiveTab('valueadd')}
-                className={`pb-2.5 text-ds-h3 font-medium transition-colors relative flex items-center gap-2 ${
-                  activeTab === 'valueadd'
-                    ? 'text-[#B45309] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-warning-text)]'
-                    : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-                }`}
+                className={`pb-2.5 text-ds-h3 font-medium transition-colors relative flex items-center gap-2 ${ activeTab ==='valueadd' ?'text-[#B45309] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-warning-text)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
               >
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[var(--ds-warning-text)]" />
@@ -961,7 +949,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                 {/* Left Total Info (5 cols) */}
                 <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[var(--ds-bg-subtle)] pb-4 lg:pb-0 lg:pr-5">
                   <div className="flex items-center justify-between text-[var(--ds-text-secondary)] mb-1">
-                    <span className="text-ds-secondary font-semibold tracking-wider uppercase flex items-center gap-1.5 text-[var(--ds-text-primary)]">
+                    <span className="text-ds-secondary font-semibold flex items-center gap-1.5 text-[var(--ds-text-primary)]">
                       <div className="w-2 h-2 rounded-ds-pill bg-[var(--ds-primary)]" />
                       全月综合运行总收益
                     </span>
@@ -976,7 +964,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                     </div>
                   </div>
                   <div className="flex items-baseline gap-3 mt-1">
-                    <div className="text-3xl sm:text-4xl font-semibold text-[var(--ds-primary-text)] font-sans tracking-tight">
+                    <div className="text-3xl sm:text-4xl font-semibold text-[var(--ds-primary-text)] font-sans">
                       {(totalOperationalRevenue / 10000).toFixed(2)}
                       <span className="text-ds-h2 font-semibold text-[var(--ds-text-secondary)] ml-1.5 font-sans">万元</span>
                     </div>
@@ -1072,7 +1060,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       <div className="w-2 h-5 rounded-ds-pill bg-[var(--ds-warning)]" />
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] tracking-tight flex items-center gap-1.5">
+                          <h3 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] flex items-center gap-1.5">
                             <Sun className="w-4 h-4 text-[var(--ds-warning-text)]" />
                             1. 光伏收益
                           </h3>
@@ -1222,7 +1210,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       <div className="w-2 h-5 rounded-ds-pill bg-[var(--ds-info)]" />
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] tracking-tight flex items-center gap-1.5">
+                          <h3 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] flex items-center gap-1.5">
                             <Zap className="w-4 h-4 text-[var(--ds-info-text)]" />
                             2. 储能收益
                           </h3>

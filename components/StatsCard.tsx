@@ -93,7 +93,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
             <button
               key={tab}
               onClick={() => onTabChange(tab)}
-              className={`px-2.5 py-[4px] text-ds-caption font-semibold ${activeTab === tab ? "is-active" : ""}`}
+              className={`px-2.5 py-[4px] text-ds-caption font-semibold ${activeTab === tab ?"is-active" :""}`}
             >
               {tab === "today" ? "今日" : tab === "yesterday" ? "昨日" : "累计"}
             </button>

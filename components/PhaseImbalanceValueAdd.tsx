@@ -81,7 +81,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
             <div>
               <div className="text-ds-caption text-white/60">当月累计节约电费</div>
               <div className="mt-0.5 flex items-baseline gap-1.5">
-                <span className="text-ds-display font-semibold font-mono leading-none tracking-tight">
+                <span className="text-ds-display font-semibold font-mono leading-none">
                   ¥{month.totalSaving.toLocaleString()}
                 </span>
                 <span className="text-ds-caption text-white/60">元</span>
@@ -185,17 +185,6 @@ const PhaseImbalanceValueAdd: React.FC = () => {
         </p>
       </div>
 
-      {/* 口径 */}
-      <div className="flex items-start gap-2 rounded-ds-card bg-ds-surface border border-[var(--ds-bg-subtle)] px-4 py-3">
-        <Info size={13} className="text-[var(--ds-text-tertiary)] mt-0.5 shrink-0" />
-        <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed">
-          <span className="font-semibold text-[var(--ds-text-secondary)]">口径说明：</span>
-          以 1 分钟为统计周期，仅在储能充放电、且关口总下网功率低于治理前阈值时核算收益。
-          单周期节省功率 = min(治理前阈值 − 关口总下网功率, 最大释放裕量)，节省电量 = 节省功率 × 1/60 h，
-          再按该分钟分时电价折算电费，全月逐分钟累加。治理前阈值取本页保存的数值，当前阈值取「公共配置 · 逆流参数」，
-          改完阈值从下一个核算周期起生效。
-        </p>
-      </div>
     </div>
   );
 };

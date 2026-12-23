@@ -31,7 +31,7 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
   const copy = COPY;
 
   return (
-    <div className="ds-overlay ">
+    <div className="ds-overlay">
       <div className="absolute inset-0 bg-[var(--ds-bg-elevated)]/55 backdrop-blur-[2px]" onClick={onClose} />
 
       <div className="relative w-full max-w-[400px] bg-ds-surface rounded-ds-card shadow-ds-2 border border-[#DCE3EB] overflow-hidden">
@@ -47,7 +47,7 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
 
           <div className="flex items-center gap-2">
             <QrCode size={16} className="text-[#7BE0C0]" />
-            <h3 className="text-ds-h2 font-semibold tracking-tight">{copy.title}</h3>
+            <h3 className="text-ds-h2 font-semibold">{copy.title}</h3>
             <span className="px-1.5 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-semibold">
               {copy.tag}
             </span>

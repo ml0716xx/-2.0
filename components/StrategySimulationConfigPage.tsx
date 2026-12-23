@@ -777,7 +777,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
           </Button>
           <div className="h-4 w-px bg-ds-border-2" />
           <div className="flex items-baseline gap-2">
-            <h1 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">
+            <h1 className="text-ds-h3 font-semibold text-ds-text-primary">
               策略模拟配置与下发
             </h1>
             <span className="text-ds-secondary text-ds-text-tertiary">
@@ -913,17 +913,9 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                   [activeWeatherTab]: { ...prev[activeWeatherTab], type: "template" }
                 }));
               }}
-              className={`p-4 rounded-ds-card border-2 transition-all cursor-pointer flex items-start gap-3.5 relative ${
-                currentActiveSelectionType === "template"
-                  ? "border-[var(--ds-primary)] bg-emerald-50/30 shadow-ds-1"
-                  : "border-ds-border bg-ds-surface hover:border-ds-border-2"
-              }`}
+              className={`p-4 rounded-ds-card border-2 transition-all cursor-pointer flex items-start gap-3.5 relative ${ currentActiveSelectionType ==="template" ?"border-[var(--ds-primary)] bg-emerald-50/30 shadow-ds-1" :"border-ds-border bg-ds-surface hover:border-ds-border-2" }`}
             >
-              <div className={`w-9 h-9 rounded-ds-block flex items-center justify-center shrink-0 ${
-                currentActiveSelectionType === "template"
-                  ? "bg-[var(--ds-primary)] text-white"
-                  : "bg-ds-subtle text-ds-text-secondary"
-              }`}>
+              <div className={`w-9 h-9 rounded-ds-block flex items-center justify-center shrink-0 ${ currentActiveSelectionType ==="template" ?"bg-[var(--ds-primary)] text-white" :"bg-ds-subtle text-ds-text-secondary" }`}>
                 <Zap className="w-5 h-5 fill-current" />
               </div>
               <div className="flex-1">
@@ -951,17 +943,9 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                   [activeWeatherTab]: { ...prev[activeWeatherTab], type: "manual" }
                 }));
               }}
-              className={`p-4 rounded-ds-card border-2 transition-all cursor-pointer flex items-start gap-3.5 relative ${
-                currentActiveSelectionType === "manual"
-                  ? "border-[var(--ds-primary)] bg-emerald-50/30 shadow-ds-1"
-                  : "border-ds-border bg-ds-surface hover:border-ds-border-2"
-              }`}
+              className={`p-4 rounded-ds-card border-2 transition-all cursor-pointer flex items-start gap-3.5 relative ${ currentActiveSelectionType ==="manual" ?"border-[var(--ds-primary)] bg-emerald-50/30 shadow-ds-1" :"border-ds-border bg-ds-surface hover:border-ds-border-2" }`}
             >
-              <div className={`w-9 h-9 rounded-ds-block flex items-center justify-center shrink-0 ${
-                currentActiveSelectionType === "manual"
-                  ? "bg-[var(--ds-primary)] text-white"
-                  : "bg-ds-subtle text-ds-text-secondary"
-              }`}>
+              <div className={`w-9 h-9 rounded-ds-block flex items-center justify-center shrink-0 ${ currentActiveSelectionType ==="manual" ?"bg-[var(--ds-primary)] text-white" :"bg-ds-subtle text-ds-text-secondary" }`}>
                 <Settings2 className="w-5 h-5" />
               </div>
               <div className="flex-1">

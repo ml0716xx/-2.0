@@ -52,7 +52,6 @@ export interface FlowNode {
 export interface ActiveStrategy {
   id: string;
   name: string;
-  englishName: string;
   priority: number;
   type: 'main' | 'sub';
   params: {

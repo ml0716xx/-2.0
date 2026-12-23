@@ -378,7 +378,7 @@ function AiHeroPresale({
             按本站点历史运行数据回算，AI 智能调度每月可多创收
           </div>
           <div className="mt-1.5 flex items-baseline gap-2.5 flex-wrap">
-            <span className="text-ds-display font-semibold font-mono leading-none tracking-tight">
+            <span className="text-ds-display font-semibold font-mono leading-none">
               ¥{fmt(g.aiBoost, 0)}
             </span>
             <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/20 text-[#9DECD3] text-ds-secondary font-semibold font-mono">
@@ -723,7 +723,7 @@ function ValueAddTab({ lifecycle, onActivate, onOpenSimReport }: BusinessReportP
     },
     ai_run: {
       title: 'AI 正式运行的分析报告',
-      hint: '策略运行报告 · 精简视图',
+      hint: '',
       tone: 'var(--ds-primary)',
       body: (
         <>
@@ -735,14 +735,14 @@ function ValueAddTab({ lifecycle, onActivate, onOpenSimReport }: BusinessReportP
     },
     curtailment: {
       title: '限电止损',
-      hint: '增值特性',
+      hint: '',
       tone: 'var(--ds-warning-text)',
       /* 与「策略运行报告 · 增值特性」同一个组件，展示效果完全一致 */
       body: <CurtailmentValueAdd />,
     },
     phase: {
       title: '三相不平衡治理',
-      hint: '增值服务 · 防逆流边界收益',
+      hint: '',
       tone: 'var(--ds-chart-5)',
       body: <PhaseImbalanceValueAdd />,
     },
@@ -813,7 +813,7 @@ export default function BusinessReportPage({
       {/* 页头 */}
       <div className="flex flex-col md:flex-row md:items-center justify-between bg-ds-surface px-6 py-4 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] gap-4">
         <div className="flex flex-wrap items-center gap-4">
-          <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)] tracking-tight">经营分析报告</h1>
+          <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)]">经营分析报告</h1>
 
           <div className="flex items-center gap-2 border border-[var(--ds-bg-subtle)] bg-ds-surface rounded-ds-control px-3 py-1.5">
             <Calendar className="w-4 h-4 text-[var(--ds-text-secondary)]" />
@@ -850,11 +850,7 @@ export default function BusinessReportPage({
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`pb-2.5 text-ds-h3 font-medium transition-colors relative flex items-center gap-1.5 ${
-                tab === t.key
-                  ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
-                  : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-              }`}
+              className={`pb-2.5 text-ds-h3 font-medium transition-colors relative flex items-center gap-1.5 ${ tab === t.key ?'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
             >
               {t.label}
               {t.key === 'valueAdd' &&

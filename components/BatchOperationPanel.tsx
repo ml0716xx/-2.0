@@ -343,11 +343,7 @@ export default function BatchOperationPanel({
                       onActionChange(a);
                       setError('');
                     }}
-                    className={`h-9 rounded-ds-block text-ds-body font-semibold border transition-colors ${
-                      action === a
-                        ? 'bg-ds-primary border-emerald-500 text-white shadow-ds-1'
-                        : 'bg-ds-surface border-ds-border text-ds-text-secondary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text'
-                    }`}
+                    className={`h-9 rounded-ds-block text-ds-body font-semibold border transition-colors ${ action === a ?'bg-ds-primary border-emerald-500 text-white shadow-ds-1' :'bg-ds-surface border-ds-border text-ds-text-secondary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text' }`}
                   >
                     {a}
                   </button>
@@ -383,20 +379,10 @@ export default function BatchOperationPanel({
                     return (
                       <label
                         key={r.id}
-                        className={`flex items-center gap-2 px-2.5 py-2 rounded-ds-block border transition-colors ${
-                          disabled
-                            ? 'border-slate-100 bg-ds-subtle cursor-not-allowed'
-                            : checked
-                              ? 'border-[var(--ds-primary-border)] bg-emerald-50/60 cursor-pointer'
-                              : 'border-ds-border hover:border-ds-border-2 cursor-pointer'
-                        }`}
+                        className={`flex items-center gap-2 px-2.5 py-2 rounded-ds-block border transition-colors ${ disabled ?'border-slate-100 bg-ds-subtle cursor-not-allowed' : checked ?'border-[var(--ds-primary-border)] bg-emerald-50/60 cursor-pointer' :'border-ds-border hover:border-ds-border-2 cursor-pointer' }`}
                       >
                         <span
-                          className={`w-[15px] h-[15px] rounded-ds-tag border flex items-center justify-center shrink-0 ${
-                            checked && !disabled
-                              ? 'bg-ds-primary border-emerald-500'
-                              : 'border-ds-border-2 bg-ds-surface'
-                          }`}
+                          className={`w-[15px] h-[15px] rounded-ds-tag border flex items-center justify-center shrink-0 ${ checked && !disabled ?'bg-ds-primary border-emerald-500' :'border-ds-border-2 bg-ds-surface' }`}
                         >
                           {checked && !disabled && (
                             <svg viewBox="0 0 10 8" className="w-2.5 h-2" fill="none">
@@ -419,9 +405,7 @@ export default function BatchOperationPanel({
                         />
                         <span className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${TONE_CLASS[r.tone]}`} />
                         <span
-                          className={`text-ds-body truncate ${
-                            disabled ? 'text-ds-text-tertiary' : 'text-ds-text-primary font-medium'
-                          }`}
+                          className={`text-ds-body truncate ${ disabled ?'text-ds-text-tertiary' :'text-ds-text-primary font-medium' }`}
                         >
                           {r.name}
                         </span>
@@ -451,9 +435,7 @@ export default function BatchOperationPanel({
                         className="flex items-center gap-1.5 cursor-pointer select-none"
                       >
                         <span
-                          className={`w-[15px] h-[15px] rounded-ds-pill border flex items-center justify-center ${
-                            mode === m ? 'border-emerald-500' : 'border-ds-border-2'
-                          }`}
+                          className={`w-[15px] h-[15px] rounded-ds-pill border flex items-center justify-center ${ mode === m ?'border-emerald-500' :'border-ds-border-2' }`}
                         >
                           {mode === m && <span className="w-[7px] h-[7px] rounded-ds-pill bg-ds-primary" />}
                         </span>
@@ -467,7 +449,7 @@ export default function BatchOperationPanel({
                             setError('');
                           }}
                         />
-                        <span className={`text-ds-body ${mode === m ? 'text-ds-text-primary font-semibold' : 'text-ds-text-secondary'}`}>
+                        <span className={`text-ds-body ${mode === m ?'text-ds-text-primary font-semibold' :'text-ds-text-secondary'}`}>
                           {m}
                         </span>
                       </label>
@@ -520,11 +502,7 @@ export default function BatchOperationPanel({
                         key={k}
                         type="button"
                         onClick={() => setCycle(c => ({ ...c, kind: k }))}
-                        className={`h-7 px-2.5 rounded-ds-control text-ds-secondary font-semibold border transition-colors ${
-                          cycle.kind === k
-                            ? 'border-emerald-500 bg-ds-primary-soft text-ds-primary-text'
-                            : 'border-ds-border text-ds-text-secondary hover:border-ds-border-2'
-                        }`}
+                        className={`h-7 px-2.5 rounded-ds-control text-ds-secondary font-semibold border transition-colors ${ cycle.kind === k ?'border-emerald-500 bg-ds-primary-soft text-ds-primary-text' :'border-ds-border text-ds-text-secondary hover:border-ds-border-2' }`}
                       >
                         {k}
                       </button>
@@ -541,11 +519,7 @@ export default function BatchOperationPanel({
                             onClick={() =>
                               setCycle(c => ({ ...c, week: c.week.map((v, j) => (j === i ? !v : v)) }))
                             }
-                            className={`w-7 h-7 rounded-ds-control text-ds-secondary font-semibold border transition-colors ${
-                              cycle.week[i]
-                                ? 'border-emerald-500 bg-ds-primary text-white'
-                                : 'border-ds-border text-ds-text-secondary hover:border-ds-border-2'
-                            }`}
+                            className={`w-7 h-7 rounded-ds-control text-ds-secondary font-semibold border transition-colors ${ cycle.week[i] ?'border-emerald-500 bg-ds-primary text-white' :'border-ds-border text-ds-text-secondary hover:border-ds-border-2' }`}
                           >
                             {w}
                           </button>
@@ -571,9 +545,7 @@ export default function BatchOperationPanel({
                     {(['立即生效', '暂不生效'] as EffectState[]).map(s => (
                       <label key={s} className="flex items-center gap-1.5 cursor-pointer select-none">
                         <span
-                          className={`w-[15px] h-[15px] rounded-ds-pill border flex items-center justify-center ${
-                            effect === s ? 'border-emerald-500' : 'border-ds-border-2'
-                          }`}
+                          className={`w-[15px] h-[15px] rounded-ds-pill border flex items-center justify-center ${ effect === s ?'border-emerald-500' :'border-ds-border-2' }`}
                         >
                           {effect === s && <span className="w-[7px] h-[7px] rounded-ds-pill bg-ds-primary" />}
                         </span>
@@ -583,7 +555,7 @@ export default function BatchOperationPanel({
                           checked={effect === s}
                           onChange={() => setEffect(s)}
                         />
-                        <span className={`text-ds-body ${effect === s ? 'text-ds-text-primary font-semibold' : 'text-ds-text-secondary'}`}>
+                        <span className={`text-ds-body ${effect === s ?'text-ds-text-primary font-semibold' :'text-ds-text-secondary'}`}>
                           {s}
                         </span>
                       </label>
@@ -640,11 +612,7 @@ export default function BatchOperationPanel({
             type="button"
             onClick={submit}
             disabled={!canSubmit}
-            className={`px-4 py-2 rounded-ds-control text-ds-body font-semibold shadow-ds-1 transition-colors ${
-              canSubmit
-                ? 'text-white bg-ds-primary hover:bg-ds-primary-hover'
-                : 'text-white bg-ds-border-2 cursor-not-allowed'
-            }`}
+            className={`px-4 py-2 rounded-ds-control text-ds-body font-semibold shadow-ds-1 transition-colors ${ canSubmit ?'text-white bg-ds-primary hover:bg-ds-primary-hover' :'text-white bg-ds-border-2 cursor-not-allowed' }`}
           >
             确认
           </button>
@@ -727,9 +695,7 @@ function RangePicker({
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className={`w-full h-9 px-3 rounded-ds-control border bg-ds-surface flex items-center justify-between gap-2 text-ds-body transition-colors ${
-          open ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-ds-border-2 hover:border-slate-400'
-        }`}
+        className={`w-full h-9 px-3 rounded-ds-control border bg-ds-surface flex items-center justify-between gap-2 text-ds-body transition-colors ${ open ?'border-emerald-500 ring-2 ring-emerald-100' :'border-ds-border-2 hover:border-slate-400' }`}
       >
         <span className="flex items-center gap-2 min-w-0">
           <CalendarDays className="w-3.5 h-3.5 text-ds-text-tertiary shrink-0" />
@@ -737,7 +703,7 @@ function RangePicker({
             <>
               <span className="text-ds-text-primary font-mono">{start}</span>
               <span className="text-ds-disabled">→</span>
-              <span className={`font-mono ${end ? 'text-ds-text-primary' : 'text-ds-text-tertiary'}`}>
+              <span className={`font-mono ${end ?'text-ds-text-primary' :'text-ds-text-tertiary'}`}>
                 {end || '结束日期'}
               </span>
             </>
@@ -745,7 +711,7 @@ function RangePicker({
             <span className="text-ds-text-tertiary">开始日期　→　结束日期</span>
           )}
         </span>
-        <ChevronRight className={`w-3.5 h-3.5 text-ds-text-tertiary shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
+        <ChevronRight className={`w-3.5 h-3.5 text-ds-text-tertiary shrink-0 transition-transform ${open ?'rotate-90' :''}`} />
       </button>
 
       {open && (
@@ -844,13 +810,7 @@ function MonthGrid({
               key={d}
               type="button"
               onClick={() => pick(d)}
-              className={`h-8 text-ds-secondary rounded-ds-control transition-colors ${
-                isStart || isEnd
-                  ? 'bg-ds-primary text-white font-semibold'
-                  : inRange
-                    ? 'bg-ds-primary-soft text-ds-primary-text'
-                    : 'text-ds-text-secondary hover:bg-ds-subtle'
-              } ${isToday && !isStart && !isEnd ? 'ring-1 ring-emerald-400' : ''}`}
+              className={`h-8 text-ds-secondary rounded-ds-control transition-colors ${ isStart || isEnd ?'bg-ds-primary text-white font-semibold' : inRange ?'bg-ds-primary-soft text-ds-primary-text' :'text-ds-text-secondary hover:bg-ds-subtle' } ${isToday && !isStart && !isEnd ?'ring-1 ring-emerald-400' :''}`}
             >
               {Number(d.slice(8))}
             </button>
@@ -890,15 +850,13 @@ function ComboSelect({
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className={`w-full h-9 px-3 rounded-ds-control border bg-ds-surface flex items-center justify-between gap-2 text-ds-body transition-colors ${
-          open ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-ds-border-2 hover:border-slate-400'
-        }`}
+        className={`w-full h-9 px-3 rounded-ds-control border bg-ds-surface flex items-center justify-between gap-2 text-ds-body transition-colors ${ open ?'border-emerald-500 ring-2 ring-emerald-100' :'border-ds-border-2 hover:border-slate-400' }`}
       >
         <span className={value ? 'text-ds-text-primary font-medium' : 'text-ds-text-tertiary'}>
           {value || placeholder}
         </span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-ds-text-tertiary shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 text-ds-text-tertiary shrink-0 transition-transform ${open ?'rotate-180' :''}`}
         />
       </button>
 
@@ -912,9 +870,7 @@ function ComboSelect({
                 onChange(o);
                 setOpen(false);
               }}
-              className={`w-full h-8 px-3 text-ds-body text-left flex items-center justify-between transition-colors ${
-                o === value ? 'bg-ds-primary-soft text-ds-primary-text font-semibold' : 'text-ds-text-secondary hover:bg-ds-subtle'
-              }`}
+              className={`w-full h-8 px-3 text-ds-body text-left flex items-center justify-between transition-colors ${ o === value ?'bg-ds-primary-soft text-ds-primary-text font-semibold' :'text-ds-text-secondary hover:bg-ds-subtle' }`}
             >
               {o}
               {o === value && <Check className="w-3.5 h-3.5" />}

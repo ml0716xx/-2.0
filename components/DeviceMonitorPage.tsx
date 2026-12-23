@@ -118,9 +118,7 @@ const PageTabs: React.FC<{
       <button
         key={t.key}
         onClick={() => onChange(t.key)}
-        className={`relative pb-2.5 text-ds-h3 transition-colors ${
-          value === t.key ? 'font-semibold text-ds-text-primary' : 'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary'
-        }`}
+        className={`relative pb-2.5 text-ds-h3 transition-colors ${ value === t.key ?'font-semibold text-ds-text-primary' :'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary' }`}
       >
         {t.label}
         {value === t.key && (
@@ -140,18 +138,14 @@ const CheckBox: React.FC<{ checked: boolean; onChange: () => void; label: React.
 }) => (
   <button
     onClick={onChange}
-    className={`w-full min-w-0 flex items-center gap-1.5 text-left rounded-ds-control transition-colors ${
-      dense ? 'py-[3px]' : 'py-1'
-    } ${checked ? 'text-ds-text-primary' : 'text-ds-text-secondary hover:text-ds-text-primary'}`}
+    className={`w-full min-w-0 flex items-center gap-1.5 text-left rounded-ds-control transition-colors ${ dense ?'py-[3px]' :'py-1' } ${checked ?'text-ds-text-primary' :'text-ds-text-secondary hover:text-ds-text-primary'}`}
   >
     <span
-      className={`w-[13px] h-[13px] rounded-ds-tag border flex items-center justify-center shrink-0 transition-colors ${
-        checked ? 'bg-ds-primary border-emerald-500' : 'border-ds-border-2 bg-ds-surface'
-      }`}
+      className={`w-[13px] h-[13px] rounded-ds-tag border flex items-center justify-center shrink-0 transition-colors ${ checked ?'bg-ds-primary border-emerald-500' :'border-ds-border-2 bg-ds-surface' }`}
     >
       {checked && <Check size={9} className="text-white" strokeWidth={3.5} />}
     </span>
-    <span className={`min-w-0 flex-1 truncate text-ds-body ${checked ? 'font-semibold' : ''}`}>{label}</span>
+    <span className={`min-w-0 flex-1 truncate text-ds-body ${checked ?'font-semibold' :''}`}>{label}</span>
   </button>
 );
 
@@ -160,9 +154,7 @@ const DeviceThumb: React.FC<{ kind: DeviceKind; size?: 'sm' | 'lg' }> = ({ kind,
   const tone = KIND_TONE[kind];
   return (
     <div
-      className={`rounded-ds-card flex items-center justify-center shrink-0 border border-white/60 ${
-        size === 'lg' ? 'w-[96px] h-[70px]' : 'w-7 h-7'
-      }`}
+      className={`rounded-ds-card flex items-center justify-center shrink-0 border border-white/60 ${ size ==='lg' ?'w-[96px] h-[70px]' :'w-7 h-7' }`}
       style={{ background: `linear-gradient(135deg, ${tone.from}, ${tone.to})`, color: tone.text }}
     >
       {size === 'lg' ? KIND_ICON[kind] : KIND_ICON_SM[kind]}
@@ -218,7 +210,7 @@ const PowerModal: React.FC<{
 
   return (
     <div
-      className="ds-overlay "
+      className="ds-overlay"
       onClick={onClose}
     >
       <div
@@ -400,7 +392,7 @@ const DeviceMonitorPage: React.FC = () => {
       {/* 标题 */}
       <div className="flex items-end justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">设备监控</h2>
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary">设备监控</h2>
           <span className="px-2 py-0.5 rounded-ds-pill bg-sky-50 text-sky-600 text-ds-label font-semibold border border-sky-100">
             站点 #0241
           </span>
@@ -506,11 +498,7 @@ const DeviceDataPanel: React.FC = () => {
         {/* 充电桩操作提示：挂在设备卡片上方，跟其他页的 flash 一致 */}
         {chargerHint && (
           <div
-            className={`shrink-0 px-3 py-1.5 rounded-ds-block text-ds-body font-semibold ${
-              chargerHint.tone === 'warn'
-                ? 'bg-amber-500/90 text-white'
-                : 'bg-slate-900/90 text-white'
-            }`}
+            className={`shrink-0 px-3 py-1.5 rounded-ds-block text-ds-body font-semibold ${ chargerHint.tone ==='warn' ?'bg-amber-500/90 text-white' :'bg-slate-900/90 text-white' }`}
           >
             {chargerHint.text}
           </div>
@@ -523,11 +511,7 @@ const DeviceDataPanel: React.FC = () => {
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-ds-h1 font-semibold text-ds-text-primary">{device.name}</span>
               <span
-                className={`px-1.5 py-[1px] rounded-ds-tag text-ds-label font-semibold border ${
-                  device.online
-                    ? 'bg-ds-primary-soft text-ds-primary-text border-emerald-100'
-                    : 'bg-ds-subtle text-ds-text-secondary border-ds-border'
-                }`}
+                className={`px-1.5 py-[1px] rounded-ds-tag text-ds-label font-semibold border ${ device.online ?'bg-ds-primary-soft text-ds-primary-text border-emerald-100' :'bg-ds-subtle text-ds-text-secondary border-ds-border' }`}
               >
                 {device.online ? '在线' : '离线'}
               </span>
@@ -594,9 +578,7 @@ const DeviceDataPanel: React.FC = () => {
                 <button
                   key={t.key}
                   onClick={() => setInnerTab(t.key)}
-                  className={`relative pb-2.5 text-ds-body transition-colors ${
-                    innerTab === t.key ? 'font-semibold text-ds-text-primary' : 'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary'
-                  }`}
+                  className={`relative pb-2.5 text-ds-body transition-colors ${ innerTab === t.key ?'font-semibold text-ds-text-primary' :'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary' }`}
                 >
                   {t.label}
                   {innerTab === t.key && (
@@ -606,7 +588,7 @@ const DeviceDataPanel: React.FC = () => {
               ))}
             </div>
 
-            <div className={`flex items-center gap-1 pb-1.5 ${innerTab === 'control' ? 'invisible' : ''}`}>
+            <div className={`flex items-center gap-1 pb-1.5 ${innerTab ==='control' ?'invisible' :''}`}>
               <Button
                 onClick={() => shiftDate(-1)}
                 variant="ghost" size="sm"
@@ -732,9 +714,7 @@ const DeviceDataPanel: React.FC = () => {
                     <span className="text-ds-body text-ds-text-secondary truncate">{p.label}</span>
                     <span className="flex items-baseline gap-1 shrink-0">
                       <span
-                        className={`font-mono text-ds-body font-semibold ${
-                          liveText(p) === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
-                        }`}
+                        className={`font-mono text-ds-body font-semibold ${ liveText(p) ==='--' ?'text-ds-disabled' :'text-ds-text-primary' }`}
                       >
                         {liveText(p)}
                       </span>
@@ -933,7 +913,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
           <div className="mt-1 text-ds-label truncate">
             {hint ? (
               <span
-                className={`font-semibold ${hint.tone === 'warn' ? 'text-ds-warning-text' : 'text-ds-primary-text'}`}
+                className={`font-semibold ${hint.tone ==='warn' ?'text-ds-warning-text' :'text-ds-primary-text'}`}
               >
                 {hint.text}
               </span>
@@ -1018,15 +998,11 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                     <TD>
                       <span className="flex items-center gap-1.5 min-w-0">
                         <span
-                          className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${
-                            isHigh ? 'bg-ds-primary' : 'bg-ds-border-2'
-                          }`}
+                          className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${ isHigh ?'bg-ds-primary' :'bg-ds-border-2' }`}
                         />
                         <span
                           title={current}
-                          className={`font-semibold truncate max-w-[130px] ${
-                            isHigh ? 'text-ds-primary-text' : 'text-ds-text-secondary'
-                          }`}
+                          className={`font-semibold truncate max-w-[130px] ${ isHigh ?'text-ds-primary-text' :'text-ds-text-secondary' }`}
                         >
                           {current}
                         </span>
@@ -1043,21 +1019,13 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => applyLevel(c, 'high')}
-                          className={`h-7 px-3 rounded-ds-control border text-ds-label font-semibold transition-colors ${
-                            isHigh
-                              ? 'bg-ds-primary border-emerald-500 text-white'
-                              : 'border-[var(--ds-primary-border)] text-ds-primary-text hover:bg-ds-primary-soft'
-                          }`}
+                          className={`h-7 px-3 rounded-ds-control border text-ds-label font-semibold transition-colors ${ isHigh ?'bg-ds-primary border-emerald-500 text-white' :'border-[var(--ds-primary-border)] text-ds-primary-text hover:bg-ds-primary-soft' }`}
                         >
                           {c.high}
                         </button>
                         <button
                           onClick={() => applyLevel(c, 'low')}
-                          className={`h-7 px-3 rounded-ds-control border text-ds-label font-semibold transition-colors ${
-                            !isHigh
-                              ? 'bg-slate-700 border-slate-700 text-white'
-                              : 'border-ds-border text-ds-text-secondary hover:bg-ds-subtle'
-                          }`}
+                          className={`h-7 px-3 rounded-ds-control border text-ds-label font-semibold transition-colors ${ !isHigh ?'bg-slate-700 border-slate-700 text-white' :'border-ds-border text-ds-text-secondary hover:bg-ds-subtle' }`}
                         >
                           {c.low}
                         </button>
@@ -1108,7 +1076,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       {/* 新建 / 编辑：先选口，再配两个电平的动作名 */}
       {sheet && (
         <div
-          className="ds-overlay "
+          className="ds-overlay"
           onClick={closeSheet}
         >
           <div
@@ -1263,15 +1231,13 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
             if (hasKids) toggle(node.id);
             onSelect(node.id);
           }}
-          className={`w-full flex items-center gap-1.5 pr-2 py-[5px] rounded-ds-block transition-colors ${
-            active ? 'bg-ds-primary-soft text-ds-primary-text' : 'text-ds-text-secondary hover:bg-ds-subtle'
-          }`}
+          className={`w-full flex items-center gap-1.5 pr-2 py-[5px] rounded-ds-block transition-colors ${ active ?'bg-ds-primary-soft text-ds-primary-text' :'text-ds-text-secondary hover:bg-ds-subtle' }`}
           style={{ paddingLeft: 6 + depth * 11 }}
         >
           {hasKids ? (
             <ChevronRight
               size={12}
-              className={`shrink-0 text-ds-text-tertiary transition-transform ${open ? 'rotate-90' : ''}`}
+              className={`shrink-0 text-ds-text-tertiary transition-transform ${open ?'rotate-90' :''}`}
             />
           ) : (
             <span className="w-3 shrink-0" />
@@ -1281,7 +1247,7 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
           </span>
           <span
             title={node.name}
-            className={`flex-1 min-w-0 text-left text-ds-body truncate ${active ? 'font-semibold' : ''}`}
+            className={`flex-1 min-w-0 text-left text-ds-body truncate ${active ?'font-semibold' :''}`}
           >
             {node.name}
           </span>
@@ -1517,7 +1483,7 @@ const ComparePanel: React.FC = () => {
         >
           <ChevronRight
             size={12}
-            className={`shrink-0 text-ds-text-tertiary transition-transform ${open ? 'rotate-90' : ''}`}
+            className={`shrink-0 text-ds-text-tertiary transition-transform ${open ?'rotate-90' :''}`}
           />
           <span className="shrink-0" style={{ color: tone.text }}>
             {KIND_ICON_SM[node.kind]}
@@ -1699,9 +1665,7 @@ const ComparePanel: React.FC = () => {
                 <button
                   key={v.key}
                   onClick={() => setView(v.key)}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-control text-ds-body font-semibold transition-colors ${
-                    view === v.key ? 'bg-ds-surface text-ds-text-primary shadow-ds-1' : 'text-ds-text-secondary hover:text-ds-text-primary'
-                  }`}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-control text-ds-body font-semibold transition-colors ${ view === v.key ?'bg-ds-surface text-ds-text-primary shadow-ds-1' :'text-ds-text-secondary hover:text-ds-text-primary' }`}
                 >
                   {v.icon}
                   {v.label}
@@ -1811,9 +1775,7 @@ const ComparePanel: React.FC = () => {
                           return (
                             <TD
                               key={p.key}
-                              className={`px-3 py-[5px] font-mono ${
-                                text === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
-                              }`}
+                              className={`px-3 py-[5px] font-mono ${ text ==='--' ?'text-ds-disabled' :'text-ds-text-primary' }`}
                             >
                               {text}
                             </TD>
@@ -1865,11 +1827,7 @@ const ComparePanel: React.FC = () => {
                       <button
                         key={b}
                         onClick={() => setPage(b)}
-                        className={`h-6 min-w-6 px-1.5 rounded-ds-tag text-ds-label font-semibold ${
-                          b === currentPage
-                            ? 'bg-ds-primary text-white'
-                            : 'border border-ds-border text-ds-text-secondary hover:bg-ds-subtle'
-                        }`}
+                        className={`h-6 min-w-6 px-1.5 rounded-ds-tag text-ds-label font-semibold ${ b === currentPage ?'bg-ds-primary text-white' :'border border-ds-border text-ds-text-secondary hover:bg-ds-subtle' }`}
                       >
                         {b}
                       </button>

@@ -120,7 +120,6 @@ const App: React.FC = () => {
       {
         id: '3',
         name: '峰谷套利',
-        englishName: 'Peak-Valley Arbitrage',
         priority: 3,
         type: 'main',
         params: [],
@@ -129,7 +128,6 @@ const App: React.FC = () => {
       {
         id: '1',
         name: '余电上网',
-        englishName: 'Grid-Export Priority',
         priority: 1,
         type: 'sub',
         params: [{ label: '储能允许放电阈值', value: '100', unit: 'kW' }]
@@ -137,7 +135,6 @@ const App: React.FC = () => {
       {
         id: '2',
         name: '动态增容',
-        englishName: 'Dynamic Expansion',
         priority: 2,
         type: 'sub',
         params: [{ label: '储能允许充电阈值', value: '100', unit: 'kW' }]
@@ -263,11 +260,7 @@ const App: React.FC = () => {
             {/* Left Toggle Button */}
             <button 
               onClick={() => setIsLeftPanelOpen(!isLeftPanelOpen)}
-              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] cursor-pointer transition-all duration-500 ease-in-out ${
-                isLeftPanelOpen 
-                  ? '-left-5 w-10 h-10 rounded-full' 
-                  : 'left-0 w-6 h-24 rounded-r-xl border-l-0'
-              }`}
+              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] cursor-pointer transition-all duration-500 ease-in-out ${ isLeftPanelOpen ?'-left-5 w-10 h-10 rounded-full' :'left-0 w-6 h-24 rounded-r-xl border-l-0' }`}
             >
               {isLeftPanelOpen ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
             </button>
@@ -275,30 +268,26 @@ const App: React.FC = () => {
             {/* Right Toggle Button */}
             <button 
               onClick={() => setIsRightPanelOpen(!isRightPanelOpen)}
-              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] cursor-pointer transition-all duration-500 ease-in-out ${
-                isRightPanelOpen 
-                  ? '-right-5 w-10 h-10 rounded-full' 
-                  : 'right-0 w-6 h-24 rounded-l-xl border-r-0'
-              }`}
+              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] cursor-pointer transition-all duration-500 ease-in-out ${ isRightPanelOpen ?'-right-5 w-10 h-10 rounded-full' :'right-0 w-6 h-24 rounded-l-xl border-r-0' }`}
             >
               {isRightPanelOpen ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
             </button>
             
             <div 
-              className={`relative h-full flex flex-col transition-all duration-500 ease-in-out ${isLeftPanelOpen ? '' : 'pl-8'} ${isRightPanelOpen ? '' : 'pr-8'}`} 
+              className={`relative h-full flex flex-col transition-all duration-500 ease-in-out ${isLeftPanelOpen ?'' :'pl-8'} ${isRightPanelOpen ?'' :'pr-8'}`} 
             >
               {/* Header control bar for diagram switching */}
               <div className="apple-glass flex items-center justify-between mb-2.5 px-3 py-2 rounded-ds-card shadow-[var(--apple-shadow-1)]">
                 <div className="apple-segmented">
                   <button
                     onClick={() => setOverviewDiagramType('flow')}
-                    className={`px-4 py-[6px] text-xs ${overviewDiagramType === 'flow' ? 'is-active' : ''}`}
+                    className={`px-4 py-[6px] text-xs ${overviewDiagramType ==='flow' ?'is-active' :''}`}
                   >
                     能流图
                   </button>
                   <button
                     onClick={() => setOverviewDiagramType('wiring')}
-                    className={`px-4 py-[6px] text-xs ${overviewDiagramType === 'wiring' ? 'is-active' : ''}`}
+                    className={`px-4 py-[6px] text-xs ${overviewDiagramType ==='wiring' ?'is-active' :''}`}
                   >
                     电气组态监控
                   </button>
@@ -307,7 +296,7 @@ const App: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setIsSimReportOpen(true)}
-                    className="relative bg-ds-surface hover:bg-[var(--ds-bg-subtle)] px-4 py-[6px] rounded-[10px] text-xs font-semibold text-[var(--ds-text-primary)] transition-all border border-black/[0.08] flex items-center gap-1.5 cursor-pointer"
+                    className="relative bg-ds-surface hover:bg-[var(--ds-bg-subtle)] px-4 py-[6px] rounded-ds-control text-xs font-semibold text-[var(--ds-text-primary)] transition-all border border-black/[0.08] flex items-center gap-1.5 cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[var(--ds-primary-text)]" />
                     天盈AI策略运行体检报告
@@ -320,7 +309,7 @@ const App: React.FC = () => {
 
                   <button 
                     onClick={() => setCurrentPage('策略监控')}
-                    className="bg-[var(--ds-primary-soft)] hover:bg-[#d9f2e5] px-4 py-[6px] rounded-[10px] text-xs font-semibold text-[var(--ds-primary-text)] transition-all flex items-center gap-1 cursor-pointer"
+                    className="bg-[var(--ds-primary-soft)] hover:bg-[#d9f2e5] px-4 py-[6px] rounded-ds-control text-xs font-semibold text-[var(--ds-primary-text)] transition-all flex items-center gap-1 cursor-pointer"
                   >
                     点击查看策略监控 &rarr;
                   </button>

@@ -44,14 +44,10 @@ const Switch = ({
     aria-checked={checked}
     aria-label={label}
     onClick={onChange}
-    className={`relative w-12 h-6 rounded-ds-pill transition-colors shrink-0 ${
-      checked ? 'bg-ds-primary' : 'bg-ds-border-2'
-    }`}
+    className={`relative w-12 h-6 rounded-ds-pill transition-colors shrink-0 ${ checked ?'bg-ds-primary' :'bg-ds-border-2' }`}
   >
     <span
-      className={`absolute top-0.5 w-5 h-5 rounded-ds-pill bg-ds-surface shadow-ds-1 transition-all ${
-        checked ? 'left-[26px]' : 'left-0.5'
-      }`}
+      className={`absolute top-0.5 w-5 h-5 rounded-ds-pill bg-ds-surface shadow-ds-1 transition-all ${ checked ?'left-[26px]' :'left-0.5' }`}
     />
   </button>
 );
@@ -61,7 +57,7 @@ const Switch = ({
 const SectionTitle = ({ title, desc }: { title: string; desc: string }) => (
   <div className="flex items-center gap-2 mb-3">
     <span className="w-1 h-3.5 rounded-ds-pill bg-ds-primary" />
-    <span className="text-ds-body font-semibold text-ds-text-primary tracking-tight">{title}</span>
+    <span className="text-ds-body font-semibold text-ds-text-primary">{title}</span>
     <span className="text-ds-caption text-ds-text-tertiary font-medium">{desc}</span>
   </div>
 );
@@ -106,7 +102,7 @@ const ValueAddPanel: React.FC = () => {
         {/* 页头 */}
         <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-50">
           <div>
-            <h3 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">增值服务</h3>
+            <h3 className="text-ds-h3 font-semibold text-ds-text-primary">增值服务</h3>
             <p className="text-ds-caption text-ds-text-tertiary font-medium mt-1 leading-relaxed">
               站点已启用的增值能力与参数。关闭某一项后，对应的算法不参与策略计算，监控页与经营分析报告同步停止统计。
             </p>
@@ -156,14 +152,12 @@ const ValueAddPanel: React.FC = () => {
           <SectionTitle title="二、三相不平衡治理" desc="储能 PCS 三相独立出力，压降防逆流边界" />
 
           <div
-            className={`rounded-ds-card border px-4 py-3.5 transition-colors ${
-              cfg.on ? 'border-slate-100 bg-ds-subtle' : 'border-slate-100 bg-ds-subtle'
-            }`}
+            className={`rounded-ds-card border px-4 py-3.5 transition-colors ${ cfg.on ?'border-slate-100 bg-ds-subtle' :'border-slate-100 bg-ds-subtle' }`}
           >
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className={`text-ds-body font-semibold ${cfg.on ? 'text-ds-text-primary' : 'text-ds-text-tertiary'}`}>
+                  <span className={`text-ds-body font-semibold ${cfg.on ?'text-ds-text-primary' :'text-ds-text-tertiary'}`}>
                     三相不平衡治理
                   </span>
                   {cfg.on && release > 0 && (
@@ -231,11 +225,7 @@ const ValueAddPanel: React.FC = () => {
                   type="button"
                   onClick={saveBaseline}
                   disabled={!dirty}
-                  className={`ml-auto mb-0.5 px-3.5 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-colors ${
-                    dirty
-                      ? 'bg-ds-primary text-white hover:bg-ds-primary-hover'
-                      : 'bg-ds-subtle text-ds-disabled cursor-not-allowed'
-                  }`}
+                  className={`ml-auto mb-0.5 px-3.5 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-colors ${ dirty ?'bg-ds-primary text-white hover:bg-ds-primary-hover' :'bg-ds-subtle text-ds-disabled cursor-not-allowed' }`}
                 >
                   {dirty ? '保存' : '已保存'}
                 </button>

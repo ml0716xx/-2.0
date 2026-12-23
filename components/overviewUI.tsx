@@ -70,9 +70,7 @@ export const PillTabs = <T extends string>({
         <button
           key={t.key}
           onClick={() => onChange(t.key)}
-          className={`${on ? 'is-active' : 'hover:text-[var(--ds-text-primary)]'} whitespace-nowrap ${
-            size === 'xs' ? 'px-2 py-[4px] text-ds-caption' : 'px-2.5 py-[4px] text-ds-secondary'
-          }`}
+          className={`${on ?'is-active' :'hover:text-[var(--ds-text-primary)]'} whitespace-nowrap ${ size ==='xs' ?'px-2 py-[4px] text-ds-caption' :'px-2.5 py-[4px] text-ds-secondary' }`}
         >
           {t.label}
         </button>

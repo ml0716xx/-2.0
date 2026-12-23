@@ -73,7 +73,7 @@ export default function TianyingSimReportModal({
   };
 
   return (
-    <div className="ds-overlay ">
+    <div className="ds-overlay">
       <div className="absolute inset-0 bg-[var(--ds-bg-elevated)]/55 backdrop-blur-[2px]" onClick={handleClose} />
 
       <div className="relative bg-ds-surface rounded-ds-card shadow-ds-2 w-full max-w-[1080px] h-[860px] max-h-[94vh] flex flex-col overflow-hidden border border-[#DCE3EB]">
@@ -93,7 +93,7 @@ export default function TianyingSimReportModal({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-ds-h1 font-semibold tracking-tight">天盈 AI 站点策略&收益体检报告</h2>
+                <h2 className="text-ds-h1 font-semibold">天盈 AI 站点策略&收益体检报告</h2>
                 <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-semibold">
                   站点策略体检
                 </span>

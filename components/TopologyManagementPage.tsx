@@ -863,11 +863,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
             setSelectedNode(node);
             if (hasChildren) toggleTreeNode(node.id);
           }}
-          className={`flex items-center gap-1.5 py-1.5 px-2 rounded-ds-block cursor-pointer transition-all duration-150 group ${
-            isSelected 
-              ? 'bg-emerald-50/90 text-emerald-800 font-semibold border-l-2 border-emerald-500' 
-              : 'hover:bg-ds-subtle text-ds-text-primary'
-          }`}
+          className={`flex items-center gap-1.5 py-1.5 px-2 rounded-ds-block cursor-pointer transition-all duration-150 group ${ isSelected ?'bg-emerald-50/90 text-emerald-800 font-semibold border-l-2 border-emerald-500' :'hover:bg-ds-subtle text-ds-text-primary' }`}
           style={{ paddingLeft: `${Math.max(depth * 14 + 6, 6)}px` }}
         >
           {hasChildren ? (
@@ -876,7 +872,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               onClick={(e) => toggleTreeNode(node.id, e)}
               variant="ghost" size="sm"
             >
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? '' : '-rotate-90'}`} />
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ?'' :'-rotate-90'}`} />
             </Button>
           ) : (
             <span className="w-3.5 h-3.5 flex items-center justify-center">
@@ -927,11 +923,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 setActiveTab(tab);
                 if (tab === '单站总览' && onNavigate) onNavigate('监控概览');
               }}
-              className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-medium transition-all ${
-                activeTab === tab
-                  ? 'bg-ds-subtle text-ds-text-primary font-semibold'
-                  : 'text-ds-text-secondary hover:text-ds-text-primary hover:bg-ds-subtle'
-              }`}
+              className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-medium transition-all ${ activeTab === tab ?'bg-ds-subtle text-ds-text-primary font-semibold' :'text-ds-text-secondary hover:text-ds-text-primary hover:bg-ds-subtle' }`}
             >
               {tab}
             </button>
@@ -964,9 +956,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 <button
                   key={proj}
                   onClick={() => setCurrentProject(proj)}
-                  className={`w-full text-left px-3 py-1.5 text-ds-secondary rounded-ds-block transition-colors ${
-                    currentProject === proj ? 'bg-ds-primary-soft text-ds-primary-text font-semibold' : 'text-ds-text-secondary hover:bg-ds-subtle'
-                  }`}
+                  className={`w-full text-left px-3 py-1.5 text-ds-secondary rounded-ds-block transition-colors ${ currentProject === proj ?'bg-ds-primary-soft text-ds-primary-text font-semibold' :'text-ds-text-secondary hover:bg-ds-subtle' }`}
                 >
                   {proj}
                 </button>
@@ -1078,9 +1068,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
       <div className="flex-1 flex gap-3 min-h-[640px] relative">
         {/* Left Device Hierarchy Tree Panel */}
         <div 
-          className={`bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 flex flex-col transition-all duration-300 overflow-hidden shrink-0 ${
-            isTreeOpen ? 'w-64 md:w-72' : 'w-0 border-none p-0 overflow-hidden'
-          }`}
+          className={`bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 flex flex-col transition-all duration-300 overflow-hidden shrink-0 ${ isTreeOpen ?'w-64 md:w-72' :'w-0 border-none p-0 overflow-hidden' }`}
         >
           {isTreeOpen && (
             <div className="flex flex-col h-full p-3.5 space-y-3">
@@ -1166,7 +1154,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           style={{ left: isTreeOpen ? '296px' : '8px' }}
           title={isTreeOpen ? '收起设备树' : '展开设备树'}
         >
-          <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${isTreeOpen ? 'rotate-180' : ''}`} />
+          <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${isTreeOpen ?'rotate-180' :''}`} />
         </button>
 
         {/* Main Canvas Container Area */}
@@ -1178,21 +1166,13 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               <div className="flex items-center bg-ds-subtle p-1 rounded-ds-card">
                 <button
                   onClick={() => setLayoutMode('vertical')}
-                  className={`px-3 py-1 rounded-ds-block text-ds-secondary font-semibold transition-all ${
-                    layoutMode === 'vertical'
-                      ? 'bg-ds-surface text-ds-text-primary shadow-ds-1'
-                      : 'text-ds-text-secondary hover:text-ds-text-primary'
-                  }`}
+                  className={`px-3 py-1 rounded-ds-block text-ds-secondary font-semibold transition-all ${ layoutMode ==='vertical' ?'bg-ds-surface text-ds-text-primary shadow-ds-1' :'text-ds-text-secondary hover:text-ds-text-primary' }`}
                 >
                   纵向
                 </button>
                 <button
                   onClick={() => setLayoutMode('horizontal')}
-                  className={`px-3 py-1 rounded-ds-block text-ds-secondary font-semibold transition-all ${
-                    layoutMode === 'horizontal'
-                      ? 'bg-ds-surface text-ds-text-primary shadow-ds-1'
-                      : 'text-ds-text-secondary hover:text-ds-text-primary'
-                  }`}
+                  className={`px-3 py-1 rounded-ds-block text-ds-secondary font-semibold transition-all ${ layoutMode ==='horizontal' ?'bg-ds-surface text-ds-text-primary shadow-ds-1' :'text-ds-text-secondary hover:text-ds-text-primary' }`}
                 >
                   横向
                 </button>
@@ -1221,11 +1201,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               {/* Flow Animation Toggle */}
               <button
                 onClick={() => setShowPowerFlowAnim(!showPowerFlowAnim)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-ds-block text-ds-secondary font-medium border transition-colors ${
-                  showPowerFlowAnim 
-                    ? 'bg-ds-primary-soft border-[var(--ds-primary-border)] text-ds-primary-text' 
-                    : 'bg-ds-subtle border-ds-border text-ds-text-secondary'
-                }`}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-ds-block text-ds-secondary font-medium border transition-colors ${ showPowerFlowAnim ?'bg-ds-primary-soft border-[var(--ds-primary-border)] text-ds-primary-text' :'bg-ds-subtle border-ds-border text-ds-text-secondary' }`}
                 title="能量流动动态效果"
               >
                 <Sparkles className="w-3 h-3 text-ds-primary-text" />
@@ -1287,11 +1263,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 {/* 1. Root: 站点Bus (Site Bus) */}
                 <div 
                   onClick={() => setSelectedNode(activeScheme.rootBus)}
-                  className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card px-6 py-4 shadow-ds-1 w-72 flex items-center gap-4 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${
-                    selectedNode?.id === activeScheme.rootBus.id 
-                      ? 'border-emerald-500 ring-2 ring-emerald-200 shadow-ds-2' 
-                      : 'border-cyan-400 hover:border-cyan-500'
-                  }`}
+                  className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card px-6 py-4 shadow-ds-1 w-72 flex items-center gap-4 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${ selectedNode?.id === activeScheme.rootBus.id ?'border-emerald-500 ring-2 ring-emerald-200 shadow-ds-2' :'border-cyan-400 hover:border-cyan-500' }`}
                 >
                   <div className="w-12 h-12 bg-ds-primary-soft border border-emerald-100 rounded-ds-card flex items-center justify-center text-ds-primary-text shrink-0">
                     <Building2 className="w-6 h-6" />
@@ -1326,11 +1298,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                     <div className="flex flex-col items-center gap-6">
                       <div 
                         onClick={() => setSelectedNode(trNode)}
-                        className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card p-0 shadow-ds-1 flex items-stretch divide-x divide-slate-200 overflow-hidden transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${
-                          selectedNode?.id === trNode.id 
-                            ? 'border-blue-500 ring-2 ring-blue-200 shadow-ds-2' 
-                            : 'border-cyan-400 hover:border-cyan-500'
-                        }`}
+                        className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card p-0 shadow-ds-1 flex items-stretch divide-x divide-slate-200 overflow-hidden transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${ selectedNode?.id === trNode.id ?'border-blue-500 ring-2 ring-blue-200 shadow-ds-2' :'border-cyan-400 hover:border-cyan-500' }`}
                       >
                         {/* Left: Transformer Section */}
                         <div className="px-5 py-3.5 flex items-center gap-3.5">
@@ -1377,11 +1345,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                           <div className="flex flex-col items-center w-full">
                             <div 
                               onClick={() => setSelectedNode(busNode)}
-                              className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card px-6 py-3.5 shadow-ds-1 w-64 flex items-center gap-3.5 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${
-                                selectedNode?.id === busNode.id 
-                                  ? 'border-emerald-500 ring-2 ring-emerald-200 shadow-ds-2' 
-                                  : 'border-cyan-400 hover:border-cyan-500'
-                              }`}
+                              className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card px-6 py-3.5 shadow-ds-1 w-64 flex items-center gap-3.5 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${ selectedNode?.id === busNode.id ?'border-emerald-500 ring-2 ring-emerald-200 shadow-ds-2' :'border-cyan-400 hover:border-cyan-500' }`}
                             >
                               <div className="w-10 h-10 bg-ds-primary-soft border border-emerald-100 rounded-ds-card flex items-center justify-center text-ds-primary-text shrink-0">
                                 <Workflow className="w-5 h-5" />
@@ -1418,11 +1382,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                                         {/* Equipment Main Node Card */}
                                         <div 
                                           onClick={() => setSelectedNode(dev)}
-                                          className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card p-3.5 shadow-ds-1 min-w-[210px] max-w-[230px] flex items-center gap-3 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${
-                                            selectedNode?.id === dev.id 
-                                              ? 'border-indigo-500 ring-2 ring-indigo-200 shadow-ds-2' 
-                                              : 'border-cyan-400 hover:border-cyan-500'
-                                          }`}
+                                          className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card p-3.5 shadow-ds-1 min-w-[210px] max-w-[230px] flex items-center gap-3 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${ selectedNode?.id === dev.id ?'border-indigo-500 ring-2 ring-indigo-200 shadow-ds-2' :'border-cyan-400 hover:border-cyan-500' }`}
                                         >
                                           {/* Icon based on device type */}
                                           <div className="w-10 h-10 bg-ds-primary-soft border border-emerald-100 rounded-ds-card flex items-center justify-center text-ds-primary-text shrink-0">
@@ -1477,11 +1437,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                                                     {/* Sub-node card (电池簇 / PCS) */}
                                                     <div 
                                                       onClick={() => setSelectedNode(subChild)}
-                                                      className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card p-2.5 shadow-ds-1 min-w-[150px] max-w-[170px] flex items-center gap-2.5 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${
-                                                        selectedNode?.id === subChild.id 
-                                                          ? 'border-emerald-500 ring-2 ring-emerald-200 shadow-ds-2' 
-                                                          : 'border-cyan-400 hover:border-cyan-500'
-                                                      }`}
+                                                      className={`topology-card-interactive bg-ds-surface border-2 rounded-ds-card p-2.5 shadow-ds-1 min-w-[150px] max-w-[170px] flex items-center gap-2.5 transition-all duration-200 cursor-pointer hover:shadow-ds-2 ${ selectedNode?.id === subChild.id ?'border-emerald-500 ring-2 ring-emerald-200 shadow-ds-2' :'border-cyan-400 hover:border-cyan-500' }`}
                                                     >
                                                       <div className="w-8 h-8 bg-ds-primary-soft border border-emerald-100 rounded-ds-block flex items-center justify-center text-ds-primary-text shrink-0">
                                                         {subChild.deviceType === 'bms_cluster' ? (
@@ -1562,10 +1518,8 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
             {/* Node Status Badge */}
             <div className="flex items-center justify-between bg-ds-subtle p-3 rounded-ds-card">
               <span className="text-ds-secondary text-ds-text-secondary font-medium">设备运行状态</span>
-              <span className={`px-2 py-0.5 rounded-ds-pill text-ds-secondary font-semibold flex items-center gap-1 ${
-                selectedNode.status === 'normal' ? 'bg-ds-primary-soft text-ds-primary-text' : 'bg-ds-danger-soft text-ds-danger-text'
-              }`}>
-                <span className={`w-1.5 h-1.5 rounded-ds-pill ${selectedNode.status === 'normal' ? 'bg-ds-primary' : 'bg-ds-danger'}`} />
+              <span className={`px-2 py-0.5 rounded-ds-pill text-ds-secondary font-semibold flex items-center gap-1 ${ selectedNode.status ==='normal' ?'bg-ds-primary-soft text-ds-primary-text' :'bg-ds-danger-soft text-ds-danger-text' }`}>
+                <span className={`w-1.5 h-1.5 rounded-ds-pill ${selectedNode.status ==='normal' ?'bg-ds-primary' :'bg-ds-danger'}`} />
                 {getStatusText(selectedNode.status)}
               </span>
             </div>
@@ -1633,7 +1587,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
       {/* Concise Password Confirmation Modal (极简密码确认弹窗) */}
       {isSwitchModalOpen && (
-        <div className="ds-overlay ">
+        <div className="ds-overlay">
           <div className="bg-ds-surface w-full max-w-sm rounded-ds-card shadow-ds-2 border border-ds-border overflow-hidden flex flex-col animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
@@ -1691,11 +1645,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                     }}
                     autoFocus
                     placeholder="请输入操作密码 (默认: admin)"
-                    className={`w-full pl-9 pr-9 py-2 bg-ds-surface border rounded-ds-card text-ds-secondary font-mono transition-all focus:outline-none ${
-                      passwordError
-                        ? 'border-rose-500 ring-2 ring-rose-500/10'
-                        : 'border-ds-border focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10'
-                    }`}
+                    className={`w-full pl-9 pr-9 py-2 bg-ds-surface border rounded-ds-card text-ds-secondary font-mono transition-all focus:outline-none ${ passwordError ?'border-rose-500 ring-2 ring-rose-500/10' :'border-ds-border focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10' }`}
                   />
                   <button
                     type="button"

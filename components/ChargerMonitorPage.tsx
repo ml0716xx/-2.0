@@ -96,10 +96,10 @@ const CardShell: React.FC<{ children: React.ReactNode; className?: string }> = (
 /** 数值 + 名称，竖排。null 展示 --，数值字体统一用等宽 */
 const Metric: React.FC<{ label: string; value: string; big?: boolean }> = ({ label, value, big }) => (
   <div className="min-w-0">
-    <div className={`font-mono font-semibold text-ds-text-primary leading-tight truncate ${big ? 'text-ds-h1' : 'text-ds-body'}`}>
+    <div className={`font-mono font-semibold text-ds-text-primary leading-tight truncate ${big ?'text-ds-h1' :'text-ds-body'}`}>
       {value}
     </div>
-    <div className={`text-ds-text-tertiary ${big ? 'text-ds-secondary mt-0.5' : 'text-ds-secondary mt-0.5'}`}>{label}</div>
+    <div className={`text-ds-text-tertiary ${big ?'text-ds-secondary mt-0.5' :'text-ds-secondary mt-0.5'}`}>{label}</div>
   </div>
 );
 
@@ -155,9 +155,7 @@ const PageTabs: React.FC<{ value: 'realtime' | 'analysis'; onChange: (v: 'realti
       <button
         key={t.key}
         onClick={() => onChange(t.key)}
-        className={`relative pb-2.5 text-ds-h3 transition-colors ${
-          value === t.key ? 'font-semibold text-ds-text-primary' : 'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary'
-        }`}
+        className={`relative pb-2.5 text-ds-h3 transition-colors ${ value === t.key ?'font-semibold text-ds-text-primary' :'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary' }`}
       >
         {t.label}
         {value === t.key && <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill bg-ds-primary" />}
@@ -204,7 +202,7 @@ const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title,
   const rows = useMemo(() => full.filter((r) => r.m >= win[0] && r.m <= win[1]), [full, win]);
 
   return (
-    <div className="ds-overlay " onClick={onClose}>
+    <div className="ds-overlay" onClick={onClose}>
       <div
         className="w-[880px] max-w-full bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-2"
         onClick={(e) => e.stopPropagation()}
@@ -793,7 +791,7 @@ const NodeCard: React.FC<{
 }> = ({ node, refCb, tight, children }) => (
   <div
     ref={refCb}
-    className={`absolute bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 ${tight ? 'px-3 py-2.5' : 'p-3'}`}
+    className={`absolute bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 ${tight ?'px-3 py-2.5' :'p-3'}`}
     style={{ left: node.x, top: node.y, width: node.w }}
   >
     {children}
@@ -802,9 +800,7 @@ const NodeCard: React.FC<{
 
 const IconBadge: React.FC<{ children: React.ReactNode; small?: boolean; mid?: boolean }> = ({ children, small, mid }) => (
   <span
-    className={`rounded-ds-pill bg-ds-primary-soft text-ds-primary-text flex items-center justify-center shrink-0 ${
-      small ? 'w-5 h-5' : mid ? 'w-7 h-7' : 'w-9 h-9'
-    }`}
+    className={`rounded-ds-pill bg-ds-primary-soft text-ds-primary-text flex items-center justify-center shrink-0 ${ small ?'w-5 h-5' : mid ?'w-7 h-7' :'w-9 h-9' }`}
   >
     {children}
   </span>
@@ -848,7 +844,7 @@ const PileSelect: React.FC<{
         <span className="block truncate">{text}</span>
         <ChevronDown
           size={12}
-          className={`absolute right-2 top-1/2 -translate-y-1/2 text-ds-text-tertiary transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`absolute right-2 top-1/2 -translate-y-1/2 text-ds-text-tertiary transition-transform ${open ?'rotate-180' :''}`}
         />
       </button>
       {open && (
@@ -860,7 +856,7 @@ const PileSelect: React.FC<{
             }}
             variant="ghost" size="sm" className="w-full text-left flex items-center gap-2"
           >
-            <span className={`w-3 h-3 rounded-ds-tag border ${all ? 'bg-ds-primary border-emerald-500 flex items-center justify-center' : 'border-ds-border-2'}`}>
+            <span className={`w-3 h-3 rounded-ds-tag border ${all ?'bg-ds-primary border-emerald-500 flex items-center justify-center' :'border-ds-border-2'}`}>
               {all && <CheckIcon />}
             </span>
             全部
@@ -874,9 +870,7 @@ const PileSelect: React.FC<{
                 variant="ghost" size="sm" className="w-full text-left flex items-center gap-2"
               >
                 <span
-                  className={`w-3 h-3 rounded-ds-tag border flex items-center justify-center ${
-                    on ? 'bg-ds-primary border-emerald-500' : 'border-ds-border-2'
-                  }`}
+                  className={`w-3 h-3 rounded-ds-tag border flex items-center justify-center ${ on ?'bg-ds-primary border-emerald-500' :'border-ds-border-2' }`}
                 >
                   {on && <CheckIcon />}
                 </span>
@@ -973,7 +967,7 @@ const AnalysisPanel: React.FC = () => {
   const th = (label: string, k: keyof typeof stats[number], unit?: string, right = true) => (
     <TH
       onClick={() => toggleSort(k)}
-      className={`px-2 py-2 font-semibold text-ds-text-secondary whitespace-nowrap text-ds-secondary ${right ? 'text-right' : 'text-left'} cursor-pointer select-none`}
+      className={`px-2 py-2 font-semibold text-ds-text-secondary whitespace-nowrap text-ds-secondary ${right ?'text-right' :'text-left'} cursor-pointer select-none`}
     >
       <span className="block leading-4">{label}</span>
       {unit && <span className="block leading-4 text-ds-disabled font-normal">({unit})</span>}
@@ -1127,9 +1121,7 @@ const AnalysisPanel: React.FC = () => {
                   }).map((v, i) => (
                     <TD
                       key={i}
-                      className={`px-2 py-2 text-right font-mono whitespace-nowrap ${
-                        v === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
-                      }`}
+                      className={`px-2 py-2 text-right font-mono whitespace-nowrap ${ v ==='--' ?'text-ds-disabled' :'text-ds-text-primary' }`}
                     >
                       {v}
                     </TD>
@@ -1206,7 +1198,7 @@ const ChargerMonitorPage: React.FC = () => {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
-        <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">充电桩监控</h2>
+        <h2 className="text-ds-h2 font-semibold text-ds-text-primary">充电桩监控</h2>
         <span className="px-2 py-0.5 rounded-ds-pill bg-ds-primary-soft text-ds-primary-text text-ds-caption font-semibold border border-emerald-100">
           {SITE.name}
         </span>

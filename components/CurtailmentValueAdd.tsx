@@ -104,7 +104,7 @@ export default function CurtailmentValueAdd() {
               </div>
               <div className="mt-2 text-ds-h2 font-semibold">本月为您减少限电损失</div>
               <div className="mt-1.5 flex items-baseline gap-2.5 flex-wrap">
-                <span className="text-ds-display font-semibold font-mono leading-none tracking-tight">
+                <span className="text-ds-display font-semibold font-mono leading-none">
                   +¥{curtailmentTotalSaved.toLocaleString()}
                 </span>
                 <span className="px-2 py-0.5 rounded-ds-control bg-[#F5C77E]/20 text-[#FFE0A3] text-ds-caption font-semibold font-mono">
@@ -236,7 +236,7 @@ export default function CurtailmentValueAdd() {
                     <div className="flex items-center justify-between font-semibold text-[var(--ds-text-primary)] text-ds-secondary mb-2 pb-1 border-b border-[var(--ds-bg-subtle)]">
                       <span className="text-ds-h3 font-semibold">{label} · 光伏限电评估</span>
                       {isCurtailDay ? (
-                        <span className={`text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-semibold ${loss >= 0 ? "bg-ds-primary-soft text-ds-primary-text border border-[var(--ds-primary-border)]" : "bg-red-50 text-red-700 border border-red-200"}`}>
+                        <span className={`text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-semibold ${loss >= 0 ?"bg-ds-primary-soft text-ds-primary-text border border-[var(--ds-primary-border)]" :"bg-red-50 text-red-700 border border-red-200"}`}>
                           {loss >= 0 ? "限电消纳减亏" : "考核调整"}
                         </span>
                       ) : (
@@ -249,7 +249,7 @@ export default function CurtailmentValueAdd() {
                     <div className="space-y-1.5 text-ds-secondary">
                       <div className="flex items-center justify-between">
                         <span className="text-[var(--ds-text-secondary)]">限电止损金额:</span>
-                        <span className={`font-mono font-semibold ${loss > 0 ? "text-[var(--ds-primary-text)]" : loss < 0 ? "text-[var(--ds-danger-text)]" : "text-[var(--ds-text-secondary)]"}`}>
+                        <span className={`font-mono font-semibold ${loss > 0 ?"text-[var(--ds-primary-text)]" : loss < 0 ?"text-[var(--ds-danger-text)]" :"text-[var(--ds-text-secondary)]"}`}>
                           {loss > 0 ? `+¥${loss.toFixed(2)}` : loss < 0 ? `-¥${Math.abs(loss).toFixed(2)}` : "¥0.00"}
                         </span>
                       </div>
@@ -326,7 +326,7 @@ export default function CurtailmentValueAdd() {
         const totalCurt = points96.reduce((acc, p) => acc + p.curtailedGen, 0);
 
         return (
-          <div className="ds-overlay ">
+          <div className="ds-overlay">
             <div className="bg-ds-surface rounded-ds-card shadow-ds-2 border border-[var(--ds-bg-subtle)] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
               
               {/* Modal Header */}
@@ -483,7 +483,7 @@ export default function CurtailmentValueAdd() {
                                 </div>
                                 <div className="flex justify-between text-[var(--ds-text-secondary)] pt-1 border-t border-[var(--ds-bg-subtle)]">
                                   <span>实时分时电价:</span>
-                                  <span className={`font-semibold font-mono ${data.tariff < 0 ? "text-red-600 font-semibold" : "text-[var(--ds-info-text)]"}`}>
+                                  <span className={`font-semibold font-mono ${data.tariff < 0 ?"text-red-600 font-semibold" :"text-[var(--ds-info-text)]"}`}>
                                     {data.tariff < 0 ? `-¥${Math.abs(data.tariff)} (负电价)` : `¥${data.tariff}`}
                                   </span>
                                 </div>
@@ -564,7 +564,7 @@ export default function CurtailmentValueAdd() {
                             <TD className="font-mono text-[var(--ds-text-secondary)]">{p.theoreticalGen}</TD>
                             <TD className="font-mono font-semibold text-[var(--ds-primary-text)]">{p.actualGen}</TD>
                             <TD className="font-mono font-semibold text-[var(--ds-warning-text)]">{p.curtailedGen}</TD>
-                            <TD className={`py-1.5 px-3 font-mono font-semibold ${p.tariff < 0 ? "text-red-600" : "text-[var(--ds-text-primary)]"}`}>
+                            <TD className={`py-1.5 px-3 font-mono font-semibold ${p.tariff < 0 ?"text-red-600" :"text-[var(--ds-text-primary)]"}`}>
                               {p.tariff < 0 ? `-¥${Math.abs(p.tariff)}` : `¥${p.tariff}`}
                             </TD>
                             <TD className="font-mono font-semibold text-[var(--ds-primary-text)] text-right">

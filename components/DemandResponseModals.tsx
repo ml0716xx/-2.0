@@ -118,16 +118,14 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
           const active = form.step >= s.n;
           return (
             <React.Fragment key={s.n}>
-              {i > 0 && <div className={`w-24 h-0.5 mx-3 rounded-ds-tag ${form.step >= s.n ? 'bg-[var(--ds-primary)]' : 'bg-[var(--ds-bg-subtle)]'}`} />}
+              {i > 0 && <div className={`w-24 h-0.5 mx-3 rounded-ds-tag ${form.step >= s.n ?'bg-[var(--ds-primary)]' :'bg-[var(--ds-bg-subtle)]'}`} />}
               <div className="flex items-center gap-2">
                 <span
-                  className={`w-6 h-6 rounded-ds-pill flex items-center justify-center text-ds-secondary font-semibold ${
-                    active ? 'bg-[var(--ds-primary)] text-white' : 'bg-[var(--ds-bg-subtle)] text-[var(--ds-text-tertiary)]'
-                  }`}
+                  className={`w-6 h-6 rounded-ds-pill flex items-center justify-center text-ds-secondary font-semibold ${ active ?'bg-[var(--ds-primary)] text-white' :'bg-[var(--ds-bg-subtle)] text-[var(--ds-text-tertiary)]' }`}
                 >
                   {s.n}
                 </span>
-                <span className={`text-ds-secondary font-semibold ${active ? 'text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-tertiary)]'}`}>{s.label}</span>
+                <span className={`text-ds-secondary font-semibold ${active ?'text-[var(--ds-text-primary)]' :'text-[var(--ds-text-tertiary)]'}`}>{s.label}</span>
               </div>
             </React.Fragment>
           );
@@ -477,7 +475,7 @@ export const VppActionModal: React.FC<VppActionProps> = ({
           </span>
           <span className="whitespace-nowrap">
             <span className="text-[var(--ds-text-tertiary)]">电表户号：</span>
-            <span className={`font-mono font-semibold ${siteMeterNo ? 'text-ds-secondary-text' : 'text-ds-danger-text'}`}>
+            <span className={`font-mono font-semibold ${siteMeterNo ?'text-ds-secondary-text' :'text-ds-danger-text'}`}>
               {siteMeterNo || '【未配置】'}
             </span>
           </span>
@@ -494,7 +492,7 @@ export const VppActionModal: React.FC<VppActionProps> = ({
           </span>
           <span className="flex items-center gap-1 whitespace-nowrap">
             <span className="text-[var(--ds-text-primary)] font-semibold">当前总报量：</span>
-            <span className={`font-mono font-semibold text-ds-h3 ${exceeded ? 'text-ds-danger-text animate-pulse' : 'text-[var(--ds-primary-text)]'}`}>
+            <span className={`font-mono font-semibold text-ds-h3 ${exceeded ?'text-ds-danger-text animate-pulse' :'text-[var(--ds-primary-text)]'}`}>
               {currentSum.toFixed(2)} / {vpp.targetCapacity.toFixed(2)} kW
             </span>
           </span>
@@ -530,7 +528,7 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                         />
                         <div className="flex justify-between px-0.5 text-ds-caption">
                           <span className="text-[var(--ds-text-tertiary)]">申报上限</span>
-                          <span className={`font-mono font-semibold ${capOver ? 'text-ds-danger-text' : 'text-[var(--ds-text-secondary)]'}`}>{item.maxCapacity.toFixed(2)} kW</span>
+                          <span className={`font-mono font-semibold ${capOver ?'text-ds-danger-text' :'text-[var(--ds-text-secondary)]'}`}>{item.maxCapacity.toFixed(2)} kW</span>
                         </div>
                       </div>
                     </TD>

@@ -74,7 +74,7 @@ const PowerStrategySection: React.FC = () => {
       <div className="flex items-center justify-between border-b border-slate-50 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-5 bg-ds-info rounded-ds-pill"></div>
-          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">功率曲线与监控策略</h2>
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary">功率曲线与监控策略</h2>
           <div className="flex items-center gap-1.5 px-2 py-0.5 bg-ds-danger-soft text-ds-danger-text rounded-ds-control text-ds-caption font-semibold border border-rose-100">
             <AlertCircle className="w-3 h-3" />
             16:42 负荷接近限值
@@ -85,9 +85,7 @@ const PowerStrategySection: React.FC = () => {
             {['今日', '昨日'].map((t) => (
               <button 
                 key={t} 
-                className={`px-4 py-1 text-ds-secondary font-semibold rounded-ds-control transition-all ${
-                  t === '今日' ? 'bg-ds-surface shadow-ds-1 text-ds-info-text' : 'text-ds-text-secondary hover:text-ds-text-primary'
-                }`}
+                className={`px-4 py-1 text-ds-secondary font-semibold rounded-ds-control transition-all ${ t ==='今日' ?'bg-ds-surface shadow-ds-1 text-ds-info-text' :'text-ds-text-secondary hover:text-ds-text-primary' }`}
               >
                 {t}
               </button>
@@ -104,7 +102,7 @@ const PowerStrategySection: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* 指标卡 1: 变压器安全容量 */}
           <div className="bg-ds-subtle border border-slate-100 rounded-ds-card p-4 flex flex-col justify-between hover:shadow-ds-2 hover:border-ds-border transition-all duration-300">
-            <div className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-wider">变压器安全容量</div>
+            <div className="text-ds-caption font-semibold text-ds-text-tertiary">变压器安全容量</div>
             <div className="mt-2 flex items-baseline gap-1">
               <span className="text-ds-display font-semibold text-ds-text-primary font-mono">1,200</span>
               <span className="text-ds-caption font-semibold text-ds-text-tertiary">kW</span>
@@ -117,7 +115,7 @@ const PowerStrategySection: React.FC = () => {
 
           {/* 指标卡 2: 本月实时最大需量 */}
           <div className="bg-ds-subtle border border-slate-100 rounded-ds-card p-4 flex flex-col justify-between hover:shadow-ds-2 hover:border-ds-border transition-all duration-300">
-            <div className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-wider">本月最大下网需量</div>
+            <div className="text-ds-caption font-semibold text-ds-text-tertiary">本月最大下网需量</div>
             <div className="mt-2 flex items-baseline gap-1">
               <span className="text-ds-display font-semibold text-ds-text-primary font-mono">498.2</span>
               <span className="text-ds-caption font-semibold text-ds-text-tertiary">kW</span>
@@ -129,24 +127,20 @@ const PowerStrategySection: React.FC = () => {
           </div>
 
           {/* 指标卡 3: 需量门限 */}
-          <div className={`border rounded-ds-card p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-ds-2 ${
-            demandMode === 'ai' 
-              ? 'bg-indigo-50/30 border-indigo-200/60 hover:border-indigo-300' 
-              : 'bg-ds-subtle border-slate-100 hover:border-ds-border'
-          }`}>
+          <div className={`border rounded-ds-card p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-ds-2 ${ demandMode ==='ai' ?'bg-indigo-50/30 border-indigo-200/60 hover:border-indigo-300' :'bg-ds-subtle border-slate-100 hover:border-ds-border' }`}>
             <div className="flex items-center justify-between">
-              <div className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-wider">需量门限</div>
+              <div className="text-ds-caption font-semibold text-ds-text-tertiary">需量门限</div>
               {demandMode === 'ai' && (
                 <span className="bg-ds-secondary-soft text-ds-secondary-text px-1 py-0.5 rounded-ds-tag font-semibold text-ds-caption border border-indigo-100 animate-pulse">AI 调整</span>
               )}
             </div>
             <div className="mt-2 flex items-baseline gap-1">
-              <span className={`text-ds-display font-semibold font-mono ${demandMode === 'ai' ? 'text-ds-secondary-text' : 'text-ds-text-primary'}`}>
+              <span className={`text-ds-display font-semibold font-mono ${demandMode ==='ai' ?'text-ds-secondary-text' :'text-ds-text-primary'}`}>
                 {demandMode === 'ai' 
                   ? (Math.round((parseFloat(initialDemandLimit) || 500) * 1.04 * 10) / 10).toFixed(1) 
                   : (localStorage.getItem('sys_demandLimit') || '100')}
               </span>
-              <span className={`text-ds-secondary font-semibold ${demandMode === 'ai' ? 'text-indigo-400' : 'text-ds-text-tertiary'}`}>kW</span>
+              <span className={`text-ds-secondary font-semibold ${demandMode ==='ai' ?'text-indigo-400' :'text-ds-text-tertiary'}`}>kW</span>
             </div>
             <div className="mt-2 text-ds-caption font-semibold flex items-center gap-1">
               {demandMode === 'ai' ? (
@@ -163,24 +157,20 @@ const PowerStrategySection: React.FC = () => {
           </div>
 
           {/* 指标卡 4: 超限限值 */}
-          <div className={`border rounded-ds-card p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-ds-2 ${
-            demandMode === 'ai' 
-              ? 'bg-indigo-50/30 border-indigo-200/60 hover:border-indigo-300' 
-              : 'bg-ds-subtle border-slate-100 hover:border-ds-border'
-          }`}>
+          <div className={`border rounded-ds-card p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-ds-2 ${ demandMode ==='ai' ?'bg-indigo-50/30 border-indigo-200/60 hover:border-indigo-300' :'bg-ds-subtle border-slate-100 hover:border-ds-border' }`}>
             <div className="flex items-center justify-between">
-              <div className="text-ds-secondary font-semibold text-ds-text-tertiary uppercase tracking-wider">超限阈值</div>
+              <div className="text-ds-secondary font-semibold text-ds-text-tertiary">超限阈值</div>
               {demandMode === 'ai' && (
                 <span className="bg-ds-secondary-soft text-ds-secondary-text px-1.5 py-0.5 rounded-ds-tag font-semibold text-ds-caption border border-indigo-100">AI 寻优</span>
               )}
             </div>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className={`text-ds-display font-semibold font-mono ${demandMode === 'ai' ? 'text-ds-secondary-text' : 'text-ds-text-primary'}`}>
+              <span className={`text-ds-display font-semibold font-mono ${demandMode ==='ai' ?'text-ds-secondary-text' :'text-ds-text-primary'}`}>
                 {demandMode === 'ai' 
                   ? (Math.round((parseFloat(baselineOvercapacity) || 470) * 0.996 * 10) / 10).toFixed(1) 
                   : (localStorage.getItem('sys_overcapacityLimit') || '90')}
               </span>
-              <span className={`text-ds-secondary font-semibold ${demandMode === 'ai' ? 'text-indigo-400' : 'text-ds-text-tertiary'}`}>kW</span>
+              <span className={`text-ds-secondary font-semibold ${demandMode ==='ai' ?'text-indigo-400' :'text-ds-text-tertiary'}`}>kW</span>
             </div>
             <div className="mt-2 text-ds-caption font-semibold flex items-center gap-1">
               {demandMode === 'ai' ? (
@@ -200,8 +190,8 @@ const PowerStrategySection: React.FC = () => {
         <div className="relative group/chart" ref={containerRef} onMouseMove={handleMouseMove} onMouseLeave={() => setHoverData(null)}>
           <div className="h-[350px] w-full relative px-12 pt-10">
             {/* 轴标签 */}
-            <div className="absolute left-0 top-0 text-ds-caption text-ds-text-tertiary font-semibold uppercase tracking-widest">功率 (kW)</div>
-            <div className="absolute right-0 top-0 text-ds-caption text-purple-400 font-semibold uppercase tracking-widest text-right">电池 SOC (%)</div>
+            <div className="absolute left-0 top-0 text-ds-caption text-ds-text-tertiary font-semibold">功率 (kW)</div>
+            <div className="absolute right-0 top-0 text-ds-caption text-purple-400 font-semibold text-right">电池 SOC (%)</div>
 
             {/* 网格刻度 */}
             {[200, 150, 100, 50, 0].map((v) => (
@@ -246,7 +236,7 @@ const PowerStrategySection: React.FC = () => {
                   }}
                 >
                   <div className="flex items-center justify-between mb-3 border-b border-slate-700 pb-2">
-                    <span className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">Time: {hoverData.time}</span>
+                    <span className="text-ds-caption font-semibold text-ds-text-tertiary">Time: {hoverData.time}</span>
                     <Clock className="w-3.5 h-3.5 text-blue-400" />
                   </div>
                   <div className="space-y-2.5">
@@ -274,9 +264,9 @@ const PowerStrategySection: React.FC = () => {
         </div>
 
         {/* 策略流水线 */}
-        <div className="bg-ds-subtle border border-slate-100 rounded-ds-pill p-6 shadow-inner">
+        <div className="bg-ds-subtle border border-ds-border rounded-ds-card p-6">
           <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3 text-ds-caption text-ds-text-secondary font-semibold uppercase tracking-widest">
+            <div className="flex items-center gap-3 text-ds-caption text-ds-text-secondary font-semibold">
               <Clock className="w-4 h-4 text-ds-info-text" /> EMS 自动调度流水线
             </div>
             <div className="flex gap-4">
@@ -295,7 +285,7 @@ const PowerStrategySection: React.FC = () => {
                 <span className="text-ds-caption font-semibold text-ds-disabled w-6">{row.id}</span>
                 <div className="flex-1 h-8 bg-ds-surface border border-ds-border rounded-ds-card relative overflow-hidden shadow-ds-1">
                   {row.items.map((item, idx) => (
-                    <div key={idx} className={`absolute h-full flex items-center px-4 text-ds-caption text-white font-semibold tracking-wide ${item.bg} hover:brightness-110 cursor-pointer transition-all`} style={{ left: item.left, width: item.width }}>{item.label}</div>
+                    <div key={idx} className={`absolute h-full flex items-center px-4 text-ds-caption text-white font-semibold ${item.bg} hover:brightness-110 cursor-pointer transition-all`} style={{ left: item.left, width: item.width }}>{item.label}</div>
                   ))}
                 </div>
               </div>

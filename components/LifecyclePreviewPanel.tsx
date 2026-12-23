@@ -76,7 +76,7 @@ const LifecyclePreviewPanel: React.FC<{
       </Button>
 
       {open && (
-        <div className="ds-overlay ">
+        <div className="ds-overlay">
           <div className="absolute inset-0 bg-[var(--ds-bg-elevated)]/45 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
 
           <div className="relative w-full max-w-[420px] bg-ds-surface rounded-ds-card shadow-ds-2 border border-[#DCE3EB] overflow-hidden">
@@ -111,11 +111,7 @@ const LifecyclePreviewPanel: React.FC<{
                     key={s.key}
                     type="button"
                     onClick={() => pick(s.key)}
-                    className={`w-full text-left rounded-ds-card border px-3.5 py-3 transition-all ${
-                      active
-                        ? 'border-[var(--ds-primary-border)] bg-[#F1FBF7] shadow-ds-1'
-                        : 'border-[var(--ds-bg-subtle)] bg-ds-surface hover:border-[#CFD8E3] hover:bg-[#F9FBFC]'
-                    }`}
+                    className={`w-full text-left rounded-ds-card border px-3.5 py-3 transition-all ${ active ?'border-[var(--ds-primary-border)] bg-[#F1FBF7] shadow-ds-1' :'border-[var(--ds-bg-subtle)] bg-ds-surface hover:border-[#CFD8E3] hover:bg-[#F9FBFC]' }`}
                   >
                     <div className="flex items-center gap-2">
                       <span

@@ -115,12 +115,7 @@ const ModeManagementPanel: React.FC = () => {
               key={m}
               onClick={() => handleSelect(m)}
               disabled={busy}
-              className={`relative text-left rounded-ds-block border p-4 pt-3.5 transition-all duration-200 ${
-                busy ? 'cursor-not-allowed'
-                  : selected
-                  ? 'border-emerald-400 bg-emerald-50/70 shadow-ds-1 cursor-pointer'
-                  : 'border-ds-border bg-ds-surface hover:border-[var(--ds-primary-border)] cursor-pointer'
-              }`}
+              className={`relative text-left rounded-ds-block border p-4 pt-3.5 transition-all duration-200 ${ busy ?'cursor-not-allowed' : selected ?'border-emerald-400 bg-emerald-50/70 shadow-ds-1 cursor-pointer' :'border-ds-border bg-ds-surface hover:border-[var(--ds-primary-border)] cursor-pointer' }`}
             >
               {isCurrent && (
                 <span className="absolute -top-2.5 right-3 bg-ds-primary text-white text-ds-caption font-semibold px-2 py-0.5 rounded-ds-tag shadow-ds-1">
@@ -138,7 +133,7 @@ const ModeManagementPanel: React.FC = () => {
 
       {/* 步骤标题 + 执行进度 */}
       <div className="flex items-center justify-between mt-1">
-        <div className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">{stepTitleText}</div>
+        <div className="text-ds-h3 font-semibold text-ds-text-primary">{stepTitleText}</div>
         {phase === 'running' && (
           <span className="text-ds-caption font-semibold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] rounded-ds-pill px-2.5 py-1 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse" />
@@ -179,23 +174,11 @@ const ModeManagementPanel: React.FC = () => {
           return (
             <React.Fragment key={`${selectedMode}-${stepNo}`}>
               <div
-                className={`relative border rounded-ds-card px-4 py-3 shadow-ds-1 w-60 transition-colors ${
-                  st === 'done'
-                    ? 'bg-emerald-50/60 border-[var(--ds-primary-border)]'
-                    : st === 'running'
-                    ? 'bg-ds-surface border-[var(--ds-primary-border)]'
-                    : 'bg-ds-surface border-ds-border'
-                }`}
+                className={`relative border rounded-ds-card px-4 py-3 shadow-ds-1 w-60 transition-colors ${ st ==='done' ?'bg-emerald-50/60 border-[var(--ds-primary-border)]' : st ==='running' ?'bg-ds-surface border-[var(--ds-primary-border)]' :'bg-ds-surface border-ds-border' }`}
               >
                 <div className="flex items-center gap-2 mb-1.5">
                   <span
-                    className={`w-5 h-5 rounded-ds-pill text-white text-ds-caption font-semibold flex items-center justify-center shrink-0 shadow-ds-1 transition-colors ${
-                      st === 'done'
-                        ? 'bg-ds-primary'
-                        : st === 'running'
-                        ? 'bg-ds-primary'
-                        : 'bg-ds-border-2'
-                    }`}
+                    className={`w-5 h-5 rounded-ds-pill text-white text-ds-caption font-semibold flex items-center justify-center shrink-0 shadow-ds-1 transition-colors ${ st ==='done' ?'bg-ds-primary' : st ==='running' ?'bg-ds-primary' :'bg-ds-border-2' }`}
                   >
                     {st === 'done' ? (
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -209,13 +192,7 @@ const ModeManagementPanel: React.FC = () => {
                 </div>
                 <div className="text-ds-caption text-ds-text-tertiary leading-relaxed">{step.detail}</div>
                 <span
-                  className={`absolute top-2.5 right-2.5 text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-tag ${
-                    st === 'done'
-                      ? 'text-ds-primary-text bg-ds-primary-soft'
-                      : st === 'running'
-                      ? 'text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)]'
-                      : 'text-ds-text-tertiary bg-ds-subtle'
-                  }`}
+                  className={`absolute top-2.5 right-2.5 text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-tag ${ st ==='done' ?'text-ds-primary-text bg-ds-primary-soft' : st ==='running' ?'text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)]' :'text-ds-text-tertiary bg-ds-subtle' }`}
                 >
                   {st === 'done' ? '通过' : st === 'running' ? '校验中' : '待执行'}
                 </span>
@@ -247,7 +224,7 @@ const ModeManagementPanel: React.FC = () => {
       {/* 二次确认弹窗 */}
       {phase === 'confirm' && (
         <div
-          className="ds-overlay "
+          className="ds-overlay"
           onClick={() => setPhase('idle')}
         >
           <div

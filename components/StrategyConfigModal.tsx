@@ -118,20 +118,16 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
       </datalist>
       {/* Backdrop */}
       <div 
-        className={`ds-overlay transition-opacity duration-150 ${
-          isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+        className={`ds-overlay transition-opacity duration-150 ${ isOpen ?"opacity-100" :"opacity-0 pointer-events-none" }`}
         onClick={onClose}
       />
       
       {/* Drawer */}
-      <div className={`fixed top-0 right-0 z-50 h-full bg-ds-subtle w-full max-w-2xl shadow-ds-2 transform transition-transform duration-300 ease-out flex flex-col ${
-        isOpen ? "translate-x-0" : "translate-x-full"
-      }`}>
+      <div className={`fixed top-0 right-0 z-50 h-full bg-ds-subtle w-full max-w-2xl shadow-ds-2 transform transition-transform duration-300 ease-out flex flex-col ${ isOpen ?"translate-x-0" :"translate-x-full" }`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-ds-border bg-ds-surface">
           <div>
-            <h2 className="text-ds-h1 font-semibold text-ds-text-primary tracking-tight flex items-center gap-2">
+            <h2 className="text-ds-h1 font-semibold text-ds-text-primary flex items-center gap-2">
               <Settings className="w-5 h-5 text-ds-secondary-text" />
               策略模拟配置与下发
             </h2>
@@ -167,15 +163,11 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                 <button 
                   type="button"
                   onClick={() => setBaselineType("configure")}
-                  className={`p-3.5 border rounded-ds-card text-left transition-all relative ${
-                    baselineType === "configure" 
-                      ? "border-blue-500 bg-blue-50/25 ring-2 ring-blue-500/10" 
-                      : "border-ds-border bg-ds-surface hover:bg-ds-subtle hover:border-ds-border-2"
-                  }`}
+                  className={`p-3.5 border rounded-ds-card text-left transition-all relative ${ baselineType ==="configure" ?"border-blue-500 bg-blue-50/25 ring-2 ring-blue-500/10" :"border-ds-border bg-ds-surface hover:bg-ds-subtle hover:border-ds-border-2" }`}
                 >
                   <div className="flex items-center gap-2 mb-1.5">
-                    <Settings className={`w-4 h-4 ${baselineType === "configure" ? "text-ds-info-text" : "text-ds-text-tertiary"}`} />
-                    <span className={`text-ds-secondary font-semibold ${baselineType === "configure" ? "text-ds-info-text" : "text-ds-text-primary"}`}>
+                    <Settings className={`w-4 h-4 ${baselineType ==="configure" ?"text-ds-info-text" :"text-ds-text-tertiary"}`} />
+                    <span className={`text-ds-secondary font-semibold ${baselineType ==="configure" ?"text-ds-info-text" :"text-ds-text-primary"}`}>
                       在本页面手动配置
                     </span>
                   </div>
@@ -187,15 +179,11 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                 <button 
                   type="button"
                   onClick={() => setBaselineType("select")}
-                  className={`p-3.5 border rounded-ds-card text-left transition-all relative ${
-                    baselineType === "select" 
-                      ? "border-blue-500 bg-blue-50/25 ring-2 ring-blue-500/10" 
-                      : "border-ds-border bg-ds-surface hover:bg-ds-subtle hover:border-ds-border-2"
-                  }`}
+                  className={`p-3.5 border rounded-ds-card text-left transition-all relative ${ baselineType ==="select" ?"border-blue-500 bg-blue-50/25 ring-2 ring-blue-500/10" :"border-ds-border bg-ds-surface hover:bg-ds-subtle hover:border-ds-border-2" }`}
                 >
                   <div className="flex items-center gap-2 mb-1.5">
-                    <Cpu className={`w-4 h-4 ${baselineType === "select" ? "text-ds-info-text" : "text-ds-text-tertiary"}`} />
-                    <span className={`text-ds-secondary font-semibold ${baselineType === "select" ? "text-ds-info-text" : "text-ds-text-primary"}`}>
+                    <Cpu className={`w-4 h-4 ${baselineType ==="select" ?"text-ds-info-text" :"text-ds-text-tertiary"}`} />
+                    <span className={`text-ds-secondary font-semibold ${baselineType ==="select" ?"text-ds-info-text" :"text-ds-text-primary"}`}>
                       选择已创建的自定义策略
                     </span>
                   </div>
@@ -477,18 +465,12 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                     type="button"
                     key={ai.id}
                     onClick={() => setSelectedAiStrategy(ai.id)}
-                    className={`w-full px-4 py-3 border text-left rounded-ds-card transition-all flex items-center justify-between relative overflow-hidden group ${
-                      isSelected 
-                        ? "bg-emerald-50/30 border-emerald-500 ring-2 ring-emerald-500/10 shadow-ds-1" 
-                        : "bg-ds-surface border-ds-border hover:border-ds-border-2 hover:bg-ds-subtle"
-                    }`}
+                    className={`w-full px-4 py-3 border text-left rounded-ds-card transition-all flex items-center justify-between relative overflow-hidden group ${ isSelected ?"bg-emerald-50/30 border-emerald-500 ring-2 ring-emerald-500/10 shadow-ds-1" :"bg-ds-surface border-ds-border hover:border-ds-border-2 hover:bg-ds-subtle" }`}
                   >
-                    <span className={`text-ds-h3 font-semibold tracking-tight ${isSelected ? "text-emerald-800" : "text-ds-text-primary"}`}>
+                    <span className={`text-ds-h3 font-semibold ${isSelected ?"text-emerald-800" :"text-ds-text-primary"}`}>
                       {ai.name}
                     </span>
-                    <div className={`w-5 h-5 rounded-ds-pill border flex items-center justify-center transition-all ${
-                      isSelected ? "border-emerald-500 bg-ds-primary text-white" : "border-ds-border bg-ds-surface"
-                    }`}>
+                    <div className={`w-5 h-5 rounded-ds-pill border flex items-center justify-center transition-all ${ isSelected ?"border-emerald-500 bg-ds-primary text-white" :"border-ds-border bg-ds-surface" }`}>
                       {isSelected && <Check className="w-3.5 h-3.5 stroke-[3px]" />}
                     </div>
                   </button>

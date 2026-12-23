@@ -179,13 +179,7 @@ const LifecycleSwitcher: React.FC<{
         <button
           key={k}
           onClick={() => onSwitch(k)}
-          className={`px-3 py-1 rounded-ds-control text-ds-secondary font-semibold transition-all ${
-            lifecycle === k
-              ? k === 'formal'
-                ? 'bg-ds-surface text-[var(--ds-primary-text)] shadow-ds-1 border border-[var(--ds-primary-border)]'
-                : 'bg-ds-surface text-[var(--ds-text-secondary)] shadow-ds-1 border border-[#E3E8EE]'
-              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
-          }`}
+          className={`px-3 py-1 rounded-ds-control text-ds-secondary font-semibold transition-all ${ lifecycle === k ? k ==='formal' ?'bg-ds-surface text-[var(--ds-primary-text)] shadow-ds-1 border border-[var(--ds-primary-border)]' :'bg-ds-surface text-[var(--ds-text-secondary)] shadow-ds-1 border border-[#E3E8EE]' :'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]' }`}
         >
           {label}
         </button>
@@ -591,11 +585,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
           <div className="flex items-center gap-8">
         <button
           onClick={() => setActiveTab('common')}
-          className={`text-ds-h2 font-semibold pb-2 transition-all relative cursor-pointer ${
-            activeTab === 'common'
-              ? 'text-ds-primary-text font-semibold'
-              : 'text-ds-text-tertiary hover:text-ds-text-secondary'
-          }`}
+          className={`text-ds-h2 font-semibold pb-2 transition-all relative cursor-pointer ${ activeTab ==='common' ?'text-ds-primary-text font-semibold' :'text-ds-text-tertiary hover:text-ds-text-secondary' }`}
         >
           公共配置
           {activeTab === 'common' && (
@@ -604,11 +594,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
         </button>
         <button
           onClick={() => setActiveTab('mode')}
-          className={`text-ds-h2 font-semibold pb-2 transition-all relative cursor-pointer ${
-            activeTab === 'mode'
-              ? 'text-ds-primary-text font-semibold'
-              : 'text-ds-text-tertiary hover:text-ds-text-secondary'
-          }`}
+          className={`text-ds-h2 font-semibold pb-2 transition-all relative cursor-pointer ${ activeTab ==='mode' ?'text-ds-primary-text font-semibold' :'text-ds-text-tertiary hover:text-ds-text-secondary' }`}
         >
           模式管理
           {activeTab === 'mode' && (
@@ -617,11 +603,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
         </button>
         <button
           onClick={() => setActiveTab('valueAdd')}
-          className={`text-ds-h2 font-semibold pb-2 transition-all relative cursor-pointer ${
-            activeTab === 'valueAdd'
-              ? 'text-ds-primary-text font-semibold'
-              : 'text-ds-text-tertiary hover:text-ds-text-secondary'
-          }`}
+          className={`text-ds-h2 font-semibold pb-2 transition-all relative cursor-pointer ${ activeTab ==='valueAdd' ?'text-ds-primary-text font-semibold' :'text-ds-text-tertiary hover:text-ds-text-secondary' }`}
         >
           增值服务
           {activeTab === 'valueAdd' && (
@@ -645,7 +627,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
       {!isEditing && (
         <div className="w-80 bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 flex flex-col shrink-0 animate-in slide-in-from-left duration-300">
           <div className="p-4 border-b border-slate-50 flex items-center justify-between">
-            <h3 className="font-semibold text-ds-text-primary tracking-tight text-ds-h3">策略组合列表</h3>
+            <h3 className="font-semibold text-ds-text-primary text-ds-h3">策略组合列表</h3>
             <Button variant="ghost" size="sm" className="flex items-center gap-1 whitespace-nowrap">
               <Plus className="w-3 h-3 shrink-0" /> 新增自定义策略
             </Button>
@@ -671,17 +653,15 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                   setSelectedId(t.id);
                   setIsEditing(false); // 切换策略退出编辑态，避免 AI 策略进入空编辑视图
                 }}
-                className={`w-full flex items-center justify-between p-4 rounded-ds-card transition-all group ${
-                  selectedId === t.id ? 'bg-ds-primary-soft border-emerald-100 shadow-ds-1' : 'hover:bg-ds-subtle border-transparent'
-                } border relative`}
+                className={`w-full flex items-center justify-between p-4 rounded-ds-card transition-all group ${ selectedId === t.id ?'bg-ds-primary-soft border-emerald-100 shadow-ds-1' :'hover:bg-ds-subtle border-transparent' } border relative`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className={`w-2 h-2 rounded-ds-pill shrink-0 ${t.isActive ? 'bg-ds-primary' : 'bg-ds-border-2'}`}></div>
+                  <div className={`w-2 h-2 rounded-ds-pill shrink-0 ${t.isActive ?'bg-ds-primary' :'bg-ds-border-2'}`}></div>
                   {/* 名称前这个星标就是「天盈 AI 策略」的标识，三档都带，靠后面徽章区分档位 */}
                   {t.group === 'ai' && (
                     <Sparkles className="w-3.5 h-3.5 shrink-0 text-violet-500" aria-label="天盈 AI 策略" />
                   )}
-                  <span className={`text-ds-h3 font-semibold truncate ${selectedId === t.id ? 'text-ds-primary-text' : 'text-ds-text-secondary'}`}>{t.name}</span>
+                  <span className={`text-ds-h3 font-semibold truncate ${selectedId === t.id ?'text-ds-primary-text' :'text-ds-text-secondary'}`}>{t.name}</span>
                   {t.group === 'ai' && lifecycle === 'presale' && (
                     <Lock className="w-3.5 h-3.5 text-ds-disabled shrink-0" />
                   )}
@@ -697,7 +677,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                     </span>
                   )}
                 </div>
-                <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${selectedId === t.id ? 'translate-x-0 opacity-100 text-ds-primary-text' : 'translate-x-4 opacity-0 text-ds-disabled group-hover:opacity-100'}`} />
+                <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${selectedId === t.id ?'translate-x-0 opacity-100 text-ds-primary-text' :'translate-x-4 opacity-0 text-ds-disabled group-hover:opacity-100'}`} />
               </button>
             ))}
           </div>
@@ -741,7 +721,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                     返回 天盈AI{AI_TIER_LABEL['标准']}
                   </Button>
                 )}
-                <h2 className="text-ds-h1 font-semibold text-ds-text-primary tracking-tight flex items-center gap-2 whitespace-nowrap">
+                <h2 className="text-ds-h1 font-semibold text-ds-text-primary flex items-center gap-2 whitespace-nowrap">
                   {!isEditing && isAiTemplate && (
                     <Sparkles className="w-4 h-4 shrink-0 text-violet-500" aria-label="天盈 AI 策略" />
                   )}
@@ -759,26 +739,10 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                 </h2>
                 <div className="flex items-center gap-2 mt-1">
                   <div
-                    className={`w-1.5 h-1.5 rounded-ds-pill ${
-                      isAiTemplate
-                        ? lifecycle === 'formal'
-                          ? 'bg-ds-primary'
-                          : 'bg-ds-border-2'
-                        : currentTemplate.isActive
-                          ? 'bg-ds-primary'
-                          : 'bg-ds-border-2'
-                    }`}
+                    className={`w-1.5 h-1.5 rounded-ds-pill ${ isAiTemplate ? lifecycle ==='formal' ?'bg-ds-primary' :'bg-ds-border-2' : currentTemplate.isActive ?'bg-ds-primary' :'bg-ds-border-2' }`}
                   ></div>
                   <span
-                    className={`text-ds-caption font-semibold uppercase tracking-widest ${
-                      isAiTemplate
-                        ? lifecycle === 'formal'
-                          ? 'text-ds-primary-text'
-                          : 'text-ds-text-tertiary'
-                        : currentTemplate.isActive
-                          ? 'text-ds-primary-text'
-                          : 'text-ds-text-tertiary'
-                    }`}
+                    className={`text-ds-caption font-semibold ${ isAiTemplate ? lifecycle ==='formal' ?'text-ds-primary-text' :'text-ds-text-tertiary' : currentTemplate.isActive ?'text-ds-primary-text' :'text-ds-text-tertiary' }`}
                   >
                     {isAiTemplate
                       ? lifecycle === 'presale'
@@ -798,12 +762,10 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
               {/* AI 策略按日期模拟：默认 T 日，最远 T+1；未开通态置灰不可选（轻量版是按天气配置，无日期维度） */}
               {isAiTemplate && !isBasicAi && (
                 <div
-                  className={`flex items-center gap-2 rounded-ds-card border px-3 py-2 ${
-                    aiLocked ? 'border-ds-border bg-ds-subtle' : 'border-ds-border bg-ds-surface'
-                  }`}
+                  className={`flex items-center gap-2 rounded-ds-card border px-3 py-2 ${ aiLocked ?'border-ds-border bg-ds-subtle' :'border-ds-border bg-ds-surface' }`}
                   title={aiLocked ? '开通后可选择模拟日期' : '天盈AI策略按所选日期进行模拟'}
                 >
-                  <Calendar className={`w-4 h-4 ${aiLocked ? 'text-ds-disabled' : 'text-ds-text-tertiary'}`} />
+                  <Calendar className={`w-4 h-4 ${aiLocked ?'text-ds-disabled' :'text-ds-text-tertiary'}`} />
                   <span className="text-ds-caption font-semibold text-ds-text-secondary">模拟日期</span>
                   <input
                     type="date"
@@ -874,7 +836,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                 <div className="w-14 h-14 rounded-ds-card border bg-[#E8F7F1] border-[var(--ds-primary-border)] flex items-center justify-center">
                   <ShieldCheck className="w-6 h-6 text-[var(--ds-primary-text)]" />
                 </div>
-                <h3 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">
+                <h3 className="text-ds-h2 font-semibold text-ds-text-primary">
                   天盈AI{AI_TIER_LABEL[currentTemplate.aiTier!]}
                 </h3>
                 <p className="text-ds-h3 text-ds-text-tertiary font-medium max-w-md leading-relaxed">
@@ -885,15 +847,15 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
 
             {/* 已开通态渲染调度参数（未开通态不可见） */}
             {hasBlocks && !aiLocked && currentTemplate.blocks.map((block) => (
-              <div key={block.id} className={`bg-ds-subtle rounded-ds-pill border border-ds-border p-0 relative transition-all duration-300 ${focusedThresholdBlockId === block.id ? 'z-[100]' : 'z-10'}`}>
+              <div key={block.id} className={`bg-ds-subtle rounded-ds-card border border-ds-border p-0 relative transition-all duration-300 ${focusedThresholdBlockId === block.id ?'z-[var(--ds-z-sticky)]' :'z-10'}`}>
                 <div 
-                  className={`flex items-center justify-between p-8 cursor-pointer hover:bg-ds-subtle transition-colors ${!block.isCollapsed ? 'border-b border-ds-border' : ''} ${block.isCollapsed ? 'rounded-ds-pill' : 'rounded-t-[2rem]'}`}
+                  className={`flex items-center justify-between p-8 cursor-pointer hover:bg-ds-subtle transition-colors ${!block.isCollapsed ?'border-b border-ds-border' :''} ${block.isCollapsed ?'rounded-ds-card' :'rounded-t-ds-card'}`}
                   onClick={() => toggleBlockCollapse(block.id)}
                 >
                   <div className="flex flex-wrap items-center gap-x-8 gap-y-2 flex-1 min-w-0">
                     <div className="flex items-center gap-3 min-w-[200px]">
                       <div className="w-1.5 h-4 bg-ds-info rounded-ds-pill"></div>
-                      <span className="text-ds-h3 font-semibold text-ds-text-primary uppercase tracking-tight">
+                      <span className="text-ds-h3 font-semibold text-ds-text-primary">
                         调度时段: {block.startTime} ~ {block.endTime}
                       </span>
                     </div>
@@ -901,17 +863,17 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                     {block.isCollapsed && (
                       <div className="flex flex-wrap items-center gap-3 2xl:gap-8 animate-in fade-in slide-in-from-left-4 duration-500 overflow-hidden">
                         <div className="flex items-center gap-2 px-3 py-1 bg-ds-surface border border-ds-border rounded-ds-card shrink-0 whitespace-nowrap">
-                          <span className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">策略:</span>
+                          <span className="text-ds-caption font-semibold text-ds-text-tertiary">策略:</span>
                           <span className="text-ds-secondary font-semibold text-ds-text-primary">{block.strategyType}</span>
                         </div>
                         <div className="flex items-center gap-2 px-3 py-1 bg-ds-surface border border-ds-border rounded-ds-card shrink-0 whitespace-nowrap">
-                          <span className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">SOC预留:</span>
+                          <span className="text-ds-caption font-semibold text-ds-text-tertiary">SOC预留:</span>
                           <span className="text-ds-secondary font-semibold text-ds-primary-text">放 {block.reserveDischarge}%</span>
                           <span className="text-ds-caption text-ds-disabled">/</span>
                           <span className="text-ds-secondary font-semibold text-ds-warning-text">充 {block.reserveCharge}%</span>
                         </div>
                         <div className="flex items-center gap-2 px-3 py-1 bg-ds-surface border border-ds-border rounded-ds-card shrink-0 whitespace-nowrap">
-                          <span className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">放电阈值:</span>
+                          <span className="text-ds-caption font-semibold text-ds-text-tertiary">放电阈值:</span>
                           <span className="text-ds-secondary font-semibold text-ds-text-primary font-mono">{block.dischargeThreshold} kW</span>
                         </div>
                       </div>
@@ -942,7 +904,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                   <div className="p-4 animate-in slide-in-from-top-4 duration-500">
                     <div className="grid grid-cols-12 gap-4">
                       <div className="col-span-12 xl:col-span-6 space-y-2">
-                        <label className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2"><span className="text-ds-danger-text">*</span> 策略生效时段</label>
+                        <label className="text-ds-caption font-semibold text-ds-text-tertiary flex items-center gap-2"><span className="text-ds-danger-text">*</span> 策略生效时段</label>
                         {isEditing ? (
                           <div className="flex items-center gap-3">
                             <div className="relative flex-1">
@@ -968,10 +930,10 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                         ) : <div className="text-ds-h3 font-semibold text-ds-text-primary px-2 py-3 font-mono">{block.startTime} ~ {block.endTime}</div>}
                       </div>
                       <div className="col-span-12 xl:col-span-6 space-y-4">
-                        <label className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2">全局逆流限额阈值</label>
+                        <label className="text-ds-caption font-semibold text-ds-text-tertiary flex items-center gap-2">全局逆流限额阈值</label>
                         <div className="relative">
                           <Input disabled={!isEditing} type="number" placeholder="请输入数值" value={block.threshold} onChange={(e) => updateBlockValue(block.id, 'threshold', e.target.value)} size="lg" wrapperClassName="w-full" />
-                          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-ds-secondary text-ds-text-tertiary font-semibold uppercase">kW</span>
+                          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-ds-secondary text-ds-text-tertiary font-semibold">kW</span>
                         </div>
                       </div>
                     </div>
@@ -979,14 +941,14 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                     <div className="mt-4 border-t border-ds-border pt-4 space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="space-y-1">
-                          <div className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest flex items-center gap-1.5">
+                          <div className="text-ds-caption font-semibold text-ds-text-tertiary flex items-center gap-1.5">
                             储能放电预留容量
                             {isEditing && <div className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse"></div>}
                           </div>
                           {isEditing ? <div className="flex items-center gap-2"><Input type="number" value={block.reserveDischarge} onChange={(e) => updateBlockValue(block.id, 'reserveDischarge', e.target.value)} size="sm" wrapperClassName="w-24" /><span className="text-ds-secondary text-ds-text-tertiary font-semibold">%</span></div> : <div className="text-ds-h3 font-semibold text-ds-primary-text">{block.reserveDischarge}%</div>}
                         </div>
                         <div className="space-y-1 text-right">
-                          <div className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2 justify-end">
+                          <div className="text-ds-caption font-semibold text-ds-text-tertiary flex items-center gap-2 justify-end">
                             {isEditing && <div className="w-1.5 h-1.5 rounded-ds-pill bg-ds-warning animate-pulse"></div>}
                             储能充电预留容量
                           </div>
@@ -997,7 +959,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                         <div className="h-10 w-full bg-ds-subtle rounded-ds-pill flex overflow-hidden border border-ds-border shadow-inner relative">
                           <div className="w-[5%] h-full bg-ds-border-2 flex items-center justify-center text-ds-caption text-ds-text-secondary font-semibold border-r border-white/50">5%</div>
                           <div 
-                            className={`h-full bg-emerald-400/90 flex items-center justify-center text-ds-caption text-white font-semibold transition-all duration-300 border-r border-white/50 relative group ${isEditing ? 'cursor-col-resize' : ''}`} 
+                            className={`h-full bg-emerald-400/90 flex items-center justify-center text-ds-caption text-white font-semibold transition-all duration-300 border-r border-white/50 relative group ${isEditing ?'cursor-col-resize' :''}`} 
                             style={{ width: `${block.reserveDischarge}%` }}
                           >
                             {block.reserveDischarge}%
@@ -1010,9 +972,9 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                               </div>
                             )}
                           </div>
-                          <div className="flex-1 h-full bg-ds-surface flex items-center justify-center text-ds-caption text-ds-text-tertiary font-semibold tracking-widest uppercase italic opacity-50">{(90 - parseInt(block.reserveDischarge) - parseInt(block.reserveCharge))}% 运行区间</div>
+                          <div className="flex-1 h-full bg-ds-surface flex items-center justify-center text-ds-caption text-ds-text-tertiary font-semibold italic opacity-50">{(90 - parseInt(block.reserveDischarge) - parseInt(block.reserveCharge))}% 运行区间</div>
                           <div 
-                            className={`h-full bg-amber-400/90 flex items-center justify-center text-ds-caption text-white font-semibold transition-all duration-300 border-l border-white/50 group relative ${isEditing ? 'cursor-col-resize' : ''}`} 
+                            className={`h-full bg-amber-400/90 flex items-center justify-center text-ds-caption text-white font-semibold transition-all duration-300 border-l border-white/50 group relative ${isEditing ?'cursor-col-resize' :''}`} 
                             style={{ width: `${block.reserveCharge}%` }}
                           >
                             {block.reserveCharge}%
@@ -1032,7 +994,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
 
                     <div className="grid grid-cols-12 gap-10 mt-10 border-t border-ds-border pt-10">
                       <div className="col-span-12 xl:col-span-4 space-y-4">
-                        <label className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2"><span className="text-ds-danger-text">*</span> 主算法调度策略</label>
+                        <label className="text-ds-caption font-semibold text-ds-text-tertiary flex items-center gap-2"><span className="text-ds-danger-text">*</span> 主算法调度策略</label>
                         {isEditing ? (
                           <div className="relative">
                             <Select value={block.strategyType} onChange={(e) => updateBlockValue(block.id, 'strategyType', e.target.value)} size="lg" wrapperClassName="w-full">
@@ -1048,13 +1010,13 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                           <div className="p-6 bg-ds-subtle rounded-ds-card border border-ds-border">
                              <div className="flex items-center gap-3 mb-6">
                                 <div className="w-1.5 h-4 bg-ds-primary rounded-ds-pill"></div>
-                                <span className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">允许充放电偏移量设置</span>
+                                <span className="text-ds-h3 font-semibold text-ds-text-primary">允许充放电偏移量设置</span>
                              </div>
 
                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
                                {(block.strategyType === '全额消纳（自发自用）' || block.strategyType === '余电上网（自发自用）') && (
                                  <div>
-                                   <label className="block text-ds-secondary font-semibold text-ds-text-secondary uppercase tracking-widest mb-2">允许充电偏移量</label>
+                                   <label className="block text-ds-secondary font-semibold text-ds-text-secondary mb-2">允许充电偏移量</label>
                                    <div className="relative">
                                       <Input 
                                         type="number" 
@@ -1072,7 +1034,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
 
                                {(block.strategyType === '动态增容' || block.strategyType === '需量控制') && (
                                  <div>
-                                   <label className="block text-ds-secondary font-semibold text-ds-text-secondary uppercase tracking-widest mb-2">允许放电偏移量</label>
+                                   <label className="block text-ds-secondary font-semibold text-ds-text-secondary mb-2">允许放电偏移量</label>
                                    <div className="relative">
                                       <Input 
                                         type="number" 
@@ -1091,7 +1053,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                                {focusedThresholdBlockId === block.id && (
                                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 z-50 w-[640px] bg-ds-surface rounded-ds-card shadow-ds-2 border border-ds-border p-6 animate-in fade-in slide-in-from-top-2">
                                    <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-ds-surface border-t border-l border-ds-border rotate-45"></div>
-                                   <div className="font-semibold text-ds-text-primary text-ds-h3 mb-4 text-center tracking-tight">电网功率边界与调控偏移量图解</div>
+                                   <div className="font-semibold text-ds-text-primary text-ds-h3 mb-4 text-center">电网功率边界与调控偏移量图解</div>
                                    
                                    <svg viewBox="0 0 600 440" className="w-full h-auto bg-ds-subtle rounded-ds-card border border-ds-border">
                                       <defs>
@@ -1215,16 +1177,16 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                               <div onClick={() => updateBlockValue(block.id, 'subPeriods', [...block.subPeriods, { start: '00:00', end: '01:00', type: '充电', power: 0 }])} className="p-2 bg-ds-primary-soft rounded-ds-card cursor-pointer hover:bg-ds-primary-soft">
                                 <Plus className="w-4 h-4 text-ds-primary-text" />
                               </div>
-                              <span className="text-ds-secondary font-semibold text-ds-primary-text uppercase tracking-widest">新增调度时段</span>
+                              <span className="text-ds-secondary font-semibold text-ds-primary-text">新增调度时段</span>
                             </div>
                           </div>
                           <div className="bg-ds-surface rounded-ds-card border border-ds-border overflow-hidden shadow-ds-1">
                             <Table className="w-full text-left">
-                              <THead><TR className="bg-ds-subtle border-b border-ds-border"><TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">适用时段</TH><TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">调度模式</TH><TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">执行功率</TH>{isEditing && <TH className="text-center">操作</TH>}</TR></THead>
+                              <THead><TR className="bg-ds-subtle border-b border-ds-border"><TH className="text-ds-caption font-semibold text-ds-text-tertiary">适用时段</TH><TH className="text-ds-caption font-semibold text-ds-text-tertiary">调度模式</TH><TH className="text-ds-caption font-semibold text-ds-text-tertiary">执行功率</TH>{isEditing && <TH className="text-center">操作</TH>}</TR></THead>
                               <TBody className="divide-y divide-slate-50">{block.subPeriods.map((p, idx) => (
                                 <TR key={idx} className="group hover:bg-ds-subtle">
                                   <TD className="text-ds-h3 font-semibold text-ds-text-primary font-mono">{p.start} ~ {p.end}</TD>
-                                  <TD><span className="px-4 py-1.5 rounded-ds-card text-ds-caption font-semibold uppercase bg-ds-info-soft text-ds-info-text border border-blue-100">{p.type}模式</span></TD>
+                                  <TD><span className="px-4 py-1.5 rounded-ds-card text-ds-caption font-semibold bg-ds-info-soft text-ds-info-text border border-blue-100">{p.type}模式</span></TD>
                                   <TD className="text-ds-h3 font-mono font-semibold text-ds-text-primary">{p.power.toFixed(1)} kW</TD>
                                   {isEditing && (
                                     <TD className="text-center">

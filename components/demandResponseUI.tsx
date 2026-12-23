@@ -107,7 +107,7 @@ export const DrConfirm: React.FC<ConfirmBoxProps> = ({ title, message, confirmTe
     width="sm"
     title={
       <span className="flex items-center gap-2.5">
-        <AlertCircle className={`w-5 h-5 shrink-0 ${danger ? 'text-ds-danger-text' : 'text-ds-warning-text'}`} />
+        <AlertCircle className={`w-5 h-5 shrink-0 ${danger ?'text-ds-danger-text' :'text-ds-warning-text'}`} />
         {title}
       </span>
     }

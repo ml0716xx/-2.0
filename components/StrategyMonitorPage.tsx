@@ -338,15 +338,11 @@ const StrategyMonitorPage: React.FC = () => {
             <button
               key={key}
               onClick={() => setViewTab(key)}
-              className={`relative px-1 pb-1.5 text-ds-h3 font-semibold transition-colors ${
-                viewTab === key ? 'text-ds-primary-text' : 'text-ds-text-secondary hover:text-ds-text-primary'
-              }`}
+              className={`relative px-1 pb-1.5 text-ds-h3 font-semibold transition-colors ${ viewTab === key ?'text-ds-primary-text' :'text-ds-text-secondary hover:text-ds-text-primary' }`}
             >
               {label}
               <span
-                className={`absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill transition-all ${
-                  viewTab === key ? 'bg-ds-primary' : 'bg-transparent'
-                }`}
+                className={`absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill transition-all ${ viewTab === key ?'bg-ds-primary' :'bg-transparent' }`}
               />
             </button>
           ))}
@@ -411,7 +407,7 @@ const StrategyMonitorPage: React.FC = () => {
           <div className="flex items-center gap-2 mb-3">
             <span className="text-ds-secondary font-semibold text-ds-text-secondary">运行数据</span>
             <span className="text-ds-caption text-ds-text-tertiary font-medium">
-              {strategy} · {STRATEGY_PLANS[strategy].note}
+              {strategy}
             </span>
           </div>
         )}

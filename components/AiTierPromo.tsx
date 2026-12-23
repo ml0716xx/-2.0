@@ -62,7 +62,7 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
           </span>
         </div>
 
-        <h3 className="text-ds-display font-semibold tracking-tight" style={{ color: P.accent.color }}>
+        <h3 className="text-ds-display font-semibold" style={{ color: P.accent.color }}>
           {P.tagline}
         </h3>
         <p className="text-ds-body text-[var(--ds-text-secondary)] leading-relaxed mt-2.5 max-w-3xl">{P.pitch}</p>
@@ -78,12 +78,12 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
               <React.Fragment key={l.tier}>
                 {i > 0 && <ChevronRight className="w-3 h-3 text-ds-disabled shrink-0" />}
                 <span
-                  className={`text-ds-caption ${on ? 'font-semibold' : 'font-medium text-[var(--ds-text-tertiary)]'}`}
+                  className={`text-ds-caption ${on ?'font-semibold' :'font-medium text-[var(--ds-text-tertiary)]'}`}
                   style={on ? { color: P.accent.color } : undefined}
                 >
                   {AI_TIER_LABEL[l.tier]}
                 </span>
-                <span className={`text-ds-caption ${on ? 'font-semibold text-[var(--ds-text-secondary)]' : 'text-[#B6C1CC]'}`}>
+                <span className={`text-ds-caption ${on ?'font-semibold text-[var(--ds-text-secondary)]' :'text-[#B6C1CC]'}`}>
                   {l.note}
                 </span>
               </React.Fragment>

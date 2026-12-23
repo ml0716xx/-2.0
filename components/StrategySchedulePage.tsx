@@ -138,7 +138,7 @@ const StrategySchedulePage: React.FC = () => {
               {/* Days of week */}
               <div className="grid grid-cols-7 mb-2">
                 {['周一', '周二', '周三', '周四', '周五', '周六', '周日'].map((day, i) => (
-                  <div key={day} className={`py-4 text-center text-ds-h3 font-semibold ${i >= 5 ? 'text-ds-info-text' : 'text-ds-text-secondary'}`}>
+                  <div key={day} className={`py-4 text-center text-ds-h3 font-semibold ${i >= 5 ?'text-ds-info-text' :'text-ds-text-secondary'}`}>
                     {day}
                   </div>
                 ))}
@@ -155,9 +155,7 @@ const StrategySchedulePage: React.FC = () => {
                         <div 
                           key={colIndex} 
                           onClick={() => !day.isPrevMonth && !day.isNextMonth && setSelectedDate(day.date)}
-                          className={`relative p-4 rounded-ds-card transition-colors ${
-                            day.isWeekend && !day.isPrevMonth && !day.isNextMonth ? 'bg-[#F4F7FB]' : 'bg-transparent'
-                          }`}
+                          className={`relative p-4 rounded-ds-card transition-colors ${ day.isWeekend && !day.isPrevMonth && !day.isNextMonth ?'bg-[#F4F7FB]' :'bg-transparent' }`}
                         >
                           {isToday ? (
                             <div className="absolute -inset-2 bg-ds-surface rounded-ds-card border-2 border-blue-100 shadow-[0_8px_30px_rgba(59,130,246,0.15)] z-10 p-4 flex flex-col pointer-events-none">
@@ -170,7 +168,7 @@ const StrategySchedulePage: React.FC = () => {
                               </div>
                             </div>
                           ) : (
-                            <span className={`text-ds-h3 font-semibold ${day.isPrevMonth || day.isNextMonth ? 'text-ds-disabled' : 'text-ds-text-primary'}`}>
+                            <span className={`text-ds-h3 font-semibold ${day.isPrevMonth || day.isNextMonth ?'text-ds-disabled' :'text-ds-text-primary'}`}>
                               {day.date.toString().padStart(2, '0')}
                             </span>
                           )}
@@ -186,7 +184,7 @@ const StrategySchedulePage: React.FC = () => {
                           e.stopPropagation();
                           setSelectedStrategyId(block.id);
                         }}
-                        className={`absolute ${block.topClass} ${block.heightClass} ${block.colorClass} ${block.roundedClass} ${block.borderClass || ''} ${block.shadowClass || ''} flex items-center px-4 z-20 cursor-pointer hover:opacity-90 transition-all ${selectedStrategyId === block.id ? 'ring-2 ring-blue-500 ring-offset-2' : ''}`}
+                        className={`absolute ${block.topClass} ${block.heightClass} ${block.colorClass} ${block.roundedClass} ${block.borderClass ||''} ${block.shadowClass ||''} flex items-center px-4 z-20 cursor-pointer hover:opacity-90 transition-all ${selectedStrategyId === block.id ?'ring-2 ring-blue-500 ring-offset-2' :''}`}
                         style={{
                           left: `calc(${block.startCol} * (100% / 7) + 8px)`,
                           width: `calc(${block.span} * (100% / 7) - 16px)`

@@ -109,13 +109,7 @@ const EventPill = ({
         e.stopPropagation();
         if (onClick) onClick();
       }}
-      className={`h-[30px] rounded-ds-control px-3 flex items-center shadow-ds-1 cursor-pointer transition-all mb-2 ${bgClass} ${borderClass} border ${borderLeftStyle} ${
-        !isActive ? "opacity-50 border border-current border-dashed" : ""
-      } ${
-        isSelected
-          ? "ring-2 ring-indigo-600 ring-offset-2 z-10 relative scale-[1.01]"
-          : "hover:opacity-90"
-      }`}
+      className={`h-[30px] rounded-ds-control px-3 flex items-center shadow-ds-1 cursor-pointer transition-all mb-2 ${bgClass} ${borderClass} border ${borderLeftStyle} ${ !isActive ?"opacity-50 border border-current border-dashed" :"" } ${ isSelected ?"ring-2 ring-indigo-600 ring-offset-2 z-10 relative scale-[1.01]" :"hover:opacity-90" }`}
       style={{
         gridColumn: `span ${span}`,
       }}
@@ -194,33 +188,19 @@ const DayCell = ({
     <div
       role={batchMode ? "button" : undefined}
       onClick={batchMode ? () => onClick(date) : undefined}
-      className={`h-10 flex items-center px-2 z-10 rounded-ds-control select-none transition-colors ${
-        batchMode ? "cursor-pointer" : ""
-      } ${
-        hit
-          ? "bg-ds-primary"
-          : selected
-            ? "bg-ds-primary-soft"
-            : batchMode
-              ? "hover:bg-ds-subtle"
-              : ""
-      }`}
+      className={`h-10 flex items-center px-2 z-10 rounded-ds-control select-none transition-colors ${ batchMode ?"cursor-pointer" :"" } ${ hit ?"bg-ds-primary" : selected ?"bg-ds-primary-soft" : batchMode ?"hover:bg-ds-subtle" :"" }`}
       title={batchMode ? `${date}　点击选择区间` : date}
     >
       <div className="w-full flex items-center justify-between gap-1">
         <span className={hit ? "text-white" : undefined}>{label}</span>
         {isToday ? (
           <span
-            className={`text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-control flex items-center gap-0.5 shrink-0 ${
-              hit
-                ? "bg-white/20 text-white border border-white/30"
-                : "text-ds-primary-text bg-ds-primary-soft border border-emerald-100"
-            }`}
+            className={`text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-control flex items-center gap-0.5 shrink-0 ${ hit ?"bg-white/20 text-white border border-white/30" :"text-ds-primary-text bg-ds-primary-soft border border-emerald-100" }`}
           >
             <Bot className="w-2.5 h-2.5" /> 今日调度
           </span>
         ) : (
-          done && <span className={`w-1.5 h-1.5 rounded-ds-pill ${hit ? "bg-white/70" : "bg-ds-primary"}`} />
+          done && <span className={`w-1.5 h-1.5 rounded-ds-pill ${hit ?"bg-white/70" :"bg-ds-primary"}`} />
         )}
       </div>
     </div>
@@ -376,15 +356,11 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               <button
                 key={key}
                 onClick={() => setView(key)}
-                className={`relative pb-1 text-ds-display font-semibold tracking-tight transition-colors ${
-                  view === key ? 'text-ds-text-primary' : 'text-ds-disabled hover:text-ds-text-secondary'
-                }`}
+                className={`relative pb-1 text-ds-display font-semibold transition-colors ${ view === key ?'text-ds-text-primary' :'text-ds-disabled hover:text-ds-text-secondary' }`}
               >
                 {label}
                 <span
-                  className={`absolute left-0 right-0 -bottom-1 h-[3px] rounded-ds-pill transition-all ${
-                    view === key ? 'bg-ds-primary' : 'bg-transparent'
-                  }`}
+                  className={`absolute left-0 right-0 -bottom-1 h-[3px] rounded-ds-pill transition-all ${ view === key ?'bg-ds-primary' :'bg-transparent' }`}
                 />
               </button>
             ))}
@@ -411,11 +387,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
           <div>
             <button
               onClick={() => setIsBatchOpen((v) => !v)}
-              className={`px-5 py-2 text-ds-h3 font-semibold rounded-ds-card transition-all ${
-                isBatchOpen
-                  ? "bg-ds-surface text-ds-primary-text border border-emerald-500 shadow-ds-1"
-                  : "bg-ds-primary hover:bg-ds-primary-hover text-white shadow-ds-2 shadow-ds-1-100"
-              }`}
+              className={`px-5 py-2 text-ds-h3 font-semibold rounded-ds-card transition-all ${ isBatchOpen ?"bg-ds-surface text-ds-primary-text border border-emerald-500 shadow-ds-1" :"bg-ds-primary hover:bg-ds-primary-hover text-white shadow-ds-2 shadow-ds-1-100" }`}
             >
               {isBatchOpen ? "退出批量" : "批量操作"}
             </button>
@@ -445,9 +417,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               (day, i) => (
                 <div
                   key={day}
-                  className={`text-center text-ds-body font-semibold ${
-                    i >= 5 ? "text-ds-danger-text" : "text-ds-text-secondary"
-                  }`}
+                  className={`text-center text-ds-body font-semibold ${ i >= 5 ?"text-ds-danger-text" :"text-ds-text-secondary" }`}
                 >
                   {day}
                 </div>
@@ -638,11 +608,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                 {[...Array(7)].map((_, i) => (
                   <div
                     key={i}
-                    className={`rounded-ds-card h-full -mx-1 -my-2 transition-colors ${
-                      i === 4
-                        ? "border-2 border-emerald-500 bg-emerald-50/10 shadow-[0_0_0_4px_rgba(16,185,129,0.1)]"
-                        : "bg-ds-subtle border-2 border-transparent hover:border-ds-border"
-                    }`}
+                    className={`rounded-ds-card h-full -mx-1 -my-2 transition-colors ${ i === 4 ?"border-2 border-emerald-500 bg-emerald-50/10 shadow-[0_0_0_4px_rgba(16,185,129,0.1)]" :"bg-ds-subtle border-2 border-transparent hover:border-ds-border" }`}
                   ></div>
                 ))}
               </div>
@@ -937,7 +903,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
             <h3 className="text-ds-h2 font-semibold text-ds-text-primary">
               策略配置
             </h3>
-            <div className="px-2.5 py-1 bg-ds-secondary-soft text-ds-secondary-text text-ds-secondary font-semibold rounded-ds-block tracking-tight">
+            <div className="px-2.5 py-1 bg-ds-secondary-soft text-ds-secondary-text text-ds-secondary font-semibold rounded-ds-block">
               2026-07-10
             </div>
           </div>
@@ -950,22 +916,14 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
             <div className="flex border-b border-slate-150 mb-6 items-center">
               <button
                 onClick={() => setConfigTab("ai-run")}
-                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-ds-h3 font-semibold transition-all border-b-2 relative ${
-                  configTab === "ai-run"
-                    ? "border-emerald-500 text-ds-text-primary"
-                    : "border-transparent text-ds-text-tertiary hover:text-ds-text-secondary"
-                }`}
+                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-ds-h3 font-semibold transition-all border-b-2 relative ${ configTab ==="ai-run" ?"border-emerald-500 text-ds-text-primary" :"border-transparent text-ds-text-tertiary hover:text-ds-text-secondary" }`}
               >
                 <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse"></span>
                 天盈AI智控版
               </button>
               <button
                 onClick={() => setConfigTab("ai-schedule")}
-                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-ds-h3 font-semibold transition-all border-b-2 ml-6 ${
-                  configTab === "ai-schedule"
-                    ? "border-emerald-500 text-ds-text-primary"
-                    : "border-transparent text-ds-text-tertiary hover:text-ds-text-secondary"
-                }`}
+                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-ds-h3 font-semibold transition-all border-b-2 ml-6 ${ configTab ==="ai-schedule" ?"border-emerald-500 text-ds-text-primary" :"border-transparent text-ds-text-tertiary hover:text-ds-text-secondary" }`}
               >
                 天盈AI专业版
               </button>
@@ -988,9 +946,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                 </span>
                 <button 
                   onClick={() => setIsEffective(!isEffective)}
-                  className={`w-12 h-6 rounded-ds-pill p-0.5 cursor-pointer transition-all ${
-                    isEffective ? "bg-ds-primary flex justify-end" : "bg-ds-border-2 flex justify-start"
-                  }`}
+                  className={`w-12 h-6 rounded-ds-pill p-0.5 cursor-pointer transition-all ${ isEffective ?"bg-ds-primary flex justify-end" :"bg-ds-border-2 flex justify-start" }`}
                 >
                   <div className="w-5 h-5 bg-ds-surface rounded-ds-pill flex items-center justify-center shadow-ds-1">
                     <span className="text-ds-caption font-semibold text-ds-primary-text">
@@ -1022,7 +978,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-ds-pill bg-ds-primary text-white text-ds-caption font-semibold tracking-wide flex items-center gap-1 shadow-ds-1">
+                  <span className="px-2 py-0.5 rounded-ds-pill bg-ds-primary text-white text-ds-caption font-semibold flex items-center gap-1 shadow-ds-1">
                     已使能
                   </span>
                 </div>
@@ -1043,7 +999,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段1</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">00:00~04:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot1 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot1 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot1 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1063,7 +1019,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段2</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">04:00~06:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot2 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot2 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot2 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1082,11 +1038,11 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       <div className="flex items-center gap-2">
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段3</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">06:00~11:00</span>
-                        <span className="ml-2 px-2 py-0.5 rounded-ds-tag bg-ds-primary text-white text-ds-caption font-semibold leading-none uppercase">
+                        <span className="ml-2 px-2 py-0.5 rounded-ds-tag bg-ds-primary text-white text-ds-caption font-semibold leading-none">
                           正在生效
                         </span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot3 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot3 ?"rotate-180" :""}`} />
                     </button>
                     
                     {expandedSlots.slot3 && (
@@ -1114,7 +1070,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                             <div className="w-5 h-5 rounded-ds-control bg-white/20 flex items-center justify-center text-white shrink-0">
                               <Cpu className="w-3 h-3 text-white" />
                             </div>
-                            <span className="text-ds-caption font-semibold tracking-wide">AI 智能算法排程进行中...</span>
+                            <span className="text-ds-caption font-semibold">AI 智能算法排程进行中...</span>
                           </div>
 
                           {/* Banner Content (15min periods) */}
@@ -1210,7 +1166,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段4</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">11:00~18:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot4 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot4 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot4 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1230,7 +1186,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段5</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">18:00~24:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot5 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot5 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot5 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1252,7 +1208,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段1</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">12:00~14:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot1 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot1 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot1 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1272,7 +1228,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段2</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">14:00~16:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot2 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot2 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot2 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1292,7 +1248,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                         <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段3</span>
                         <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">16:00~18:00</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot3 ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot3 ?"rotate-180" :""}`} />
                     </button>
                     {expandedSlots.slot3 && (
                       <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
@@ -1307,7 +1263,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
 
             {/* Preview Timeline - Matching Screenshot with custom circles and segmented timebar */}
             <div className="mt-8 pt-6 border-t border-slate-100 shrink-0">
-              <h4 className="text-ds-secondary font-semibold text-ds-text-secondary mb-3 uppercase tracking-wider">
+              <h4 className="text-ds-secondary font-semibold text-ds-text-secondary mb-3">
                 配置预览
               </h4>
               <div className="bg-[var(--ds-bg-subtle)] border border-ds-border rounded-ds-card p-4 flex flex-col gap-3">

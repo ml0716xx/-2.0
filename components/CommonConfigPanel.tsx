@@ -188,11 +188,11 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
 
       {/* 总线参数 */}
       <fieldset className="border border-ds-border rounded-ds-card p-4 relative pt-5 mt-2">
-        <legend className="px-2 text-ds-secondary font-semibold text-ds-text-secondary tracking-tight bg-ds-surface">总线参数</legend>
+        <legend className="px-2 text-ds-secondary font-semibold text-ds-text-secondary bg-ds-surface">总线参数</legend>
         
         <div className="space-y-4">
           {/* 超限参数 */}
-          <div className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pl-1">超限参数</div>
+          <div className="text-ds-caption font-semibold text-ds-text-tertiary pl-1">超限参数</div>
 
           {/* 需量更新模式 */}
           <div className="space-y-3">
@@ -350,7 +350,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
 
       {/* 二级变压器参数 */}
       <fieldset className="border border-ds-border rounded-ds-card p-6 relative pt-8 mt-4">
-        <legend className="px-3 text-ds-secondary font-semibold text-ds-text-secondary tracking-tight bg-ds-surface">二级变压器参数</legend>
+        <legend className="px-3 text-ds-secondary font-semibold text-ds-text-secondary bg-ds-surface">二级变压器参数</legend>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* 变压器额定容量 */}
           <div className="space-y-2">
@@ -392,7 +392,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
 
       {/* 逆流参数 */}
       <fieldset className="border border-ds-border rounded-ds-card p-6 relative pt-8 mt-4">
-        <legend className="px-3 text-ds-secondary font-semibold text-ds-text-secondary tracking-tight bg-ds-surface">逆流参数</legend>
+        <legend className="px-3 text-ds-secondary font-semibold text-ds-text-secondary bg-ds-surface">逆流参数</legend>
 
         <div className="space-y-5">
           {/* 防逆流模式（PRD 4.1.2：单选组放在阈值输入框之前） */}
@@ -471,21 +471,13 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
                 )}
               </span>
               <div
-                className={`h-[46px] rounded-ds-card border px-4 flex items-center gap-2 ${
-                  runningMode === 'phase'
-                    ? 'bg-emerald-50/60 border-emerald-100'
-                    : 'bg-ds-subtle border-slate-100'
-                }`}
+                className={`h-[46px] rounded-ds-card border px-4 flex items-center gap-2 ${ runningMode ==='phase' ?'bg-emerald-50/60 border-emerald-100' :'bg-ds-subtle border-slate-100' }`}
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-ds-pill ${
-                    runningMode === 'phase' ? 'bg-ds-primary' : 'bg-slate-400'
-                  }`}
+                  className={`w-1.5 h-1.5 rounded-ds-pill ${ runningMode ==='phase' ?'bg-ds-primary' :'bg-slate-400' }`}
                 />
                 <span
-                  className={`text-ds-h3 font-semibold ${
-                    runningMode === 'phase' ? 'text-ds-primary-text' : 'text-ds-text-secondary'
-                  }`}
+                  className={`text-ds-h3 font-semibold ${ runningMode ==='phase' ?'text-ds-primary-text' :'text-ds-text-secondary' }`}
                 >
                   {runningMode === 'phase' ? '单相防逆流' : '总功率防逆流'}
                 </span>
@@ -500,7 +492,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
 
       {/* 储能公共参数 */}
       <fieldset className="border border-ds-border rounded-ds-card p-6 relative pt-8 mt-4 mb-6">
-        <legend className="px-3 text-ds-secondary font-semibold text-ds-text-secondary tracking-tight bg-ds-surface">储能公共参数</legend>
+        <legend className="px-3 text-ds-secondary font-semibold text-ds-text-secondary bg-ds-surface">储能公共参数</legend>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* 充电阈值 */}
           <div className="space-y-2">

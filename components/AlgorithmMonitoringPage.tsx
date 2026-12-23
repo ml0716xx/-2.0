@@ -240,7 +240,7 @@ const ForecastCard: React.FC<ForecastCardProps> = ({
         <div>
           <span className="text-ds-secondary text-ds-text-secondary font-medium block leading-tight mb-1">{title}</span>
           <div className="flex items-baseline">
-            <span className="text-ds-display font-semibold text-ds-text-primary tracking-tight leading-none">{value}</span>
+            <span className="text-ds-display font-semibold text-ds-text-primary leading-none">{value}</span>
             <span className="text-ds-secondary text-ds-text-tertiary font-normal ml-1">{unit}</span>
           </div>
         </div>
@@ -313,13 +313,13 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="ds-overlay "
+            className="ds-overlay"
           />
           <motion.div 
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed inset-x-4 top-[8%] bottom-[8%] md:inset-x-[10%] z-[101] bg-ds-surface rounded-ds-pill shadow-ds-2 flex flex-col overflow-hidden"
+            className="fixed inset-x-4 top-[8%] bottom-[8%] md:inset-x-[10%] z-[var(--ds-z-overlay)] bg-ds-surface rounded-ds-card shadow-ds-2 flex flex-col overflow-hidden"
           >
             <div className="px-10 py-7 border-b border-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-center gap-4">
@@ -328,7 +328,7 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
                 </div>
                 <div>
                   <h2 className="text-ds-display font-semibold text-ds-text-primary">全量数据预测与实测对比分析</h2>
-                  <p className="text-ds-caption text-ds-text-tertiary font-semibold uppercase tracking-widest mt-1">多源数据多层时序可视化</p>
+                  <p className="text-ds-caption text-ds-text-tertiary font-semibold mt-1">多源数据多层时序可视化</p>
                 </div>
               </div>
 
@@ -433,15 +433,15 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
               <div className="flex items-center gap-6 justify-center">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-[1px] bg-slate-400 border-t-2 border-dashed" />
-                  <span className="text-ds-caption font-semibold text-ds-text-secondary uppercase tracking-widest">预测曲线</span>
+                  <span className="text-ds-caption font-semibold text-ds-text-secondary">预测曲线</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-[3px] bg-slate-800" />
-                  <span className="text-ds-caption font-semibold text-ds-text-secondary uppercase tracking-widest">实测曲线</span>
+                  <span className="text-ds-caption font-semibold text-ds-text-secondary">实测曲线</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-4 bg-ds-secondary-soft rounded-ds-tag" />
-                  <span className="text-ds-caption font-semibold text-ds-text-secondary uppercase tracking-widest">置信区间</span>
+                  <span className="text-ds-caption font-semibold text-ds-text-secondary">置信区间</span>
                 </div>
               </div>
             </div>
@@ -616,7 +616,7 @@ const CustomTooltip = ({ active, payload, label, calibrationDots, hoveredCalibra
           <span>时段: {label}</span>
         </span>
         {activeDot && (
-          <span className="text-ds-caption font-semibold text-ds-secondary-text font-mono uppercase tracking-wider bg-ds-secondary-soft border border-indigo-100 px-1 py-0.5 rounded-ds-tag">
+          <span className="text-ds-caption font-semibold text-ds-secondary-text font-mono bg-ds-secondary-soft border border-indigo-100 px-1 py-0.5 rounded-ds-tag">
             标定激活
           </span>
         )}
@@ -649,18 +649,16 @@ const CustomTooltip = ({ active, payload, label, calibrationDots, hoveredCalibra
             return (
               <div 
                 key={idx} 
-                className={`flex items-center justify-between gap-3 text-ds-caption px-1 py-0.5 rounded-ds-tag transition-colors ${
-                  isItemHighlighted ? 'bg-indigo-50/80 font-semibold' : ''
-                }`}
+                className={`flex items-center justify-between gap-3 text-ds-caption px-1 py-0.5 rounded-ds-tag transition-colors ${ isItemHighlighted ?'bg-indigo-50/80 font-semibold' :'' }`}
               >
                 <div className="flex items-center gap-1 text-ds-text-secondary font-medium">
                   <span 
-                    className={`rounded-ds-pill shrink-0 ${isItemHighlighted ? 'w-2 h-2 ring-1 ring-indigo-300' : 'w-1 h-1'}`} 
+                    className={`rounded-ds-pill shrink-0 ${isItemHighlighted ?'w-2 h-2 ring-1 ring-indigo-300' :'w-1 h-1'}`} 
                     style={{ backgroundColor: item.color || 'var(--ds-text-tertiary)' }} 
                   />
                   <span className={isItemHighlighted ? 'text-ds-text-primary font-semibold' : ''}>{item.name}</span>
                 </div>
-                <span className={`font-mono ${isItemHighlighted ? 'font-heavy text-ds-secondary-text' : 'font-semibold text-ds-text-primary'}`}>
+                <span className={`font-mono ${isItemHighlighted ?'font-heavy text-ds-secondary-text' :'font-semibold text-ds-text-primary'}`}>
                   {typeof item.value === 'number' ? item.value.toFixed(2) : item.value}
                   <span className="text-ds-caption text-ds-text-tertiary font-normal ml-0.5">{unit}</span>
                 </span>
@@ -1207,7 +1205,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
           <div className="flex items-center gap-2.5 bg-ds-surface border border-ds-border rounded-ds-card px-3.5 py-1.5 shadow-ds-1">
             <Calendar className="w-3.5 h-3.5 text-ds-text-tertiary" />
             <div className="relative flex items-center gap-1.5">
-              <span className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-wider">选择日期:</span>
+              <span className="text-ds-caption font-semibold text-ds-text-tertiary">选择日期:</span>
               <input 
                 type="date" 
                 value={selectedDate}
@@ -1241,7 +1239,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
             </h2>
             <div className="flex items-center gap-2 px-2.5 py-0.5 bg-ds-surface border border-slate-100 rounded-ds-pill shadow-ds-1">
               <Clock className="w-3 h-3 text-ds-text-tertiary" />
-              <span className="text-ds-caption font-semibold text-ds-text-secondary font-mono tracking-tight">
+              <span className="text-ds-caption font-semibold text-ds-text-secondary font-mono">
                 {selectedDate === getTodayStr() ? `实时更新: ${new Date().toLocaleTimeString()}` : "历史已归档"}
               </span>
             </div>
@@ -1304,7 +1302,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
               <div className="flex items-center justify-between mb-3 px-1 border-b border-slate-100 pb-2.5">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-ds-pill bg-ds-info animate-pulse" />
-                  <span className="text-ds-secondary font-semibold text-ds-text-primary tracking-wide">算法运行监控</span>
+                  <span className="text-ds-secondary font-semibold text-ds-text-primary">算法运行监控</span>
                 </div>
               </div>
 
@@ -1729,17 +1727,13 @@ const AlgorithmMonitoringPage: React.FC = () => {
                             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-ds-subtle border border-ds-border p-2.5 rounded-ds-card">
                               <div className="flex items-center gap-2">
                                 <span className="flex h-1.5 w-1.5 rounded-ds-pill bg-ds-secondary" />
-                                <span className="text-ds-caption font-semibold text-ds-text-secondary uppercase tracking-wider">视图快捷组合</span>
+                                <span className="text-ds-caption font-semibold text-ds-text-secondary">视图快捷组合</span>
                               </div>
                               <div className="flex flex-wrap gap-2">
                                 <button
                                   type="button"
                                   onClick={() => handleComboClick('basic')}
-                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-all duration-200 cursor-pointer shadow-ds-1 ${
-                                    isBasicActive 
-                                      ? 'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' 
-                                      : 'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2'
-                                  }`}
+                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-all duration-200 cursor-pointer shadow-ds-1 ${ isBasicActive ?'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' :'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2' }`}
                                 >
                                   <Layers className="w-3 h-3 text-indigo-400" />
                                   <span>基础运行数据</span>
@@ -1749,11 +1743,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleComboClick('price')}
-                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-all duration-200 cursor-pointer shadow-ds-1 ${
-                                    isPriceActive 
-                                      ? 'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' 
-                                      : 'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2'
-                                  }`}
+                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-all duration-200 cursor-pointer shadow-ds-1 ${ isPriceActive ?'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' :'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2' }`}
                                 >
                                   <TrendingDown className="w-3 h-3 text-ds-danger-text" />
                                   <span>动态电价趋势</span>
@@ -1763,11 +1753,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleComboClick('ai')}
-                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-all duration-200 cursor-pointer shadow-ds-1 ${
-                                    isAiActiveSeries 
-                                      ? 'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' 
-                                      : 'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2'
-                                  }`}
+                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-all duration-200 cursor-pointer shadow-ds-1 ${ isAiActiveSeries ?'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' :'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2' }`}
                                 >
                                   <BrainCircuit className="w-3 h-3 text-ds-primary-text" />
                                   <span>储能与电网优化</span>
@@ -1780,7 +1766,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                             <div className="flex flex-wrap justify-end gap-x-6 gap-y-2 pr-2">
                               {categories.map((cat, idx) => (
                                 <div key={idx} className="flex items-center gap-2">
-                                  <span className="text-ds-caption text-ds-text-tertiary font-semibold uppercase tracking-wider">{cat.title}:</span>
+                                  <span className="text-ds-caption text-ds-text-tertiary font-semibold">{cat.title}:</span>
                                   <div className="flex items-center gap-2.5">
                                     {cat.items.map(itemName => {
                                       const item = payload.find((p: any) => p.value === itemName);
@@ -1790,25 +1776,17 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                       return (
                                         <div 
                                           key={itemName} 
-                                          className={`flex items-center gap-1.5 cursor-pointer transition-all px-1.5 py-0.5 rounded-ds-control ${
-                                            isHovered 
-                                              ? 'bg-ds-subtle ring-1 ring-slate-300 scale-105 font-semibold' 
-                                              : isVisible 
-                                              ? 'opacity-100 hover:bg-ds-subtle' 
-                                              : 'opacity-30 filter grayscale'
-                                          }`}
+                                          className={`flex items-center gap-1.5 cursor-pointer transition-all px-1.5 py-0.5 rounded-ds-control ${ isHovered ?'bg-ds-subtle ring-1 ring-slate-300 scale-105 font-semibold' : isVisible ?'opacity-100 hover:bg-ds-subtle' :'opacity-30 filter grayscale' }`}
                                           onClick={() => handleLegendClick({ value: itemName })}
                                           onMouseEnter={() => setHoveredSeries(itemName)}
                                           onMouseLeave={() => setHoveredSeries(null)}
                                           title={`点击显示/隐藏，悬停高亮 ${itemName}`}
                                         >
                                           <div 
-                                            className={`rounded-ds-pill shadow-ds-1 transition-all ${
-                                              cat.isCore ? 'w-2.5 h-2.5 ring-1 ring-slate-400' : 'w-2 h-2'
-                                            }`} 
+                                            className={`rounded-ds-pill shadow-ds-1 transition-all ${ cat.isCore ?'w-2.5 h-2.5 ring-1 ring-slate-400' :'w-2 h-2' }`} 
                                             style={{ backgroundColor: item.color }} 
                                           />
-                                          <span className={`text-ds-caption ${cat.isCore || isHovered ? 'font-semibold text-ds-text-primary' : isVisible ? 'text-ds-text-secondary' : 'text-ds-text-tertiary'}`}>
+                                          <span className={`text-ds-caption ${cat.isCore || isHovered ?'font-semibold text-ds-text-primary' : isVisible ?'text-ds-text-secondary' :'text-ds-text-tertiary'}`}>
                                             {itemName}
                                           </span>
                                           {isHovered && <span className="text-ds-caption text-ds-secondary-text font-semibold ml-0.5">高亮</span>}
@@ -1832,7 +1810,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
             <div className="relative border-t border-slate-100 pt-8 pb-4">
               <div className="flex items-center justify-between mb-4 px-1">
                 <div className="flex flex-col gap-0.5">
-                  <div className="text-ds-body font-semibold text-ds-text-primary flex items-center gap-1.5 uppercase tracking-wide">
+                  <div className="text-ds-body font-semibold text-ds-text-primary flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4 text-ds-primary-text" /> AI建议策略
                   </div>
                   <div className="text-ds-caption text-ds-text-tertiary font-medium font-sans">根据AI智能模型多维寻优，生成日内最优化充放运行控制轨迹</div>
@@ -1935,9 +1913,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                             setHighlightRange({ start: seg.startTime, end: seg.endTime });
                           }}
                           onMouseLeave={() => setHighlightRange(null)}
-                          className={`relative h-full flex items-center justify-center border-r border-white/20 last:border-0 transition-all duration-300 select-none cursor-pointer ${blockBg} ${textColor} ${
-                            isHovered ? 'brightness-95 contrast-105 z-10 scale-[0.99] shadow-inner' : ''
-                          }`}
+                          className={`relative h-full flex items-center justify-center border-r border-white/20 last:border-0 transition-all duration-300 select-none cursor-pointer ${blockBg} ${textColor} ${ isHovered ?'brightness-95 contrast-105 z-10 scale-[0.99] shadow-inner' :'' }`}
                         >
                           <span className="w-full text-center px-2 font-semibold text-ds-secondary truncate whitespace-nowrap overflow-hidden text-ellipsis selection:bg-transparent">
                             {label}
@@ -2001,10 +1977,10 @@ const AlgorithmMonitoringPage: React.FC = () => {
             <Table className="w-full text-left">
               <THead>
                 <TR className="bg-ds-subtle border-b border-slate-100">
-                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pl-8">执行时间</TH>
-                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest text-center">策略类型</TH>
-                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">建议动作</TH>
-                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pr-12">触发原因/描述</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary pl-8">执行时间</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary text-center">策略类型</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary">建议动作</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary pr-12">触发原因/描述</TH>
                 </TR>
               </THead>
               <TBody>
@@ -2020,19 +1996,19 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       {rowSpan > 0 && (
                         <TD 
                           rowSpan={rowSpan} 
-                          className="text-ds-secondary font-semibold text-ds-text-primary font-mono tracking-tight border-r border-slate-100 pl-8 bg-ds-subtle text-center align-middle"
+                          className="text-ds-secondary font-semibold text-ds-text-primary font-mono border-r border-slate-100 pl-8 bg-ds-subtle text-center align-middle"
                         >
                           {row.startTime} - {row.endTime}
                         </TD>
                       )}
                       <TD className="text-center">
-                        <span className={`text-ds-caption font-semibold px-2.5 py-1 rounded-ds-pill transition-all bg-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-50 text-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-600 border border-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-100 shadow-ds-1 shadow-${row.color}-50`}>
+                        <span className={`text-ds-caption font-semibold px-2.5 py-1 rounded-ds-pill transition-all bg-${row.color ==='indigo' ?'indigo' : row.color ==='rose' ?'rose' : row.color ==='slate' ?'slate' : row.color ==='emerald' ?'emerald' :'amber'}-50 text-${row.color ==='indigo' ?'indigo' : row.color ==='rose' ?'rose' : row.color ==='slate' ?'slate' : row.color ==='emerald' ?'emerald' :'amber'}-600 border border-${row.color ==='indigo' ?'indigo' : row.color ==='rose' ?'rose' : row.color ==='slate' ?'slate' : row.color ==='emerald' ?'emerald' :'amber'}-100 shadow-ds-1 shadow-${row.color}-50`}>
                           {row.type}
                         </span>
                       </TD>
                       <TD>
                         <div className="flex items-center gap-2">
-                          <Zap className={`w-3.5 h-3.5 text-${row.action.includes('充电') ? 'emerald' : row.action.includes('放电') ? 'rose' : 'slate'}-500`} />
+                          <Zap className={`w-3.5 h-3.5 text-${row.action.includes('充电') ?'emerald' : row.action.includes('放电') ?'rose' :'slate'}-500`} />
                           <span className="text-ds-secondary font-semibold text-ds-text-primary">{row.action}</span>
                         </div>
                       </TD>
