@@ -261,7 +261,7 @@ export const INITIAL_DR_PLANS: DrPlan[] = [
     name: '迎峰度夏自主削峰响应计划01',
     type: DrPlanType.MANUAL,
     responseDate: '2026-07-15',
-    responsePeriod: '10:00-11:30, 14:00-15:30, 16:00-17:00, 19:00-20:00',
+    responsePeriod: '10:00-11:30',
     targetCapacity: 80,
     baselineAvgLoad: 310,
     baselineMaxLoad: 420,

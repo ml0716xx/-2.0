@@ -178,7 +178,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
 
   const handlePlanNextStep = () => {
     if (!planForm.name || !planForm.responseDate || planForm.periods.length === 0 || !planForm.capacity || !planForm.price) {
-      setPlanForm((f) => ({ ...f, error: '请完整填写所有必填字段 (*)，且至少添加一个响应时段' }));
+      setPlanForm((f) => ({ ...f, error: '请完整填写所有必填字段 (*)，并设置有效的响应时段' }));
       return;
     }
     setPlanForm((f) => ({ ...f, error: '', step: 2 }));
@@ -186,7 +186,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
 
   const handleSaveManualPlan = () => {
     if (planForm.periods.length === 0) {
-      triggerToast('请添加至少一个响应时段！', 'error');
+      triggerToast('请设置有效的响应时段（结束需晚于开始）！', 'error');
       return;
     }
     const responsePeriod = planForm.periods.join(', ');
@@ -544,7 +544,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                             <Tag cls={PLAN_TYPE_CLS[plan.type]}>{plan.type}</Tag>
                           </td>
                           <td className={TD + ' font-mono'}>{plan.responseDate}</td>
-                          <td className={TD + ' whitespace-normal min-w-[230px]'}>
+                          <td className={TD + ' whitespace-nowrap min-w-[120px]'}>
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: plan.id, planName: plan.name, date: plan.responseDate, periods })} />
                           </td>
                           <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.targetCapacity.toFixed(2)}</td>
@@ -649,7 +649,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                             {vpp.planName}
                           </td>
                           <td className={TD + ' font-mono'}>{vpp.responseDate}</td>
-                          <td className={TD + ' whitespace-normal min-w-[230px]'}>
+                          <td className={TD + ' whitespace-nowrap min-w-[120px]'}>
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: vpp.id, planName: vpp.planName, date: vpp.responseDate, periods })} />
                           </td>
                           <td className={TD_NUM + ' font-bold text-[#00B578]'}>{vpp.targetCapacity.toFixed(2)}</td>
@@ -725,32 +725,6 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
           }}
           onNext={handlePlanNextStep}
           onSave={handleSaveManualPlan}
-          onAddPeriod={() => {
-            const s = planForm.startTime;
-            const e = planForm.endTime;
-            if (!s || !e) {
-              triggerToast('请选择开始和结束时间！', 'error');
-              return;
-            }
-            if (s >= e) {
-              triggerToast('结束时间必须晚于开始时间！', 'error');
-              return;
-            }
-            const range = `${s}-${e}`;
-            if (isTimeOverlapping(range, planForm.periods.join(', '))) {
-              triggerToast('该时段与已添加的时段存在时间重叠！', 'error');
-              return;
-            }
-            setPlanForm((f) => ({
-              ...f,
-              periods: [...f.periods, range].sort((a, b) => a.localeCompare(b)),
-              error: '',
-            }));
-            triggerToast('成功添加响应时段', 'success');
-          }}
-          onRemovePeriod={(idx) =>
-            setPlanForm((f) => ({ ...f, periods: f.periods.filter((_, i) => i !== idx), error: '' }))
-          }
           toast={triggerToast}
         />
       )}

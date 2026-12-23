@@ -9,7 +9,7 @@
    ========================================================================== */
 
 import React, { useMemo } from 'react';
-import { AlertTriangle, Info, FileText, Clock, CheckCircle2, Plus, RefreshCw, X } from 'lucide-react';
+import { AlertTriangle, Info, FileText, Clock, CheckCircle2, RefreshCw } from 'lucide-react';
 import { DrPlan, DrPlanType, VppInvitation, PLAN_TYPE_CLS } from './demandResponseData';
 import {
   DrModal,
@@ -65,8 +65,6 @@ interface PlanFormProps {
   onClose: () => void;
   onNext: () => void;
   onSave: () => void;
-  onAddPeriod: () => void;
-  onRemovePeriod: (idx: number) => void;
   toast: (text: string, type?: 'success' | 'error' | 'warning' | 'info') => void;
 }
 
@@ -78,8 +76,6 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
   onClose,
   onNext,
   onSave,
-  onAddPeriod,
-  onRemovePeriod,
   toast,
 }) => {
   const estRevenue = useMemo(() => {
@@ -90,6 +86,15 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
   }, [form.capacity, form.price, form.periods]);
 
   const patch = (p: Partial<PlanFormState>) => setForm((f) => ({ ...f, ...p }));
+
+  /** 一条计划只对应一个时段：起止任一变化，periods 同步为单段 */
+  const patchTime = (next: Partial<Pick<PlanFormState, 'startTime' | 'endTime'>>) =>
+    setForm((f) => {
+      const startTime = next.startTime ?? f.startTime;
+      const endTime = next.endTime ?? f.endTime;
+      const valid = startTime && endTime && startTime < endTime;
+      return { ...f, ...next, periods: valid ? [`${startTime}-${endTime}`] : [], error: '' };
+    });
 
   const footer = (
     <>
@@ -193,14 +198,13 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               />
             </div>
 
-            {/* 时段列表 */}
+            {/* 响应时段：一条计划只对应一个时段 */}
             <div className="col-span-2 rounded-lg border border-[#e8e8e8] bg-[#fafafa] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <label className={LABEL}>
-                  <span className="text-rose-500">*</span>响应时段列表
-                  <span className="text-[#8e8e93] font-normal ml-1">（支持多个非连续时段）</span>
+                  <span className="text-rose-500">*</span>响应时段
+                  <span className="text-[#8e8e93] font-normal ml-1">（一条计划对应一个连续时段）</span>
                 </label>
-                <span className="text-[10px] text-[#8e8e93]">请添加至少一个时段</span>
               </div>
 
               <div className="flex items-center gap-2 bg-white rounded-lg border border-[#e8e8e8] p-2">
@@ -208,43 +212,21 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
                 <input
                   type="time"
                   value={form.startTime}
-                  onChange={(e) => patch({ startTime: e.target.value })}
+                  onChange={(e) => patchTime({ startTime: e.target.value })}
                   className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
                 />
-                <span className="text-xs text-[#8e8e93] shrink-0">结束</span>
+                <span className="text-xs text-[#8e8e93] shrink-0">至</span>
                 <input
                   type="time"
                   value={form.endTime}
-                  onChange={(e) => patch({ endTime: e.target.value })}
+                  onChange={(e) => patchTime({ endTime: e.target.value })}
                   className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
                 />
-                <button onClick={onAddPeriod} className={BTN_PRIMARY + ' ml-auto py-1.5 shrink-0 self-center'}>
-                  <Plus className="w-3.5 h-3.5" />
-                  添加时段
-                </button>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 min-h-[34px] bg-white rounded-lg border border-[#e8e8e8] px-2 py-1.5">
-                {form.periods.length === 0 ? (
-                  <span className="text-[11px] text-[#8e8e93] italic self-center pl-1">暂无时段，请于上方选择并点击「添加时段」</span>
-                ) : (
-                  form.periods.map((p, i) => (
-                    <span
-                      key={`${p}-${i}`}
-                      className="inline-flex items-center gap-1 bg-[#e9f8f0] border border-[#b8e6d2] text-[#00B578] font-mono font-bold pl-2 pr-1 py-0.5 rounded-md text-[11px]"
-                    >
-                      <span>{p}</span>
-                      <button
-                        type="button"
-                        onClick={() => onRemovePeriod(i)}
-                        className="inline-flex items-center justify-center w-4 h-4 rounded hover:bg-rose-50 text-[#00B578] hover:text-rose-600 transition-colors cursor-pointer"
-                        title="移除该时段"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  ))
-                )}
+                <span className="ml-auto text-[11px] text-[#00B578] font-mono font-bold shrink-0">
+                  {form.startTime && form.endTime && form.startTime < form.endTime
+                    ? `共 ${(((Number(form.endTime.slice(0, 2)) * 60 + Number(form.endTime.slice(3))) - (Number(form.startTime.slice(0, 2)) * 60 + Number(form.startTime.slice(3)))) / 60).toFixed(2)} h`
+                    : '结束需晚于开始'}
+                </span>
               </div>
             </div>
 
