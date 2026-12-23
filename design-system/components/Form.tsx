@@ -38,7 +38,7 @@ export const Input: React.FC<DSInputProps> = ({
 }) => {
   const isDisabled = disabled || loading;
   return (
-    <div className={cx('relative inline-flex items-center w-full', wrapperClassName, isDisabled && 'opacity-45')}>
+    <div className={cx('relative inline-flex items-center', wrapperClassName ?? 'w-full', isDisabled && 'opacity-45')}>
       {prefix && <span className="absolute left-2.5 text-ds-text-3 pointer-events-none flex items-center">{prefix}</span>}
       <input
         disabled={isDisabled}
@@ -84,7 +84,7 @@ export const Select: React.FC<DSSelectProps> = ({
   children,
   ...rest
 }) => (
-  <div className={cx('relative inline-flex items-center w-full', wrapperClassName)}>
+  <div className={cx('relative inline-flex items-center', wrapperClassName ?? 'w-full')}>
     <select
       className={cx(
         DS_CONTROL,

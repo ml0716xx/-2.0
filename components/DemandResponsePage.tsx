@@ -590,8 +590,12 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
         <>
           {/* 筛选条 */}
           <div className={`${SECTION_CARD} p-4 flex flex-wrap items-center gap-3 text-ds-secondary`}>
-            <label className={LABEL}>状态筛选</label>
-            <Select value={filterVppStatus} onChange={(e) => setFilterVppStatus(e.target.value)}>
+            <label className={`${LABEL} shrink-0`}>状态筛选</label>
+            <Select
+              value={filterVppStatus}
+              onChange={(e) => setFilterVppStatus(e.target.value)}
+              wrapperClassName="w-40 shrink-0"
+            >
               {['全部', ...Object.values(VppStatus)].map((s) => (
                 <option key={s} value={s}>
                   {s}
