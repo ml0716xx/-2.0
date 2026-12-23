@@ -1,0 +1,121 @@
+/*
+ * Design System · 全局 Typography（九级层级）
+ * ---------------------------------------------------------------------------
+ * 每一级明确 font-family / size / weight / line-height / letter-spacing / color。
+ * 颜色一律走 --ds-text-* 语义变量，自动适配 light/dark。
+ * 禁止 9px / 10px / 半像素字号；禁止字重 700/800/900（层级靠字号与字重 400/500/600）。
+ */
+
+.ds-display,
+.ds-h1,
+.ds-h2,
+.ds-h3,
+.ds-body,
+.ds-secondary,
+.ds-caption,
+.ds-label,
+.ds-numeric {
+  font-family: var(--ds-font-sans);
+  margin: 0;
+}
+
+/* Display · 页面主标题 / 主指标大数字 */
+.ds-display {
+  font-size: var(--ds-fs-display);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-display);
+  letter-spacing: var(--ds-ls-display);
+  color: var(--ds-text-primary);
+}
+
+/* Heading 1 · 一级标题（页面标题） */
+.ds-h1 {
+  font-size: var(--ds-fs-h1);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-h1);
+  letter-spacing: var(--ds-ls-h1);
+  color: var(--ds-text-primary);
+}
+
+/* Heading 2 · 二级标题（模块标题） */
+.ds-h2 {
+  font-size: var(--ds-fs-h2);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-h2);
+  letter-spacing: var(--ds-ls-h2);
+  color: var(--ds-text-primary);
+}
+
+/* Heading 3 · 三级标题（卡片/分组标题） */
+.ds-h3 {
+  font-size: var(--ds-fs-h3);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-h3);
+  letter-spacing: var(--ds-ls-h3);
+  color: var(--ds-text-primary);
+}
+
+/* Body · 正文（表格值、表单值、默认正文） */
+.ds-body {
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-fw-regular);
+  line-height: var(--ds-lh-body);
+  letter-spacing: 0;
+  color: var(--ds-text-primary);
+}
+
+/* Secondary · 次要文本 */
+.ds-secondary {
+  font-size: var(--ds-fs-secondary);
+  font-weight: var(--ds-fw-regular);
+  line-height: var(--ds-lh-secondary);
+  letter-spacing: 0;
+  color: var(--ds-text-secondary);
+}
+
+/* Caption · 辅助说明（字号下限 11px） */
+.ds-caption {
+  font-size: var(--ds-fs-caption);
+  font-weight: var(--ds-fw-regular);
+  line-height: var(--ds-lh-caption);
+  letter-spacing: 0;
+  color: var(--ds-text-tertiary);
+}
+
+/* Label · 表单标签 / 表头 */
+.ds-label {
+  font-size: var(--ds-fs-label);
+  font-weight: var(--ds-fw-medium);
+  line-height: var(--ds-lh-label);
+  letter-spacing: 0;
+  color: var(--ds-text-secondary);
+}
+
+/* Numeric · 数据与指标（SF Mono + 等宽数字） */
+.ds-numeric {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-fs-numeric);
+  font-weight: var(--ds-fw-semibold);
+  line-height: var(--ds-lh-numeric);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-text-primary);
+}
+
+/* 表格与数字统一启用等宽数字 */
+table,
+.ds-numeric,
+.ds-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-tnum {
+  font-family: var(--ds-font-mono);
+}
+
+/* 截断辅助：title 必须挂在被截断元素本身 */
+.ds-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

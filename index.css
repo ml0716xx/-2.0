@@ -1,3 +1,6 @@
+@import './design-system/tokens/variables.css';
+@import './design-system/styles/typography.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -51,9 +54,9 @@
   }
 
   body {
-    font-family: var(--apple-font);
-    background-color: var(--apple-bg);
-    color: var(--apple-label);
+    font-family: var(--ds-font-sans);
+    background-color: var(--ds-bg-canvas);
+    color: var(--ds-text-primary);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -86,12 +89,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--apple-accent);
+    outline: 2px solid var(--ds-primary);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: rgba(0, 181, 120, 0.18);
+    background: var(--ds-primary-soft);
   }
 }
 
