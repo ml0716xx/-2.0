@@ -15,6 +15,7 @@ import DeviceMonitorPage from './components/DeviceMonitorPage';
 import ChargerMonitorPage from './components/ChargerMonitorPage';
 import SiteOverviewPage from './components/SiteOverviewPage';
 import SiteDetailPage from './components/SiteDetailPage';
+import TariffConfigPage from './components/TariffConfigPage';
 import MicrogridScreenPage from './components/MicrogridScreenPage';
 import PhaseImbalanceMonitorPage from './components/PhaseImbalanceMonitorPage';
 import SocialContributionSection from './components/SocialContributionSection';
@@ -206,6 +207,9 @@ const App: React.FC = () => {
     }
     if (currentPage === '需求响应') {
       return <DemandResponsePage siteName={globalSite} />;
+    }
+    if (currentPage === '电价配置') {
+      return <TariffConfigPage />;
     }
     if (currentPage === '算法监控') {
       return <AlgorithmMonitoringPage />;
