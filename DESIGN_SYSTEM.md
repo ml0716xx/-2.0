@@ -220,6 +220,8 @@ function DemandResponseExample() {
 | `design-system/tokens/variables.css` | 全局 `--ds-*` CSS 变量，light + dark 双主题 |
 | `design-system/tokens/tokens.ts` | TS 常量与 `getDSTheme` / `setDSTheme` / `DS_CHART_COLORS` |
 | `design-system/styles/typography.css` | 九级字体层级与等宽数字 |
+| `design-system/styles/overlays.css` | 统一遮罩层 `.ds-overlay`（z-index / 背景 / 居中） |
+| `index.css` 表格基础层 | 所有表格共享表头底色、40px 行高、12px/8px 内边距、hover 与边框 |
 | `design-system/components/*.tsx` | 20 类公共基础组件 |
 | `design-system/examples/*` | 可运行组件示例与独立预览页 |
 | `index.css` | 引入 variables.css + typography.css；body 改用 `--ds-*` |
@@ -233,9 +235,15 @@ function DemandResponseExample() {
 4. 两卡并排的详情弹窗必须保持行数一致，分隔线才能逐行对齐。
 5. 迁移完成后在浏览器切 dark mode 核对；确认无误再移除该页 `--apple-*` 依赖。
 
-### 迁移顺序（与审计报告一致）
+### 全站迁移结果（P0–P3 已完成）
 
-P0 已完成（token + 公共组件）→ P1 外壳 / 需求响应 / 三张密集报表 → P2 策略配置与监控页 → P3 报表系 → 深色大屏与组态保持独立主题域。
+- 管理端 50 个 `.tsx` 文件全部接入 `--ds-*` token；`text-[Npx]`、旧字号类、`font-bold/black/extrabold` 均已清零。
+- 表格 100% 使用 `Table / THead / TBody / TR / TH / TD / TDNum`，并在 `index.css` 增加全局表格基础层。
+- `select` 100% 使用 `Select`；边框式 `input` 使用 `Input / DatePicker`，剩余原生 `input` 仅为 checkbox/radio/隐藏域/单元格内联编辑。
+- 标准操作按钮统一为 `Button / LinkButton`；剩余原生 `button` 为 Tabs / 分段控件 / 折叠头 / 开关等专用交互形态，其视觉已全部走 DS token。
+- 所有管理端弹窗遮罩统一为 `.ds-overlay` 或公共 `Modal`，裸 `fixed inset-0` 清零。
+- 需求响应模块为公共组件完整样板，页面内已无 `BTN_*` / `INPUT` / `SELECT` / `TH` / `TD` 样式常量。
+- 深色大屏与组态（`MicrogridScreenPage` / `MainWiringDiagramPage` / `EnergyFlowDiagram`）保持独立主题域，不纳入管理端统一改造。
 
 ### 维护约束
 
