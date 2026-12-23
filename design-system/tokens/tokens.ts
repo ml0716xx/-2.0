@@ -41,7 +41,7 @@ export const DS_FONT_SIZE = {
 
 export const DS_LAYOUT = {
   sidebarWidth: 240,
-  sidebarCompact: 44,
+  sidebarCompact: 72,
   headerHeight: 64,
   pagePadding: 24,
   contentMax: 1600,

@@ -199,7 +199,7 @@ const SidePill: React.FC<{ viewBox?: { x: number; y: number; width: number }; te
   return (
     <g>
       <rect x={x} y={y} width={w} height={18} rx={4} fill="#16A34A" opacity={0.92} />
-      <text x={x + w / 2} y={y + 12.5} textAnchor="middle" fill="#fff" fontSize={11} fontWeight={700}>
+      <text x={x + w / 2} y={y + 12.5} textAnchor="middle" fill="var(--ds-bg-surface)" fontSize={11} fontWeight={700}>
         {text}
       </text>
     </g>
@@ -212,10 +212,10 @@ const LegendGroup: React.FC<{
   items: { color: string; label: string; type?: 'dot' | 'dash' | 'dashdot' }[];
 }> = ({ title, items }) => (
   <div className="flex items-center gap-3">
-    {title && <span className="text-[11px] text-slate-400 font-medium">{title}</span>}
+    {title && <span className="text-ds-caption text-ds-text-tertiary font-medium">{title}</span>}
     <div className="flex items-center gap-3.5">
       {items.map((it) => (
-        <span key={it.label} className="flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
+        <span key={it.label} className="flex items-center gap-1.5 text-ds-caption font-bold text-ds-text-secondary">
           {it.type === 'dash' ? (
             <span className="w-4 h-0" style={{ borderTop: `1.5px dashed ${it.color}` }} />
           ) : it.type === 'dashdot' ? (
@@ -237,32 +237,32 @@ const ChartTooltip: React.FC<any> = ({ active, payload, label, mode, strategy })
   const rows =
     mode === 'full'
       ? [
-          { label: '储能 SOC', value: `${p.soc.toFixed(1)} %`, color: '#2563EB' },
-          { label: '电网功率', value: `${p.grid.toFixed(1)} kW`, color: '#22C55E' },
+          { label: '储能 SOC', value: `${p.soc.toFixed(1)} %`, color: 'var(--ds-info)' },
+          { label: '电网功率', value: `${p.grid.toFixed(1)} kW`, color: 'var(--ds-primary)' },
           { label: '调度功率', value: `${p.dispatch.toFixed(1)} kW`, color: '#FB923C' },
           { label: '光伏发电功率', value: `${p.pv.toFixed(1)} kW`, color: '#F87171' },
           { label: '总负荷功率', value: `${p.load.toFixed(1)} kW`, color: '#FB7185' },
           { label: '本地电价', value: `${p.price.toFixed(4)} 元/kWh`, color: '#EAB308' },
         ]
       : [
-          { label: '电站功率', value: `${p.station.toFixed(1)} kW`, color: '#22C55E' },
-          { label: '光伏发电功率', value: `${p.pv.toFixed(1)} kW`, color: '#3B82F6' },
-          { label: '储能功率', value: `${p.ess.toFixed(1)} kW`, color: '#D946EF' },
-          { label: '需要减载', value: `${STRATEGY_PLANS[strategy]?.curtail ?? 10} kW`, color: '#EF4444' },
+          { label: '电站功率', value: `${p.station.toFixed(1)} kW`, color: 'var(--ds-primary)' },
+          { label: '光伏发电功率', value: `${p.pv.toFixed(1)} kW`, color: 'var(--ds-info)' },
+          { label: '储能功率', value: `${p.ess.toFixed(1)} kW`, color: 'var(--ds-chart-5)' },
+          { label: '需要减载', value: `${STRATEGY_PLANS[strategy]?.curtail ?? 10} kW`, color: 'var(--ds-danger)' },
         ];
   return (
-    <div className="bg-white/95 backdrop-blur border border-slate-200 rounded-xl shadow-lg px-3.5 py-2.5">
-      <div className="text-[11px] font-mono font-bold text-slate-500 mb-1.5">
+    <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3.5 py-2.5">
+      <div className="text-ds-caption font-mono font-bold text-ds-text-secondary mb-1.5">
         {slotTime(Number(label))} · {p.tier === 'peak' ? '峰段' : p.tier === 'flat' ? '平段' : '谷段'}
       </div>
       <div className="space-y-1">
         {rows.map((r) => (
           <div key={r.label} className="flex items-center gap-4 justify-between">
-            <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
+            <span className="flex items-center gap-1.5 text-ds-caption font-bold text-ds-text-secondary">
               <span className="w-2 h-2 rounded-full" style={{ background: r.color }} />
               {r.label}
             </span>
-            <span className="text-[11px] font-mono font-bold text-slate-800">{r.value}</span>
+            <span className="text-ds-caption font-mono font-bold text-ds-text-primary">{r.value}</span>
           </div>
         ))}
       </div>
@@ -279,8 +279,8 @@ const DimensionStrip: React.FC = () => {
   ];
   return (
     <div className="flex items-center gap-3 mt-1">
-      <span className="text-[11px] font-bold text-slate-400 shrink-0">控制维度</span>
-      <div className="relative flex-1 h-9 bg-slate-50 border border-slate-100 rounded-lg">
+      <span className="text-ds-caption font-bold text-ds-text-tertiary shrink-0">控制维度</span>
+      <div className="relative flex-1 h-9 bg-ds-subtle border border-slate-100 rounded-ds-block">
         {blocks.map((b) => (
           <div
             key={b.left}
@@ -290,14 +290,14 @@ const DimensionStrip: React.FC = () => {
             {b.dims.map((d) => (
               <span
                 key={d}
-                className="px-2 py-0.5 rounded text-[10px] font-bold border bg-white text-slate-600 border-slate-200"
+                className="px-2 py-0.5 rounded-ds-tag text-ds-caption font-bold border bg-ds-surface text-ds-text-secondary border-ds-border"
               >
                 {d}
               </span>
             ))}
           </div>
         ))}
-        <div className="absolute inset-y-1.5 left-1/2 w-px bg-slate-200" />
+        <div className="absolute inset-y-1.5 left-1/2 w-px bg-ds-border-2" />
       </div>
     </div>
   );
@@ -338,13 +338,13 @@ const StrategyMonitorPage: React.FC = () => {
               key={key}
               onClick={() => setViewTab(key)}
               className={`relative px-1 pb-1.5 text-sm font-bold transition-colors ${
-                viewTab === key ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-700'
+                viewTab === key ? 'text-ds-primary-text' : 'text-ds-text-secondary hover:text-ds-text-primary'
               }`}
             >
               {label}
               <span
                 className={`absolute left-0 right-0 -bottom-px h-0.5 rounded-full transition-all ${
-                  viewTab === key ? 'bg-emerald-500' : 'bg-transparent'
+                  viewTab === key ? 'bg-ds-primary' : 'bg-transparent'
                 }`}
               />
             </button>
@@ -358,7 +358,7 @@ const StrategyMonitorPage: React.FC = () => {
               <select
                 value={strategy}
                 onChange={(e) => setStrategy(e.target.value)}
-                className="appearance-none bg-white border border-slate-200 rounded-lg pl-3 pr-7 py-1.5 text-xs font-bold text-slate-700 outline-none cursor-pointer hover:border-slate-300"
+                className="appearance-none bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-7 py-1.5 text-xs font-bold text-ds-text-primary outline-none cursor-pointer hover:border-ds-border-2"
               >
                 {Object.keys(STRATEGY_PLANS).map((k) => (
                   <option key={k} value={k}>
@@ -366,31 +366,31 @@ const StrategyMonitorPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
+              <ChevronRight className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
             </div>
           )}
-          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-1 py-0.5">
-            <button className="p-1 text-slate-400 hover:text-slate-600">
+          <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-block px-1 py-0.5">
+            <button className="p-1 text-ds-text-tertiary hover:text-ds-text-secondary">
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <span className="text-xs font-bold text-slate-700 px-1.5">{date}</span>
-            <button className="p-1 text-slate-400 hover:text-slate-600">
+            <span className="text-xs font-bold text-ds-text-primary px-1.5">{date}</span>
+            <button className="p-1 text-ds-text-tertiary hover:text-ds-text-secondary">
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+      <div className="bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 p-5">
         {/* 监控范围 / 数据更新时间（全周期视角） */}
         {viewTab === 'full' && (
           <div className="flex items-center gap-3 mb-4 flex-wrap">
-            <span className="text-xs font-bold text-slate-500">监控范围</span>
+            <span className="text-xs font-bold text-ds-text-secondary">监控范围</span>
             <div className="relative">
               <select
                 value={scope}
                 onChange={(e) => setScope(e.target.value)}
-                className="appearance-none bg-white border border-slate-200 rounded-lg pl-3 pr-7 py-1.5 text-xs font-bold text-slate-700 outline-none cursor-pointer hover:border-slate-300 min-w-[92px]"
+                className="appearance-none bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-7 py-1.5 text-xs font-bold text-ds-text-primary outline-none cursor-pointer hover:border-ds-border-2 min-w-[92px]"
               >
                 {['全站', '光伏区域', '储能区域', '充电桩'].map((s) => (
                   <option key={s} value={s}>
@@ -398,9 +398,9 @@ const StrategyMonitorPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
+              <ChevronRight className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
             </div>
-            <span className="text-[11px] text-slate-400 font-medium">
+            <span className="text-ds-caption text-ds-text-tertiary font-medium">
               数据更新时间：2026-10-08 17:22:06
             </span>
           </div>
@@ -408,8 +408,8 @@ const StrategyMonitorPage: React.FC = () => {
 
         {viewTab === 'single' && (
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs font-bold text-slate-500">运行数据</span>
-            <span className="text-[11px] text-slate-400 font-medium">
+            <span className="text-xs font-bold text-ds-text-secondary">运行数据</span>
+            <span className="text-ds-caption text-ds-text-tertiary font-medium">
               {strategy} · {STRATEGY_PLANS[strategy].note}
             </span>
           </div>
@@ -422,8 +422,8 @@ const StrategyMonitorPage: React.FC = () => {
               <LegendGroup
                 title="核心数据"
                 items={[
-                  { color: '#2563EB', label: '储能SOC' },
-                  { color: '#22C55E', label: '电网功率' },
+                  { color: 'var(--ds-info)', label: '储能SOC' },
+                  { color: 'var(--ds-primary)', label: '电网功率' },
                 ]}
               />
               <LegendGroup
@@ -438,18 +438,18 @@ const StrategyMonitorPage: React.FC = () => {
               <LegendGroup
                 title="标准数据"
                 items={[
-                  { color: '#94A3B8', label: '计划曲线', type: 'dash' },
-                  { color: '#CBD5E1', label: '调用幅值', type: 'dashdot' },
+                  { color: 'var(--ds-text-tertiary)', label: '计划曲线', type: 'dash' },
+                  { color: 'var(--ds-border-default)', label: '调用幅值', type: 'dashdot' },
                 ]}
               />
             </>
           ) : (
             <LegendGroup
               items={[
-                { color: '#22C55E', label: '电站功率' },
-                { color: '#3B82F6', label: '光伏发电功率' },
-                { color: '#D946EF', label: '储能功率' },
-                { color: '#EF4444', label: '需要减载', type: 'dash' },
+                { color: 'var(--ds-primary)', label: '电站功率' },
+                { color: 'var(--ds-info)', label: '光伏发电功率' },
+                { color: 'var(--ds-chart-5)', label: '储能功率' },
+                { color: 'var(--ds-danger)', label: '需要减载', type: 'dash' },
               ]}
             />
           )}
@@ -466,15 +466,15 @@ const StrategyMonitorPage: React.FC = () => {
                 domain={[0, 95]}
                 ticks={axisTicks}
                 tickFormatter={(v) => slotTime(Number(v))}
-                tick={{ fontSize: 11, fill: '#94A3B8' }}
-                axisLine={{ stroke: '#E2E8F0' }}
+                tick={{ fontSize: 11, fill: 'var(--ds-text-tertiary)' }}
+                axisLine={{ stroke: 'var(--ds-border-default)' }}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="left"
                 domain={[-600, 600]}
                 ticks={[-600, -400, -200, 0, 200, 400, 600]}
-                tick={{ fontSize: 11, fill: '#94A3B8' }}
+                tick={{ fontSize: 11, fill: 'var(--ds-text-tertiary)' }}
                 axisLine={false}
                 tickLine={false}
                 width={48}
@@ -483,7 +483,7 @@ const StrategyMonitorPage: React.FC = () => {
                   position: 'top',
                   offset: 12,
                   fontSize: 10,
-                  fill: '#94A3B8',
+                  fill: 'var(--ds-text-tertiary)',
                 }}
               />
               {viewTab === 'full' && (
@@ -492,7 +492,7 @@ const StrategyMonitorPage: React.FC = () => {
                   orientation="right"
                   domain={[0, 100]}
                   ticks={[0, 20, 40, 60, 80, 100]}
-                  tick={{ fontSize: 11, fill: '#94A3B8' }}
+                  tick={{ fontSize: 11, fill: 'var(--ds-text-tertiary)' }}
                   axisLine={false}
                   tickLine={false}
                   width={54}
@@ -501,11 +501,11 @@ const StrategyMonitorPage: React.FC = () => {
                     position: 'top',
                     offset: 12,
                     fontSize: 10,
-                    fill: '#94A3B8',
+                    fill: 'var(--ds-text-tertiary)',
                   }}
                 />
               )}
-              <Tooltip content={<ChartTooltip mode={viewTab} strategy={strategy} />} cursor={{ stroke: '#CBD5E1', strokeDasharray: '4 4' }} />
+              <Tooltip content={<ChartTooltip mode={viewTab} strategy={strategy} />} cursor={{ stroke: 'var(--ds-border-default)', strokeDasharray: '4 4' }} />
 
               {viewTab === 'full' ? (
                 <>
@@ -513,7 +513,7 @@ const StrategyMonitorPage: React.FC = () => {
                     yAxisId="left"
                     type="stepAfter"
                     dataKey="grid"
-                    stroke="#22C55E"
+                    stroke="var(--ds-primary)"
                     strokeWidth={1.6}
                     fill="url(#gridFill)"
                     fillOpacity={0.18}
@@ -552,7 +552,7 @@ const StrategyMonitorPage: React.FC = () => {
                     yAxisId="left"
                     type="stepAfter"
                     dataKey="planGrid"
-                    stroke="#94A3B8"
+                    stroke="var(--ds-text-tertiary)"
                     strokeWidth={1}
                     strokeDasharray="5 4"
                     dot={false}
@@ -572,7 +572,7 @@ const StrategyMonitorPage: React.FC = () => {
                     yAxisId="right"
                     type="monotone"
                     dataKey="soc"
-                    stroke="#2563EB"
+                    stroke="var(--ds-info)"
                     strokeWidth={2}
                     dot={false}
                     isAnimationActive={false}
@@ -580,13 +580,13 @@ const StrategyMonitorPage: React.FC = () => {
                   <ReferenceLine
                     yAxisId="left"
                     y={360}
-                    stroke="#CBD5E1"
+                    stroke="var(--ds-border-default)"
                     strokeDasharray="2 3"
                     label={{
                       value: '调用幅值',
                       position: 'insideTopLeft',
                       fontSize: 10,
-                      fill: '#94A3B8',
+                      fill: 'var(--ds-text-tertiary)',
                     }}
                   />
                   <ReferenceLine
@@ -605,8 +605,8 @@ const StrategyMonitorPage: React.FC = () => {
                   />
                   <defs>
                     <linearGradient id="gridFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#22C55E" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#22C55E" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="var(--ds-primary-text)" stopOpacity={0.35} />
+                      <stop offset="100%" stopColor="var(--ds-primary-text)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
                 </>
@@ -616,7 +616,7 @@ const StrategyMonitorPage: React.FC = () => {
                     yAxisId="left"
                     type="stepAfter"
                     dataKey="station"
-                    stroke="#22C55E"
+                    stroke="var(--ds-primary)"
                     strokeWidth={1.4}
                     fill="url(#stationFill)"
                     fillOpacity={0.22}
@@ -627,7 +627,7 @@ const StrategyMonitorPage: React.FC = () => {
                     yAxisId="left"
                     type="monotone"
                     dataKey="pv"
-                    stroke="#3B82F6"
+                    stroke="var(--ds-info-border)"
                     strokeWidth={1.4}
                     dot={false}
                     isAnimationActive={false}
@@ -636,7 +636,7 @@ const StrategyMonitorPage: React.FC = () => {
                     yAxisId="left"
                     type="stepAfter"
                     dataKey="ess"
-                    stroke="#D946EF"
+                    stroke="var(--ds-chart-5)"
                     strokeWidth={1.6}
                     dot={false}
                     isAnimationActive={false}
@@ -644,14 +644,14 @@ const StrategyMonitorPage: React.FC = () => {
                   <ReferenceLine
                     yAxisId="left"
                     y={STRATEGY_PLANS[strategy].curtail}
-                    stroke="#EF4444"
+                    stroke="var(--ds-danger)"
                     strokeDasharray="5 4"
                     label={<SidePill text={`需要减载 ${STRATEGY_PLANS[strategy].curtail}kW`} />}
                   />
                   <defs>
                     <linearGradient id="stationFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#22C55E" stopOpacity={0.3} />
-                      <stop offset="100%" stopColor="#22C55E" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="var(--ds-primary-text)" stopOpacity={0.3} />
+                      <stop offset="100%" stopColor="var(--ds-primary-text)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
                 </>
@@ -665,10 +665,10 @@ const StrategyMonitorPage: React.FC = () => {
 
         {/* 页脚 */}
         <div className="mt-4 pt-3 border-t border-slate-50 flex items-center justify-between flex-wrap gap-2">
-          <span className="text-[10px] text-slate-300 font-medium">
+          <span className="text-ds-caption text-ds-disabled font-medium">
             数据来源：本站 EMS 网关 · 采样周期 15min · 共 96 点
           </span>
-          <span className="text-[10px] text-slate-300 font-medium">
+          <span className="text-ds-caption text-ds-disabled font-medium">
             © Trina Power 2017-2026 All Rights Reserved
           </span>
         </div>

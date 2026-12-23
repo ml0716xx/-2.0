@@ -44,11 +44,11 @@ const Switch = ({
     aria-label={label}
     onClick={onChange}
     className={`relative w-12 h-6 rounded-full transition-colors shrink-0 ${
-      checked ? 'bg-emerald-500' : 'bg-slate-200'
+      checked ? 'bg-ds-primary' : 'bg-ds-border-2'
     }`}
   >
     <span
-      className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-all ${
+      className={`absolute top-0.5 w-5 h-5 rounded-full bg-ds-surface shadow-ds-1 transition-all ${
         checked ? 'left-[26px]' : 'left-0.5'
       }`}
     />
@@ -59,9 +59,9 @@ const Switch = ({
 /** 分组标题 */
 const SectionTitle = ({ title, desc }: { title: string; desc: string }) => (
   <div className="flex items-center gap-2 mb-3">
-    <span className="w-1 h-3.5 rounded-full bg-emerald-500" />
-    <span className="text-[13px] font-black text-slate-800 tracking-tight">{title}</span>
-    <span className="text-[11px] text-slate-400 font-medium">{desc}</span>
+    <span className="w-1 h-3.5 rounded-full bg-ds-primary" />
+    <span className="text-ds-body font-black text-ds-text-primary tracking-tight">{title}</span>
+    <span className="text-ds-caption text-ds-text-tertiary font-medium">{desc}</span>
   </div>
 );
 
@@ -101,16 +101,16 @@ const ValueAddPanel: React.FC = () => {
 
   return (
     <div className="flex-1 overflow-y-auto min-h-0">
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 space-y-5">
+      <div className="bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 p-5 space-y-5">
         {/* 页头 */}
         <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-50">
           <div>
-            <h3 className="text-sm font-black text-slate-800 tracking-tight">增值服务</h3>
-            <p className="text-[11px] text-slate-400 font-medium mt-1 leading-relaxed">
+            <h3 className="text-sm font-black text-ds-text-primary tracking-tight">增值服务</h3>
+            <p className="text-ds-caption text-ds-text-tertiary font-medium mt-1 leading-relaxed">
               站点已启用的增值能力与参数。关闭某一项后，对应的算法不参与策略计算，监控页与经营分析报告同步停止统计。
             </p>
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-[10px] font-bold border border-emerald-100">
+          <span className="shrink-0 px-2.5 py-1 rounded-ds-block bg-ds-primary-soft text-ds-primary-text text-ds-caption font-bold border border-emerald-100">
             已启用 {[ecoThreshold.trim() !== '', cfg.on].filter(Boolean).length} / 2 项
           </span>
         </div>
@@ -119,17 +119,17 @@ const ValueAddPanel: React.FC = () => {
         <div>
           <SectionTitle title="一、AI 策略" desc="原来的 AI 相关参数，归入增值服务" />
 
-          <div className="rounded-xl border border-slate-100 bg-slate-50/40 px-4 py-3.5">
+          <div className="rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-3.5">
             <div className="flex items-center gap-2">
-              <span className="text-[13px] font-bold text-slate-800">峰谷套利配置</span>
-              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-500 text-[10px] font-bold">
+              <span className="text-ds-body font-bold text-ds-text-primary">峰谷套利配置</span>
+              <span className="px-1.5 py-0.5 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text text-ds-caption font-bold">
                 人工智能领域
               </span>
             </div>
 
             {/* 经济性阈值：没填就显示 ---，和线上的空值态一致 */}
             <div className="mt-3 flex items-center gap-3">
-              <span className="text-[11px] font-bold text-slate-500 w-[72px] shrink-0">经济性阈值</span>
+              <span className="text-ds-caption font-bold text-ds-text-secondary w-[72px] shrink-0">经济性阈值</span>
               <div className="relative w-[160px]">
                 <input
                   type="number"
@@ -137,13 +137,13 @@ const ValueAddPanel: React.FC = () => {
                   value={ecoThreshold}
                   placeholder="---"
                   onChange={(e) => changeThreshold(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-lg pl-3 pr-14 py-1.5 text-sm font-bold text-slate-700 outline-none font-mono placeholder:text-slate-300 placeholder:font-normal focus:ring-2 ring-emerald-100"
+                  className="w-full bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-14 py-1.5 text-sm font-bold text-ds-text-primary outline-none font-mono placeholder:text-ds-disabled placeholder:font-normal focus:ring-2 ring-emerald-100"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 font-bold">
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-bold">
                   元/kWh
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-ds-caption text-ds-text-tertiary font-medium">
                 充放价差低于该值时，AI 不参与该策略调优
               </span>
             </div>
@@ -155,23 +155,23 @@ const ValueAddPanel: React.FC = () => {
           <SectionTitle title="二、三相不平衡治理" desc="储能 PCS 三相独立出力，压降防逆流边界" />
 
           <div
-            className={`rounded-xl border px-4 py-3.5 transition-colors ${
-              cfg.on ? 'border-slate-100 bg-slate-50/40' : 'border-slate-100 bg-slate-50/20'
+            className={`rounded-ds-card border px-4 py-3.5 transition-colors ${
+              cfg.on ? 'border-slate-100 bg-ds-subtle' : 'border-slate-100 bg-ds-subtle'
             }`}
           >
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className={`text-[13px] font-bold ${cfg.on ? 'text-slate-800' : 'text-slate-400'}`}>
+                  <span className={`text-ds-body font-bold ${cfg.on ? 'text-ds-text-primary' : 'text-ds-text-tertiary'}`}>
                     三相不平衡治理
                   </span>
                   {cfg.on && release > 0 && (
-                    <span className="px-1.5 py-0.5 rounded bg-fuchsia-50 text-fuchsia-500 text-[10px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-fuchsia-50 text-fuchsia-500 text-ds-caption font-bold">
                       释放 {release.toFixed(0)} kW 裕量
                     </span>
                   )}
                 </div>
-                <div className="text-[11px] text-slate-500 font-medium mt-1">
+                <div className="text-ds-caption text-ds-text-secondary font-medium mt-1">
                   关闭后储能按总功率三分均分，不做相间补偿
                 </div>
               </div>
@@ -186,7 +186,7 @@ const ValueAddPanel: React.FC = () => {
             {cfg.on && (
               <div className="mt-3.5 pt-3.5 border-t border-slate-100 flex items-end gap-3 flex-wrap">
                 <div className="shrink-0">
-                  <div className="text-[11px] font-bold text-slate-500 mb-1.5">治理前阈值</div>
+                  <div className="text-ds-caption font-bold text-ds-text-secondary mb-1.5">治理前阈值</div>
                   <div className="relative w-[124px]">
                     <input
                       type="number"
@@ -196,31 +196,31 @@ const ValueAddPanel: React.FC = () => {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') saveBaseline();
                       }}
-                      className="w-full bg-white border border-slate-200 rounded-lg pl-3 pr-10 py-1.5 text-sm font-bold text-slate-700 outline-none font-mono focus:ring-2 ring-emerald-100"
+                      className="w-full bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-10 py-1.5 text-sm font-bold text-ds-text-primary outline-none font-mono focus:ring-2 ring-emerald-100"
                     />
-                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-bold">
+                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-bold">
                       kW
                     </span>
                   </div>
                 </div>
 
-                <span className="pb-2 text-[11px] text-slate-300 font-bold">→</span>
+                <span className="pb-2 text-ds-caption text-ds-disabled font-bold">→</span>
 
                 <div className="shrink-0">
-                  <div className="text-[11px] font-bold text-slate-500 mb-1.5">当前阈值</div>
-                  <div className="w-[124px] rounded-lg bg-slate-100 border border-slate-100 px-3 py-[7px] text-sm font-bold text-slate-500 font-mono">
+                  <div className="text-ds-caption font-bold text-ds-text-secondary mb-1.5">当前阈值</div>
+                  <div className="w-[124px] rounded-ds-block bg-ds-subtle border border-slate-100 px-3 py-[7px] text-sm font-bold text-ds-text-secondary font-mono">
                     {cfg.current}
-                    <span className="text-[10px] font-normal text-slate-400 ml-1">kW</span>
+                    <span className="text-ds-caption font-normal text-ds-text-tertiary ml-1">kW</span>
                   </div>
                 </div>
 
                 <div className="pb-1.5 flex items-center gap-2">
                   {release > 0 ? (
-                    <span className="px-1.5 py-0.5 rounded bg-fuchsia-50 text-fuchsia-500 text-[10px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-fuchsia-50 text-fuchsia-500 text-ds-caption font-bold">
                       压降 {release.toFixed(0)} kW
                     </span>
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-500 text-[10px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-ds-danger-soft text-ds-danger-text text-ds-caption font-bold">
                       当前阈值不低于治理前，无释放裕量
                     </span>
                   )}
@@ -230,10 +230,10 @@ const ValueAddPanel: React.FC = () => {
                   type="button"
                   onClick={saveBaseline}
                   disabled={!dirty}
-                  className={`ml-auto mb-0.5 px-3.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
+                  className={`ml-auto mb-0.5 px-3.5 py-1.5 rounded-ds-block text-ds-caption font-bold transition-colors ${
                     dirty
-                      ? 'bg-emerald-500 text-white hover:bg-emerald-600'
-                      : 'bg-slate-100 text-slate-300 cursor-not-allowed'
+                      ? 'bg-ds-primary text-white hover:bg-ds-primary-hover'
+                      : 'bg-ds-subtle text-ds-disabled cursor-not-allowed'
                   }`}
                 >
                   {dirty ? '保存' : '已保存'}
@@ -244,7 +244,7 @@ const ValueAddPanel: React.FC = () => {
         </div>
 
         {/* 说明：本期不做开通 */}
-        <div className="pt-3 border-t border-slate-50 text-[11px] text-slate-400 leading-relaxed">
+        <div className="pt-3 border-t border-slate-50 text-ds-caption text-ds-text-tertiary leading-relaxed">
           本页只管理已启用增值服务的开关与参数。增值服务的开通与有效期由后台配置，不在本原型范围内。
         </div>
       </div>

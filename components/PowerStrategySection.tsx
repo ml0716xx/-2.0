@@ -72,27 +72,27 @@ const PowerStrategySection: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-50 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-5 bg-blue-500 rounded-full"></div>
-          <h2 className="text-base font-black text-slate-800 tracking-tight">功率曲线与监控策略</h2>
-          <div className="flex items-center gap-1.5 px-2 py-0.5 bg-rose-50 text-rose-500 rounded-md text-[10px] font-bold border border-rose-100">
+          <div className="w-1.5 h-5 bg-ds-info rounded-full"></div>
+          <h2 className="text-base font-black text-ds-text-primary tracking-tight">功率曲线与监控策略</h2>
+          <div className="flex items-center gap-1.5 px-2 py-0.5 bg-ds-danger-soft text-ds-danger-text rounded-ds-control text-ds-caption font-bold border border-rose-100">
             <AlertCircle className="w-3 h-3" />
             16:42 负荷接近限值
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <div className="flex p-0.5 bg-slate-100 rounded-lg">
+          <div className="flex p-0.5 bg-ds-subtle rounded-ds-block">
             {['今日', '昨日'].map((t) => (
               <button 
                 key={t} 
-                className={`px-4 py-1 text-xs font-bold rounded-md transition-all ${
-                  t === '今日' ? 'bg-white shadow-xs text-blue-600' : 'text-slate-500 hover:text-slate-700'
+                className={`px-4 py-1 text-xs font-bold rounded-ds-control transition-all ${
+                  t === '今日' ? 'bg-ds-surface shadow-ds-1 text-ds-info-text' : 'text-ds-text-secondary hover:text-ds-text-primary'
                 }`}
               >
                 {t}
               </button>
             ))}
           </div>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-all">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-ds-border rounded-ds-block text-xs font-bold text-ds-text-secondary hover:bg-ds-subtle hover:border-ds-border-2 transition-all">
             <Settings className="w-3.5 h-3.5" /> 策略配置
           </button>
         </div>
@@ -102,59 +102,59 @@ const PowerStrategySection: React.FC = () => {
         {/* 实时核心指标看板 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* 指标卡 1: 变压器安全容量 */}
-          <div className="bg-slate-50/50 border border-slate-100 rounded-xl p-4 flex flex-col justify-between hover:shadow-md hover:border-slate-200 transition-all duration-300">
-            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">变压器安全容量</div>
+          <div className="bg-ds-subtle border border-slate-100 rounded-ds-card p-4 flex flex-col justify-between hover:shadow-ds-2 hover:border-ds-border transition-all duration-300">
+            <div className="text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-wider">变压器安全容量</div>
             <div className="mt-2 flex items-baseline gap-1">
-              <span className="text-xl font-black text-slate-800 font-mono">1,200</span>
-              <span className="text-[10px] font-bold text-slate-400">kW</span>
+              <span className="text-xl font-black text-ds-text-primary font-mono">1,200</span>
+              <span className="text-ds-caption font-bold text-ds-text-tertiary">kW</span>
             </div>
-            <div className="mt-1 flex items-center gap-1 text-[10px] text-emerald-500 font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div className="mt-1 flex items-center gap-1 text-ds-caption text-ds-primary-text font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></span>
               运行状态: 正常安全范围
             </div>
           </div>
 
           {/* 指标卡 2: 本月实时最大需量 */}
-          <div className="bg-slate-50/50 border border-slate-100 rounded-xl p-4 flex flex-col justify-between hover:shadow-md hover:border-slate-200 transition-all duration-300">
-            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">本月最大下网需量</div>
+          <div className="bg-ds-subtle border border-slate-100 rounded-ds-card p-4 flex flex-col justify-between hover:shadow-ds-2 hover:border-ds-border transition-all duration-300">
+            <div className="text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-wider">本月最大下网需量</div>
             <div className="mt-2 flex items-baseline gap-1">
-              <span className="text-xl font-black text-slate-800 font-mono">498.2</span>
-              <span className="text-[10px] font-bold text-slate-400">kW</span>
+              <span className="text-xl font-black text-ds-text-primary font-mono">498.2</span>
+              <span className="text-ds-caption font-bold text-ds-text-tertiary">kW</span>
             </div>
-            <div className="mt-1 text-[10px] text-slate-400 font-bold flex items-center gap-1">
-              <Clock className="w-3 h-3 text-slate-400" />
+            <div className="mt-1 text-ds-caption text-ds-text-tertiary font-bold flex items-center gap-1">
+              <Clock className="w-3 h-3 text-ds-text-tertiary" />
               出现时间: 今日 14:30
             </div>
           </div>
 
           {/* 指标卡 3: 需量门限 */}
-          <div className={`border rounded-xl p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-md ${
+          <div className={`border rounded-ds-card p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-ds-2 ${
             demandMode === 'ai' 
               ? 'bg-indigo-50/30 border-indigo-200/60 hover:border-indigo-300' 
-              : 'bg-slate-50/50 border-slate-100 hover:border-slate-200'
+              : 'bg-ds-subtle border-slate-100 hover:border-ds-border'
           }`}>
             <div className="flex items-center justify-between">
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">需量门限</div>
+              <div className="text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-wider">需量门限</div>
               {demandMode === 'ai' && (
-                <span className="bg-indigo-50 text-indigo-600 px-1 py-0.5 rounded font-black text-[9px] border border-indigo-100 animate-pulse">AI 调整</span>
+                <span className="bg-ds-secondary-soft text-ds-secondary-text px-1 py-0.5 rounded-ds-tag font-black text-ds-caption border border-indigo-100 animate-pulse">AI 调整</span>
               )}
             </div>
             <div className="mt-2 flex items-baseline gap-1">
-              <span className={`text-2xl font-black font-mono ${demandMode === 'ai' ? 'text-indigo-600' : 'text-slate-800'}`}>
+              <span className={`text-2xl font-black font-mono ${demandMode === 'ai' ? 'text-ds-secondary-text' : 'text-ds-text-primary'}`}>
                 {demandMode === 'ai' 
                   ? (Math.round((parseFloat(initialDemandLimit) || 500) * 1.04 * 10) / 10).toFixed(1) 
                   : (localStorage.getItem('sys_demandLimit') || '100')}
               </span>
-              <span className={`text-xs font-bold ${demandMode === 'ai' ? 'text-indigo-400' : 'text-slate-400'}`}>kW</span>
+              <span className={`text-xs font-bold ${demandMode === 'ai' ? 'text-indigo-400' : 'text-ds-text-tertiary'}`}>kW</span>
             </div>
-            <div className="mt-2 text-[10px] font-bold flex items-center gap-1">
+            <div className="mt-2 text-ds-caption font-bold flex items-center gap-1">
               {demandMode === 'ai' ? (
-                <span className="text-indigo-500 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                <span className="text-ds-secondary-text flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-ds-secondary animate-pulse"></span>
                   AI 调整 · 今日 09:15 (基准: {initialDemandLimit}kW)
                 </span>
               ) : (
-                <span className="text-slate-400 flex items-center gap-1">
+                <span className="text-ds-text-tertiary flex items-center gap-1">
                   {demandMode === 'dynamic' ? '● 动态追需模式' : '● 静态控需模式'}
                 </span>
               )}
@@ -162,32 +162,32 @@ const PowerStrategySection: React.FC = () => {
           </div>
 
           {/* 指标卡 4: 超限限值 */}
-          <div className={`border rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-md ${
+          <div className={`border rounded-ds-card p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-ds-2 ${
             demandMode === 'ai' 
               ? 'bg-indigo-50/30 border-indigo-200/60 hover:border-indigo-300' 
-              : 'bg-slate-50/50 border-slate-100 hover:border-slate-200'
+              : 'bg-ds-subtle border-slate-100 hover:border-ds-border'
           }`}>
             <div className="flex items-center justify-between">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">超限阈值</div>
+              <div className="text-xs font-bold text-ds-text-tertiary uppercase tracking-wider">超限阈值</div>
               {demandMode === 'ai' && (
-                <span className="bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded font-black text-[9px] border border-indigo-100">AI 寻优</span>
+                <span className="bg-ds-secondary-soft text-ds-secondary-text px-1.5 py-0.5 rounded-ds-tag font-black text-ds-caption border border-indigo-100">AI 寻优</span>
               )}
             </div>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className={`text-2xl font-black font-mono ${demandMode === 'ai' ? 'text-indigo-600' : 'text-slate-800'}`}>
+              <span className={`text-2xl font-black font-mono ${demandMode === 'ai' ? 'text-ds-secondary-text' : 'text-ds-text-primary'}`}>
                 {demandMode === 'ai' 
                   ? (Math.round((parseFloat(baselineOvercapacity) || 470) * 0.996 * 10) / 10).toFixed(1) 
                   : (localStorage.getItem('sys_overcapacityLimit') || '90')}
               </span>
-              <span className={`text-xs font-bold ${demandMode === 'ai' ? 'text-indigo-400' : 'text-slate-400'}`}>kW</span>
+              <span className={`text-xs font-bold ${demandMode === 'ai' ? 'text-indigo-400' : 'text-ds-text-tertiary'}`}>kW</span>
             </div>
-            <div className="mt-2 text-[10px] font-bold flex items-center gap-1">
+            <div className="mt-2 text-ds-caption font-bold flex items-center gap-1">
               {demandMode === 'ai' ? (
-                <span className="text-indigo-500">
+                <span className="text-ds-secondary-text">
                   AI 优化 · 自动重置 (基准: {baselineOvercapacity}kW)
                 </span>
               ) : (
-                <span className="text-slate-400">
+                <span className="text-ds-text-tertiary">
                   超量防超限保护
                 </span>
               )}
@@ -199,31 +199,31 @@ const PowerStrategySection: React.FC = () => {
         <div className="relative group/chart" ref={containerRef} onMouseMove={handleMouseMove} onMouseLeave={() => setHoverData(null)}>
           <div className="h-[350px] w-full relative px-12 pt-10">
             {/* 轴标签 */}
-            <div className="absolute left-0 top-0 text-[10px] text-slate-400 font-black uppercase tracking-widest">功率 (kW)</div>
-            <div className="absolute right-0 top-0 text-[10px] text-purple-400 font-black uppercase tracking-widest text-right">电池 SOC (%)</div>
+            <div className="absolute left-0 top-0 text-ds-caption text-ds-text-tertiary font-black uppercase tracking-widest">功率 (kW)</div>
+            <div className="absolute right-0 top-0 text-ds-caption text-purple-400 font-black uppercase tracking-widest text-right">电池 SOC (%)</div>
 
             {/* 网格刻度 */}
             {[200, 150, 100, 50, 0].map((v) => (
-              <div key={v} className="absolute left-0 text-[11px] text-slate-400 font-mono font-bold -translate-y-1/2" style={{ top: `${10 + (1 - v/200) * 85}%` }}>{v}</div>
+              <div key={v} className="absolute left-0 text-ds-caption text-ds-text-tertiary font-mono font-bold -translate-y-1/2" style={{ top: `${10 + (1 - v/200) * 85}%` }}>{v}</div>
             ))}
             {[100, 50, 0].map((v) => (
-              <div key={v} className="absolute right-0 text-[11px] text-purple-400 font-mono font-bold -translate-y-1/2 text-right" style={{ top: `${10 + (1 - v/100) * 85}%` }}>{v}</div>
+              <div key={v} className="absolute right-0 text-ds-caption text-purple-400 font-mono font-bold -translate-y-1/2 text-right" style={{ top: `${10 + (1 - v/100) * 85}%` }}>{v}</div>
             ))}
 
             <svg viewBox="0 0 1000 200" className="w-full h-full overflow-visible" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="pv-glow" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.08" />
-                  <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+                  <stop offset="0%" stopColor="var(--ds-warning-text)" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="var(--ds-warning-text)" stopOpacity="0" />
                 </linearGradient>
               </defs>
-              <g stroke="#f8fafc" strokeWidth="1">
+              <g stroke="var(--ds-bg-subtle)" strokeWidth="1">
                 {[200, 150, 100, 50, 0].map((v) => <line key={v} x1="0" y1={200 - (v / 200) * 200} x2="1000" y2={200 - (v / 200) * 200} strokeDasharray={v === 0 ? "0" : "6 4"} />)}
               </g>
               <path d={`${paths.pvPath} L800,200 L300,200 Z`} fill="url(#pv-glow)" />
-              <path d={paths.gridPath} fill="none" stroke="#10b981" strokeWidth="1.2" strokeDasharray="8 4" className="opacity-60" /> 
-              <path d={paths.pvPath} fill="none" stroke="#f59e0b" strokeWidth="1.2" className="drop-shadow-sm" /> 
-              <path d={paths.storagePath} fill="none" stroke="#2563eb" strokeWidth="1.2" /> 
+              <path d={paths.gridPath} fill="none" stroke="var(--ds-primary-border)" strokeWidth="1.2" strokeDasharray="8 4" className="opacity-60" /> 
+              <path d={paths.pvPath} fill="none" stroke="var(--ds-warning)" strokeWidth="1.2" className="drop-shadow-ds-1" /> 
+              <path d={paths.storagePath} fill="none" stroke="var(--ds-info)" strokeWidth="1.2" /> 
               <path d={paths.loadPath} fill="none" stroke="#334155" strokeWidth="1.2" /> 
               <path d={paths.socPath} fill="none" stroke="#a855f7" strokeWidth="1.0" strokeDasharray="4 4" /> 
             </svg>
@@ -232,12 +232,12 @@ const PowerStrategySection: React.FC = () => {
             {hoverData && (
               <>
                 <div className="absolute top-10 bottom-0 w-px bg-slate-400/30 pointer-events-none z-10" style={{ left: `${hoverData.x + 48}px` }}>
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-white border border-slate-400 rounded-full"></div>
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-ds-surface border border-slate-400 rounded-full"></div>
                 </div>
                 
                 {/* 数据详情浮窗 */}
                 <div 
-                  className="absolute z-50 bg-slate-900/95 backdrop-blur-xl border border-slate-700/50 p-4 rounded-2xl shadow-2xl w-60 pointer-events-none transition-all duration-75"
+                  className="absolute z-50 bg-slate-900/95 backdrop-blur-xs border border-slate-700/50 p-4 rounded-ds-card shadow-ds-2 w-60 pointer-events-none transition-all duration-75"
                   style={{ 
                     left: `${hoverData.x + 80}px`, 
                     top: '15%',
@@ -245,14 +245,14 @@ const PowerStrategySection: React.FC = () => {
                   }}
                 >
                   <div className="flex items-center justify-between mb-3 border-b border-slate-700 pb-2">
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Time: {hoverData.time}</span>
+                    <span className="text-ds-caption font-black text-ds-text-tertiary uppercase tracking-widest">Time: {hoverData.time}</span>
                     <Clock className="w-3.5 h-3.5 text-blue-400" />
                   </div>
                   <div className="space-y-2.5">
                     <DataPoint label="总负荷" value={hoverData.values.load} unit="kW" color="text-slate-100" />
                     <DataPoint label="光伏发电" value={hoverData.values.pv} unit="kW" color="text-amber-400" />
                     <DataPoint label="储能功率" value={hoverData.values.storage} unit="kW" color="text-blue-400" />
-                    <DataPoint label="电网功率" value={hoverData.values.grid} unit="kW" color="text-emerald-400" />
+                    <DataPoint label="电网功率" value={hoverData.values.grid} unit="kW" color="text-ds-primary-text" />
                     <div className="pt-2 border-t border-slate-800 mt-2">
                       <DataPoint label="电池 SOC" value={hoverData.values.soc} unit="%" color="text-purple-400" />
                     </div>
@@ -265,36 +265,36 @@ const PowerStrategySection: React.FC = () => {
           {/* 图例 */}
           <div className="flex justify-center flex-wrap gap-10 mt-12">
             <LegendItem color="bg-slate-700" label="总负荷功率" type="solid" />
-            <LegendItem color="bg-amber-500" label="光伏发电" type="solid" />
-            <LegendItem color="bg-blue-600" label="储能功率" type="solid" />
+            <LegendItem color="bg-ds-warning" label="光伏发电" type="solid" />
+            <LegendItem color="bg-ds-info" label="储能功率" type="solid" />
             <LegendItem color="bg-purple-500" label="电池 SOC" type="dashed" />
-            <LegendItem color="bg-emerald-500" label="电网功率" type="dashed-line" />
+            <LegendItem color="bg-ds-primary" label="电网功率" type="dashed-line" />
           </div>
         </div>
 
         {/* 策略流水线 */}
-        <div className="bg-slate-50/50 border border-slate-100 rounded-[2rem] p-6 shadow-inner">
+        <div className="bg-ds-subtle border border-slate-100 rounded-[2rem] p-6 shadow-inner">
           <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3 text-[11px] text-slate-500 font-black uppercase tracking-widest">
-              <Clock className="w-4 h-4 text-blue-500" /> EMS 自动调度流水线
+            <div className="flex items-center gap-3 text-ds-caption text-ds-text-secondary font-black uppercase tracking-widest">
+              <Clock className="w-4 h-4 text-ds-info-text" /> EMS 自动调度流水线
             </div>
             <div className="flex gap-4">
-              <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
-                <div className="w-2 h-2 rounded-full bg-emerald-500"></div> 收益模式
+              <div className="flex items-center gap-2 text-ds-caption font-bold text-ds-text-secondary bg-ds-surface px-3 py-1 rounded-full border border-ds-border">
+                <div className="w-2 h-2 rounded-full bg-ds-primary"></div> 收益模式
               </div>
             </div>
           </div>
           <div className="space-y-3">
              {[
-              { id: 'P1', items: [{ left: '0%', width: '30%', bg: 'bg-emerald-500', label: '峰谷套利模式' }, { left: '35%', width: '20%', bg: 'bg-emerald-400', label: '全额自用' }] },
-              { id: 'P2', items: [{ left: '10%', width: '40%', bg: 'bg-blue-600', label: '最大需量管理' }] },
+              { id: 'P1', items: [{ left: '0%', width: '30%', bg: 'bg-ds-primary', label: '峰谷套利模式' }, { left: '35%', width: '20%', bg: 'bg-ds-primary', label: '全额自用' }] },
+              { id: 'P2', items: [{ left: '10%', width: '40%', bg: 'bg-ds-info', label: '最大需量管理' }] },
               { id: 'P3', items: [{ left: '50%', width: '25%', bg: 'bg-violet-500', label: '应急备电模式' }, { left: '80%', width: '15%', bg: 'bg-slate-400', label: '维护检查' }] }
             ].map((row) => (
               <div key={row.id} className="flex items-center gap-4">
-                <span className="text-[10px] font-black text-slate-300 w-6">{row.id}</span>
-                <div className="flex-1 h-8 bg-white border border-slate-200 rounded-xl relative overflow-hidden shadow-sm">
+                <span className="text-ds-caption font-black text-ds-disabled w-6">{row.id}</span>
+                <div className="flex-1 h-8 bg-ds-surface border border-ds-border rounded-ds-card relative overflow-hidden shadow-ds-1">
                   {row.items.map((item, idx) => (
-                    <div key={idx} className={`absolute h-full flex items-center px-4 text-[10px] text-white font-black tracking-wide ${item.bg} hover:brightness-110 cursor-pointer transition-all`} style={{ left: item.left, width: item.width }}>{item.label}</div>
+                    <div key={idx} className={`absolute h-full flex items-center px-4 text-ds-caption text-white font-black tracking-wide ${item.bg} hover:brightness-110 cursor-pointer transition-all`} style={{ left: item.left, width: item.width }}>{item.label}</div>
                   ))}
                 </div>
               </div>
@@ -308,8 +308,8 @@ const PowerStrategySection: React.FC = () => {
 
 const DataPoint = ({ label, value, unit, color }: { label: string, value: string, unit: string, color: string }) => (
   <div className="flex items-center justify-between">
-    <span className="text-[11px] font-bold text-slate-500">{label}</span>
-    <span className={`text-sm font-black font-mono ${color}`}>{value} <span className="text-[10px] font-normal opacity-60 ml-0.5">{unit}</span></span>
+    <span className="text-ds-caption font-bold text-ds-text-secondary">{label}</span>
+    <span className={`text-sm font-black font-mono ${color}`}>{value} <span className="text-ds-caption font-normal opacity-60 ml-0.5">{unit}</span></span>
   </div>
 );
 
@@ -320,9 +320,9 @@ const LegendItem = ({ color, label, type }: { color: string, label: string, type
     ) : type === 'dashed' ? (
       <div className="flex items-center"><div className={`w-8 h-[1.2px] ${color} opacity-40 border-t border-dotted border-white`}></div></div>
     ) : (
-      <div className={`w-3 h-3 rounded-sm ${color} shadow-sm group-hover:shadow-md transition-shadow`}></div>
+      <div className={`w-3 h-3 rounded-ds-tag ${color} shadow-ds-1 group-hover:shadow-ds-2 transition-shadow-ds-1`}></div>
     )}
-    <span className="text-xs text-slate-600 font-black">{label}</span>
+    <span className="text-xs text-ds-text-secondary font-black">{label}</span>
   </div>
 );
 

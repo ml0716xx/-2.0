@@ -153,19 +153,19 @@ const generate24hData = (dateStr: string) => {
 };
 
 const MOCK_WEATHER = [
-  { time: "00:00", temp: 18, icon: <CloudSun className="w-4 h-4 text-slate-400" /> },
-  { time: "02:00", temp: 17, icon: <CloudSun className="w-4 h-4 text-slate-400" /> },
-  { time: "04:00", temp: 16, icon: <CloudSun className="w-4 h-4 text-slate-400" /> },
+  { time: "00:00", temp: 18, icon: <CloudSun className="w-4 h-4 text-ds-text-tertiary" /> },
+  { time: "02:00", temp: 17, icon: <CloudSun className="w-4 h-4 text-ds-text-tertiary" /> },
+  { time: "04:00", temp: 16, icon: <CloudSun className="w-4 h-4 text-ds-text-tertiary" /> },
   { time: "06:00", temp: 19, icon: <CloudSun className="w-4 h-4 text-amber-300" /> },
   { time: "08:00", temp: 24, icon: <CloudSun className="w-4 h-4 text-amber-500" /> },
   { time: "10:00", temp: 26, icon: <CloudSun className="w-4 h-4 text-amber-500" /> },
   { time: "12:00", temp: 28, icon: <Sun className="w-4 h-4 text-amber-500" /> },
   { time: "14:00", temp: 30, icon: <Sun className="w-4 h-4 text-amber-500" /> },
   { time: "16:00", temp: 30, icon: <CloudSun className="w-4 h-4 text-amber-500" /> },
-  { time: "18:00", temp: 28, icon: <CloudSun className="w-4 h-4 text-slate-400" /> },
-  { time: "20:00", temp: 26, icon: <CloudSun className="w-4 h-4 text-slate-400" /> },
-  { time: "22:00", temp: 22, icon: <CloudSun className="w-4 h-4 text-slate-500" /> },
-  { time: "24:00", temp: 19, icon: <CloudSun className="w-4 h-4 text-slate-500" /> },
+  { time: "18:00", temp: 28, icon: <CloudSun className="w-4 h-4 text-ds-text-tertiary" /> },
+  { time: "20:00", temp: 26, icon: <CloudSun className="w-4 h-4 text-ds-text-tertiary" /> },
+  { time: "22:00", temp: 22, icon: <CloudSun className="w-4 h-4 text-ds-text-secondary" /> },
+  { time: "24:00", temp: 19, icon: <CloudSun className="w-4 h-4 text-ds-text-secondary" /> },
 ];
 
 const CustomXAxisTick = (props: any) => {
@@ -174,7 +174,7 @@ const CustomXAxisTick = (props: any) => {
 
   return (
     <g transform={`translate(${x},${y})`}>
-      <text x={0} y={6} dy={10} textAnchor="middle" fill="#94a3b8" fontSize={10} fontWeight={600}>
+      <text x={0} y={6} dy={10} textAnchor="middle" fill="var(--ds-text-tertiary)" fontSize={10} fontWeight={600}>
         {payload.value}
       </text>
       {weather && (
@@ -184,7 +184,7 @@ const CustomXAxisTick = (props: any) => {
               <div className="scale-75 origin-center">
                 {weather.icon}
               </div>
-              <span className="text-[9px] text-slate-500 font-bold tabular-nums">{weather.temp}°</span>
+              <span className="text-ds-caption text-ds-text-secondary font-bold tabular-nums">{weather.temp}°</span>
             </div>
           </foreignObject>
         </g>
@@ -228,25 +228,25 @@ const ForecastCard: React.FC<ForecastCardProps> = ({
 }) => (
   <div 
     onClick={onClick}
-    className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer group flex flex-col justify-between relative overflow-hidden"
+    className="bg-ds-surface rounded-ds-card p-4 sm:p-5 border border-ds-border shadow-ds-1 hover:shadow-ds-2 transition-all duration-300 cursor-pointer group flex flex-col justify-between relative overflow-hidden"
   >
     {/* Top Header Row */}
     <div className="flex items-start justify-between gap-3 mb-2 z-10">
       <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-xl ${iconBg} ${iconColor} flex items-center justify-center shrink-0 shadow-xs`}>
+        <div className={`w-10 h-10 rounded-ds-card ${iconBg} ${iconColor} flex items-center justify-center shrink-0 shadow-ds-1`}>
           {icon}
         </div>
         <div>
-          <span className="text-xs text-slate-500 font-medium block leading-tight mb-1">{title}</span>
+          <span className="text-xs text-ds-text-secondary font-medium block leading-tight mb-1">{title}</span>
           <div className="flex items-baseline">
-            <span className="text-2xl font-bold text-slate-900 tracking-tight leading-none">{value}</span>
-            <span className="text-xs text-slate-400 font-normal ml-1">{unit}</span>
+            <span className="text-2xl font-bold text-ds-text-primary tracking-tight leading-none">{value}</span>
+            <span className="text-xs text-ds-text-tertiary font-normal ml-1">{unit}</span>
           </div>
         </div>
       </div>
 
       <div className="text-right flex items-baseline gap-1 pt-1">
-        <span className="text-xs text-slate-400 font-medium whitespace-nowrap">{subLabel}</span>
+        <span className="text-xs text-ds-text-tertiary font-medium whitespace-nowrap">{subLabel}</span>
         <span className={`text-sm font-bold font-mono whitespace-nowrap ${subColor}`}>{subValue}</span>
       </div>
     </div>
@@ -274,7 +274,7 @@ const ForecastCard: React.FC<ForecastCardProps> = ({
       </ResponsiveContainer>
 
       {/* Bottom-right arrow indicator matching screenshot */}
-      <div className="absolute bottom-1 right-2 text-emerald-500 font-bold text-xs opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all select-none">
+      <div className="absolute bottom-1 right-2 text-ds-primary-text font-bold text-xs opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all select-none">
         →
       </div>
     </div>
@@ -312,22 +312,22 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-sm"
+            className="ds-overlay "
           />
           <motion.div 
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed inset-x-4 top-[8%] bottom-[8%] md:inset-x-[10%] z-[101] bg-white rounded-[32px] shadow-2xl flex flex-col overflow-hidden"
+            className="fixed inset-x-4 top-[8%] bottom-[8%] md:inset-x-[10%] z-[101] bg-ds-surface rounded-[32px] shadow-ds-2 flex flex-col overflow-hidden"
           >
             <div className="px-10 py-7 border-b border-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className={`p-3 rounded-2xl bg-indigo-50 text-indigo-600`}>
+                <div className={`p-3 rounded-ds-card bg-ds-secondary-soft text-ds-secondary-text`}>
                   <Workflow className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800">全量数据预测与实测对比分析</h2>
-                  <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest mt-1">多源数据多层时序可视化</p>
+                  <h2 className="text-xl font-bold text-ds-text-primary">全量数据预测与实测对比分析</h2>
+                  <p className="text-ds-caption text-ds-text-tertiary font-bold uppercase tracking-widest mt-1">多源数据多层时序可视化</p>
                 </div>
               </div>
 
@@ -341,36 +341,36 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
                   <button
                     key={layer.id}
                     onClick={() => toggleLayer(layer.id as any)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-bold border transition-all ${
+                    className={`flex items-center gap-2 px-4 py-2 rounded-ds-card text-ds-caption font-bold border transition-all ${
                       activeLayers[layer.id as keyof typeof activeLayers]
-                        ? `bg-${layer.color}-50 border-${layer.color}-200 text-${layer.color}-600 shadow-sm`
-                        : 'bg-white border-slate-200 text-slate-400 opacity-60 hover:opacity-100'
+                        ? `bg-${layer.color}-50 border-${layer.color}-200 text-${layer.color}-600 shadow-ds-1`
+                        : 'bg-ds-surface border-ds-border text-ds-text-tertiary opacity-60 hover:opacity-100'
                     }`}
                   >
                     {layer.icon}
                     {layer.label}
                   </button>
                 ))}
-                <div className="h-8 w-[1px] bg-slate-100 mx-2 hidden md:block" />
-                <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors order-first md:order-last">
-                  <X className="w-6 h-6 text-slate-400" />
+                <div className="h-8 w-[1px] bg-ds-subtle mx-2 hidden md:block" />
+                <button onClick={onClose} className="p-2 hover:bg-ds-subtle rounded-full transition-colors order-first md:order-last">
+                  <X className="w-6 h-6 text-ds-text-tertiary" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 p-10 bg-slate-50/10">
+            <div className="flex-1 p-10 bg-ds-subtle">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={data}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                  <XAxis dataKey="time" interval={8} axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} />
+                  <XAxis dataKey="time" interval={8} axisLine={false} tickLine={false} tick={{fill: 'var(--ds-text-tertiary)', fontSize: 10}} />
                   
                   {/* Energy Axis */}
                   <YAxis 
                     yAxisId="energy"
                     axisLine={false} 
                     tickLine={false} 
-                    tick={{fill: '#94a3b8', fontSize: 10}} 
-                    label={{ value: '功率/能量 (kW/kWh)', angle: -90, position: 'insideLeft', offset: 0, style: { fontSize: '10px', fill: '#94a3b8', fontWeight: 'bold' } }}
+                    tick={{fill: 'var(--ds-text-tertiary)', fontSize: 10}} 
+                    label={{ value: '功率/能量 (kW/kWh)', angle: -90, position: 'insideLeft', offset: 0, style: { fontSize: '10px', fill: 'var(--ds-text-tertiary)', fontWeight: 'bold' } }}
                   />
                   
                   {/* Price Axis */}
@@ -380,8 +380,8 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
                       orientation="right"
                       axisLine={false} 
                       tickLine={false} 
-                      tick={{fill: '#10b981', fontSize: 10}} 
-                      label={{ value: '电价 (元/kWh)', angle: 90, position: 'insideRight', offset: 0, style: { fontSize: '10px', fill: '#10b981', fontWeight: 'bold' } }}
+                      tick={{fill: 'var(--ds-primary)', fontSize: 10}} 
+                      label={{ value: '电价 (元/kWh)', angle: 90, position: 'insideRight', offset: 0, style: { fontSize: '10px', fill: 'var(--ds-primary)', fontWeight: 'bold' } }}
                     />
                   )}
 
@@ -397,50 +397,50 @@ const DetailModal = ({ isOpen, onClose, data, initialType }: { isOpen: boolean, 
                     verticalAlign="top" 
                     align="right" 
                     iconType="circle" 
-                    wrapperStyle={{fontSize: '11px', fontWeight: 'bold', color: '#64748b', top: -10}} 
+                    wrapperStyle={{fontSize: '11px', fontWeight: 'bold', color: 'var(--ds-text-secondary)', top: -10}} 
                   />
                   
                   {/* PV Curves */}
                   {activeLayers.pv && (
                     <>
-                      <Area yAxisId="energy" name="光伏预测 (kW)" type="monotone" dataKey="pvForecast" fill="#fef3c7" fillOpacity={0.2} stroke="#f59e0b" strokeWidth={1} strokeDasharray="4 4" dot={false} />
-                      <Line yAxisId="energy" name="光伏实测 (kW)" type="monotone" dataKey="pvActual" stroke="#f59e0b" strokeWidth={3} dot={false} />
+                      <Area yAxisId="energy" name="光伏预测 (kW)" type="monotone" dataKey="pvForecast" fill="var(--ds-warning-soft)" fillOpacity={0.2} stroke="var(--ds-warning)" strokeWidth={1} strokeDasharray="4 4" dot={false} />
+                      <Line yAxisId="energy" name="光伏实测 (kW)" type="monotone" dataKey="pvActual" stroke="var(--ds-warning)" strokeWidth={3} dot={false} />
                     </>
                   )}
 
                   {/* Load Curves */}
                   {activeLayers.load && (
                     <>
-                      <Area yAxisId="energy" name="负荷预测 (kW)" type="monotone" dataKey="loadCurve" fill="#eef2ff" fillOpacity={0.2} stroke="#6366f1" strokeWidth={1} strokeDasharray="4 4" dot={false} />
-                      <Line yAxisId="energy" name="负荷实测 (kW)" type="monotone" dataKey="loadActual" stroke="#6366f1" strokeWidth={3} dot={false} />
+                      <Area yAxisId="energy" name="负荷预测 (kW)" type="monotone" dataKey="loadCurve" fill="var(--ds-secondary-soft)" fillOpacity={0.2} stroke="var(--ds-secondary)" strokeWidth={1} strokeDasharray="4 4" dot={false} />
+                      <Line yAxisId="energy" name="负荷实测 (kW)" type="monotone" dataKey="loadActual" stroke="var(--ds-secondary)" strokeWidth={3} dot={false} />
                     </>
                   )}
 
                   {/* Price Curves */}
                   {activeLayers.price && (
                     <>
-                      <Line yAxisId="price" name="分时购电价 (元)" type="stepAfter" dataKey="purchasePrice" stroke="#6366f1" strokeWidth={2} dot={false} />
-                      <Line yAxisId="price" name="分时上网价 (元)" type="stepAfter" dataKey="sellPrice" stroke="#f59e0b" strokeWidth={2} dot={false} />
-                      <ReferenceLine yAxisId="price" y={0} stroke="#cbd5e1" strokeWidth={1} />
+                      <Line yAxisId="price" name="分时购电价 (元)" type="stepAfter" dataKey="purchasePrice" stroke="var(--ds-secondary)" strokeWidth={2} dot={false} />
+                      <Line yAxisId="price" name="分时上网价 (元)" type="stepAfter" dataKey="sellPrice" stroke="var(--ds-warning)" strokeWidth={2} dot={false} />
+                      <ReferenceLine yAxisId="price" y={0} stroke="var(--ds-border-default)" strokeWidth={1} />
                     </>
                   )}
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
 
-            <div className="p-8 border-t border-slate-50 bg-slate-50/50">
+            <div className="p-8 border-t border-slate-50 bg-ds-subtle">
               <div className="flex items-center gap-6 justify-center">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-[1px] bg-slate-400 border-t-2 border-dashed" />
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">预测曲线</span>
+                  <span className="text-ds-caption font-bold text-ds-text-secondary uppercase tracking-widest">预测曲线</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-[3px] bg-slate-800" />
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">实测曲线</span>
+                  <span className="text-ds-caption font-bold text-ds-text-secondary uppercase tracking-widest">实测曲线</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-4 bg-indigo-100 rounded-sm" />
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">置信区间</span>
+                  <div className="w-6 h-4 bg-ds-secondary-soft rounded-ds-tag" />
+                  <span className="text-ds-caption font-bold text-ds-text-secondary uppercase tracking-widest">置信区间</span>
                 </div>
               </div>
             </div>
@@ -459,8 +459,8 @@ const CALIBRATION_POINTS = [
     timeRange: "00:00 - 05:00",
     start: "00:00",
     end: "05:00",
-    badgeColor: "bg-indigo-50 border-indigo-100 text-indigo-700",
-    dotColor: "bg-indigo-500",
+    badgeColor: "bg-ds-secondary-soft border-indigo-100 text-ds-secondary-text",
+    dotColor: "bg-ds-secondary",
     condition: "此时段市电购电价格进入日内谷段极低水平（约 0.28 元/kWh）。",
     aiOptimizedText: "AI 调度决策：储能系统执行 300kW 大功率饱满充电蓄能，锁定谷电期低价电力，为高峰期放电做好充沛低成本储备。",
     impact: "最大限度吸收低谷市电，预计单次循环实现锁定度电价差收益 280+ 元。"
@@ -471,8 +471,8 @@ const CALIBRATION_POINTS = [
     timeRange: "03:00 - 04:00",
     start: "03:00",
     end: "04:00",
-    badgeColor: "bg-rose-50 border-rose-100 text-rose-700",
-    dotColor: "bg-rose-500",
+    badgeColor: "bg-ds-danger-soft border-rose-100 text-ds-danger-text",
+    dotColor: "bg-ds-danger",
     condition: "凌晨 03:00 厂区大负荷冲击，负荷曲线骤升至约 1350kW，严重突逾变压器安全容量门限（1200kW）。",
     aiOptimizedText: "AI 调度决策：算法于前一日提前预判该负荷陡增，下发高限防卫放电指令（250kW），削减电网接入负荷锁至 1100kW 安全红线以内。",
     impact: "强效削峰，彻底规避高额变压器安全越限罚款约 5,000 元/次。"
@@ -483,8 +483,8 @@ const CALIBRATION_POINTS = [
     timeRange: "10:00 - 11:00",
     start: "10:00",
     end: "11:00",
-    badgeColor: "bg-amber-50 border-amber-100 text-amber-700",
-    dotColor: "bg-amber-500",
+    badgeColor: "bg-ds-warning-soft border-amber-100 text-ds-warning-text",
+    dotColor: "bg-ds-warning",
     condition: "上午 10:00 - 11:00 光伏发电出力进入暴增阶段（高达 1200kW），而由于厂内用负荷较低，导致电网下行功率逼近 10kW 反向逆流阀值。",
     aiOptimizedText: "AI 调度决策：自动触发‘全额消纳保护机制’，调度储能系统转为高功率大充电状态，吸收富余绿电，保护电网平稳，扼阻返灌限电风险。",
     impact: "保障光伏发电就地 100% 自发自用，遏绝逆向馈电的安全越级罚单。"
@@ -495,8 +495,8 @@ const CALIBRATION_POINTS = [
     timeRange: "11:30 - 13:30",
     start: "11:30",
     end: "13:30",
-    badgeColor: "bg-orange-50 border-orange-100 text-orange-700",
-    dotColor: "bg-orange-500",
+    badgeColor: "bg-ds-warning-soft border-orange-100 text-orange-700",
+    dotColor: "bg-ds-warning",
     condition: " midday 光伏出能极其饱和、局域电网倒挂，日内实时上网电价探跌至负值水平（约 -0.3 元/kWh）。直接上网意味着亏损贴钱。",
     aiOptimizedText: "AI 调度决策：开启‘上网调限’运行模式，动态封锁向电网的反送功率，将富余高品质绿电调剂注入储能中或厂区用能负载消纳。",
     impact: "规避倒供电亏损，通过策略避峰极大保护了整站运营的光伏收益水平。"
@@ -507,8 +507,8 @@ const CALIBRATION_POINTS = [
     timeRange: "17:00 - 21:00",
     start: "17:00",
     end: "21:00",
-    badgeColor: "bg-emerald-50 border-emerald-100 text-emerald-700",
-    dotColor: "bg-emerald-500",
+    badgeColor: "bg-ds-primary-soft border-emerald-100 text-ds-primary-text",
+    dotColor: "bg-ds-primary",
     condition: "傍晚厂区生产正常运行，此时市电处于高电价购电尖峰时段（电费峰值高达 1.15 元/kWh）。",
     aiOptimizedText: "AI 调度决策：高功率释放日间储备的低价能量（最高放电 300kW），顶替高额网购电能负载，实现完美的电量峰谷溢价盈利。",
     impact: "极佳降低尖峰时刻市电负载，直接实现优化尖峰用能、预计降低电费达 15%+"
@@ -536,36 +536,36 @@ const CALIBRATION_INFO_MAP: Record<string, { title: string; desc: string; color:
   low_price: {
     title: "低电价时段",
     desc: "预计处于今日相对低电价时段",
-    color: "#2563eb",
-    bg: "bg-blue-50",
+    color: "var(--ds-info)",
+    bg: "bg-ds-info-soft",
     border: "border-blue-100"
   },
   high_price: {
     title: "高电价时段",
     desc: "预计处于今日相对高电价时段",
     color: "#e11d48",
-    bg: "bg-rose-50",
+    bg: "bg-ds-danger-soft",
     border: "border-rose-100"
   },
   negative_price: {
     title: "上网负价时段",
     desc: "预计处于负电价时段",
     color: "#ea580c",
-    bg: "bg-orange-50",
+    bg: "bg-ds-warning-soft",
     border: "border-orange-100"
   },
   over_threshold: {
     title: "预计超阈值时段",
     desc: "预计基准电网侧负荷将超容/超需",
-    color: "#8b5cf6",
-    bg: "bg-purple-50",
+    color: "var(--ds-secondary)",
+    bg: "bg-ds-secondary-soft",
     border: "border-purple-100"
   },
   reverse_flow: {
     title: "预计逆流时段",
     desc: "预计基准电网侧将逆流",
-    color: "#059669",
-    bg: "bg-emerald-50",
+    color: "var(--ds-primary-hover)",
+    bg: "bg-ds-primary-soft",
     border: "border-emerald-100"
   }
 };
@@ -608,27 +608,27 @@ const CustomTooltip = ({ active, payload, label, calibrationDots, hoveredCalibra
   const visiblePayload = (payload || []).filter((item: any) => isSeriesVisible(item.name));
 
   return (
-    <div className="bg-white/95 backdrop-blur-md border border-slate-200/60 rounded-xl p-2.5 shadow-[0_10px_25px_rgba(15,23,42,0.06)] text-left w-[220px] pointer-events-none text-slate-800 font-sans">
-      <div className="text-[10px] font-bold text-slate-400 flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1.5">
+    <div className="bg-white/95 backdrop-blur-xs border border-ds-border rounded-ds-card p-2.5 shadow-[0_10px_25px_rgba(15,23,42,0.06)] text-left w-[220px] pointer-events-none text-ds-text-primary font-sans">
+      <div className="text-ds-caption font-bold text-ds-text-tertiary flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1.5">
         <span className="flex items-center gap-1">
-          <Clock className="w-3 h-3 text-indigo-500" />
+          <Clock className="w-3 h-3 text-ds-secondary-text" />
           <span>时段: {label}</span>
         </span>
         {activeDot && (
-          <span className="text-[9px] font-bold text-indigo-600 font-mono uppercase tracking-wider bg-indigo-50 border border-indigo-100 px-1 py-0.5 rounded">
+          <span className="text-ds-caption font-bold text-ds-secondary-text font-mono uppercase tracking-wider bg-ds-secondary-soft border border-indigo-100 px-1 py-0.5 rounded-ds-tag">
             标定激活
           </span>
         )}
       </div>
 
       {info && activeDot && (
-        <div className={`mb-1.5 p-1.5 rounded-lg border ${info.bg} ${info.border} text-slate-700 space-y-0.5 shadow-sm`}>
-          <div className="flex items-center gap-1 text-[10px] font-bold">
+        <div className={`mb-1.5 p-1.5 rounded-ds-block border ${info.bg} ${info.border} text-ds-text-primary space-y-0.5 shadow-ds-1`}>
+          <div className="flex items-center gap-1 text-ds-caption font-bold">
             <div className="w-1.5 h-1.5 rounded-full shrink-0 animate-pulse" style={{ backgroundColor: info.color }} />
             <span style={{ color: info.color }}>{info.title}</span>
-            <span className="text-[9px] text-slate-400 font-mono ml-auto">{activeDot.start}-{activeDot.end}</span>
+            <span className="text-ds-caption text-ds-text-tertiary font-mono ml-auto">{activeDot.start}-{activeDot.end}</span>
           </div>
-          <div className="text-[9px] text-slate-500 font-medium pl-2.5 leading-tight">
+          <div className="text-ds-caption text-ds-text-secondary font-medium pl-2.5 leading-tight">
             {info.desc}
           </div>
         </div>
@@ -648,27 +648,27 @@ const CustomTooltip = ({ active, payload, label, calibrationDots, hoveredCalibra
             return (
               <div 
                 key={idx} 
-                className={`flex items-center justify-between gap-3 text-[10px] px-1 py-0.5 rounded transition-colors ${
+                className={`flex items-center justify-between gap-3 text-ds-caption px-1 py-0.5 rounded-ds-tag transition-colors ${
                   isItemHighlighted ? 'bg-indigo-50/80 font-bold' : ''
                 }`}
               >
-                <div className="flex items-center gap-1 text-slate-500 font-medium">
+                <div className="flex items-center gap-1 text-ds-text-secondary font-medium">
                   <span 
                     className={`rounded-full shrink-0 ${isItemHighlighted ? 'w-2 h-2 ring-1 ring-indigo-300' : 'w-1 h-1'}`} 
-                    style={{ backgroundColor: item.color || '#94a3b8' }} 
+                    style={{ backgroundColor: item.color || 'var(--ds-text-tertiary)' }} 
                   />
-                  <span className={isItemHighlighted ? 'text-slate-900 font-bold' : ''}>{item.name}</span>
+                  <span className={isItemHighlighted ? 'text-ds-text-primary font-bold' : ''}>{item.name}</span>
                 </div>
-                <span className={`font-mono ${isItemHighlighted ? 'font-heavy text-indigo-700' : 'font-bold text-slate-700'}`}>
+                <span className={`font-mono ${isItemHighlighted ? 'font-heavy text-ds-secondary-text' : 'font-bold text-ds-text-primary'}`}>
                   {typeof item.value === 'number' ? item.value.toFixed(2) : item.value}
-                  <span className="text-[9px] text-slate-400 font-normal ml-0.5">{unit}</span>
+                  <span className="text-ds-caption text-ds-text-tertiary font-normal ml-0.5">{unit}</span>
                 </span>
               </div>
             );
           })}
         </div>
       ) : (
-        <div className="text-[10px] text-slate-400 text-center py-1 font-medium">
+        <div className="text-ds-caption text-ds-text-tertiary text-center py-1 font-medium">
           无活跃数据指标
         </div>
       )}
@@ -806,8 +806,8 @@ const AlgorithmMonitoringPage: React.FC = () => {
         type = "low_price";
         catInfo = {
           title: "低电价时段",
-          badgeColor: "bg-blue-50 border-blue-100 text-blue-700",
-          dotColor: "bg-blue-500",
+          badgeColor: "bg-ds-info-soft border-blue-100 text-ds-info-text",
+          dotColor: "bg-ds-info",
           start: time >= "00:00" && time <= "07:59" ? "00:00" : "23:00",
           end: time >= "00:00" && time <= "07:59" ? "07:59" : "23:59",
           condition: `处于谷期极低电价时段 (${time >= "00:00" && time <= "07:59" ? "00:00-07:59" : "23:00-23:59"})，购电电价约 ${d.purchasePrice} 元/kWh。`,
@@ -818,8 +818,8 @@ const AlgorithmMonitoringPage: React.FC = () => {
         type = "high_price";
         catInfo = {
           title: "高电价时段",
-          badgeColor: "bg-rose-50 border-rose-100 text-rose-700",
-          dotColor: "bg-rose-500",
+          badgeColor: "bg-ds-danger-soft border-rose-100 text-ds-danger-text",
+          dotColor: "bg-ds-danger",
           start: time >= "10:00" && time <= "11:59" ? "10:00" : "15:00",
           end: time >= "10:00" && time <= "11:59" ? "11:59" : "20:59",
           condition: `处于购电峰/尖段高价时段 (${time >= "10:00" && time <= "11:59" ? "10:00-11:59" : "15:00-20:59"})，市电电费高达 ${d.purchasePrice} 元/kWh。`,
@@ -830,8 +830,8 @@ const AlgorithmMonitoringPage: React.FC = () => {
         type = "negative_price";
         catInfo = {
           title: "上网负电价时段",
-          badgeColor: "bg-orange-50 border-orange-100 text-orange-700",
-          dotColor: "bg-orange-500",
+          badgeColor: "bg-ds-warning-soft border-orange-100 text-orange-700",
+          dotColor: "bg-ds-warning",
           start: "13:30",
           end: "14:59",
           condition: `处于午间光伏过剩极值期 (13:30-14:59)，日内实时上网电价低至负值 (${d.sellPrice} 元/kWh)。`,
@@ -842,7 +842,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
         type = "over_threshold";
         catInfo = {
           title: "预计超阈时段",
-          badgeColor: "bg-purple-50 border-purple-100 text-purple-700",
+          badgeColor: "bg-ds-secondary-soft border-purple-100 text-purple-700",
           dotColor: "bg-purple-500",
           start: "08:00",
           end: "09:59",
@@ -854,8 +854,8 @@ const AlgorithmMonitoringPage: React.FC = () => {
         type = "reverse_flow";
         catInfo = {
           title: "预计逆流时段",
-          badgeColor: "bg-emerald-50 border-emerald-100 text-emerald-700",
-          dotColor: "bg-emerald-500",
+          badgeColor: "bg-ds-primary-soft border-emerald-100 text-ds-primary-text",
+          dotColor: "bg-ds-primary",
           start: "12:00",
           end: "13:29",
           condition: `中午光伏出力处于大发饱和阶段 (12:00-13:29)，本地负载低迷，有功倒灌并网潮流逼近安全反向逆流阈值。`,
@@ -1192,21 +1192,21 @@ const AlgorithmMonitoringPage: React.FC = () => {
       {/* State Switcher & Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-100">
+          <div className="w-9 h-9 bg-ds-secondary rounded-ds-card flex items-center justify-center text-white shadow-ds-2 shadow-ds-1-100">
             <Zap className="w-4 h-4" />
           </div>
           <div>
-            <h1 className="text-base font-bold text-slate-800">算法监控</h1>
+            <h1 className="text-base font-bold text-ds-text-primary">算法监控</h1>
           </div>
         </div>
 
         {/* Date Selector and Engine Status */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Custom Date Picker Group */}
-          <div className="flex items-center gap-2.5 bg-white border border-slate-200/80 rounded-xl px-3.5 py-1.5 shadow-xs">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+          <div className="flex items-center gap-2.5 bg-ds-surface border border-ds-border rounded-ds-card px-3.5 py-1.5 shadow-ds-1">
+            <Calendar className="w-3.5 h-3.5 text-ds-text-tertiary" />
             <div className="relative flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">选择日期:</span>
+              <span className="text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-wider">选择日期:</span>
               <input 
                 type="date" 
                 value={selectedDate}
@@ -1216,13 +1216,13 @@ const AlgorithmMonitoringPage: React.FC = () => {
                     setSelectedDate(e.target.value);
                   }
                 }}
-                className="bg-transparent border-none text-xs font-bold text-slate-700 focus:outline-none focus:ring-0 cursor-pointer p-0"
+                className="bg-transparent border-none text-xs font-bold text-ds-text-primary focus:outline-none focus:ring-0 cursor-pointer p-0"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-100/50 rounded-xl text-emerald-600 shadow-xs">
-            <BrainCircuit className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 bg-ds-primary-soft border border-emerald-100/50 rounded-ds-card text-ds-primary-text shadow-ds-1">
+            <BrainCircuit className="w-3.5 h-3.5 text-ds-primary-text animate-pulse" />
             <span className="text-xs font-bold">
               {selectedDate === getTodayStr() ? "AI 智能调度引擎运行中" : "AI 历史归档数据调度已完成"}
             </span>
@@ -1233,14 +1233,14 @@ const AlgorithmMonitoringPage: React.FC = () => {
       <div className="w-full space-y-4">
         {/* Top Section: Input Source Metrics Cards in a Grid */}
         <div className="space-y-2.5">
-          <div className="px-1 flex items-center justify-between text-slate-800">
-            <h2 className="text-xs font-bold flex items-center gap-1.5 text-slate-700">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+          <div className="px-1 flex items-center justify-between text-ds-text-primary">
+            <h2 className="text-xs font-bold flex items-center gap-1.5 text-ds-text-primary">
+              <Sparkles className="w-3.5 h-3.5 text-ds-secondary-text" />
               {selectedDate === getTodayStr() ? "数据输入源" : `历史运行记录 (${selectedDate})`}
             </h2>
-            <div className="flex items-center gap-2 px-2.5 py-0.5 bg-white border border-slate-100 rounded-full shadow-xs">
-              <Clock className="w-3 h-3 text-slate-400" />
-              <span className="text-[10px] font-bold text-slate-500 font-mono tracking-tight">
+            <div className="flex items-center gap-2 px-2.5 py-0.5 bg-ds-surface border border-slate-100 rounded-full shadow-ds-1">
+              <Clock className="w-3 h-3 text-ds-text-tertiary" />
+              <span className="text-ds-caption font-bold text-ds-text-secondary font-mono tracking-tight">
                 {selectedDate === getTodayStr() ? `实时更新: ${new Date().toLocaleTimeString()}` : "历史已归档"}
               </span>
             </div>
@@ -1251,13 +1251,13 @@ const AlgorithmMonitoringPage: React.FC = () => {
               title="光伏发电预测"
               icon={<Sun className="w-5 h-5" />} 
               iconBg="bg-emerald-50/80 border border-emerald-100/60"
-              iconColor="text-emerald-600"
+              iconColor="text-ds-primary-text"
               value={pvTotal} 
               unit="kWh" 
               subLabel="预测增长"
               subValue="-21.38%"
-              subColor="text-emerald-500"
-              chartColor="#10b981"
+              subColor="text-ds-primary-text"
+              chartColor="var(--ds-primary)"
               gradientId="pvSparkGrad"
               data={data.map(d => ({ val: d.pvForecast }))}
               onClick={() => setActiveModal('pv')}
@@ -1296,14 +1296,14 @@ const AlgorithmMonitoringPage: React.FC = () => {
         </div>
 
         {/* Main Charts Visualizer */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col">
+        <div className="bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 overflow-hidden flex flex-col">
           <div className="p-4 pb-3 space-y-4">
             {/* Layer C: Optimized Power Curves */}
             <div className="relative pt-2 group/layer">
               <div className="flex items-center justify-between mb-3 px-1 border-b border-slate-100 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                  <span className="text-xs font-bold text-slate-800 tracking-wide">算法运行监控</span>
+                  <span className="w-2 h-2 rounded-full bg-ds-info animate-pulse" />
+                  <span className="text-xs font-bold text-ds-text-primary tracking-wide">算法运行监控</span>
                 </div>
               </div>
 
@@ -1331,8 +1331,8 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       interval={8} 
                       height={60}
                     />
-                    <YAxis yAxisId="energy" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} label={{ value: '功率 (kW)', angle: -90, position: 'insideLeft', style: { fontSize: '10px', fill: '#94a3b8' } }} />
-                    <YAxis yAxisId="price" orientation="right" axisLine={false} tickLine={false} tick={{fill: '#10b981', fontSize: 10}} label={{ value: '电价 (元)', angle: 90, position: 'insideRight', style: { fontSize: '10px', fill: '#10b981' } }} />
+                    <YAxis yAxisId="energy" axisLine={false} tickLine={false} tick={{fill: 'var(--ds-text-tertiary)', fontSize: 10}} label={{ value: '功率 (kW)', angle: -90, position: 'insideLeft', style: { fontSize: '10px', fill: 'var(--ds-text-tertiary)' } }} />
+                    <YAxis yAxisId="price" orientation="right" axisLine={false} tickLine={false} tick={{fill: 'var(--ds-primary)', fontSize: 10}} label={{ value: '电价 (元)', angle: 90, position: 'insideRight', style: { fontSize: '10px', fill: 'var(--ds-primary)' } }} />
                     
                     <Tooltip 
                       content={<CustomTooltip calibrationDots={calibrationDots} hoveredCalibration={hoveredCalibration} visibleSeries={visibleSeries} hoveredSeries={hoveredSeries} />} 
@@ -1342,12 +1342,12 @@ const AlgorithmMonitoringPage: React.FC = () => {
                     {activeHoveredDot && (
                       (() => {
                         const areaColor = 
-                          activeHoveredDot.type === 'low_price' ? '#3b82f6' : 
-                          activeHoveredDot.type === 'high_price' ? '#f43f5e' : 
-                          activeHoveredDot.type === 'negative_price' ? '#f97316' : 
+                          activeHoveredDot.type === 'low_price' ? 'var(--ds-info)' : 
+                          activeHoveredDot.type === 'high_price' ? 'var(--ds-danger)' : 
+                          activeHoveredDot.type === 'negative_price' ? 'var(--ds-chart-3)' : 
                           activeHoveredDot.type === 'over_threshold' ? '#a855f7' : 
-                          activeHoveredDot.type === 'reverse_flow' ? '#10b981' : 
-                          '#6366f1';
+                          activeHoveredDot.type === 'reverse_flow' ? 'var(--ds-primary)' : 
+                          'var(--ds-secondary)';
                         
                         return (
                           <ReferenceArea 
@@ -1366,11 +1366,11 @@ const AlgorithmMonitoringPage: React.FC = () => {
                     )}
                     
                     {/* Highlighted Thresholds */}
-                    <ReferenceLine y={1200} yAxisId="energy" stroke="#ef4444" strokeWidth={2} strokeDasharray="4 4" label={{ position: 'right', value: '超容阈值 (1200kW)', fill: '#ef4444', fontSize: 10, fontWeight: 'bold' }} />
-                    <ReferenceLine y={10} yAxisId="energy" stroke="#f59e0b" strokeWidth={2} strokeDasharray="4 4" label={{ position: 'right', value: '逆流阈值 (10kW)', fill: '#f59e0b', fontSize: 10, fontWeight: 'bold' }} />
+                    <ReferenceLine y={1200} yAxisId="energy" stroke="var(--ds-danger)" strokeWidth={2} strokeDasharray="4 4" label={{ position: 'right', value: '超容阈值 (1200kW)', fill: 'var(--ds-danger)', fontSize: 10, fontWeight: 'bold' }} />
+                    <ReferenceLine y={10} yAxisId="energy" stroke="var(--ds-warning)" strokeWidth={2} strokeDasharray="4 4" label={{ position: 'right', value: '逆流阈值 (10kW)', fill: 'var(--ds-warning)', fontSize: 10, fontWeight: 'bold' }} />
                     
-                    <ReferenceLine x={data[currentIndex]?.time} yAxisId="energy" stroke="#6366f1" strokeWidth={2} strokeDasharray="3 3" label={{ position: 'top', value: '当前', fill: '#6366f1', fontSize: 10, fontWeight: 'bold' }} />
-                    <ReferenceLine y={0} yAxisId="price" stroke="#cbd5e1" strokeWidth={1} />
+                    <ReferenceLine x={data[currentIndex]?.time} yAxisId="energy" stroke="var(--ds-secondary)" strokeWidth={2} strokeDasharray="3 3" label={{ position: 'top', value: '当前', fill: 'var(--ds-secondary)', fontSize: 10, fontWeight: 'bold' }} />
+                    <ReferenceLine y={0} yAxisId="price" stroke="var(--ds-border-default)" strokeWidth={1} />
 
                     {/* Price Areas: Subdued by default, highlighted on hover */}
                     <Area 
@@ -1449,7 +1449,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       name="储能排程" 
                       dataKey="bessAction" 
                       barSize={12} 
-                      fill="#10b981" 
+                      fill="var(--ds-primary)" 
                       fillOpacity={hoveredSeries === "储能排程" ? 0.9 : (hoveredSeries ? 0.2 : 0.55)} 
                       radius={[4, 4, 0, 0]} 
                       hide={!visibleSeries["储能排程"]} 
@@ -1496,7 +1496,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       name="实际光伏功率" 
                       type="monotone" 
                       dataKey="pvActualLine" 
-                      stroke={hoveredSeries === "光伏功率" ? "#d97706" : "#F59E0B"} 
+                      stroke={hoveredSeries === "光伏功率" ? "var(--ds-warning-text)" : "var(--ds-warning)"} 
                       strokeWidth={hoveredSeries === "光伏功率" ? 3.5 : 2} 
                       strokeOpacity={hoveredSeries === "光伏功率" ? 1 : (hoveredSeries ? 0.2 : 0.65)}
                       dot={false} 
@@ -1511,7 +1511,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       name="光伏功率" 
                       type="monotone" 
                       dataKey="pvForecastLine" 
-                      stroke={hoveredSeries === "光伏功率" ? "#d97706" : "#F59E0B"} 
+                      stroke={hoveredSeries === "光伏功率" ? "var(--ds-warning-text)" : "var(--ds-warning)"} 
                       strokeWidth={hoveredSeries === "光伏功率" ? 3.2 : 1.8} 
                       strokeDasharray="4 4" 
                       strokeOpacity={hoveredSeries === "光伏功率" ? 1 : (hoveredSeries ? 0.2 : 0.6)}
@@ -1560,7 +1560,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       name="电网功率" 
                       type="monotone" 
                       dataKey="gridActual" 
-                      stroke="#2563eb" 
+                      stroke="var(--ds-info)" 
                       strokeWidth={hoveredSeries === "电网功率" ? 4.5 : 3.5} 
                       strokeOpacity={hoveredSeries === "电网功率" ? 1 : (hoveredSeries ? 0.35 : 1)}
                       dot={false} 
@@ -1574,7 +1574,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       name="AI 预测优化" 
                       type="monotone" 
                       dataKey="gridForecast" 
-                      stroke="#3b82f6" 
+                      stroke="var(--ds-info-border)" 
                       strokeWidth={hoveredSeries === "电网功率" ? 4 : 3} 
                       strokeDasharray="6 6" 
                       strokeOpacity={hoveredSeries === "电网功率" ? 1 : (hoveredSeries ? 0.35 : 0.95)}
@@ -1598,12 +1598,12 @@ const AlgorithmMonitoringPage: React.FC = () => {
                           if (!cx || !cy) return null;
                           const isHovered = hoveredCalibration === pt.id;
                           const dotStroke = 
-                            pt.dotColor === 'bg-blue-500' ? '#3b82f6' : 
-                            pt.dotColor === 'bg-rose-500' ? '#f43f5e' : 
-                            pt.dotColor === 'bg-orange-500' ? '#f97316' : 
+                            pt.dotColor === 'bg-ds-info' ? 'var(--ds-info)' : 
+                            pt.dotColor === 'bg-ds-danger' ? 'var(--ds-danger)' : 
+                            pt.dotColor === 'bg-ds-warning' ? 'var(--ds-chart-3)' : 
                             pt.dotColor === 'bg-purple-500' ? '#a855f7' : 
-                            pt.dotColor === 'bg-emerald-500' ? '#10b981' : 
-                            '#6366f1';
+                            pt.dotColor === 'bg-ds-primary' ? 'var(--ds-primary)' : 
+                            'var(--ds-secondary)';
                           
                           return (
                             <g
@@ -1656,7 +1656,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                 cx={cx}
                                 cy={cy}
                                 r={isHovered ? 8 : 5.5}
-                                fill="#ffffff"
+                                fill="var(--ds-bg-surface)"
                                 stroke={dotStroke}
                                 strokeWidth={isHovered ? 3.5 : 2.5}
                                 className="transition-all duration-300"
@@ -1680,7 +1680,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                   <text
                                     y={1.5}
                                     textAnchor="middle"
-                                    fill="#ffffff"
+                                    fill="var(--ds-bg-surface)"
                                     fontSize={7.5}
                                     fontWeight="bold"
                                     style={{ letterSpacing: '0.05em' }}
@@ -1725,19 +1725,19 @@ const AlgorithmMonitoringPage: React.FC = () => {
                         return (
                           <div className="flex flex-col gap-3 mb-5 px-1">
                             {/* Combination Buttons (Stackable & Default-selective) */}
-                            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-50/90 border border-slate-200/60 p-2.5 rounded-xl">
+                            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-ds-subtle border border-ds-border p-2.5 rounded-ds-card">
                               <div className="flex items-center gap-2">
-                                <span className="flex h-1.5 w-1.5 rounded-full bg-indigo-500" />
-                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">视图快捷组合</span>
+                                <span className="flex h-1.5 w-1.5 rounded-full bg-ds-secondary" />
+                                <span className="text-ds-caption font-bold text-ds-text-secondary uppercase tracking-wider">视图快捷组合</span>
                               </div>
                               <div className="flex flex-wrap gap-2">
                                 <button
                                   type="button"
                                   onClick={() => handleComboClick('basic')}
-                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all duration-200 cursor-pointer shadow-xs ${
+                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-bold transition-all duration-200 cursor-pointer shadow-ds-1 ${
                                     isBasicActive 
-                                      ? 'bg-slate-800 text-white shadow-xs scale-[1.02]' 
-                                      : 'bg-white text-slate-500 hover:text-slate-800 border border-slate-200 hover:border-slate-300'
+                                      ? 'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' 
+                                      : 'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2'
                                   }`}
                                 >
                                   <Layers className="w-3 h-3 text-indigo-400" />
@@ -1748,29 +1748,29 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleComboClick('price')}
-                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all duration-200 cursor-pointer shadow-xs ${
+                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-bold transition-all duration-200 cursor-pointer shadow-ds-1 ${
                                     isPriceActive 
-                                      ? 'bg-slate-800 text-white shadow-xs scale-[1.02]' 
-                                      : 'bg-white text-slate-500 hover:text-slate-800 border border-slate-200 hover:border-slate-300'
+                                      ? 'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' 
+                                      : 'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2'
                                   }`}
                                 >
-                                  <TrendingDown className="w-3 h-3 text-rose-400" />
+                                  <TrendingDown className="w-3 h-3 text-ds-danger-text" />
                                   <span>动态电价趋势</span>
-                                  {isPriceActive && <span className="w-1 h-1 rounded-full bg-rose-400 ml-0.5 animate-pulse" />}
+                                  {isPriceActive && <span className="w-1 h-1 rounded-full bg-ds-danger ml-0.5 animate-pulse" />}
                                 </button>
                                 
                                 <button
                                   type="button"
                                   onClick={() => handleComboClick('ai')}
-                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all duration-200 cursor-pointer shadow-xs ${
+                                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ds-block text-ds-caption font-bold transition-all duration-200 cursor-pointer shadow-ds-1 ${
                                     isAiActiveSeries 
-                                      ? 'bg-slate-800 text-white shadow-xs scale-[1.02]' 
-                                      : 'bg-white text-slate-500 hover:text-slate-800 border border-slate-200 hover:border-slate-300'
+                                      ? 'bg-slate-800 text-white shadow-ds-1 scale-[1.02]' 
+                                      : 'bg-ds-surface text-ds-text-secondary hover:text-ds-text-primary border border-ds-border hover:border-ds-border-2'
                                   }`}
                                 >
-                                  <BrainCircuit className="w-3 h-3 text-emerald-400" />
+                                  <BrainCircuit className="w-3 h-3 text-ds-primary-text" />
                                   <span>储能与电网优化</span>
-                                  {isAiActiveSeries && <span className="w-1 h-1 rounded-full bg-emerald-400 ml-0.5 animate-pulse" />}
+                                  {isAiActiveSeries && <span className="w-1 h-1 rounded-full bg-ds-primary ml-0.5 animate-pulse" />}
                                 </button>
                               </div>
                             </div>
@@ -1779,7 +1779,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                             <div className="flex flex-wrap justify-end gap-x-6 gap-y-2 pr-2">
                               {categories.map((cat, idx) => (
                                 <div key={idx} className="flex items-center gap-2">
-                                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">{cat.title}:</span>
+                                  <span className="text-ds-caption text-ds-text-tertiary font-bold uppercase tracking-wider">{cat.title}:</span>
                                   <div className="flex items-center gap-2.5">
                                     {cat.items.map(itemName => {
                                       const item = payload.find((p: any) => p.value === itemName);
@@ -1789,11 +1789,11 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                       return (
                                         <div 
                                           key={itemName} 
-                                          className={`flex items-center gap-1.5 cursor-pointer transition-all px-1.5 py-0.5 rounded-md ${
+                                          className={`flex items-center gap-1.5 cursor-pointer transition-all px-1.5 py-0.5 rounded-ds-control ${
                                             isHovered 
-                                              ? 'bg-slate-100 ring-1 ring-slate-300 scale-105 font-bold' 
+                                              ? 'bg-ds-subtle ring-1 ring-slate-300 scale-105 font-bold' 
                                               : isVisible 
-                                              ? 'opacity-100 hover:bg-slate-50' 
+                                              ? 'opacity-100 hover:bg-ds-subtle' 
                                               : 'opacity-30 filter grayscale'
                                           }`}
                                           onClick={() => handleLegendClick({ value: itemName })}
@@ -1802,15 +1802,15 @@ const AlgorithmMonitoringPage: React.FC = () => {
                                           title={`点击显示/隐藏，悬停高亮 ${itemName}`}
                                         >
                                           <div 
-                                            className={`rounded-full shadow-xs transition-all ${
+                                            className={`rounded-full shadow-ds-1 transition-all ${
                                               cat.isCore ? 'w-2.5 h-2.5 ring-1 ring-slate-400' : 'w-2 h-2'
                                             }`} 
                                             style={{ backgroundColor: item.color }} 
                                           />
-                                          <span className={`text-[10px] ${cat.isCore || isHovered ? 'font-bold text-slate-800' : isVisible ? 'text-slate-600' : 'text-slate-400'}`}>
+                                          <span className={`text-ds-caption ${cat.isCore || isHovered ? 'font-bold text-ds-text-primary' : isVisible ? 'text-ds-text-secondary' : 'text-ds-text-tertiary'}`}>
                                             {itemName}
                                           </span>
-                                          {isHovered && <span className="text-[9px] text-indigo-500 font-bold ml-0.5">高亮</span>}
+                                          {isHovered && <span className="text-ds-caption text-ds-secondary-text font-bold ml-0.5">高亮</span>}
                                         </div>
                                       );
                                     })}
@@ -1831,32 +1831,32 @@ const AlgorithmMonitoringPage: React.FC = () => {
             <div className="relative border-t border-slate-100 pt-8 pb-4">
               <div className="flex items-center justify-between mb-4 px-1">
                 <div className="flex flex-col gap-0.5">
-                  <div className="text-[13px] font-bold text-slate-800 flex items-center gap-1.5 uppercase tracking-wide">
-                    <Sparkles className="w-4 h-4 text-emerald-500" /> AI建议策略
+                  <div className="text-ds-body font-bold text-ds-text-primary flex items-center gap-1.5 uppercase tracking-wide">
+                    <Sparkles className="w-4 h-4 text-ds-primary-text" /> AI建议策略
                   </div>
-                  <div className="text-[10px] text-slate-400 font-medium font-sans">根据AI智能模型多维寻优，生成日内最优化充放运行控制轨迹</div>
+                  <div className="text-ds-caption text-ds-text-tertiary font-medium font-sans">根据AI智能模型多维寻优，生成日内最优化充放运行控制轨迹</div>
                 </div>
                 
-                <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400">
+                <div className="flex items-center gap-4 text-ds-caption font-bold text-ds-text-tertiary">
                   <div className="flex items-center gap-1.5">
                     <div className="w-2 h-2 rounded-full bg-[#2ece8d]" />
                     <span>充电</span>
                   </div>
-                  <div className="h-2 w-[1px] bg-slate-200" />
+                  <div className="h-2 w-[1px] bg-ds-border-2" />
                   <div className="flex items-center gap-1.5">
                     <div className="w-2 h-2 rounded-full bg-[#ff6b81]" />
                     <span>放电</span>
                   </div>
-                  <div className="h-2 w-[1px] bg-slate-200" />
+                  <div className="h-2 w-[1px] bg-ds-border-2" />
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-[#f1f2f6] border border-slate-300" />
+                    <div className="w-2 h-2 rounded-full bg-[#f1f2f6] border border-ds-border-2" />
                     <span>待机</span>
                   </div>
                 </div>
               </div>
               
               <div className="w-full overflow-x-auto pb-2 scrollbar-none">
-                <div className="min-w-[900px] relative flex items-stretch border border-slate-200 bg-slate-50 rounded-lg h-[40px] w-full overflow-hidden shadow-sm">
+                <div className="min-w-[900px] relative flex items-stretch border border-ds-border bg-ds-subtle rounded-ds-block h-[40px] w-full overflow-hidden shadow-ds-1">
                   {(() => {
                     const hourlyData = data.filter((_, i) => i % 4 === 0);
                     const rawSegments: { 
@@ -1938,16 +1938,16 @@ const AlgorithmMonitoringPage: React.FC = () => {
                             isHovered ? 'brightness-95 contrast-105 z-10 scale-[0.99] shadow-inner' : ''
                           }`}
                         >
-                          <span className="w-full text-center px-2 font-bold text-[12px] truncate whitespace-nowrap overflow-hidden text-ellipsis selection:bg-transparent">
+                          <span className="w-full text-center px-2 font-bold text-ds-secondary truncate whitespace-nowrap overflow-hidden text-ellipsis selection:bg-transparent">
                             {label}
                           </span>
 
                           {/* Dynamic Segment Time Hover tooltip */}
                           {isHovered && (
-                            <div className="absolute top-[-44px] left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] font-sans font-bold px-2.5 py-1.5 rounded-md shadow-lg pointer-events-none z-50 whitespace-nowrap border border-slate-700 animate-fade-in">
+                            <div className="absolute top-[-44px] left-1/2 -translate-x-1/2 bg-slate-800 text-white text-ds-caption font-sans font-bold px-2.5 py-1.5 rounded-ds-control shadow-ds-2 pointer-events-none z-50 whitespace-nowrap border border-slate-700 animate-fade-in">
                               <div className="flex items-center gap-2">
                                 <span className="text-yellow-400">{seg.startTime} - {seg.endTime}</span>
-                                <span className="text-slate-300 font-normal">|</span>
+                                <span className="text-ds-disabled font-normal">|</span>
                                 <span className="text-emerald-300 font-mono">
                                   {seg.status === 'charge' ? '智能充电' : seg.status === 'discharge' ? '优化放电' : '智能待机'}: {Math.abs(seg.powerKw).toFixed(0)}kW
                                 </span>
@@ -1962,7 +1962,7 @@ const AlgorithmMonitoringPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex justify-between px-2 mt-2 text-[10px] text-slate-400 font-sans font-bold select-none leading-none">
+              <div className="flex justify-between px-2 mt-2 text-ds-caption text-ds-text-tertiary font-sans font-bold select-none leading-none">
                 <span>00:00</span>
                 <span>04:00</span>
                 <span>08:00</span>
@@ -1976,20 +1976,20 @@ const AlgorithmMonitoringPage: React.FC = () => {
         </div>
 
         {/* Bottom Section: AI Strategy Details Table */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden min-w-0 relative">
-          <div className="p-4 border-b border-slate-50 flex items-center justify-between bg-slate-50/20">
+        <div className="bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 overflow-hidden min-w-0 relative">
+          <div className="p-4 border-b border-slate-50 flex items-center justify-between bg-ds-subtle">
             <div className="flex items-center gap-3">
-              <div className="p-1.5 bg-indigo-50 rounded-lg">
-                <BrainCircuit className="w-4 h-4 text-indigo-600" />
+              <div className="p-1.5 bg-ds-secondary-soft rounded-ds-block">
+                <BrainCircuit className="w-4 h-4 text-ds-secondary-text" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-slate-800">AI 建议策略明细</h2>
+                <h2 className="text-sm font-bold text-ds-text-primary">AI 建议策略明细</h2>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <button 
                 onClick={() => window.print()}
-                className="flex items-center gap-2 px-3 py-1.5 border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-2 px-3 py-1.5 border border-ds-border rounded-ds-block text-ds-caption font-bold text-ds-text-secondary hover:bg-ds-subtle transition-colors"
               >
                 <Workflow className="w-3 h-3" /> 导出详情报告
               </button>
@@ -1999,11 +1999,11 @@ const AlgorithmMonitoringPage: React.FC = () => {
           <div className="overflow-x-auto relative">
             <table className="w-full text-left">
               <thead>
-                <tr className="bg-slate-50/50 border-b border-slate-100">
-                  <th className="px-6 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-8">执行时间</th>
-                  <th className="px-4 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center">策略类型</th>
-                  <th className="px-4 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">建议动作</th>
-                  <th className="px-8 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest pr-12">触发原因/描述</th>
+                <tr className="bg-ds-subtle border-b border-slate-100">
+                  <th className="px-6 py-3 text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-widest pl-8">执行时间</th>
+                  <th className="px-4 py-3 text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-widest text-center">策略类型</th>
+                  <th className="px-4 py-3 text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-widest">建议动作</th>
+                  <th className="px-8 py-3 text-ds-caption font-bold text-ds-text-tertiary uppercase tracking-widest pr-12">触发原因/描述</th>
                 </tr>
               </thead>
               <tbody>
@@ -2019,23 +2019,23 @@ const AlgorithmMonitoringPage: React.FC = () => {
                       {rowSpan > 0 && (
                         <td 
                           rowSpan={rowSpan} 
-                          className="px-6 py-4 text-xs font-bold text-slate-700 font-mono tracking-tight border-r border-slate-100 pl-8 bg-slate-50/30 text-center align-middle"
+                          className="px-6 py-4 text-xs font-bold text-ds-text-primary font-mono tracking-tight border-r border-slate-100 pl-8 bg-ds-subtle text-center align-middle"
                         >
                           {row.startTime} - {row.endTime}
                         </td>
                       )}
                       <td className="px-4 py-3 text-center">
-                        <span className={`text-[9px] font-bold px-2.5 py-1 rounded-full transition-all bg-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-50 text-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-600 border border-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-100 shadow-xs shadow-${row.color}-50`}>
+                        <span className={`text-ds-caption font-bold px-2.5 py-1 rounded-full transition-all bg-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-50 text-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-600 border border-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-100 shadow-ds-1 shadow-${row.color}-50`}>
                           {row.type}
                         </span>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <Zap className={`w-3.5 h-3.5 text-${row.action.includes('充电') ? 'emerald' : row.action.includes('放电') ? 'rose' : 'slate'}-500`} />
-                          <span className="text-xs font-bold text-slate-800">{row.action}</span>
+                          <span className="text-xs font-bold text-ds-text-primary">{row.action}</span>
                         </div>
                       </td>
-                      <td className="px-8 py-3 text-[11px] text-slate-500 leading-relaxed font-medium pr-12 max-w-md">{row.reason}</td>
+                      <td className="px-8 py-3 text-ds-caption text-ds-text-secondary leading-relaxed font-medium pr-12 max-w-md">{row.reason}</td>
                     </tr>
                   );
                 })}

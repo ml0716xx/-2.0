@@ -146,9 +146,9 @@ const CustomXAxisTick = ({ x, y, payload, chartData }: any) => {
         {payload.value}
       </text>
       <g transform="translate(-8, 22)">
-        <WeatherIcon size={16} color="#64748b" />
+        <WeatherIcon size={16} color="var(--ds-text-secondary)" />
       </g>
-      <text x={0} y={50} textAnchor="middle" fill="#64748b" fontSize={10}>
+      <text x={0} y={50} textAnchor="middle" fill="var(--ds-text-secondary)" fontSize={10}>
         {dataPoint.weather.temp}
       </text>
     </g>
@@ -167,11 +167,11 @@ const CustomTooltip = ({
     const WeatherIcon = getWeatherIcon(data.weather?.type);
 
     return (
-      <div className="bg-white p-4 rounded-xl shadow-lg border border-slate-200 text-sm min-w-[200px]">
+      <div className="bg-ds-surface p-4 rounded-ds-card shadow-ds-2 border border-ds-border text-sm min-w-[200px]">
         <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-          <span className="font-bold text-slate-800">{label}</span>
+          <span className="font-bold text-ds-text-primary">{label}</span>
           {data.weather && (
-            <div className="flex items-center gap-1.5 text-slate-500">
+            <div className="flex items-center gap-1.5 text-ds-text-secondary">
               <WeatherIcon className="w-4 h-4 text-amber-500" />
               <span className="text-xs font-medium">
                 {data.weather.desc} {data.weather.temp}
@@ -182,12 +182,12 @@ const CustomTooltip = ({
 
         {!hideAnnotations && data.annotation && (
           <div
-            className={`mb-3 p-2 rounded-lg border ${data.annotation.bg} ${data.annotation.border}`}
+            className={`mb-3 p-2 rounded-ds-block border ${data.annotation.bg} ${data.annotation.border}`}
           >
             <div className={`text-xs font-bold mb-1 ${data.annotation.color}`}>
               {data.annotation.title}
             </div>
-            <div className="text-xs font-medium text-slate-700">
+            <div className="text-xs font-medium text-ds-text-primary">
               {data.annotation.value}
             </div>
           </div>
@@ -248,9 +248,9 @@ const CustomTooltip = ({
                   className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: entry.color }}
                 />
-                <span className="text-slate-600">{name}</span>
+                <span className="text-ds-text-secondary">{name}</span>
               </div>
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-ds-text-primary">
                 {entry.value} {isPrice ? "元/kWh" : "kW"}
               </span>
             </div>
@@ -838,27 +838,27 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
   }, [processedData]);
 
   return (
-    <div className="p-6 h-full overflow-y-auto bg-slate-50">
+    <div className="p-6 h-full overflow-y-auto bg-ds-subtle">
       <div className="apple-card border border-slate-100 p-8">
         {/* Header */}
         <div className="flex items-start justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-black text-slate-800 tracking-tight mb-2">
+            <h1 className="text-2xl font-black text-ds-text-primary tracking-tight mb-2">
               AI算法推理预测
             </h1>
-            <p className="text-sm text-slate-500 mb-4">
+            <p className="text-sm text-ds-text-secondary mb-4">
               基于历史负荷和气象数据的实时24小时预测（15分钟粒度）
             </p>
             <div className="flex gap-2">
               <button
                 onClick={() => setActiveScenario("standard")}
-                className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors ${activeScenario === "standard" ? "bg-indigo-600 text-white shadow-md" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+                className={`px-4 py-2 rounded-ds-block text-sm font-bold transition-colors ${activeScenario === "standard" ? "bg-ds-secondary text-white shadow-ds-2" : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"}`}
               >
                 标准运营场景
               </button>
               <button
                 onClick={() => setActiveScenario("negativePrice")}
-                className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors ${activeScenario === "negativePrice" ? "bg-indigo-600 text-white shadow-md" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+                className={`px-4 py-2 rounded-ds-block text-sm font-bold transition-colors ${activeScenario === "negativePrice" ? "bg-ds-secondary text-white shadow-ds-2" : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"}`}
               >
                 负电价场景
               </button>
@@ -868,7 +868,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
           <div className="flex items-center gap-8">
             <button
               onClick={() => onNavigate?.("策略运行报告")}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-bold shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-ds-info text-white rounded-ds-block hover:bg-blue-700 transition-colors text-sm font-bold shadow-ds-1"
             >
               查看运行报告
             </button>
@@ -876,7 +876,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
         </div>
         <div className="relative">
           {/* Linked Background Regions for 0-24h (Span both charts) */}
-          <div className="absolute top-[30px] bottom-[10px] left-[65px] right-[20px] pointer-events-none z-0 overflow-hidden rounded-md">
+          <div className="absolute top-[30px] bottom-[10px] left-[65px] right-[20px] pointer-events-none z-0 overflow-hidden rounded-ds-control">
             {baseStrategies.map((strategy, idx) => {
               if (strategy.action === "待机") return null;
 
@@ -898,13 +898,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 return (
                   <div
                     key={idx}
-                    className="absolute top-0 bottom-0 bg-[#10b981]/[0.05] border-x border-[#10b981]/20 pb-4"
+                    className="absolute top-0 bottom-0 bg-[var(--ds-primary)]/[0.05] border-x border-[var(--ds-primary-border)]/20 pb-4"
                     style={{
                       left: `${leftPercent}%`,
                       width: `${widthPercent}%`,
                     }}
                   >
-                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[#10b981] text-[10px] font-bold opacity-70">
+                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[var(--ds-primary-text)] text-ds-caption font-bold opacity-70">
                       充电
                     </span>
                   </div>
@@ -913,13 +913,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 return (
                   <div
                     key={idx}
-                    className="absolute top-0 bottom-0 bg-[#ef4444]/[0.05] border-x border-[#ef4444]/20 pb-4"
+                    className="absolute top-0 bottom-0 bg-[var(--ds-danger)]/[0.05] border-x border-[var(--ds-danger)]/20 pb-4"
                     style={{
                       left: `${leftPercent}%`,
                       width: `${widthPercent}%`,
                     }}
                   >
-                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[#ef4444] text-[10px] font-bold opacity-70">
+                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[var(--ds-danger-text)] text-ds-caption font-bold opacity-70">
                       放电
                     </span>
                   </div>
@@ -930,7 +930,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
             {activeScenario === "negativePrice" && (
               <div className="absolute top-0 bottom-0 left-[33.333%] w-[25%] bg-[#0ea5e9]/[0.05] border-x border-[#0ea5e9]/20 pb-4">
-                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[#0ea5e9] text-[10px] font-bold opacity-70">
+                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[#0ea5e9] text-ds-caption font-bold opacity-70">
                   负电价
                 </span>
               </div>
@@ -946,8 +946,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.dayAheadPrice ? "opacity-100" : "opacity-40"}`}
                     onClick={() => togglePriceSeries("dayAheadPrice")}
                   >
-                    <div className="w-3 h-1 bg-[#f59e0b]"></div>
-                    <span className="text-[11px] font-bold text-slate-600">
+                    <div className="w-3 h-1 bg-[var(--ds-warning)]"></div>
+                    <span className="text-ds-caption font-bold text-ds-text-secondary">
                       日前电价
                     </span>
                   </div>
@@ -955,8 +955,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.realTimePrice ? "opacity-100" : "opacity-40"}`}
                     onClick={() => togglePriceSeries("realTimePrice")}
                   >
-                    <div className="w-3 h-1 bg-[#ef4444]"></div>
-                    <span className="text-[11px] font-bold text-slate-600">
+                    <div className="w-3 h-1 bg-[var(--ds-danger)]"></div>
+                    <span className="text-ds-caption font-bold text-ds-text-secondary">
                       实时电价
                     </span>
                   </div>
@@ -964,8 +964,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.forecastDayAheadPrice ? "opacity-100" : "opacity-40"}`}
                     onClick={() => togglePriceSeries("forecastDayAheadPrice")}
                   >
-                    <div className="w-3 h-1 bg-[#10b981]"></div>
-                    <span className="text-[11px] font-bold text-slate-600">
+                    <div className="w-3 h-1 bg-[var(--ds-primary)]"></div>
+                    <span className="text-ds-caption font-bold text-ds-text-secondary">
                       预测日前电价
                     </span>
                   </div>
@@ -975,19 +975,19 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 className={`flex items-center gap-1.5 cursor-pointer transition-opacity ${visiblePriceSeries.forecastRealTimePrice ? "opacity-100" : "opacity-40"}`}
                 onClick={() => togglePriceSeries("forecastRealTimePrice")}
               >
-                <div className="w-3 h-1 bg-[#3b82f6]"></div>
-                <span className="text-[11px] font-bold text-slate-600">
+                <div className="w-3 h-1 bg-[var(--ds-info)]"></div>
+                <span className="text-ds-caption font-bold text-ds-text-secondary">
                   {activeScenario === "negativePrice"
                     ? "预测上网电价"
                     : "预测实时电价"}
                 </span>
               </div>
 
-              <div className="w-px h-3 bg-slate-200 mx-1"></div>
+              <div className="w-px h-3 bg-ds-border-2 mx-1"></div>
 
               <div className="flex items-center gap-1.5 cursor-pointer transition-opacity opacity-100">
                 <div className="w-3 h-1 bg-violet-500"></div>
-                <span className="text-[11px] font-bold text-slate-800">
+                <span className="text-ds-caption font-bold text-ds-text-primary">
                   负荷
                 </span>
               </div>
@@ -997,17 +997,17 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 onClick={() => toggleSeries("grid")}
               >
                 <div className="w-3 h-1 bg-slate-900 border-b border-slate-400"></div>
-                <span className="text-[11px] font-bold text-slate-800">
+                <span className="text-ds-caption font-bold text-ds-text-primary">
                   电网功率
                 </span>
               </div>
 
               <button
                 onClick={() => toggleSeries("pv")}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-bold transition-colors ml-1 ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-tag text-ds-caption font-bold transition-colors ml-1 ${
                   visibleSeries.pv
                     ? "bg-orange-100 text-orange-700"
-                    : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                    : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"
                 }`}
               >
                 <Sun className="w-3.5 h-3.5" />
@@ -1016,10 +1016,10 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
               <button
                 onClick={() => toggleSeries("bess")}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-bold transition-colors ml-1 ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-tag text-ds-caption font-bold transition-colors ml-1 ${
                   visibleSeries.bess
-                    ? "bg-indigo-100 text-indigo-700"
-                    : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                    ? "bg-ds-secondary-soft text-ds-secondary-text"
+                    : "bg-ds-subtle text-ds-text-secondary hover:bg-ds-border-2"
                 }`}
               >
                 <BrainCircuit className="w-3.5 h-3.5" />
@@ -1041,7 +1041,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     forecastRealTimePrice: true,
                   });
                 }}
-                className="px-2.5 py-1 rounded border border-slate-200 text-slate-500 hover:bg-slate-50 transition-colors text-[10px] font-bold shadow-sm ml-1"
+                className="px-2.5 py-1 rounded-ds-tag border border-ds-border text-ds-text-secondary hover:bg-ds-subtle transition-colors text-ds-caption font-bold shadow-ds-1 ml-1"
               >
                 重置
               </button>
@@ -1052,7 +1052,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
           <div className="h-[180px] w-full mb-6 relative z-10">
             <div className="absolute left-[5px] top-0 bottom-[30px] w-[20px] flex items-center justify-center pointer-events-none text-center">
               <h3
-                className="text-xs font-bold text-slate-500 tracking-widest whitespace-nowrap"
+                className="text-xs font-bold text-ds-text-secondary tracking-widest whitespace-nowrap"
                 style={{ writingMode: "vertical-rl" }}
               >
                 {activeScenario === "negativePrice"
@@ -1068,13 +1068,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#cbd5e1"
+                  stroke="var(--ds-border-default)"
                 />
 
                 <XAxis
                   dataKey="time"
-                  axisLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
-                  tickLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
+                  axisLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
+                  tickLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
                   tick={{ fill: "#334155", fontSize: 12, fontWeight: "bold" }}
                   ticks={[
                     "00:00",
@@ -1091,8 +1091,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 <YAxis
                   yAxisId="left"
                   width={45}
-                  axisLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
-                  tickLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
+                  axisLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
+                  tickLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
                   tick={{ fill: "#475569", fontSize: 12, fontWeight: "bold" }}
                   domain={
                     activeScenario === "negativePrice" ? [-0.5, 1.5] : [0, 1.5]
@@ -1130,7 +1130,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                       type="linear"
                       dataKey="dayAheadPrice"
                       name="日前电价"
-                      stroke="#f59e0b"
+                      stroke="var(--ds-warning)"
                       strokeWidth={2}
                       dot={false}
                       isAnimationActive={false}
@@ -1143,7 +1143,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                       type="linear"
                       dataKey="realTimePrice"
                       name="实时电价"
-                      stroke="#ef4444"
+                      stroke="var(--ds-danger)"
                       strokeWidth={2}
                       dot={false}
                       isAnimationActive={false}
@@ -1156,7 +1156,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                       type="linear"
                       dataKey="forecastDayAheadPrice"
                       name="预测日前电价"
-                      stroke="#10b981"
+                      stroke="var(--ds-primary-border)"
                       strokeWidth={2}
                       strokeDasharray="5 5"
                       dot={false}
@@ -1176,7 +1176,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                           ? "预测上网电价"
                           : "预测实时电价"
                       }
-                      stroke="#3b82f6"
+                      stroke="var(--ds-info-border)"
                       strokeWidth={2}
                       strokeDasharray="5 5"
                       dot={false}
@@ -1193,8 +1193,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                           isAnimationActive={false}
                           dot={{
                             r: 5,
-                            fill: "#ef4444",
-                            stroke: "#fff",
+                            fill: "var(--ds-danger)",
+                            stroke: "var(--ds-bg-surface)",
                             strokeWidth: 2,
                           }}
                           activeDot={false}
@@ -1208,8 +1208,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                           isAnimationActive={false}
                           dot={{
                             r: 5,
-                            fill: "#10b981",
-                            stroke: "#fff",
+                            fill: "var(--ds-primary)",
+                            stroke: "var(--ds-bg-surface)",
                             strokeWidth: 2,
                           }}
                           activeDot={false}
@@ -1225,7 +1225,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     x1={hoveredTimeRange[0]}
                     x2={hoveredTimeRange[1]}
                     // @ts-expect-error - fill is valid
-                    fill="#8b5cf6"
+                    fill="var(--ds-secondary)"
                     fillOpacity={0.15}
                   />
                 )}
@@ -1239,9 +1239,9 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
             style={{ paddingLeft: "65px", paddingRight: "20px" }}
           >
             <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-xs font-bold text-slate-800">建议策略排程</h3>
+              <h3 className="text-xs font-bold text-ds-text-primary">建议策略排程</h3>
             </div>
-            <div className="h-8 w-full flex rounded-lg overflow-hidden border border-slate-200 shadow-sm relative">
+            <div className="h-8 w-full flex rounded-ds-block overflow-hidden border border-ds-border shadow-ds-1 relative">
               {baseStrategies.map((strategy, idx) => {
                 const [startStr, endStr] = strategy.time.split(" - ");
 
@@ -1256,15 +1256,15 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 const durationMins = endMins - startMins;
                 const widthRatio = (durationMins / (24 * 60)) * 100;
 
-                let bgColor = "bg-slate-100 hover:bg-slate-200";
-                let textColor = "text-slate-600";
+                let bgColor = "bg-ds-subtle hover:bg-ds-border-2";
+                let textColor = "text-ds-text-secondary";
                 let borderClass = "border-r border-white/30 last:border-0";
 
                 if (strategy.action === "充电") {
-                  bgColor = "bg-emerald-400 hover:bg-emerald-500";
+                  bgColor = "bg-ds-primary hover:bg-ds-primary";
                   textColor = "text-white";
                 } else if (strategy.action === "放电") {
-                  bgColor = "bg-rose-400 hover:bg-rose-500";
+                  bgColor = "bg-ds-danger hover:bg-ds-danger";
                   textColor = "text-white";
                 }
 
@@ -1283,7 +1283,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     className={`${bgColor} ${borderClass} h-full flex flex-col items-center justify-center relative group transition-colors`}
                   >
                     <span
-                      className={`text-[10px] font-bold ${textColor} drop-shadow-sm truncate px-1 max-w-full text-center overflow-hidden`}
+                      className={`text-ds-caption font-bold ${textColor} drop-shadow-ds-1 truncate px-1 max-w-full text-center overflow-hidden`}
                     >
                       {strategy.action}
                     </span>
@@ -1298,7 +1298,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
             {visibleSeries.bess && (
               <div className="flex items-center gap-2 opacity-60">
                 <div className="w-4 h-0 border-t-2 border-dashed border-slate-500"></div>
-                <span className="text-xs font-bold text-slate-500">
+                <span className="text-xs font-bold text-ds-text-secondary">
                   调整前电网功率
                 </span>
               </div>
@@ -1309,7 +1309,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
           <div className="h-[280px] w-full mt-1 relative z-10">
             <div className="absolute left-[5px] top-0 bottom-[60px] w-[20px] flex items-center justify-center pointer-events-none text-center">
               <h3
-                className="text-xs font-bold text-slate-500 tracking-widest whitespace-nowrap"
+                className="text-xs font-bold text-ds-text-secondary tracking-widest whitespace-nowrap"
                 style={{ writingMode: "vertical-rl" }}
               >
                 功率曲线预测
@@ -1323,13 +1323,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#cbd5e1"
+                  stroke="var(--ds-border-default)"
                 />
 
                 <XAxis
                   dataKey="time"
-                  axisLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
-                  tickLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
+                  axisLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
+                  tickLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
                   tick={<CustomXAxisTick chartData={chartData} />}
                   ticks={[
                     "00:00",
@@ -1345,8 +1345,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
                 <YAxis
                   yAxisId="left"
-                  axisLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
-                  tickLine={{ stroke: "#94a3b8", strokeWidth: 1 }}
+                  axisLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
+                  tickLine={{ stroke: "var(--ds-text-tertiary)", strokeWidth: 1 }}
                   tick={{ fill: "#334155", fontSize: 12, fontWeight: "bold" }}
                   domain={[-1000, 2000]}
                   ticks={[-1000, -500, 0, 500, 1000, 1500, 2000]}
@@ -1376,7 +1376,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                   type="linear"
                   dataKey="load"
                   name="负荷"
-                  stroke="#8b5cf6"
+                  stroke="var(--ds-secondary)"
                   strokeWidth={2}
                   dot={false}
                 />
@@ -1405,7 +1405,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     type="linear"
                     dataKey="gridWithoutBess"
                     name="调整前电网功率"
-                    stroke="#64748b"
+                    stroke="var(--ds-text-secondary)"
                     strokeWidth={3}
                     strokeDasharray="5 5"
                     dot={false}
@@ -1419,7 +1419,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     type="linear"
                     dataKey="displayedGrid"
                     name={visibleSeries.bess ? "调整后电网功率" : "电网功率"}
-                    stroke={visibleSeries.bess ? "#020617" : "#64748b"}
+                    stroke={visibleSeries.bess ? "#020617" : "var(--ds-text-secondary)"}
                     strokeWidth={visibleSeries.bess ? 3 : 2}
                     dot={false}
                   />
@@ -1435,14 +1435,14 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     stroke="none"
                     dot={{
                       r: 5,
-                      fill: "#ef4444",
-                      stroke: "#fff",
+                      fill: "var(--ds-danger)",
+                      stroke: "var(--ds-bg-surface)",
                       strokeWidth: 1.5,
                     }}
                     activeDot={{
                       r: 7,
-                      fill: "#ef4444",
-                      stroke: "#fff",
+                      fill: "var(--ds-danger)",
+                      stroke: "var(--ds-bg-surface)",
                       strokeWidth: 2,
                     }}
                     connectNulls={false}
@@ -1457,14 +1457,14 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     stroke="none"
                     dot={{
                       r: 5,
-                      fill: "#f97316",
-                      stroke: "#fff",
+                      fill: "var(--ds-chart-3)",
+                      stroke: "var(--ds-bg-surface)",
                       strokeWidth: 1.5,
                     }}
                     activeDot={{
                       r: 7,
-                      fill: "#f97316",
-                      stroke: "#fff",
+                      fill: "var(--ds-chart-3)",
+                      stroke: "var(--ds-bg-surface)",
                       strokeWidth: 2,
                     }}
                     connectNulls={false}
@@ -1475,26 +1475,26 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 <ReferenceLine
                   yAxisId="left"
                   y={1200}
-                  stroke="#94a3b8"
+                  stroke="var(--ds-text-tertiary)"
                   strokeWidth={1}
                   strokeDasharray="5 5"
                   label={{
                     position: "insideTopLeft",
                     value: "超容阈值 1200kW",
-                    fill: "#64748b",
+                    fill: "var(--ds-text-secondary)",
                     fontSize: 10,
                   }}
                 />
                 <ReferenceLine
                   yAxisId="left"
                   y={10}
-                  stroke="#94a3b8"
+                  stroke="var(--ds-text-tertiary)"
                   strokeWidth={1}
                   strokeDasharray="5 5"
                   label={{
                     position: "insideBottomLeft",
                     value: "逆流阈值 10kW",
-                    fill: "#64748b",
+                    fill: "var(--ds-text-secondary)",
                     fontSize: 10,
                   }}
                 />
@@ -1506,7 +1506,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     x1={hoveredTimeRange[0]}
                     x2={hoveredTimeRange[1]}
                     // @ts-expect-error - fill is valid
-                    fill="#8b5cf6"
+                    fill="var(--ds-secondary)"
                     fillOpacity={0.15}
                   />
                 )}
@@ -1522,9 +1522,9 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
             style={{ paddingLeft: "65px", paddingRight: "20px" }}
           >
             <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-xs font-bold text-slate-800">AI建议策略</h3>
+              <h3 className="text-xs font-bold text-ds-text-primary">AI建议策略</h3>
             </div>
-            <div className="h-8 w-full flex rounded-lg overflow-hidden border border-slate-200 shadow-sm relative">
+            <div className="h-8 w-full flex rounded-ds-block overflow-hidden border border-ds-border shadow-ds-1 relative">
               {generatedStrategies.map((strategy, idx) => {
                 const [startStr, endStr] = strategy.time.split(" - ");
 
@@ -1539,8 +1539,8 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                 const durationMins = endMins - startMins;
                 const widthRatio = (durationMins / (24 * 60)) * 100;
 
-                let bgColor = "bg-slate-100 hover:bg-slate-200";
-                let textColor = "text-slate-600";
+                let bgColor = "bg-ds-subtle hover:bg-ds-border-2";
+                let textColor = "text-ds-text-secondary";
                 let borderClass = "border-r border-white/30 last:border-0";
 
                 const isCharge =
@@ -1553,13 +1553,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                   strategy.action && strategy.action.includes("抑制光伏发电");
 
                 if (isCharge) {
-                  bgColor = "bg-emerald-400 hover:bg-emerald-500";
+                  bgColor = "bg-ds-primary hover:bg-ds-primary";
                   textColor = "text-white";
                 } else if (isDischarge) {
-                  bgColor = "bg-rose-400 hover:bg-rose-500";
+                  bgColor = "bg-ds-danger hover:bg-ds-danger";
                   textColor = "text-white";
                 } else if (isSuppressPV) {
-                  bgColor = "bg-orange-400 hover:bg-orange-500";
+                  bgColor = "bg-orange-400 hover:bg-ds-warning";
                   textColor = "text-white";
                 }
 
@@ -1585,13 +1585,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     onMouseLeave={() => setHoveredTimeRange(null)}
                   >
                     <span
-                      className={`text-[10px] font-bold ${textColor} drop-shadow-sm truncate px-1 max-w-full text-center overflow-hidden`}
+                      className={`text-ds-caption font-bold ${textColor} drop-shadow-ds-1 truncate px-1 max-w-full text-center overflow-hidden`}
                     >
                       {strategy.action}
                     </span>
 
                     {/* Tooltip */}
-                    <div className="absolute top-[-54px] left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs rounded-lg p-2 opacity-0 group-hover:opacity-100 pointer-events-none z-20 transition-opacity whitespace-nowrap shadow-xl">
+                    <div className="absolute top-[-54px] left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs rounded-ds-block p-2 opacity-0 group-hover:opacity-100 pointer-events-none z-20 transition-opacity whitespace-nowrap shadow-ds-2">
                       <div className="font-bold mb-0.5 text-blue-200">
                         {strategy.time}
                       </div>
@@ -1608,18 +1608,18 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
         </div>{" "}
         {/* End of tracking relative container */}
         {/* Strategy Section */}
-        <div className="mt-8 border border-slate-100 rounded-2xl overflow-hidden bg-white shadow-sm">
+        <div className="mt-8 border border-slate-100 rounded-ds-card overflow-hidden bg-ds-surface shadow-ds-1">
           <div className="px-6 py-5 border-b border-slate-100 flex items-center gap-3">
-            <BrainCircuit className="w-5 h-5 text-indigo-500" />
-            <h3 className="font-black text-slate-800 text-lg">
+            <BrainCircuit className="w-5 h-5 text-ds-secondary-text" />
+            <h3 className="font-black text-ds-text-primary text-lg">
               Ai建议策略明细
             </h3>
           </div>
 
           {/* Strategy Details Table */}
           <div className="w-full overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
-              <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 font-bold">
+            <table className="w-full text-left text-sm text-ds-text-secondary">
+              <thead className="bg-ds-subtle border-b border-slate-100 text-ds-text-secondary font-bold">
                 <tr>
                   <th className="px-6 py-4 w-[15%] whitespace-nowrap">
                     执行时间
@@ -1636,7 +1636,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
               <tbody className="divide-y divide-slate-50">
                 {generatedStrategies.map((s, i) => {
                   let typePill = (
-                    <span className="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[11px] font-bold border border-slate-200">
+                    <span className="px-2 py-1 bg-ds-subtle text-ds-text-secondary rounded-ds-control text-ds-caption font-bold border border-ds-border">
                       平段待机
                     </span>
                   );
@@ -1649,13 +1649,13 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     s.type.includes("套利")
                   ) {
                     typePill = (
-                      <span className="px-2 py-1 bg-blue-50 text-blue-600 rounded text-[11px] font-bold border border-blue-100">
+                      <span className="px-2 py-1 bg-ds-info-soft text-ds-info-text rounded-ds-control text-ds-caption font-bold border border-blue-100">
                         峰谷套利
                       </span>
                     );
                   } else if (s.type.includes("超容")) {
                     typePill = (
-                      <span className="px-2 py-1 bg-rose-50 text-rose-600 rounded text-[11px] font-bold border border-rose-100">
+                      <span className="px-2 py-1 bg-ds-danger-soft text-ds-danger-text rounded-ds-control text-ds-caption font-bold border border-rose-100">
                         需量控制
                       </span>
                     );
@@ -1665,7 +1665,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                     s.type.includes("抑制光伏")
                   ) {
                     typePill = (
-                      <span className="px-2 py-1 bg-orange-50 text-orange-600 rounded text-[11px] font-bold border border-orange-100">
+                      <span className="px-2 py-1 bg-ds-warning-soft text-orange-600 rounded-ds-control text-ds-caption font-bold border border-orange-100">
                         防逆流
                       </span>
                     );
@@ -1674,7 +1674,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                   return (
                     <tr
                       key={i}
-                      className="hover:bg-slate-50/50 transition-colors"
+                      className="hover:bg-ds-subtle transition-colors"
                       onMouseEnter={() =>
                         setHoveredTimeRange([
                           s.startTime,
@@ -1683,22 +1683,22 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                       }
                       onMouseLeave={() => setHoveredTimeRange(null)}
                     >
-                      <td className="px-6 py-4 font-bold text-slate-700 whitespace-nowrap">
+                      <td className="px-6 py-4 font-bold text-ds-text-primary whitespace-nowrap">
                         {s.time}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {visibleSeries.bess ? (
                           typePill
                         ) : (
-                          <span className="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[11px] font-bold border border-slate-200">
+                          <span className="px-2 py-1 bg-ds-subtle text-ds-text-secondary rounded-ds-control text-ds-caption font-bold border border-ds-border">
                             平段待机
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 font-bold text-slate-800 whitespace-nowrap">
+                      <td className="px-6 py-4 font-bold text-ds-text-primary whitespace-nowrap">
                         {visibleSeries.bess ? s.action : "待机"}
                       </td>
-                      <td className="px-6 py-4 text-slate-500 leading-relaxed text-xs">
+                      <td className="px-6 py-4 text-ds-text-secondary leading-relaxed text-xs">
                         {s.desc}
                       </td>
                     </tr>

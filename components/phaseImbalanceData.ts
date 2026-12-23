@@ -384,12 +384,12 @@ export function summarizePhaseDay(points: PhasePoint[], releaseMax = 20) {
 }
 
 export const PHASE_COLOR = {
-  a: '#2563EB',
-  b: '#F59E0B',
-  c: '#10B981',
+  a: 'var(--ds-info)',
+  b: 'var(--ds-warning)',
+  c: 'var(--ds-primary)',
   essA: '#93C5FD',
   essB: '#FCD34D',
   essC: '#6EE7B7',
-  ub: '#D946EF',
-  ubBefore: '#CBD5E1',
+  ub: 'var(--ds-chart-5)',
+  ubBefore: 'var(--ds-border-default)',
 };

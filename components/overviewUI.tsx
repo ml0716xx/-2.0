@@ -3,23 +3,23 @@ import React from 'react';
 /* ==========================================================================
    微网总览 · 三页共用的视觉件
    --------------------------------------------------------------------------
-   Apple HIG 中性层级 + 项目绿 #00B578：
-     · 页面 #F5F5F7，内容承载在白色卡片里（圆角 16、极淡阴影、无边框）
-     · 卡片内数据块用系统灰 #F2F2F7，标签在上、数值在下
+   Apple HIG 中性层级 + 项目绿 var(--ds-primary)：
+     · 页面 var(--ds-bg-canvas)，内容承载在白色卡片里（圆角 16、极淡阴影、无边框）
+     · 卡片内数据块用系统灰 var(--ds-bg-subtle)，标签在上、数值在下
      · Tab 用分段控件：灰底容器 + 白色选中块，选中态靠投影而非彩色
      · 图表柱细、间隔大、坐标轴只留 tertiary 灰
    ========================================================================== */
 
 export const C = {
   pv: '#7DD3FC',
-  ess: '#4F46E5',
+  ess: 'var(--ds-secondary)',
   ev: '#34D399',
   evDis: '#A78BFA',
-  grid: '#CBD5E1',
+  grid: 'var(--ds-border-default)',
   essChg: '#C7D2FE',
-  brand: '#00B578',
-  brandBg: '#E9F8F0',
-  brandBorder: '#B7EBCF',
+  brand: 'var(--ds-primary)',
+  brandBg: 'var(--ds-primary-soft)',
+  brandBorder: 'var(--ds-primary-border)',
 };
 
 /** 白卡：线上卡片没有明显边框，只有极淡的投影 */
@@ -29,7 +29,7 @@ export const Card: React.FC<{ children: React.ReactNode; className?: string }> =
 
 /** 卡片标题 */
 export const CardTitle: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`text-[13px] font-semibold text-[#1d1d1f] ${className}`}>{children}</div>
+  <div className={`text-ds-body font-semibold text-[var(--ds-text-primary)] ${className}`}>{children}</div>
 );
 
 /** 浅灰数据块：标签在上、数值在下、右上角图标 */
@@ -42,10 +42,10 @@ export const InfoCell: React.FC<{
   valueClass?: string;
 }> = ({ label, value, unit, icon, className = '', valueClass = '' }) => (
   <div className={`relative apple-inset px-3 py-2.5 ${className}`}>
-    <div className="text-[11.5px] text-[#6e6e73] leading-4 pr-5">{label}</div>
-    <div className={`mt-1.5 font-mono text-[15px] font-semibold text-[#1d1d1f] leading-5 whitespace-nowrap ${valueClass}`}>
+    <div className="text-ds-secondary text-[var(--ds-text-secondary)] leading-4 pr-5">{label}</div>
+    <div className={`mt-1.5 font-mono text-ds-h2 font-semibold text-[var(--ds-text-primary)] leading-5 whitespace-nowrap ${valueClass}`}>
       {value}
-      {unit && <span className="text-[10px] font-normal text-[#8e8e93] ml-0.5">{unit}</span>}
+      {unit && <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)] ml-0.5">{unit}</span>}
     </div>
     {icon && <span className="absolute right-2.5 top-2.5 text-emerald-400/80">{icon}</span>}
   </div>
@@ -53,7 +53,7 @@ export const InfoCell: React.FC<{
 
 /** 图例：细线段 + 文字，线上是右对齐一行 */
 export const LegendLine: React.FC<{ color: string; label: string }> = ({ color, label }) => (
-  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#6e6e73] whitespace-nowrap">
+  <span className="inline-flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)] whitespace-nowrap">
     <span className="w-3.5 h-[2px] rounded-full" style={{ background: color }} />
     {label}
   </span>
@@ -70,8 +70,8 @@ export const PillTabs = <T extends string>({
         <button
           key={t.key}
           onClick={() => onChange(t.key)}
-          className={`${on ? 'is-active' : 'hover:text-[#1d1d1f]'} whitespace-nowrap ${
-            size === 'xs' ? 'px-2 py-[4px] text-[11px]' : 'px-2.5 py-[4px] text-[11.5px]'
+          className={`${on ? 'is-active' : 'hover:text-[var(--ds-text-primary)]'} whitespace-nowrap ${
+            size === 'xs' ? 'px-2 py-[4px] text-ds-caption' : 'px-2.5 py-[4px] text-ds-secondary'
           }`}
         >
           {t.label}
@@ -82,7 +82,7 @@ export const PillTabs = <T extends string>({
 );
 
 /** 图表统一的坐标轴 / 网格样式 */
-export const AXIS = { tick: { fontSize: 10, fill: '#8e8e93' }, tickLine: false as const, axisLine: false as const };
+export const AXIS = { tick: { fontSize: 10, fill: 'var(--ds-text-tertiary)' }, tickLine: false as const, axisLine: false as const };
 export const GRID = { strokeDasharray: '3 3', stroke: '#e5e5ea', vertical: false as const };
 export const TOOLTIP = {
   contentStyle: {
@@ -93,7 +93,7 @@ export const TOOLTIP = {
     fontSize: 11,
     boxShadow: '0 10px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06)',
   },
-  labelStyle: { color: '#1d1d1f', fontWeight: 600 },
+  labelStyle: { color: 'var(--ds-text-primary)', fontWeight: 600 },
 };
 
 /** 数字：千分位，固定小数，不补多余的 0 */

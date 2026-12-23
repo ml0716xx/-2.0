@@ -56,8 +56,8 @@ const isWeekendOf = (d: number) => weekdayOf(d) === "周六" || weekdayOf(d) ===
 const isNonWorkdayOf = (d: number) => isWeekendOf(d) || MONTH_HOLIDAYS.includes(d);
 
 const SCOPE_META: Record<ScopeType, { label: string; desc: string; chip: string; activeChip: string }> = {
-  all: { label: "当月全部", desc: "策略作用于本月每一天（仅可存在一条）", chip: "border-slate-200 text-slate-600 hover:border-slate-300", activeChip: "border-slate-800 bg-slate-800 text-white" },
-  custom: { label: "自定义日期", desc: "手动勾选日期，可用快捷键一键选工作日/非工作日", chip: "border-emerald-200 text-emerald-700 hover:border-emerald-300", activeChip: "border-emerald-600 bg-emerald-600 text-white" },
+  all: { label: "当月全部", desc: "策略作用于本月每一天（仅可存在一条）", chip: "border-ds-border text-ds-text-secondary hover:border-ds-border-2", activeChip: "border-slate-800 bg-slate-800 text-white" },
+  custom: { label: "自定义日期", desc: "手动勾选日期，可用快捷键一键选工作日/非工作日", chip: "border-[var(--ds-primary-border)] text-ds-primary-text hover:border-[var(--ds-primary-border)]", activeChip: "border-emerald-600 bg-ds-primary-hover text-white" },
 };
 
 /** 范围精确度：自定义日期 > 当月全部 */
@@ -85,7 +85,7 @@ const EMPTY_MANUAL_PERIODS: () => StrategyPeriodItem[] = () => [
         id: `ms_${Date.now()}_1_1`,
         name: "峰谷套利",
         type: "arbitrage",
-        badgeColor: "border-blue-500 text-blue-600 bg-blue-50/60",
+        badgeColor: "border-blue-500 text-ds-info-text bg-blue-50/60",
         timeRange: "00:00 ~ 07:00",
         mode: "充电",
         power: "300",
@@ -103,7 +103,7 @@ const EMPTY_MANUAL_PERIODS: () => StrategyPeriodItem[] = () => [
         id: `ms_${Date.now()}_2_1`,
         name: "峰谷套利",
         type: "arbitrage",
-        badgeColor: "border-blue-500 text-blue-600 bg-blue-50/60",
+        badgeColor: "border-blue-500 text-ds-info-text bg-blue-50/60",
         timeRange: "18:00 ~ 22:00",
         mode: "放电",
         power: "300",
@@ -462,7 +462,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
           id: `ms_${Date.now()}_1`,
           name: "峰谷套利",
           type: "arbitrage",
-          badgeColor: "border-blue-500 text-blue-600 bg-blue-50/60",
+          badgeColor: "border-blue-500 text-ds-info-text bg-blue-50/60",
           timeRange: "08:30 ~ 11:30",
           mode: "放电",
           power: "250",
@@ -475,38 +475,38 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
 
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F7F9FC] text-slate-800">
+    <div className="flex flex-col min-h-screen bg-[#F7F9FC] text-ds-text-primary">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed bottom-16 right-6 z-[70] bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-slate-700 animate-in fade-in slide-in-from-bottom-5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="fixed bottom-16 right-6 z-[70] bg-slate-900 text-white px-5 py-3 rounded-ds-card shadow-ds-2 flex items-center gap-3 text-xs font-bold border border-slate-700 animate-in fade-in slide-in-from-bottom-5">
+          <CheckCircle2 className="w-4 h-4 text-ds-primary-text" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Top Header Bar */}
-      <div className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+      <div className="bg-ds-surface border-b border-ds-border px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-ds-1">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="flex items-center gap-1 text-slate-500 hover:text-slate-800 text-xs font-medium cursor-pointer transition-colors"
+            className="flex items-center gap-1 text-ds-text-secondary hover:text-ds-text-primary text-xs font-medium cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回</span>
           </button>
-          <div className="h-4 w-px bg-slate-200" />
+          <div className="h-4 w-px bg-ds-border-2" />
           <div className="flex items-baseline gap-2">
-            <h1 className="text-sm font-black text-slate-900 tracking-tight">
+            <h1 className="text-sm font-black text-ds-text-primary tracking-tight">
               策略配置
             </h1>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-ds-text-tertiary">
               配置本次需要模拟对比的基准策略及应用范围，用于计算收益提升对比
             </span>
           </div>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="flex items-center gap-1.5 border border-slate-200 bg-slate-50 text-slate-600 rounded-lg px-3 py-1.5 text-xs font-bold">
-            <CalendarDays className="w-3.5 h-3.5 text-slate-400" />
+          <span className="flex items-center gap-1.5 border border-ds-border bg-ds-subtle text-ds-text-secondary rounded-ds-block px-3 py-1.5 text-xs font-bold">
+            <CalendarDays className="w-3.5 h-3.5 text-ds-text-tertiary" />
             {fullMonthLabel}
           </span>
         </div>
@@ -515,7 +515,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
       {/* Main Two-Column Body */}
       <div className="flex-1 w-full max-w-[1440px] mx-auto px-5 py-5 flex items-start gap-5 pb-28">
         {/* ============ LEFT: 本次需要模拟的策略列表 ============ */}
-        <aside className="w-[310px] shrink-0 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col overflow-hidden">
+        <aside className="w-[310px] shrink-0 rounded-ds-card border border-ds-border bg-ds-surface shadow-ds-1 flex flex-col overflow-hidden">
           <div className="flex items-center gap-1 border-b border-slate-100 px-3 py-2">
             {([
               { key: "strategies" as const, label: "策略列表" },
@@ -524,10 +524,10 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               <button
                 key={t.key}
                 onClick={() => setLeftTab(t.key)}
-                className={`flex-1 px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
+                className={`flex-1 px-2 py-1.5 rounded-ds-block text-ds-caption font-bold transition-colors cursor-pointer border ${
                   leftTab === t.key
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                    : "text-slate-500 hover:bg-slate-50 border-transparent"
+                    ? "bg-ds-primary-soft text-ds-primary-text border-[var(--ds-primary-border)]"
+                    : "text-ds-text-secondary hover:bg-ds-subtle border-transparent"
                 }`}
               >
                 {t.label}
@@ -539,15 +539,15 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
             <>
             <div className="px-4 pt-4 pb-3 border-b border-slate-100">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-emerald-600" />
+                <h2 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-ds-primary-text" />
                   策略列表
                 </h2>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                <span className="text-ds-caption font-extrabold px-2 py-0.5 rounded-full bg-ds-subtle text-ds-text-secondary">
                   {strategyList.length} 条
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              <p className="text-ds-caption text-ds-text-tertiary mt-1 leading-relaxed">
                 本次模拟的基准策略集合，可新增或删除
               </p>
             </div>
@@ -555,12 +555,12 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
             {/* Items */}
             <div className="flex-1 px-3 py-3 space-y-2 overflow-y-auto max-h-[calc(100vh-320px)] min-h-[240px]">
               {strategyList.length === 0 && (
-                <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center gap-2 rounded-ds-card border border-dashed border-ds-border bg-ds-subtle px-4 py-8">
+                  <div className="w-10 h-10 rounded-full bg-ds-subtle flex items-center justify-center text-ds-text-tertiary">
                     <Layers className="w-5 h-5 stroke-[1.5]" />
                   </div>
-                  <p className="text-xs font-bold text-slate-600">暂无模拟策略</p>
-                  <p className="text-[11px] text-slate-400">点击下方「新增策略」添加基准策略，空列表将按无策略模拟</p>
+                  <p className="text-xs font-bold text-ds-text-secondary">暂无模拟策略</p>
+                  <p className="text-ds-caption text-ds-text-tertiary">点击下方「新增策略」添加基准策略，空列表将按无策略模拟</p>
                 </div>
               )}
 
@@ -574,19 +574,19 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                   <div
                     key={item.id}
                     onClick={() => setSelectedId(item.id)}
-                    className={`group rounded-xl border-2 px-3 py-2.5 cursor-pointer transition-all relative ${
+                    className={`group rounded-ds-card border-2 px-3 py-2.5 cursor-pointer transition-all relative ${
                       isSel
-                        ? "border-emerald-500 bg-emerald-50/40 shadow-xs"
-                        : "border-slate-200 bg-white hover:border-slate-300"
+                        ? "border-emerald-500 bg-emerald-50/40 shadow-ds-1"
+                        : "border-ds-border bg-ds-surface hover:border-ds-border-2"
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                      <div className={`w-7 h-7 rounded-ds-block flex items-center justify-center shrink-0 ${
                         item.sourceType === "manual"
-                          ? "bg-violet-50 text-violet-600"
+                          ? "bg-ds-secondary-soft text-violet-600"
                           : isNone
-                          ? "bg-slate-100 text-slate-400"
-                          : "bg-emerald-50 text-emerald-600"
+                          ? "bg-ds-subtle text-ds-text-tertiary"
+                          : "bg-ds-primary-soft text-ds-primary-text"
                       }`}>
                         {item.sourceType === "manual" ? (
                           <Settings2 className="w-3.5 h-3.5" />
@@ -597,17 +597,17 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs font-bold text-slate-800 truncate leading-tight">
+                        <div className="text-xs font-bold text-ds-text-primary truncate leading-tight">
                           {item.name || "未命名策略"}
                         </div>
-                        <div className="text-[10px] text-slate-400 mt-0.5 leading-none">
+                        <div className="text-ds-caption text-ds-text-tertiary mt-0.5 leading-none">
                           {item.sourceType === "manual" ? "手动自定义策略" : "已有模版策略"}
                         </div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         {dirty && (
                           <span
-                            className="w-2 h-2 rounded-full bg-amber-400 shadow-sm"
+                            className="w-2 h-2 rounded-full bg-amber-400 shadow-ds-1"
                             title="有未保存的修改"
                           />
                         )}
@@ -617,7 +617,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                             e.stopPropagation();
                             removeItem(item.id);
                           }}
-                          className="opacity-0 group-hover:opacity-100 text-slate-300 hover:text-rose-600 hover:bg-rose-50 p-1 rounded-md transition-all shrink-0 cursor-pointer"
+                          className="opacity-0 group-hover:opacity-100 text-ds-disabled hover:text-ds-danger-text hover:bg-ds-danger-soft p-1 rounded-ds-control transition-all shrink-0 cursor-pointer"
                           title="删除该策略"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -626,14 +626,14 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100/90">
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${
+                      <span className={`text-ds-caption font-bold px-1.5 py-0.5 rounded-ds-control border ${
                         item.scopeType === "all"
-                          ? "border-slate-300 bg-slate-100 text-slate-600"
-                          : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          ? "border-ds-border-2 bg-ds-subtle text-ds-text-secondary"
+                          : "border-[var(--ds-primary-border)] bg-ds-primary-soft text-ds-primary-text"
                       }`}>
                         {scope.label}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-ds-caption font-mono text-ds-text-tertiary">
                         覆盖 {covered} 天
                       </span>
                     </div>
@@ -646,12 +646,12 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
             <div className="border-t border-slate-100 p-3 space-y-1.5">
               <button
                 onClick={addBlankStrategy}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#00B06B] hover:bg-emerald-50 rounded-lg border-2 border-dashed border-emerald-300 hover:border-emerald-400 transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[var(--ds-primary-text)] hover:bg-ds-primary-soft rounded-ds-block border-2 border-dashed border-[var(--ds-primary-border)] hover:border-emerald-400 transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 新增策略
               </button>
-              <p className="text-[10px] text-slate-400 leading-relaxed px-1">
+              <p className="text-ds-caption text-ds-text-tertiary leading-relaxed px-1">
                 <Info className="w-3 h-3 inline -mt-0.5 mr-0.5" />
                 新增后在右侧详情中选择已有策略模版或手动自定义
               </p>
@@ -661,10 +661,10 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
             <div className="flex-1 px-4 py-4 space-y-5 overflow-y-auto">
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-slate-900">公共参数</h3>
+                  <h3 className="text-xs font-bold text-ds-text-primary">公共参数</h3>
                   <button
                     onClick={resetSimParams}
-                    className="flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:bg-slate-50 border border-slate-200 px-2 py-1 rounded-md transition-colors cursor-pointer"
+                    className="flex items-center gap-1 text-ds-caption font-bold text-ds-text-secondary hover:bg-ds-subtle border border-ds-border px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     恢复默认
@@ -678,24 +678,24 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     { key: "socLower" as SimParamKey, label: "SOC 下限", unit: "%" },
                   ]).map((f) => (
                     <label key={f.key} className="block">
-                      <span className="text-[10px] text-slate-400 block mb-1">{f.label}</span>
-                      <span className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 focus-within:border-emerald-400">
+                      <span className="text-ds-caption text-ds-text-tertiary block mb-1">{f.label}</span>
+                      <span className="flex items-center gap-1 rounded-ds-block border border-ds-border bg-ds-surface px-2 py-1.5 focus-within:border-emerald-400">
                         <input
                           type="number"
                           value={simParams[f.key]}
                           onChange={(e) => setSimParams((prev) => ({ ...prev, [f.key]: e.target.value }))}
-                          className="w-full min-w-0 text-xs font-bold text-slate-800 outline-none bg-transparent"
+                          className="w-full min-w-0 text-xs font-bold text-ds-text-primary outline-none bg-transparent"
                         />
-                        <span className="text-[10px] text-slate-400 shrink-0">{f.unit}</span>
+                        <span className="text-ds-caption text-ds-text-tertiary shrink-0">{f.unit}</span>
                       </span>
                     </label>
                   ))}
                 </div>
-                <div className="mt-1.5 text-[10px] text-slate-400">{defaultParams.at} · 当月最早</div>
+                <div className="mt-1.5 text-ds-caption text-ds-text-tertiary">{defaultParams.at} · 当月最早</div>
               </div>
 
               <div className="border-t border-slate-100 pt-4">
-                <h3 className="text-xs font-bold text-slate-900">光伏数据</h3>
+                <h3 className="text-xs font-bold text-ds-text-primary">光伏数据</h3>
                 <div className="mt-2 space-y-1.5">
                   {([
                     { key: "actual" as PvDataMode, title: "当月真实数据仿真" },
@@ -704,16 +704,16 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     <button
                       key={m.key}
                       onClick={() => setPvMode(m.key)}
-                      className={`w-full flex items-center gap-2 rounded-lg border px-2.5 py-2 text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`w-full flex items-center gap-2 rounded-ds-block border px-2.5 py-2 text-ds-caption font-bold transition-colors cursor-pointer ${
                         pvMode === m.key
-                          ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                          ? "border-[var(--ds-primary-border)] bg-ds-primary-soft text-ds-primary-text"
+                          : "border-ds-border bg-ds-surface text-ds-text-secondary hover:border-ds-border-2"
                       }`}
                     >
                       <span className={`w-3 h-3 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                        pvMode === m.key ? "border-emerald-500" : "border-slate-300"
+                        pvMode === m.key ? "border-emerald-500" : "border-ds-border-2"
                       }`}>
-                        {pvMode === m.key && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                        {pvMode === m.key && <span className="w-1.5 h-1.5 rounded-full bg-ds-primary" />}
                       </span>
                       {m.title}
                     </button>
@@ -728,34 +728,34 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
         {/* ============ RIGHT: 策略详情 ============ */}
         <section className="flex-1 min-w-0 space-y-4">
           {!selected ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-white/60 min-h-[420px] flex flex-col items-center justify-center gap-3 text-center p-10">
-              <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+            <div className="rounded-ds-card border border-dashed border-ds-border bg-white/60 min-h-[420px] flex flex-col items-center justify-center gap-3 text-center p-10">
+              <div className="w-14 h-14 rounded-full bg-ds-subtle flex items-center justify-center text-ds-text-tertiary">
                 <Settings2 className="w-7 h-7 stroke-[1.5]" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-700">未选择策略</h3>
-                <p className="text-xs text-slate-400 mt-1">在左侧选择或新增一条策略后，可在此编辑其详情与应用范围</p>
+                <h3 className="text-sm font-bold text-ds-text-primary">未选择策略</h3>
+                <p className="text-xs text-ds-text-tertiary mt-1">在左侧选择或新增一条策略后，可在此编辑其详情与应用范围</p>
               </div>
             </div>
           ) : (
             <>
               {/* Card 1: 应用范围 */}
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+              <div className="bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 p-5 space-y-4">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <span className="font-mono text-slate-400 text-xs">1</span>
+                  <h3 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+                    <span className="font-mono text-ds-text-tertiary text-xs">1</span>
                     应用范围
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">选择本策略作用于当月的日期范围</p>
+                  <p className="text-xs text-ds-text-tertiary mt-0.5">选择本策略作用于当月的日期范围</p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3 space-y-2.5">
+                <div className="rounded-ds-card border border-ds-border bg-ds-subtle p-3 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
-                        <CalendarDays className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="text-ds-caption font-bold text-ds-text-secondary flex items-center gap-1.5">
+                        <CalendarDays className="w-3.5 h-3.5 text-ds-primary-text" />
                         勾选 {monthLabel} 中应用本策略的日期
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">已选 {selected.customDates.length} 天</span>
+                      <span className="text-ds-caption text-ds-text-tertiary font-mono">已选 {selected.customDates.length} 天</span>
                     </div>
                     <div className="grid grid-cols-7 gap-1.5">
                       {Array.from({ length: DAYS_IN_MONTH }, (_, i) => i + 1).map((d) => {
@@ -772,14 +772,14 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                             key={d}
                             onClick={() => toggleCustomDate(d)}
                             title={abnormalTitle}
-                            className={`relative flex flex-col items-center rounded-lg py-1 px-0.5 border transition-all ${
+                            className={`relative flex flex-col items-center rounded-ds-block py-1 px-0.5 border transition-all ${
                               on
-                                ? "bg-emerald-600 border-emerald-600 text-white shadow-xs cursor-pointer"
+                                ? "bg-ds-primary-hover border-emerald-600 text-white shadow-ds-1 cursor-pointer"
                                 : occupier
-                                ? "bg-white border-dashed border-rose-300 text-slate-500 hover:border-rose-400 cursor-pointer"
+                                ? "bg-ds-surface border-dashed border-rose-300 text-ds-text-secondary hover:border-rose-400 cursor-pointer"
                                 : weekend
                                 ? "bg-amber-50/70 border-amber-100 text-amber-600/80 hover:border-amber-300 cursor-pointer"
-                                : "bg-white border-slate-200 text-slate-600 hover:border-emerald-300 cursor-pointer"
+                                : "bg-ds-surface border-ds-border text-ds-text-secondary hover:border-[var(--ds-primary-border)] cursor-pointer"
                             }`}
                           >
                             {/* 异常角标：不占格子空间，选中态下换成白底保证可读 */}
@@ -793,11 +793,11 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                               </span>
                             )}
                             {occupier && !on && (
-                              <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-rose-400" title={`已被「${occupier}」占用`} />
+                              <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-ds-danger" title={`已被「${occupier}」占用`} />
                             )}
-                            <span className="text-[11px] font-bold leading-none">{d}</span>
-                            <span className={`text-[9px] leading-tight mt-0.5 max-w-full truncate ${
-                              on ? "text-white/80" : occupier ? "text-rose-400/90" : "text-slate-400"
+                            <span className="text-ds-caption font-bold leading-none">{d}</span>
+                            <span className={`text-ds-caption leading-tight mt-0.5 max-w-full truncate ${
+                              on ? "text-white/80" : occupier ? "text-rose-400/90" : "text-ds-text-tertiary"
                             }`}>
                               {abnormal ? ABNORMAL_LABEL : occupier ? occupier.slice(0, 3) : `周${WEEKDAY_SHORT[(d - 1) % 7]}`}
                             </span>
@@ -813,7 +813,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           updateItem(selected.id, { customDates: all });
                           if (taken > 0) showToast(`已选中全部 ${all.length} 天，其中 ${taken} 天当前由其它策略应用，保存时将替换`);
                         }}
-                        className="text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-1 rounded-md transition-colors cursor-pointer"
+                        className="text-ds-caption font-bold text-ds-primary-text bg-ds-primary-soft hover:bg-ds-primary-soft border border-[var(--ds-primary-border)] px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
                       >
                         全部
                       </button>
@@ -826,7 +826,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           updateItem(selected.id, { customDates: wkds });
                           if (taken > 0) showToast(`已选中 ${wkds.length} 天，其中 ${taken} 天当前由其它策略应用，保存时将替换`);
                         }}
-                        className="text-[10px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-1 rounded-md transition-colors cursor-pointer"
+                        className="text-ds-caption font-bold text-ds-info-text bg-ds-info-soft hover:bg-blue-100 border border-[var(--ds-info-border)] px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
                       >
                         一键选工作日
                       </button>
@@ -839,13 +839,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           updateItem(selected.id, { customDates: wends });
                           if (taken > 0) showToast(`已选中 ${wends.length} 天，其中 ${taken} 天当前由其它策略应用，保存时将替换`);
                         }}
-                        className="text-[10px] font-bold text-amber-600 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-1 rounded-md transition-colors cursor-pointer"
+                        className="text-ds-caption font-bold text-ds-warning-text bg-ds-warning-soft hover:bg-ds-warning-soft border border-[var(--ds-warning-border)] px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
                       >
                         一键选非工作日
                       </button>
                       <button
                         onClick={() => updateItem(selected.id, { customDates: [] })}
-                        className="text-[10px] font-bold text-slate-500 hover:text-rose-600 px-2 py-1 rounded-md transition-colors cursor-pointer"
+                        className="text-ds-caption font-bold text-ds-text-secondary hover:text-ds-danger-text px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
                       >
                         清空
                       </button>
@@ -854,12 +854,12 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     {abnormalSet.size > 0 && (() => {
                       const picked = selected.customDates.filter((x) => abnormalSet.has(x));
                       return (
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-[10px] text-slate-500">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-ds-caption text-ds-text-secondary">
                           <span className="inline-flex items-center gap-1">
                             <span className="w-2 h-2 rounded-full" style={{ background: ABNORMAL_COLOR }} />
                             异常日（可勾选，回测结果仅供参考）
                           </span>
-                          <span className="text-slate-400">本月 {abnormalSet.size} 天</span>
+                          <span className="text-ds-text-tertiary">本月 {abnormalSet.size} 天</span>
                           {picked.length > 0 && (
                             <span className="font-bold" style={{ color: ABNORMAL_COLOR }}>已选 {picked.length} 天：{picked.map((x) => `${x}日`).join('、')}</span>
                           )}
@@ -871,18 +871,18 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               </div>
 
               {/* Card 2: 策略来源（紧贴时段详情） */}
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+              <div className="bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 p-5 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span className="font-mono text-slate-400 text-xs">2</span>
+                    <h3 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+                      <span className="font-mono text-ds-text-tertiary text-xs">2</span>
                       策略来源
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">选择已有策略模版，或在下方时段区手动自定义充放参数</p>
+                    <p className="text-xs text-ds-text-tertiary mt-0.5">选择已有策略模版，或在下方时段区手动自定义充放参数</p>
                   </div>
 
                   {/* Source Segmented */}
-                  <div className="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl">
+                  <div className="flex items-center gap-1 bg-ds-subtle p-1 rounded-ds-card">
                     <button
                       onClick={() => {
                         if (!selected || selected.sourceType === "template") return;
@@ -898,10 +898,10 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           name: tpl ? tpl.name : selected.name,
                         });
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-ds-block text-xs font-bold transition-all cursor-pointer ${
                         selected.sourceType === "template"
-                          ? "bg-white text-emerald-700 shadow-xs border border-slate-200"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "bg-ds-surface text-ds-primary-text shadow-ds-1 border border-ds-border"
+                          : "text-ds-text-secondary hover:text-ds-text-primary"
                       }`}
                     >
                       <Zap className="w-3 h-3 inline -mt-0.5 mr-1" />
@@ -916,10 +916,10 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           manualPeriods: displayedPeriods.length ? clonePeriods(displayedPeriods) : EMPTY_MANUAL_PERIODS(),
                         });
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-ds-block text-xs font-bold transition-all cursor-pointer ${
                         selected.sourceType === "manual"
-                          ? "bg-white text-violet-700 shadow-xs border border-slate-200"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "bg-ds-surface text-violet-700 shadow-ds-1 border border-ds-border"
+                          : "text-ds-text-secondary hover:text-ds-text-primary"
                       }`}
                     >
                       <Settings2 className="w-3 h-3 inline -mt-0.5 mr-1" />
@@ -932,7 +932,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                   {selected.sourceType === "template" ? (
                     /* 模版来源：名称跟随模版，不提供自定义命名 */
                     <div className="lg:col-span-2">
-                      <label className="text-[11px] font-medium text-slate-500 block mb-1.5">选择策略模版</label>
+                      <label className="text-ds-caption font-medium text-ds-text-secondary block mb-1.5">选择策略模版</label>
                       <div className="relative">
                         <select
                           value={selected.templateId}
@@ -941,13 +941,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                             const tpl = PRESET_TEMPLATES.find((t) => t.id === tplId) || null;
                             updateItem(selected.id, { templateId: tplId, name: tpl ? tpl.name : selected.name });
                           }}
-                          className="w-full appearance-none bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-medium rounded-lg px-3 py-2.5 pr-8 outline-none cursor-pointer transition-colors shadow-2xs"
+                          className="w-full appearance-none bg-ds-surface border border-ds-border hover:border-ds-border-2 text-ds-text-primary text-xs font-medium rounded-ds-block px-3 py-2.5 pr-8 outline-none cursor-pointer transition-colors shadow-ds-1"
                         >
                           {PRESET_TEMPLATES.filter((t) => t.id !== "tpl_none").map((tpl) => (
                             <option key={tpl.id} value={tpl.id}>{tpl.name}</option>
                           ))}
                         </select>
-                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-ds-text-tertiary">
                           <ChevronDown className="w-4 h-4" />
                         </div>
                       </div>
@@ -956,16 +956,16 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     <>
                       {/* 手动自定义：需要命名 */}
                       <div>
-                        <label className="text-[11px] font-medium text-slate-500 block mb-1.5">策略名称</label>
+                        <label className="text-ds-caption font-medium text-ds-text-secondary block mb-1.5">策略名称</label>
                         <input
                           value={selected.name}
                           onChange={(e) => updateItem(selected.id, { name: e.target.value })}
                           placeholder="请输入策略名称"
-                          className="w-full bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-medium rounded-lg px-3 py-2.5 outline-none transition-colors shadow-2xs focus:border-emerald-400"
+                          className="w-full bg-ds-surface border border-ds-border hover:border-ds-border-2 text-ds-text-primary text-xs font-medium rounded-ds-block px-3 py-2.5 outline-none transition-colors shadow-ds-1 focus:border-emerald-400"
                         />
                       </div>
                       <div className="flex items-end pb-1">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-violet-600 bg-violet-50 border border-violet-200 px-2.5 py-1.5 rounded-lg">
+                        <span className="inline-flex items-center gap-1.5 text-ds-caption font-medium text-violet-600 bg-ds-secondary-soft border border-violet-200 px-2.5 py-1.5 rounded-ds-block">
                           <Settings2 className="w-3 h-3" />
                           手动自定义 · 可在下方时段区自由增删
                         </span>
@@ -976,15 +976,15 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               </div>
 
               {/* Card 3: 计划时段配置详情 */}
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+              <div className="bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span className="font-mono text-slate-400 text-xs">3</span>
+                    <h3 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+                      <span className="font-mono text-ds-text-tertiary text-xs">3</span>
                       计划时段配置详情
 
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-ds-text-tertiary mt-0.5">
                       {isManualMode
                         ? "手动定义各时段的充放电保留率与功率参数"
                         : "所选策略模版在各时段的运行参数详情"}
@@ -993,7 +993,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                   {isManualMode && (
                     <button
                       onClick={addManualPeriod}
-                      className="flex items-center gap-1 text-xs font-bold text-[#00B06B] hover:text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 transition-colors cursor-pointer"
+                      className="flex items-center gap-1 text-xs font-bold text-[var(--ds-primary-text)] hover:text-ds-primary-text bg-ds-primary-soft px-3 py-1.5 rounded-ds-block border border-[var(--ds-primary-border)] transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       新增计划时段
@@ -1002,13 +1002,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                 </div>
 
                 {displayedPeriods.length === 0 ? (
-                  <div className="p-8 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 text-center space-y-3">
-                    <div className="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                  <div className="p-8 rounded-ds-card border border-dashed border-ds-border bg-ds-subtle text-center space-y-3">
+                    <div className="w-12 h-12 mx-auto rounded-full bg-ds-subtle flex items-center justify-center text-ds-text-tertiary">
                       <RotateCcw className="w-6 h-6 stroke-[1.5]" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-xs font-bold text-slate-700">当前策略为「无策略（未配置）」</h4>
-                      <p className="text-[11px] text-slate-400 max-w-md mx-auto">
+                      <h4 className="text-xs font-bold text-ds-text-primary">当前策略为「无策略（未配置）」</h4>
+                      <p className="text-ds-caption text-ds-text-tertiary max-w-md mx-auto">
                         该策略覆盖的日期将不执行任何固定充放电基准策略，储能和光伏在基准对比中按自然自发自用状态计算。
                       </p>
                     </div>
@@ -1016,24 +1016,24 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                 ) : (
                   <div className="space-y-3">
                     {displayedPeriods.map((period, pIdx) => (
-                      <div key={period.id || pIdx} className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <div key={period.id || pIdx} className="rounded-ds-card border border-ds-border overflow-hidden bg-ds-surface">
                         {/* Period Top Bar */}
-                        <div className="bg-[#F8FAFC] px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-                          <div className="font-bold text-slate-900 flex items-center gap-2">
+                        <div className="bg-[var(--ds-bg-subtle)] px-4 py-2.5 border-b border-ds-border flex flex-wrap items-center justify-between gap-3 text-xs text-ds-text-secondary">
+                          <div className="font-bold text-ds-text-primary flex items-center gap-2">
                             <span>{period.title}</span>
                           </div>
                           <div className="flex items-center gap-6 text-xs">
                             <div>
-                              <span className="text-slate-400 mr-2">适用时段</span>
-                              <span className="font-medium text-slate-800 font-mono">{period.timeRange}</span>
+                              <span className="text-ds-text-tertiary mr-2">适用时段</span>
+                              <span className="font-medium text-ds-text-primary font-mono">{period.timeRange}</span>
                             </div>
                             <div>
-                              <span className="text-slate-400 mr-2">充电预留容量</span>
-                              <span className="font-medium text-slate-800 font-mono">{period.chargeReserve}</span>
+                              <span className="text-ds-text-tertiary mr-2">充电预留容量</span>
+                              <span className="font-medium text-ds-text-primary font-mono">{period.chargeReserve}</span>
                             </div>
                             <div>
-                              <span className="text-slate-400 mr-2">放电预留容量</span>
-                              <span className="font-medium text-slate-800 font-mono">{period.dischargeReserve}</span>
+                              <span className="text-ds-text-tertiary mr-2">放电预留容量</span>
+                              <span className="font-medium text-ds-text-primary font-mono">{period.dischargeReserve}</span>
                             </div>
                             {isManualMode && (
                               <button
@@ -1043,7 +1043,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                                     manualPeriods: selected.manualPeriods.filter((p) => p.id !== period.id),
                                   });
                                 }}
-                                className="text-slate-400 hover:text-rose-600 transition-colors p-1 cursor-pointer"
+                                className="text-ds-text-tertiary hover:text-ds-danger-text transition-colors p-1 cursor-pointer"
                                 title="删除该时段"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1057,15 +1057,15 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           {period.subStrategies?.map((sub, sIdx) => (
                             <div key={sub.id || sIdx} className="space-y-2">
                               <div className="flex items-center gap-2">
-                                <span className="text-xs text-slate-500 font-medium">策略{sIdx + 1}</span>
-                                <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${sub.badgeColor}`}>
+                                <span className="text-xs text-ds-text-secondary font-medium">策略{sIdx + 1}</span>
+                                <span className={`text-ds-caption font-bold px-2 py-0.5 rounded-ds-tag border ${sub.badgeColor}`}>
                                   {sub.name}
                                 </span>
                               </div>
                               {sub.type === "arbitrage" ? (
-                                <div className="border border-slate-100 rounded-lg overflow-hidden">
+                                <div className="border border-slate-100 rounded-ds-block overflow-hidden">
                                   <table className="w-full text-left text-xs">
-                                    <thead className="bg-[#FAFAFA] text-slate-400 font-normal border-b border-slate-100">
+                                    <thead className="bg-[var(--ds-bg-subtle)] text-ds-text-tertiary font-normal border-b border-slate-100">
                                       <tr>
                                         <th className="px-4 py-2 font-normal">适用时段</th>
                                         <th className="px-4 py-2 font-normal">充放电模式</th>
@@ -1073,7 +1073,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                                       </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100">
-                                      <tr className="text-slate-700 font-medium">
+                                      <tr className="text-ds-text-primary font-medium">
                                         <td className="px-4 py-2 font-mono">{sub.timeRange || period.timeRange}</td>
                                         <td className="px-4 py-2">{sub.mode || "放电"}</td>
                                         <td className="px-4 py-2 font-mono">{sub.power || "130"}</td>
@@ -1082,25 +1082,25 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                                   </table>
                                 </div>
                               ) : sub.type === "demand" ? (
-                                <div className="bg-[#FAFAFA] p-3 rounded-lg border border-slate-100 flex flex-wrap items-center gap-8 text-xs text-slate-600">
+                                <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-block border border-slate-100 flex flex-wrap items-center gap-8 text-xs text-ds-text-secondary">
                                   <div>
-                                    <span className="text-slate-400 mr-2">允许充电偏移量</span>
-                                    <span className="font-bold text-slate-800 font-mono">{sub.chargeOffset || "120 kW"}</span>
+                                    <span className="text-ds-text-tertiary mr-2">允许充电偏移量</span>
+                                    <span className="font-bold text-ds-text-primary font-mono">{sub.chargeOffset || "120 kW"}</span>
                                   </div>
                                   <div>
-                                    <span className="text-slate-400 mr-2">储能允许充电阈值</span>
-                                    <span className="font-bold text-slate-800 font-mono">{sub.chargeThreshold || "425 kW"}</span>
+                                    <span className="text-ds-text-tertiary mr-2">储能允许充电阈值</span>
+                                    <span className="font-bold text-ds-text-primary font-mono">{sub.chargeThreshold || "425 kW"}</span>
                                   </div>
                                 </div>
                               ) : (
-                                <div className="bg-[#FAFAFA] p-3 rounded-lg border border-slate-100 flex flex-wrap items-center gap-8 text-xs text-slate-600">
+                                <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-block border border-slate-100 flex flex-wrap items-center gap-8 text-xs text-ds-text-secondary">
                                   <div>
-                                    <span className="text-slate-400 mr-2">允许放电偏移量</span>
-                                    <span className="font-bold text-slate-800 font-mono">{sub.dischargeOffset || "50 kW"}</span>
+                                    <span className="text-ds-text-tertiary mr-2">允许放电偏移量</span>
+                                    <span className="font-bold text-ds-text-primary font-mono">{sub.dischargeOffset || "50 kW"}</span>
                                   </div>
                                   <div>
-                                    <span className="text-slate-400 mr-2">储能允许放电阈值</span>
-                                    <span className="font-bold text-slate-800 font-mono">{sub.dischargeThreshold || "495 kW"}</span>
+                                    <span className="text-ds-text-tertiary mr-2">储能允许放电阈值</span>
+                                    <span className="font-bold text-ds-text-primary font-mono">{sub.dischargeThreshold || "495 kW"}</span>
                                   </div>
                                 </div>
                               )}
@@ -1114,36 +1114,36 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               </div>
 
               {/* Card 4: 配置预览 */}
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-3">
+              <div className="bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1 p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <span className="font-mono text-slate-400 text-xs">4</span>
+                  <h3 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+                    <span className="font-mono text-ds-text-tertiary text-xs">4</span>
                     配置预览
                   </h3>
-                  <span className="text-xs text-slate-400">24小时策略时段分布（按时间顺序）</span>
+                  <span className="text-xs text-ds-text-tertiary">24小时策略时段分布（按时间顺序）</span>
                 </div>
                 {displayedPeriods.length === 0 ? (
-                  <div className="w-full border border-dashed border-slate-200 rounded-lg p-3 bg-[#FAFAFA] flex items-center justify-center min-h-[44px]">
-                    <span className="text-xs text-slate-400 font-medium">⚪ 当前为无策略状态，24小时无基准充放排程约束</span>
+                  <div className="w-full border border-dashed border-ds-border rounded-ds-block p-3 bg-[var(--ds-bg-subtle)] flex items-center justify-center min-h-[44px]">
+                    <span className="text-xs text-ds-text-tertiary font-medium">⚪ 当前为无策略状态，24小时无基准充放排程约束</span>
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <div className="w-full border border-slate-200 rounded-lg p-2 bg-[#FAFAFA] flex items-center gap-2 min-h-[44px] overflow-x-auto">
+                    <div className="w-full border border-ds-border rounded-ds-block p-2 bg-[var(--ds-bg-subtle)] flex items-center gap-2 min-h-[44px] overflow-x-auto">
                       {[...displayedPeriods]
                         .sort((a, b) => (a.timeRange || "").localeCompare(b.timeRange || ""))
                         .map((period) => (
                           <div
                             key={period.id}
-                            className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-slate-200 rounded-md shrink-0 shadow-2xs"
+                            className="flex items-center gap-1.5 px-2.5 py-1 bg-ds-surface border border-ds-border rounded-ds-control shrink-0 shadow-ds-1"
                             title={`${period.title} · ${period.timeRange}`}
                           >
-                            <span className="text-[10px] font-bold text-slate-500 font-mono border-r border-slate-100 pr-1.5">
+                            <span className="text-ds-caption font-bold text-ds-text-secondary font-mono border-r border-slate-100 pr-1.5">
                               {period.timeRange}
                             </span>
                             {period.subStrategies?.map((sub, i) => (
                               <span
                                 key={i}
-                                className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sub.badgeColor}`}
+                                className={`text-ds-caption font-bold px-1.5 py-0.5 rounded-ds-tag border ${sub.badgeColor}`}
                               >
                                 {sub.name}
                               </span>
@@ -1151,7 +1151,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           </div>
                         ))}
                     </div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 px-0.5">
+                    <div className="flex items-center justify-between text-ds-caption font-mono text-ds-text-tertiary px-0.5">
                       <span>00:00</span>
                       <span>06:00</span>
                       <span>12:00</span>
@@ -1166,12 +1166,12 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               {(() => {
                 const dirty = isDirty(selected);
                 return (
-                  <div className={`flex items-center justify-between rounded-2xl border p-4 transition-all ${
+                  <div className={`flex items-center justify-between rounded-ds-card border p-4 transition-all ${
                     dirty
-                      ? "border-amber-200 bg-amber-50/60"
-                      : "border-slate-200 bg-white"
+                      ? "border-[var(--ds-warning-border)] bg-amber-50/60"
+                      : "border-ds-border bg-ds-surface"
                   }`}>
-                    <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                    <span className="text-xs font-medium text-ds-text-secondary flex items-center gap-1.5">
                       {dirty ? (
                         <>
                           <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -1179,7 +1179,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                         </>
                       ) : (
                         <>
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          <CheckCircle2 className="w-4 h-4 text-ds-primary-text" />
                           该策略配置已保存
                         </>
                       )}
@@ -1188,13 +1188,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => revertItem(selected.id)}
-                          className="px-4 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer border border-slate-200"
+                          className="px-4 py-1.5 text-xs font-medium text-ds-text-secondary hover:bg-ds-subtle rounded-ds-block transition-colors cursor-pointer border border-ds-border"
                         >
                           取消
                         </button>
                         <button
                           onClick={() => saveItem(selected.id)}
-                          className="px-5 py-1.5 text-xs font-bold bg-[#00B06B] hover:bg-[#00965b] text-white rounded-lg transition-all cursor-pointer shadow-sm flex items-center gap-1.5"
+                          className="px-5 py-1.5 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block transition-all cursor-pointer shadow-ds-1 flex items-center gap-1.5"
                         >
                           <Check className="w-3.5 h-3.5" />
                           保存
@@ -1212,24 +1212,24 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
       {/* 日期冲突确认弹窗 */}
       {confirmBox && (
         <div
-          className="fixed inset-0 z-[80] bg-slate-900/50 flex items-center justify-center p-4"
+          className="ds-overlay "
           onClick={() => setConfirmBox(null)}
         >
           <div
-            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4"
+            className="bg-ds-surface rounded-ds-card shadow-ds-2 max-w-md w-full p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-full bg-ds-warning-soft border border-[var(--ds-warning-border)] flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5 text-amber-500" />
               </span>
-              <h3 className="text-sm font-bold text-slate-900">{confirmBox.title}</h3>
+              <h3 className="text-sm font-bold text-ds-text-primary">{confirmBox.title}</h3>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">{confirmBox.message}</p>
+            <p className="text-xs text-ds-text-secondary leading-relaxed">{confirmBox.message}</p>
             <div className="flex justify-end gap-2 pt-1">
               <button
                 onClick={() => setConfirmBox(null)}
-                className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-ds-text-secondary hover:bg-ds-subtle rounded-ds-block border border-ds-border transition-colors cursor-pointer"
               >
                 取消
               </button>
@@ -1239,7 +1239,7 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                   setConfirmBox(null);
                   fn();
                 }}
-                className="px-5 py-2 text-xs font-bold bg-[#00B06B] hover:bg-[#00965b] text-white rounded-lg shadow-sm transition-all cursor-pointer"
+                className="px-5 py-2 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block shadow-ds-1 transition-all cursor-pointer"
               >
                 确认替换
               </button>
@@ -1249,21 +1249,21 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
       )}
 
       {/* Fixed Bottom Action Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-6 py-3 z-40 flex items-center justify-between shadow-lg">
-        <div className="flex items-center gap-2 text-xs text-rose-500 font-medium">
-          <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+      <div className="fixed bottom-0 left-0 right-0 bg-ds-surface border-t border-ds-border px-6 py-3 z-40 flex items-center justify-between shadow-ds-2">
+        <div className="flex items-center gap-2 text-xs text-ds-danger-text font-medium">
+          <AlertCircle className="w-4 h-4 text-ds-danger-text shrink-0" />
           <span>算法模拟回测将参考本站历史真实负荷，光伏输入采用{pvMode === "actual" ? "当月真实数据" : "当月理论数据"}。</span>
         </div>
         <div className="flex items-center gap-3">
           {dirtyCount > 0 && (
-            <span className="text-xs font-bold text-amber-600 flex items-center gap-1.5">
+            <span className="text-xs font-bold text-ds-warning-text flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-amber-400" />
               {dirtyCount} 条策略未保存，开始模拟时将自动保存
             </span>
           )}
           <button
             onClick={handleSave}
-            className="px-6 py-2 text-xs font-bold bg-[#00B06B] hover:bg-[#00965b] text-white rounded-lg transition-all cursor-pointer shadow-sm shadow-emerald-100 flex items-center gap-1.5"
+            className="px-6 py-2 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block transition-all cursor-pointer shadow-ds-1 shadow-ds-1-100 flex items-center gap-1.5"
           >
             <Play className="w-4 h-4" />
             开始模拟

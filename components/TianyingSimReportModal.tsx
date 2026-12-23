@@ -38,13 +38,13 @@ interface TianyingSimReportModalProps {
 }
 
 const C = {
-  green: '#1E9C7E',
-  greenDeep: '#17705A',
-  blue: '#3B82F6',
-  amber: '#F59E0B',
-  ink: '#1A2A3A',
-  slate: '#5A6B7C',
-  line: '#EAEDF2',
+  green: 'var(--ds-primary)',
+  greenDeep: 'var(--ds-primary-text)',
+  blue: 'var(--ds-info)',
+  amber: 'var(--ds-warning)',
+  ink: 'var(--ds-text-primary)',
+  slate: 'var(--ds-text-secondary)',
+  line: 'var(--ds-bg-subtle)',
   bg: '#F7F9FB',
 };
 
@@ -72,32 +72,32 @@ export default function TianyingSimReportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[#1A2A3A]/55 backdrop-blur-[2px]" onClick={handleClose} />
+    <div className="ds-overlay ">
+      <div className="absolute inset-0 bg-[var(--ds-bg-elevated)]/55 backdrop-blur-[2px]" onClick={handleClose} />
 
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-[1080px] h-[860px] max-h-[94vh] flex flex-col overflow-hidden border border-[#DCE3EB]">
+      <div className="relative bg-ds-surface rounded-ds-card shadow-ds-2 w-full max-w-[1080px] h-[860px] max-h-[94vh] flex flex-col overflow-hidden border border-[#DCE3EB]">
         {/* ------------------------------ 报告头 ------------------------------ */}
         <div className="relative shrink-0 bg-gradient-to-br from-[#1A2A3A] via-[#1E3A46] to-[#17705A] text-white px-6 py-5">
           <button
             type="button"
             onClick={handleClose}
-            className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/10 text-white/70 transition-colors"
+            className="absolute top-4 right-4 p-1.5 rounded-ds-block hover:bg-white/10 text-white/70 transition-colors"
           >
             <X size={18} />
           </button>
 
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/12 border border-white/20 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-ds-card bg-white/12 border border-white/20 flex items-center justify-center shrink-0">
               <Sparkles size={20} className="text-[#7BE0C0]" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-lg font-bold tracking-tight">天盈 AI 站点策略&收益体检报告</h2>
-                <span className="px-2 py-0.5 rounded-md bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-bold">
                   站点策略体检
                 </span>
               </div>
-              <p className="text-[12px] text-white/70 mt-1">
+              <p className="text-ds-secondary text-white/70 mt-1">
                 {TY_META.station} · {TY_META.region} · {TY_META.periodLabel} · {TY_META.version}
               </p>
             </div>
@@ -105,20 +105,20 @@ export default function TianyingSimReportModal({
 
           {/* 核心结论条 */}
           <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <div className="lg:col-span-2 rounded-xl bg-white/8 border border-white/15 px-4 py-3">
-              <div className="text-[11px] text-white/60">基于站点历史负荷与光伏数据回算</div>
+            <div className="lg:col-span-2 rounded-ds-card bg-white/8 border border-white/15 px-4 py-3">
+              <div className="text-ds-caption text-white/60">基于站点历史负荷与光伏数据回算</div>
               <div className="mt-1 flex items-baseline gap-2 flex-wrap">
-                <span className="text-[22px] font-black font-mono">
+                <span className="text-ds-display font-black font-mono">
                   +{fmt(TY_SIM_DELTA.net, 0)}
                 </span>
                 <span className="text-xs text-white/70">元 / 月</span>
-                <span className="ml-1 px-2 py-0.5 rounded-md bg-[#7BE0C0]/18 text-[#9DECD3] text-[11px] font-bold font-mono">
+                <span className="ml-1 px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/18 text-[#9DECD3] text-ds-caption font-bold font-mono">
                   提升 {fmt(growth, 1)}%
                 </span>
               </div>
             </div>
-            <div className="rounded-xl bg-white/8 border border-white/15 px-4 py-3 flex flex-col justify-center">
-              <div className="text-[11px] text-white/60">增量主来源</div>
+            <div className="rounded-ds-card bg-white/8 border border-white/15 px-4 py-3 flex flex-col justify-center">
+              <div className="text-ds-caption text-white/60">增量主来源</div>
               <div className="mt-1.5 flex items-center gap-2">
                 <Battery size={14} className="text-[#9DECD3]" />
                 <span className="text-sm font-bold">储能收益</span>
@@ -136,7 +136,7 @@ export default function TianyingSimReportModal({
         </div>
 
         {/* ------------------------------ 底部 CTA ------------------------------ */}
-        <div className="shrink-0 border-t border-[#EAEDF2] bg-white px-6 py-4">
+        <div className="shrink-0 border-t border-[var(--ds-bg-subtle)] bg-ds-surface px-6 py-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="min-w-0">
               <label className="flex items-center gap-1.5 cursor-pointer select-none w-fit">
@@ -146,7 +146,7 @@ export default function TianyingSimReportModal({
                   onChange={e => setDontRemind(e.target.checked)}
                   className="w-3.5 h-3.5 accent-[#1E9C7E] cursor-pointer"
                 />
-                <span className="text-[11px] text-[#7F8C8D]">本月不再提示</span>
+                <span className="text-ds-caption text-[var(--ds-text-secondary)]">本月不再提示</span>
               </label>
             </div>
 
@@ -154,14 +154,14 @@ export default function TianyingSimReportModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-4 py-2.5 rounded-lg text-[12px] font-bold text-[#5A6B7C] hover:bg-[#F4F6F9] transition-colors"
+                className="px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold text-[var(--ds-text-secondary)] hover:bg-[var(--ds-bg-subtle)] transition-colors"
               >
                 稍后再说
               </button>
               <button
                 type="button"
                 onClick={handleActivate}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-[13px] font-bold text-white shadow-sm transition-all bg-[#1E9C7E] hover:bg-[#17705A] hover:shadow-md"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-ds-block text-ds-body font-bold text-white shadow-ds-1 transition-all bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] hover:shadow-ds-2"
               >
                 <QrCode size={15} />
                 扫码开通 AI 智能调度
@@ -170,11 +170,11 @@ export default function TianyingSimReportModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 mt-2.5 text-[10px] text-[#9AA7B4]">
-            <CheckCircle2 size={11} className="text-[#1E9C7E]" />
+          <div className="flex items-center gap-2 mt-2.5 text-ds-caption text-[var(--ds-text-tertiary)]">
+            <CheckCircle2 size={11} className="text-[var(--ds-primary-text)]" />
             扫码添加顾问，由顾问完成权限配置与开通
             <span className="text-[#D5DBE2]">·</span>
-            <TrendingUp size={11} className="text-[#3B82F6]" />
+            <TrendingUp size={11} className="text-[var(--ds-info-text)]" />
             开通后按实际增益评估服务价值
           </div>
         </div>

@@ -54,9 +54,9 @@ import {
 } from './tianyingReportData';
 
 const C = {
-  green: '#1E9C7E',
-  blue: '#3B82F6',
-  amber: '#F59E0B',
+  green: 'var(--ds-primary)',
+  blue: 'var(--ds-info)',
+  amber: 'var(--ds-warning)',
 };
 
 /** 电价档位：中文名 + 色带配色（key 与 TY_PRICE.tou 对应） */
@@ -115,25 +115,25 @@ function CaseDayCurveChart({
     }, 0);
 
   return (
-    <div className="rounded-xl border border-[#EAEDF2] overflow-hidden">
+    <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] overflow-hidden">
       {/* 图表标题：右侧常驻关键收益增量，曲线与数字同屏可见 */}
-      <div className="px-5 py-3 border-b border-[#EAEDF2] bg-[#FBFCFD] flex items-start justify-between flex-wrap gap-3">
+      <div className="px-5 py-3 border-b border-[var(--ds-bg-subtle)] bg-[#FBFCFD] flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h4 className="text-[13px] font-bold text-[#1A2A3A]">
+          <h4 className="text-ds-body font-bold text-[var(--ds-text-primary)]">
             {T.chartTitle}
           </h4>
         </div>
         <div className="flex items-center gap-4 shrink-0">
           {metrics.map((m, i) => (
-            <div key={m.label} className={i > 0 ? 'pl-4 border-l border-[#EAEDF2]' : undefined}>
-              <div className="text-[10px] text-[#8A98A6]">{m.label}</div>
+            <div key={m.label} className={i > 0 ? 'pl-4 border-l border-[var(--ds-bg-subtle)]' : undefined}>
+              <div className="text-ds-caption text-[var(--ds-text-tertiary)]">{m.label}</div>
               <div
                 className={`text-base leading-tight font-black font-mono mt-0.5 ${
-                  m.diff > 0 ? 'text-[#E5484D]' : 'text-[#1E9C7E]'
+                  m.diff > 0 ? 'text-[#E5484D]' : 'text-[var(--ds-primary-text)]'
                 }`}
               >
                 {fmtSigned(m.diff, 0)}
-                <span className="text-[10px] font-normal text-[#9AA7B4] ml-0.5">元</span>
+                <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)] ml-0.5">元</span>
               </div>
             </div>
           ))}
@@ -150,15 +150,15 @@ function CaseDayCurveChart({
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFF2F5" />
               <XAxis
                 dataKey="time"
-                tick={{ fontSize: 10, fill: '#93A1B0' }}
-                axisLine={{ stroke: '#EAEDF2' }}
+                tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
+                axisLine={{ stroke: 'var(--ds-bg-subtle)' }}
                 tickLine={false}
                 interval={7}
               />
               <YAxis
                 yAxisId="left"
                 domain={['auto', 'auto']}
-                tick={{ fontSize: 10, fill: '#93A1B0' }}
+                tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
                 axisLine={false}
                 tickLine={false}
                 width={48}
@@ -173,7 +173,7 @@ function CaseDayCurveChart({
                 yAxisId="right"
                 orientation="right"
                 domain={[0, 100]}
-                tick={{ fontSize: 10, fill: '#93A1B0' }}
+                tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
                 axisLine={false}
                 tickLine={false}
                 width={40}
@@ -192,12 +192,12 @@ function CaseDayCurveChart({
                   曲线与面积对齐，即可看出电量被搬去了哪个价位 */}
               <defs>
                 <linearGradient id="tyBuyFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#94A3B8" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#94A3B8" stopOpacity={0.03} />
+                  <stop offset="0%" stopColor="var(--ds-text-tertiary)" stopOpacity={0.18} />
+                  <stop offset="100%" stopColor="var(--ds-text-tertiary)" stopOpacity={0.03} />
                 </linearGradient>
                 <linearGradient id="tySellFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#1E9C7E" stopOpacity={0.2} />
-                  <stop offset="100%" stopColor="#1E9C7E" stopOpacity={0.04} />
+                  <stop offset="0%" stopColor="var(--ds-primary-text)" stopOpacity={0.2} />
+                  <stop offset="100%" stopColor="var(--ds-primary-text)" stopOpacity={0.04} />
                 </linearGradient>
               </defs>
               <Area
@@ -205,7 +205,7 @@ function CaseDayCurveChart({
                 type="stepAfter"
                 dataKey="buy"
                 name="下网购电价格"
-                stroke="#94A3B8"
+                stroke="var(--ds-text-tertiary)"
                 strokeWidth={1}
                 fill="url(#tyBuyFill)"
                 legendType="none"
@@ -215,7 +215,7 @@ function CaseDayCurveChart({
                 type="monotone"
                 dataKey="sell"
                 name="上网电价"
-                stroke="#1E9C7E"
+                stroke="var(--ds-primary-border)"
                 strokeWidth={1}
                 strokeDasharray="4 3"
                 fill="url(#tySellFill)"
@@ -237,22 +237,22 @@ function CaseDayCurveChart({
                     { label: T.legend.simSoc, value: `${p.socSim.toFixed(1)} %` },
                   ];
                   return (
-                    <div className="bg-white p-3 border border-[#EAEDF2] shadow-xl rounded-lg text-[11px]">
-                      <div className="font-bold text-[#1A2A3A] flex items-center gap-1.5 mb-1.5">
+                    <div className="bg-ds-surface p-3 border border-[var(--ds-bg-subtle)] shadow-ds-2 rounded-ds-block text-ds-caption">
+                      <div className="font-bold text-[var(--ds-text-primary)] flex items-center gap-1.5 mb-1.5">
                         {label}
-                        <span className="flex items-center gap-1 font-normal text-[#8A98A6]">
-                          <span className="w-2 h-2 rounded-sm" style={{ background: tier.color }} />
+                        <span className="flex items-center gap-1 font-normal text-[var(--ds-text-tertiary)]">
+                          <span className="w-2 h-2 rounded-ds-tag" style={{ background: tier.color }} />
                           {tier.label}段
                         </span>
                       </div>
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                         {rows.map((r) => (
                           <div key={r.label} className="flex items-center justify-between gap-2 whitespace-nowrap">
-                            <span className="text-[#7F8C8D]">{r.label}</span>
-                            <span className="font-mono font-bold" style={{ color: r.color ?? '#1A2A3A' }}>
+                            <span className="text-[var(--ds-text-secondary)]">{r.label}</span>
+                            <span className="font-mono font-bold" style={{ color: r.color ?? 'var(--ds-text-primary)' }}>
                               {r.value}
                               {r.tag && (
-                                <span className="ml-1 text-[10px] font-normal text-[#9AA7B4]">{r.tag}</span>
+                                <span className="ml-1 text-ds-caption font-normal text-[var(--ds-text-tertiary)]">{r.tag}</span>
                               )}
                             </span>
                           </div>
@@ -267,7 +267,7 @@ function CaseDayCurveChart({
                 type="stepAfter"
                 dataKey="real"
                 name={T.legend.realPower}
-                stroke="#94A3B8"
+                stroke="var(--ds-text-tertiary)"
                 strokeWidth={2}
                 dot={false}
               />
@@ -285,7 +285,7 @@ function CaseDayCurveChart({
                 type="monotone"
                 dataKey="socReal"
                 name={T.legend.realSoc}
-                stroke="#CBD5E1"
+                stroke="var(--ds-border-default)"
                 strokeWidth={1.5}
                 strokeDasharray="3 3"
                 dot={false}
@@ -307,49 +307,49 @@ function CaseDayCurveChart({
 
       {/* 图例：电价面积 + 两条功率线。电价轴不出刻度，价位直接写在这里 */}
       <div className="px-5 pb-3 pt-2 flex items-center gap-x-5 gap-y-2 flex-wrap">
-        <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
-          <span className="w-3 h-3 rounded-sm bg-[#94A3B8]/25 border border-[#94A3B8]/60" />
+        <span className="flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)]">
+          <span className="w-3 h-3 rounded-ds-tag bg-[var(--ds-text-tertiary)]/25 border border-[var(--ds-text-tertiary)]/60" />
           下网购电价格
         </span>
-        <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
-          <span className="w-3 h-3 rounded-sm bg-[#1E9C7E]/20 border border-[#1E9C7E]/60" />
+        <span className="flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)]">
+          <span className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary)]/20 border border-[var(--ds-primary-border)]/60" />
           上网电价
         </span>
-        <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
-          <span className="w-4 h-0.5 bg-[#94A3B8]" />
+        <span className="flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)]">
+          <span className="w-4 h-0.5 bg-[var(--ds-text-tertiary)]" />
           {T.legend.realPower}
           {T.powerNote}
         </span>
-        <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
+        <span className="flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)]">
           <span className="w-4 h-0.5" style={{ background: C.blue }} />
           {T.legend.simPower}
           {T.powerNote}
         </span>
-        <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
-          <span className="w-4 border-t border-dashed border-[#CBD5E1]" />
+        <span className="flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)]">
+          <span className="w-4 border-t border-dashed border-[var(--ds-border-default)]" />
           {T.legend.realSoc}
         </span>
-        <span className="flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
+        <span className="flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)]">
           <span className="w-4 border-t border-dashed" style={{ borderColor: C.amber }} />
           {T.legend.simSoc}
         </span>
       </div>
 
       {/* 底部读数：由曲线积分回算，与日粒度表格同口径 */}
-      <div className="px-5 py-3 border-t border-[#EAEDF2] bg-[#FBFCFD] flex items-center gap-x-6 gap-y-1.5 flex-wrap text-[11px] text-[#7F8C8D]">
+      <div className="px-5 py-3 border-t border-[var(--ds-bg-subtle)] bg-[#FBFCFD] flex items-center gap-x-6 gap-y-1.5 flex-wrap text-ds-caption text-[var(--ds-text-secondary)]">
         <span>
           {T.footLabels.charge} {T.footLabels.real}{' '}
-          <span className="font-mono font-bold text-[#1A2A3A]">{fmt(kwh('real', 'charge'), 1)}</span> /{' '}
+          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{fmt(kwh('real', 'charge'), 1)}</span> /{' '}
           {T.footLabels.sim}
-          <span className="font-mono font-bold text-[#1A2A3A]"> {fmt(kwh('sim', 'charge'), 1)}</span> kWh
+          <span className="font-mono font-bold text-[var(--ds-text-primary)]"> {fmt(kwh('sim', 'charge'), 1)}</span> kWh
         </span>
         <span>
           {T.footLabels.discharge} {T.footLabels.real}{' '}
-          <span className="font-mono font-bold text-[#1A2A3A]">{fmt(kwh('real', 'discharge'), 1)}</span> /{' '}
+          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{fmt(kwh('real', 'discharge'), 1)}</span> /{' '}
           {T.footLabels.sim}
-          <span className="font-mono font-bold text-[#1A2A3A]"> {fmt(kwh('sim', 'discharge'), 1)}</span> kWh
+          <span className="font-mono font-bold text-[var(--ds-text-primary)]"> {fmt(kwh('sim', 'discharge'), 1)}</span> kWh
         </span>
-        <span className="text-[#9AA7B4]">{T.socNote}</span>
+        <span className="text-[var(--ds-text-tertiary)]">{T.socNote}</span>
       </div>
     </div>
   );
@@ -368,13 +368,13 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="bg-white rounded-xl border border-[#EAEDF2] overflow-hidden">
-      <div className="px-5 py-3 border-b border-[#EAEDF2] flex items-center gap-2.5 bg-[#FBFCFD]">
-        <span className="w-5 h-5 rounded-md bg-[#1E9C7E] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+    <section className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] overflow-hidden">
+      <div className="px-5 py-3 border-b border-[var(--ds-bg-subtle)] flex items-center gap-2.5 bg-[#FBFCFD]">
+        <span className="w-5 h-5 rounded-ds-control bg-[var(--ds-primary)] text-white text-ds-caption font-bold flex items-center justify-center shrink-0">
           {no}
         </span>
-        <h3 className="text-sm font-bold text-[#1A2A3A]">{title}</h3>
-        {hint && <span className="text-[11px] text-[#93A1B0]">{hint}</span>}
+        <h3 className="text-sm font-bold text-[var(--ds-text-primary)]">{title}</h3>
+        {hint && <span className="text-ds-caption text-[var(--ds-text-tertiary)]">{hint}</span>}
       </div>
       <div className="p-5">{children}</div>
     </section>
@@ -415,10 +415,10 @@ export default function TianyingSimReportBody({
               key={d.date}
               type="button"
               onClick={() => setCaseIdx(i)}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
+              className={`px-3 py-1.5 rounded-ds-block text-ds-caption font-bold border transition-colors ${
                 i === caseIdx
-                  ? 'bg-[#1E9C7E] text-white border-[#1E9C7E]'
-                  : 'bg-white text-[#5A6B7C] border-[#EAEDF2] hover:border-[#1E9C7E]/40'
+                  ? 'bg-[var(--ds-primary)] text-white border-[var(--ds-primary-border)]'
+                  : 'bg-ds-surface text-[var(--ds-text-secondary)] border-[var(--ds-bg-subtle)] hover:border-[var(--ds-primary-border)]/40'
               }`}
             >
               {d.date.slice(5)}
@@ -437,31 +437,31 @@ export default function TianyingSimReportBody({
           />
         </div>
 
-        <div className="overflow-hidden rounded-lg border border-[#EAEDF2] mb-3">
+        <div className="overflow-hidden rounded-ds-block border border-[var(--ds-bg-subtle)] mb-3">
           <table className="w-full">
             <thead>
               <tr className="bg-[#FBFCFD]">
-                <th className="text-left px-3 py-2 text-[11px] font-bold text-[#8A98A6]">指标</th>
-                <th className="text-right px-3 py-2 text-[11px] font-bold text-[#8A98A6]">实际运行</th>
-                <th className="text-right px-3 py-2 text-[11px] font-bold text-[#8A98A6]">天盈AI策略</th>
-                <th className="text-right px-3 py-2 text-[11px] font-bold text-[#8A98A6]">绝对差</th>
+                <th className="text-left px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">指标</th>
+                <th className="text-right px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">实际运行</th>
+                <th className="text-right px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
+                <th className="text-right px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">绝对差</th>
               </tr>
             </thead>
             <tbody>
               {caseDay.rows.map(r => {
                 const diff = r.sim - r.real;
                 return (
-                  <tr key={r.name} className="border-t border-[#EAEDF2]">
-                    <td className="px-3 py-2 text-[12px] text-[#2C3E50] whitespace-nowrap">{r.name}</td>
-                    <td className="px-3 py-2 text-right text-[12px] font-mono text-[#7F8C8D] whitespace-nowrap">
+                  <tr key={r.name} className="border-t border-[var(--ds-bg-subtle)]">
+                    <td className="px-3 py-2 text-ds-secondary text-[var(--ds-text-primary)] whitespace-nowrap">{r.name}</td>
+                    <td className="px-3 py-2 text-right text-ds-secondary font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
                       {fmt(r.real, 0)}
                     </td>
-                    <td className="px-3 py-2 text-right text-[12px] font-mono font-bold text-[#1A2A3A] whitespace-nowrap">
+                    <td className="px-3 py-2 text-right text-ds-secondary font-mono font-bold text-[var(--ds-text-primary)] whitespace-nowrap">
                       {fmt(r.sim, 0)}
                     </td>
                     <td
-                      className={`px-3 py-2 text-right text-[12px] font-mono font-bold whitespace-nowrap ${
-                        diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[#1E9C7E]' : 'text-[#9AA7B4]'
+                      className={`px-3 py-2 text-right text-ds-secondary font-mono font-bold whitespace-nowrap ${
+                        diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)]'
                       }`}
                     >
                       {fmtSigned(diff, 0)}
@@ -477,13 +477,13 @@ export default function TianyingSimReportBody({
       {/* ------------------------- 2. 这个月能多赚多少 ------------------------- */}
       <Section no="2" title="这个月能多赚多少" hint={`${TY_META.periodLabel}全月口径 · 两侧同一套分时电价`}>
         {/* 一句话先把钱说清楚，柱图负责给证据；储能/光伏的分项解释在下方「增量来源」，这里不重复 */}
-        <div className="rounded-xl border border-[#EAEDF2] px-4 pt-3 pb-2 mb-4">
+        <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] px-4 pt-3 pb-2 mb-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <span className="text-[12px] font-bold text-[#5A6B7C]">
+            <span className="text-ds-secondary font-bold text-[var(--ds-text-secondary)]">
               钱从哪来：同样的设备、同样的电价，只换排法，一个月多赚{' '}
               <span className="font-mono text-[#E5484D]">{fmt(TY_SIM_DELTA.net, 0)}</span> 元
             </span>
-            <span className="text-[11px] text-[#8A98A6] shrink-0">单位：元（全月）</span>
+            <span className="text-ds-caption text-[var(--ds-text-tertiary)] shrink-0">单位：元（全月）</span>
           </div>
           <div className="h-[124px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -491,26 +491,26 @@ export default function TianyingSimReportBody({
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFF2F5" />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: '#7F8C8D' }}
-                  axisLine={{ stroke: '#EAEDF2' }}
+                  tick={{ fontSize: 11, fill: 'var(--ds-text-secondary)' }}
+                  axisLine={{ stroke: 'var(--ds-bg-subtle)' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 10, fill: '#93A1B0' }}
+                  tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v: number) => `${Math.round(v / 1000)}k`}
                 />
                 <Tooltip
                   formatter={(v: any, n: any) => [`${fmt(Number(v), 0)} 元`, n]}
-                  contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #EAEDF2' }}
+                  contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid var(--ds-bg-subtle)' }}
                 />
-                <ReferenceLine y={0} stroke="#EAEDF2" />
+                <ReferenceLine y={0} stroke="var(--ds-bg-subtle)" />
                 <Bar dataKey="储能" fill={C.blue} radius={[4, 4, 0, 0]}>
                   <LabelList
                     dataKey="储能"
                     position="top"
-                    style={{ fontSize: 10, fill: '#5A6B7C', fontWeight: 700 }}
+                    style={{ fontSize: 10, fill: 'var(--ds-text-secondary)', fontWeight: 700 }}
                     formatter={(v: any) => fmt(Number(v), 0)}
                   />
                 </Bar>
@@ -518,7 +518,7 @@ export default function TianyingSimReportBody({
                   <LabelList
                     dataKey="光伏"
                     position="top"
-                    style={{ fontSize: 10, fill: '#5A6B7C', fontWeight: 700 }}
+                    style={{ fontSize: 10, fill: 'var(--ds-text-secondary)', fontWeight: 700 }}
                     formatter={(v: any) => fmt(Number(v), 0)}
                   />
                 </Bar>
@@ -529,27 +529,27 @@ export default function TianyingSimReportBody({
 
         {/* 增量来源：从收益类表格底部提到这里 —— 第 2 段只回答「钱从哪来」，
             明细账留给第 3 段，避免同一组数字在一个屏幕里出现两遍 */}
-        <div className="rounded-xl border border-[#EAEDF2] overflow-hidden">
-          <div className="px-4 py-2.5 bg-[#FBFCFD] border-b border-[#EAEDF2] flex items-baseline gap-2 flex-wrap">
-            <span className="text-[11px] font-bold text-[#5A6B7C]">增量来源</span>
-            <span className="text-[10px] text-[#9AA7B4]">单位：元 / 月，全月口径</span>
+        <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)] flex items-baseline gap-2 flex-wrap">
+            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">增量来源</span>
+            <span className="text-ds-caption text-[var(--ds-text-tertiary)]">单位：元 / 月，全月口径</span>
           </div>
           <div className="px-4 py-3 flex flex-wrap items-center gap-x-8 gap-y-2">
             {TY_SIM_WHY.map(w => (
               <div key={w.title} className="flex items-baseline gap-1.5">
-                <span className="text-[11px] font-bold text-[#5A6B7C]">{w.title}</span>
+                <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">{w.title}</span>
                 <span
-                  className={`text-[13px] font-mono font-bold ${
-                    w.tone === 'up' ? 'text-[#E5484D]' : 'text-[#1E9C7E]'
+                  className={`text-ds-body font-mono font-bold ${
+                    w.tone === 'up' ? 'text-[#E5484D]' : 'text-[var(--ds-primary-text)]'
                   }`}
                 >
                   {w.amount}
                 </span>
               </div>
             ))}
-            <div className="flex items-baseline gap-1.5 pl-6 border-l border-[#EAEDF2]">
-              <span className="text-[11px] font-bold text-[#1A2A3A]">合计</span>
-              <span className="text-[13px] font-mono font-bold text-[#E5484D]">
+            <div className="flex items-baseline gap-1.5 pl-6 border-l border-[var(--ds-bg-subtle)]">
+              <span className="text-ds-caption font-bold text-[var(--ds-text-primary)]">合计</span>
+              <span className="text-ds-body font-mono font-bold text-[#E5484D]">
                 {fmtSigned(TY_SIM_DELTA.net, 0)}
               </span>
             </div>
@@ -566,18 +566,18 @@ export default function TianyingSimReportBody({
           {SIM_GROUPS.map(g => {
             const rows = TY_SIM_ROWS.filter(r => r.group === g);
             return (
-              <div key={g} className="flex flex-col overflow-hidden rounded-lg border border-[#EAEDF2]">
-                <div className="flex items-center gap-1.5 px-3 py-2 bg-[#FBFCFD] border-b border-[#EAEDF2]">
-                  <span className="w-1 h-3 rounded-full bg-[#1E9C7E] shrink-0" />
-                  <span className="text-[11px] font-bold text-[#5A6B7C]">{g}</span>
+              <div key={g} className="flex flex-col overflow-hidden rounded-ds-block border border-[var(--ds-bg-subtle)]">
+                <div className="flex items-center gap-1.5 px-3 py-2 bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)]">
+                  <span className="w-1 h-3 rounded-full bg-[var(--ds-primary)] shrink-0" />
+                  <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">{g}</span>
                 </div>
                 <table className="w-full">
                   <thead>
-                    <tr className="bg-[#FBFCFD] border-b border-[#EAEDF2]">
-                      <th className="text-left px-3 py-1.5 text-[10px] font-bold text-[#8A98A6]">指标</th>
-                      <th className="text-right px-3 py-1.5 text-[10px] font-bold text-[#8A98A6]">实际运行</th>
-                      <th className="text-right px-3 py-1.5 text-[10px] font-bold text-[#8A98A6]">天盈AI策略</th>
-                      <th className="text-right px-3 py-1.5 text-[10px] font-bold text-[#8A98A6]">绝对差</th>
+                    <tr className="bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)]">
+                      <th className="text-left px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">指标</th>
+                      <th className="text-right px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">实际运行</th>
+                      <th className="text-right px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
+                      <th className="text-right px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">绝对差</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -585,24 +585,24 @@ export default function TianyingSimReportBody({
                       const diff = r.sim - r.real;
                       const isTotal = r.item === '总收益';
                       return (
-                        <tr key={r.item} className={`border-t border-[#EAEDF2] ${isTotal ? 'bg-[#F4FBF8]' : ''}`}>
+                        <tr key={r.item} className={`border-t border-[var(--ds-bg-subtle)] ${isTotal ? 'bg-[#F4FBF8]' : ''}`}>
                           <td
-                            className={`px-3 py-1.5 text-[11px] whitespace-nowrap ${
-                              isTotal ? 'font-bold text-[#1A2A3A]' : 'text-[#2C3E50]'
+                            className={`px-3 py-1.5 text-ds-caption whitespace-nowrap ${
+                              isTotal ? 'font-bold text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-primary)]'
                             }`}
                           >
                             {r.item}
-                            <span className="text-[10px] text-[#9AA7B4] ml-1">{r.unit}</span>
+                            <span className="text-ds-caption text-[var(--ds-text-tertiary)] ml-1">{r.unit}</span>
                           </td>
-                          <td className="px-3 py-1.5 text-right text-[11px] font-mono text-[#7F8C8D] whitespace-nowrap">
+                          <td className="px-3 py-1.5 text-right text-ds-caption font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
                             {fmt(r.real, r.dec)}
                           </td>
-                          <td className="px-3 py-1.5 text-right text-[11px] font-mono font-bold text-[#1A2A3A] whitespace-nowrap">
+                          <td className="px-3 py-1.5 text-right text-ds-caption font-mono font-bold text-[var(--ds-text-primary)] whitespace-nowrap">
                             {fmt(r.sim, r.dec)}
                           </td>
                           <td
-                            className={`px-3 py-1.5 text-right text-[11px] font-mono font-bold whitespace-nowrap ${
-                              diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[#1E9C7E]' : 'text-[#9AA7B4]'
+                            className={`px-3 py-1.5 text-right text-ds-caption font-mono font-bold whitespace-nowrap ${
+                              diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)]'
                             }`}
                           >
                             {Math.abs(diff) < 10 ** -r.dec / 2 ? '—' : fmtSigned(diff, r.dec)}
@@ -622,22 +622,22 @@ export default function TianyingSimReportBody({
 
       {/* ------------------------- 开通引导 ------------------------- */}
       {showActivateHint && (
-        <div className="rounded-xl border border-[#B7E4D3] bg-gradient-to-br from-[#F1FBF7] to-[#E8F7F1] px-5 py-4">
+        <div className="rounded-ds-card border border-[var(--ds-primary-border)] bg-gradient-to-br from-[#F1FBF7] to-[#E8F7F1] px-5 py-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <Rocket size={16} className="text-[#1E9C7E] mt-0.5 shrink-0" />
+              <Rocket size={16} className="text-[var(--ds-primary-text)] mt-0.5 shrink-0" />
               <div className="min-w-0">
-                <div className="text-[13px] font-bold text-[#1A2A3A]">
+                <div className="text-ds-body font-bold text-[var(--ds-text-primary)]">
                   以上为售前测算结果：同样的设备，一个月能多创收 {fmt(TY_SIM_DELTA.net, 0)} 元
                 </div>
-                <p className="text-[11px] text-[#5A6B7C] mt-1 leading-relaxed">
+                <p className="text-ds-caption text-[var(--ds-text-secondary)] mt-1 leading-relaxed">
                   开通后，本报告将切换为「实测 AI 轨迹 vs 后台基线」的对比口径，
                   数字全部来自站点实际运行。
                 </p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-[10px] text-[#2C7A6E]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-ds-caption text-[#2C7A6E]">
                   {['扫码由顾问开通', '无需改造设备', '随时可停用'].map(t => (
                     <span key={t} className="flex items-center gap-1">
-                      <CheckCircle2 size={11} className="text-[#1E9C7E]" />
+                      <CheckCircle2 size={11} className="text-[var(--ds-primary-text)]" />
                       {t}
                     </span>
                   ))}
@@ -650,7 +650,7 @@ export default function TianyingSimReportBody({
                 <button
                   type="button"
                   onClick={onOpenSimReport}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-[12px] font-bold text-[#17705A] border border-[#B7E4D3] bg-white/70 hover:bg-white transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold text-[var(--ds-primary-text)] border border-[var(--ds-primary-border)] bg-white/70 hover:bg-ds-surface transition-colors"
                 >
                   <Sparkles size={14} />
                   查看体检报告
@@ -660,7 +660,7 @@ export default function TianyingSimReportBody({
                 <button
                   type="button"
                   onClick={onActivate}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-[12px] font-bold bg-[#1E9C7E] hover:bg-[#17705A] text-white transition-colors shadow-sm"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] text-white transition-colors shadow-ds-1"
                 >
                   <QrCode size={14} />
                   扫码开通

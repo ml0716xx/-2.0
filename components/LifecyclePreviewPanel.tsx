@@ -29,8 +29,8 @@ const STATES: {
     short: '售前',
     desc: '报告走仿真基线口径，AI 策略参数不可见，各页挂开通引导',
     icon: Lock,
-    color: '#5A6B7C',
-    bg: '#F4F6F9',
+    color: 'var(--ds-text-secondary)',
+    bg: 'var(--ds-bg-subtle)',
     border: '#E3E8EE',
   },
   {
@@ -39,9 +39,9 @@ const STATES: {
     short: '正式',
     desc: '常态化托管，长期累积收益口径，页面不再挂状态条',
     icon: ShieldCheck,
-    color: '#17705A',
+    color: 'var(--ds-primary-text)',
     bg: '#E8F7F1',
-    border: '#B7E4D3',
+    border: 'var(--ds-primary-border)',
   },
 ];
 
@@ -63,39 +63,39 @@ const LifecyclePreviewPanel: React.FC<{
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-[11px] font-bold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-slate-100 transition-colors"
+        className="flex items-center gap-1.5 h-9 px-2.5 rounded-ds-card border border-ds-border bg-ds-subtle text-ds-caption font-bold text-ds-text-secondary hover:text-ds-text-primary hover:border-ds-border-2 hover:bg-ds-subtle transition-colors"
         title="演示用：切换客户生命周期，查看不同状态下的页面"
       >
-        <SlidersHorizontal size={12} className="text-slate-400" />
+        <SlidersHorizontal size={12} className="text-ds-text-tertiary" />
         状态预览
-        <span className="flex items-center gap-1 pl-1.5 ml-0.5 border-l border-slate-200">
+        <span className="flex items-center gap-1 pl-1.5 ml-0.5 border-l border-ds-border">
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: current.color }} />
           {current.label}
         </span>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-[#1A2A3A]/45 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
+        <div className="ds-overlay ">
+          <div className="absolute inset-0 bg-[var(--ds-bg-elevated)]/45 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
 
-          <div className="relative w-full max-w-[420px] bg-white rounded-2xl shadow-2xl border border-[#DCE3EB] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#EAEDF2] flex items-start justify-between gap-3">
+          <div className="relative w-full max-w-[420px] bg-ds-surface rounded-ds-card shadow-ds-2 border border-[#DCE3EB] overflow-hidden">
+            <div className="px-5 py-4 border-b border-[var(--ds-bg-subtle)] flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal size={15} className="text-[#1E9C7E]" />
-                  <h3 className="text-[15px] font-bold text-[#1A2A3A]">状态预览</h3>
-                  <span className="px-1.5 py-0.5 rounded-md bg-[#F4F6F9] border border-[#E3E8EE] text-[10px] font-bold text-[#8A98A6]">
+                  <SlidersHorizontal size={15} className="text-[var(--ds-primary-text)]" />
+                  <h3 className="text-ds-h2 font-bold text-[var(--ds-text-primary)]">状态预览</h3>
+                  <span className="px-1.5 py-0.5 rounded-ds-control bg-[var(--ds-bg-subtle)] border border-[#E3E8EE] text-ds-caption font-bold text-[var(--ds-text-tertiary)]">
                     演示用
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#8A98A6]">
+                <p className="mt-1 text-ds-caption text-[var(--ds-text-tertiary)]">
                   手动切换客户生命周期，核对两种状态下的页面形态
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-lg text-[#8A98A6] hover:text-[#1A2A3A] hover:bg-[#F4F6F9] transition-colors shrink-0"
+                className="p-1.5 rounded-ds-block text-[var(--ds-text-tertiary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)] transition-colors shrink-0"
               >
                 <X size={16} />
               </button>
@@ -110,41 +110,41 @@ const LifecyclePreviewPanel: React.FC<{
                     key={s.key}
                     type="button"
                     onClick={() => pick(s.key)}
-                    className={`w-full text-left rounded-xl border px-3.5 py-3 transition-all ${
+                    className={`w-full text-left rounded-ds-card border px-3.5 py-3 transition-all ${
                       active
-                        ? 'border-[#1E9C7E] bg-[#F1FBF7] shadow-xs'
-                        : 'border-[#EAEDF2] bg-white hover:border-[#CFD8E3] hover:bg-[#F9FBFC]'
+                        ? 'border-[var(--ds-primary-border)] bg-[#F1FBF7] shadow-ds-1'
+                        : 'border-[var(--ds-bg-subtle)] bg-ds-surface hover:border-[#CFD8E3] hover:bg-[#F9FBFC]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                        className="w-6 h-6 rounded-ds-block flex items-center justify-center shrink-0"
                         style={{ backgroundColor: s.bg, border: `1px solid ${s.border}` }}
                       >
                         <Icon className="w-3.5 h-3.5" style={{ color: s.color }} />
                       </span>
                       <span
-                        className="text-[12.5px] font-bold"
-                        style={{ color: active ? '#17705A' : '#1A2A3A' }}
+                        className="text-ds-body font-bold"
+                        style={{ color: active ? 'var(--ds-primary-text)' : 'var(--ds-text-primary)' }}
                       >
                         {s.label}
                       </span>
-                      <span className="text-[10px] text-[#93A1B0]">{s.short}</span>
+                      <span className="text-ds-caption text-[var(--ds-text-tertiary)]">{s.short}</span>
                       {active && (
-                        <span className="ml-auto flex items-center gap-1 text-[10px] font-bold text-[#1E9C7E]">
+                        <span className="ml-auto flex items-center gap-1 text-ds-caption font-bold text-[var(--ds-primary-text)]">
                           <Check size={12} />
                           当前
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 pl-8 text-[10.5px] text-[#7F8C8D] leading-relaxed">{s.desc}</p>
+                    <p className="mt-1 pl-8 text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed">{s.desc}</p>
                   </button>
                 );
               })}
             </div>
 
-            <div className="px-5 py-3 border-t border-[#EAEDF2] bg-[#F9FBFC]">
-              <p className="text-[10px] text-[#8A98A6] leading-relaxed">
+            <div className="px-5 py-3 border-t border-[var(--ds-bg-subtle)] bg-[#F9FBFC]">
+              <p className="text-ds-caption text-[var(--ds-text-tertiary)] leading-relaxed">
                 这里的切换只影响预览。真实开通仍走扫码 —— 由零碳云管家顾问在后台配置，页面状态随之自动更新。
               </p>
             </div>

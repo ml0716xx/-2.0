@@ -114,21 +114,21 @@ const ModeManagementPanel: React.FC = () => {
               key={m}
               onClick={() => handleSelect(m)}
               disabled={busy}
-              className={`relative text-left rounded-lg border p-4 pt-3.5 transition-all duration-200 ${
+              className={`relative text-left rounded-ds-block border p-4 pt-3.5 transition-all duration-200 ${
                 busy ? 'cursor-not-allowed'
                   : selected
-                  ? 'border-emerald-400 bg-emerald-50/70 shadow-sm cursor-pointer'
-                  : 'border-slate-200 bg-white hover:border-emerald-300 cursor-pointer'
+                  ? 'border-emerald-400 bg-emerald-50/70 shadow-ds-1 cursor-pointer'
+                  : 'border-ds-border bg-ds-surface hover:border-[var(--ds-primary-border)] cursor-pointer'
               }`}
             >
               {isCurrent && (
-                <span className="absolute -top-2.5 right-3 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">
+                <span className="absolute -top-2.5 right-3 bg-ds-primary text-white text-ds-caption font-bold px-2 py-0.5 rounded-ds-tag shadow-ds-1">
                   当前模式
                 </span>
               )}
-              <div className="text-sm font-black text-slate-800 mb-1.5">{MODE_META[m].name}</div>
+              <div className="text-sm font-black text-ds-text-primary mb-1.5">{MODE_META[m].name}</div>
               {MODE_META[m].desc.map((d, i) => (
-                <div key={i} className="text-xs text-slate-400 leading-relaxed">{d}</div>
+                <div key={i} className="text-xs text-ds-text-tertiary leading-relaxed">{d}</div>
               ))}
             </button>
           );
@@ -137,10 +137,10 @@ const ModeManagementPanel: React.FC = () => {
 
       {/* 步骤标题 + 执行进度 */}
       <div className="flex items-center justify-between mt-1">
-        <div className="text-sm font-black text-slate-800 tracking-tight">{stepTitleText}</div>
+        <div className="text-sm font-black text-ds-text-primary tracking-tight">{stepTitleText}</div>
         {phase === 'running' && (
-          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-1 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-ds-caption font-bold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] rounded-full px-2.5 py-1 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse" />
             执行中 第{Math.min(runningIdx + 1, targetMeta.steps.length)}/{targetMeta.steps.length} 步
           </span>
         )}
@@ -148,24 +148,24 @@ const ModeManagementPanel: React.FC = () => {
 
       {/* 执行中提示 / 完成结果 */}
       {phase === 'running' && (
-        <div className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2">
-          <Loader2 className="w-3.5 h-3.5 text-blue-500 animate-spin shrink-0" />
-          <span className="text-[11px] text-blue-700 font-bold">切换执行中，请勿离开本页面或对站点执行其它操作</span>
+        <div className="flex items-center gap-2 rounded-ds-block border border-[var(--ds-info-border)] bg-blue-50/70 px-3 py-2">
+          <Loader2 className="w-3.5 h-3.5 text-ds-info-text animate-spin shrink-0" />
+          <span className="text-ds-caption text-ds-info-text font-bold">切换执行中，请勿离开本页面或对站点执行其它操作</span>
         </div>
       )}
       {phase === 'done' && selectedMode === currentMode && (
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-          <span className="text-[11px] text-emerald-700 font-bold">
+        <div className="flex items-center gap-2 rounded-ds-block border border-[var(--ds-primary-border)] bg-emerald-50/70 px-3 py-2">
+          <CheckCircle2 className="w-3.5 h-3.5 text-ds-primary-text shrink-0" />
+          <span className="text-ds-caption text-ds-primary-text font-bold">
             {targetMeta.steps.length} 项校验与指令全部通过，站点已切换至{targetMeta.name}运行
           </span>
         </div>
       )}
       {/* 离网模式的常驻安全提示 */}
       {currentMode === 'offGrid' && (
-        <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50/70 px-3 py-2 max-w-3xl">
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
-          <span className="text-[11px] text-rose-600 font-bold leading-relaxed">{MODE_META.offGrid.warning}</span>
+        <div className="flex items-start gap-2 rounded-ds-block border border-[var(--ds-danger-border)] bg-rose-50/70 px-3 py-2 max-w-3xl">
+          <AlertTriangle className="w-3.5 h-3.5 text-ds-danger-text shrink-0 mt-0.5" />
+          <span className="text-ds-caption text-ds-danger-text font-bold leading-relaxed">{MODE_META.offGrid.warning}</span>
         </div>
       )}
 
@@ -178,22 +178,22 @@ const ModeManagementPanel: React.FC = () => {
           return (
             <React.Fragment key={`${selectedMode}-${stepNo}`}>
               <div
-                className={`relative border rounded-xl px-4 py-3 shadow-sm w-60 transition-colors ${
+                className={`relative border rounded-ds-card px-4 py-3 shadow-ds-1 w-60 transition-colors ${
                   st === 'done'
-                    ? 'bg-emerald-50/60 border-emerald-200'
+                    ? 'bg-emerald-50/60 border-[var(--ds-primary-border)]'
                     : st === 'running'
-                    ? 'bg-white border-emerald-300'
-                    : 'bg-white border-slate-200'
+                    ? 'bg-ds-surface border-[var(--ds-primary-border)]'
+                    : 'bg-ds-surface border-ds-border'
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1.5">
                   <span
-                    className={`w-5 h-5 rounded-full text-white text-[11px] font-black flex items-center justify-center shrink-0 shadow-sm transition-colors ${
+                    className={`w-5 h-5 rounded-full text-white text-ds-caption font-black flex items-center justify-center shrink-0 shadow-ds-1 transition-colors ${
                       st === 'done'
-                        ? 'bg-emerald-500'
+                        ? 'bg-ds-primary'
                         : st === 'running'
-                        ? 'bg-emerald-400'
-                        : 'bg-slate-300'
+                        ? 'bg-ds-primary'
+                        : 'bg-ds-border-2'
                     }`}
                   >
                     {st === 'done' ? (
@@ -204,23 +204,23 @@ const ModeManagementPanel: React.FC = () => {
                       stepNo
                     )}
                   </span>
-                  <span className="text-xs font-bold text-slate-700">{step.title}</span>
+                  <span className="text-xs font-bold text-ds-text-primary">{step.title}</span>
                 </div>
-                <div className="text-[10px] text-slate-400 leading-relaxed">{step.detail}</div>
+                <div className="text-ds-caption text-ds-text-tertiary leading-relaxed">{step.detail}</div>
                 <span
-                  className={`absolute top-2.5 right-2.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                  className={`absolute top-2.5 right-2.5 text-ds-caption font-bold px-1.5 py-0.5 rounded-ds-tag ${
                     st === 'done'
-                      ? 'text-emerald-600 bg-emerald-100'
+                      ? 'text-ds-primary-text bg-ds-primary-soft'
                       : st === 'running'
-                      ? 'text-blue-600 bg-blue-50 border border-blue-200'
-                      : 'text-slate-400 bg-slate-100'
+                      ? 'text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)]'
+                      : 'text-ds-text-tertiary bg-ds-subtle'
                   }`}
                 >
                   {st === 'done' ? '通过' : st === 'running' ? '校验中' : '待执行'}
                 </span>
               </div>
               {!isLast && (
-                <div className="self-center text-slate-300 shrink-0">
+                <div className="self-center text-ds-disabled shrink-0">
                   <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0 6 H14 M14 1 L19 6 L14 11" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -236,7 +236,7 @@ const ModeManagementPanel: React.FC = () => {
         <div className="sticky bottom-4 flex justify-end pr-2 mt-auto">
           <button
             onClick={() => setPhase('confirm')}
-            className="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black px-5 py-2.5 rounded-lg shadow-md transition-all"
+            className="bg-ds-primary hover:bg-ds-primary-hover text-white text-xs font-black px-5 py-2.5 rounded-ds-block shadow-ds-2 transition-all"
           >
             切换至{targetMeta.name}
           </button>
@@ -246,32 +246,32 @@ const ModeManagementPanel: React.FC = () => {
       {/* 二次确认弹窗 */}
       {phase === 'confirm' && (
         <div
-          className="fixed inset-0 z-[60] bg-slate-900/50 flex items-center justify-center p-4"
+          className="ds-overlay "
           onClick={() => setPhase('idle')}
         >
           <div
-            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4"
+            className="bg-ds-surface rounded-ds-card shadow-ds-2 max-w-md w-full p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-full bg-ds-warning-soft border border-[var(--ds-warning-border)] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5 text-amber-500" />
               </span>
-              <h3 className="text-sm font-bold text-slate-900">确认切换至{targetMeta.name}？</h3>
+              <h3 className="text-sm font-bold text-ds-text-primary">确认切换至{targetMeta.name}？</h3>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-ds-text-secondary leading-relaxed">
               将按 {targetMeta.steps.length} 个步骤自动执行校验与切换指令，过程中请勿对本站执行其它操作。
             </p>
             {targetMeta.warning && (
-              <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
-                <span className="text-[11px] text-rose-600 font-bold leading-relaxed">{targetMeta.warning}</span>
+              <div className="flex items-start gap-2 rounded-ds-block border border-[var(--ds-danger-border)] bg-ds-danger-soft px-3 py-2.5">
+                <AlertTriangle className="w-3.5 h-3.5 text-ds-danger-text shrink-0 mt-0.5" />
+                <span className="text-ds-caption text-ds-danger-text font-bold leading-relaxed">{targetMeta.warning}</span>
               </div>
             )}
             <div className="flex justify-end gap-2 pt-1">
               <button
                 onClick={() => setPhase('idle')}
-                className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-ds-text-secondary hover:bg-ds-subtle rounded-ds-block border border-ds-border transition-colors cursor-pointer"
               >
                 取消
               </button>
@@ -280,7 +280,7 @@ const ModeManagementPanel: React.FC = () => {
                   setStepStates(targetMeta.steps.map(() => 'idle'));
                   setPhase('running');
                 }}
-                className="px-5 py-2 text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm transition-all cursor-pointer"
+                className="px-5 py-2 text-xs font-bold bg-ds-primary hover:bg-ds-primary-hover text-white rounded-ds-block shadow-ds-1 transition-all cursor-pointer"
               >
                 确认切换
               </button>
@@ -291,8 +291,8 @@ const ModeManagementPanel: React.FC = () => {
 
       {/* 切换成功 Toast */}
       {showToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2A3A]/95 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-[#2C3E50] animate-in fade-in slide-in-from-bottom-5 backdrop-blur-xs">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 bg-[var(--ds-bg-elevated)]/95 text-white px-5 py-3 rounded-ds-card shadow-ds-2 flex items-center gap-3 text-xs font-bold border border-[var(--ds-text-primary)] animate-in fade-in slide-in-from-bottom-5 backdrop-blur-xs">
+          <span className="w-2 h-2 rounded-full bg-ds-primary animate-pulse shrink-0" />
           已切换至{MODE_META[currentMode].name}，模式切换指令执行完成
         </div>
       )}

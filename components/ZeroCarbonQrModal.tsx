@@ -30,28 +30,28 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
   const copy = COPY;
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[#1A2A3A]/55 backdrop-blur-[2px]" onClick={onClose} />
+    <div className="ds-overlay ">
+      <div className="absolute inset-0 bg-[var(--ds-bg-elevated)]/55 backdrop-blur-[2px]" onClick={onClose} />
 
-      <div className="relative w-full max-w-[400px] bg-white rounded-2xl shadow-2xl border border-[#DCE3EB] overflow-hidden">
+      <div className="relative w-full max-w-[400px] bg-ds-surface rounded-ds-card shadow-ds-2 border border-[#DCE3EB] overflow-hidden">
         {/* 头：与报告弹窗同一套深色渐变 */}
         <div className="relative bg-gradient-to-br from-[#1A2A3A] via-[#1E3A46] to-[#17705A] px-5 py-4 text-white">
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-3.5 right-3.5 p-1.5 rounded-lg hover:bg-white/10 text-white/70 transition-colors"
+            className="absolute top-3.5 right-3.5 p-1.5 rounded-ds-block hover:bg-white/10 text-white/70 transition-colors"
           >
             <X size={16} />
           </button>
 
           <div className="flex items-center gap-2">
             <QrCode size={16} className="text-[#7BE0C0]" />
-            <h3 className="text-[15px] font-bold tracking-tight">{copy.title}</h3>
-            <span className="px-1.5 py-0.5 rounded-md bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-[10px] font-bold">
+            <h3 className="text-ds-h2 font-bold tracking-tight">{copy.title}</h3>
+            <span className="px-1.5 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-bold">
               {copy.tag}
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-white/70">
+          <p className="mt-1 text-ds-caption text-white/70">
             开通由零碳云管家顾问完成，扫码后请告知站点信息
           </p>
         </div>
@@ -59,17 +59,17 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
         {/* 二维码 */}
         <div className="px-5 pt-5 pb-4">
           <div className="flex flex-col items-center">
-            <div className="p-2.5 rounded-xl border border-[#E3E8EE] bg-white shadow-xs">
+            <div className="p-2.5 rounded-ds-card border border-[#E3E8EE] bg-ds-surface shadow-ds-1">
               <img
                 src="/qr-lingtan.svg"
                 alt="零碳云管家二维码"
                 className="w-[165px] h-[165px] block"
               />
             </div>
-            <div className="mt-3 text-[13px] font-bold text-[#1A2A3A]">
+            <div className="mt-3 text-ds-body font-bold text-[var(--ds-text-primary)]">
               微信扫码添加「零碳云管家」
             </div>
-            <p className="mt-1 text-[11px] text-[#5A6B7C] leading-relaxed text-center">
+            <p className="mt-1 text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed text-center">
               {copy.desc}
             </p>
           </div>
@@ -79,27 +79,27 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
             {STEPS.map((s, i) => (
               <div
                 key={s}
-                className="rounded-lg border border-[#EAEDF2] bg-[#F9FBFC] px-2 py-2 text-center"
+                className="rounded-ds-block border border-[var(--ds-bg-subtle)] bg-[#F9FBFC] px-2 py-2 text-center"
               >
-                <div className="mx-auto mb-1 w-5 h-5 rounded-full bg-[#E8F7F1] text-[#17705A] text-[10px] font-black flex items-center justify-center">
+                <div className="mx-auto mb-1 w-5 h-5 rounded-full bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-black flex items-center justify-center">
                   {i + 1}
                 </div>
-                <div className="text-[10px] text-[#5A6B7C] font-bold leading-tight">{s}</div>
+                <div className="text-ds-caption text-[var(--ds-text-secondary)] font-bold leading-tight">{s}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-3.5 flex items-start gap-1.5 text-[10px] text-[#8A98A6] leading-relaxed">
-            <CheckCircle2 size={11} className="text-[#1E9C7E] mt-0.5 shrink-0" />
+          <div className="mt-3.5 flex items-start gap-1.5 text-ds-caption text-[var(--ds-text-tertiary)] leading-relaxed">
+            <CheckCircle2 size={11} className="text-[var(--ds-primary-text)] mt-0.5 shrink-0" />
             <span>{copy.note}</span>
           </div>
         </div>
 
-        <div className="px-5 py-3 border-t border-[#EAEDF2] flex justify-end">
+        <div className="px-5 py-3 border-t border-[var(--ds-bg-subtle)] flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-[12px] font-bold bg-[#1E9C7E] hover:bg-[#17705A] text-white transition-colors"
+            className="px-4 py-2 rounded-ds-block text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] text-white transition-colors"
           >
             知道了
           </button>

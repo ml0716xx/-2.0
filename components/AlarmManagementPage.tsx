@@ -6,17 +6,17 @@ const AlarmManagementPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-slate-800">报警管理</h2>
+        <h2 className="text-2xl font-bold text-ds-text-primary">报警管理</h2>
         <div className="flex gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ds-text-tertiary" />
             <input 
               type="text" 
               placeholder="搜索报警源或内容..." 
-              className="pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-64"
+              className="pl-9 pr-4 py-2 bg-ds-surface border border-ds-border rounded-ds-card text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-64"
             />
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">
+          <button className="flex items-center gap-2 px-4 py-2 bg-ds-surface border border-ds-border rounded-ds-card text-sm font-semibold text-ds-text-secondary hover:bg-ds-subtle">
             <Filter className="w-4 h-4" /> 筛选
           </button>
         </div>
@@ -25,7 +25,7 @@ const AlarmManagementPage: React.FC = () => {
       <div className="apple-card border border-slate-100 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-50/50 border-b border-slate-100 text-sm text-slate-500">
+            <tr className="bg-ds-subtle border-b border-slate-100 text-sm text-ds-text-secondary">
               <th className="py-4 px-6 font-medium">级别</th>
               <th className="py-4 px-6 font-medium">报警源</th>
               <th className="py-4 px-6 font-medium">报警内容</th>
@@ -35,89 +35,89 @@ const AlarmManagementPage: React.FC = () => {
             </tr>
           </thead>
           <tbody className="text-sm">
-            <tr className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+            <tr className="border-b border-slate-50 hover:bg-ds-subtle transition-colors">
               <td className="py-4 px-6">
-                <div className="flex items-center gap-2 text-rose-500 bg-rose-50 w-fit px-2.5 py-1 rounded-lg">
+                <div className="flex items-center gap-2 text-ds-danger-text bg-ds-danger-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <ShieldAlert className="w-4 h-4" />
                   <span className="font-semibold text-xs">严重</span>
                 </div>
               </td>
-              <td className="py-4 px-6 font-medium text-slate-700">储能变流器 #1</td>
-              <td className="py-4 px-6 text-slate-600">直流侧过压保护触发</td>
-              <td className="py-4 px-6 text-slate-500 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 14:25:33</td>
-              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-rose-500 inline-block mr-2"></span>未处理</td>
+              <td className="py-4 px-6 font-medium text-ds-text-primary">储能变流器 #1</td>
+              <td className="py-4 px-6 text-ds-text-secondary">直流侧过压保护触发</td>
+              <td className="py-4 px-6 text-ds-text-secondary flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 14:25:33</td>
+              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-ds-danger inline-block mr-2"></span>未处理</td>
               <td className="py-4 px-6 text-right">
-                <button className="text-emerald-600 hover:text-emerald-700 font-medium">处理</button>
+                <button className="text-ds-primary-text hover:text-ds-primary-text font-medium">处理</button>
               </td>
             </tr>
-            <tr className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+            <tr className="border-b border-slate-50 hover:bg-ds-subtle transition-colors">
               <td className="py-4 px-6">
-                <div className="flex items-center gap-2 text-amber-500 bg-amber-50 w-fit px-2.5 py-1 rounded-lg">
+                <div className="flex items-center gap-2 text-amber-500 bg-ds-warning-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <AlertTriangle className="w-4 h-4" />
                   <span className="font-semibold text-xs">警告</span>
                 </div>
               </td>
-              <td className="py-4 px-6 font-medium text-slate-700">光伏逆变器 #1</td>
-              <td className="py-4 px-6 text-slate-600">温度预警 65°C</td>
-              <td className="py-4 px-6 text-slate-500 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 14:23:10</td>
-              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-rose-500 inline-block mr-2"></span>未处理</td>
+              <td className="py-4 px-6 font-medium text-ds-text-primary">光伏逆变器 #1</td>
+              <td className="py-4 px-6 text-ds-text-secondary">温度预警 65°C</td>
+              <td className="py-4 px-6 text-ds-text-secondary flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 14:23:10</td>
+              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-ds-danger inline-block mr-2"></span>未处理</td>
               <td className="py-4 px-6 text-right">
-                <button className="text-emerald-600 hover:text-emerald-700 font-medium">处理</button>
+                <button className="text-ds-primary-text hover:text-ds-primary-text font-medium">处理</button>
               </td>
             </tr>
-            <tr className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+            <tr className="border-b border-slate-50 hover:bg-ds-subtle transition-colors">
               <td className="py-4 px-6">
-                <div className="flex items-center gap-2 text-blue-500 bg-blue-50 w-fit px-2.5 py-1 rounded-lg">
+                <div className="flex items-center gap-2 text-ds-info-text bg-ds-info-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <Info className="w-4 h-4" />
                   <span className="font-semibold text-xs">提示</span>
                 </div>
               </td>
-              <td className="py-4 px-6 font-medium text-slate-700">储能电池组 #2</td>
-              <td className="py-4 px-6 text-slate-600">SOC不平衡 3%</td>
-              <td className="py-4 px-6 text-slate-500 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 13:45:00</td>
-              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-slate-300 inline-block mr-2"></span>已确认</td>
+              <td className="py-4 px-6 font-medium text-ds-text-primary">储能电池组 #2</td>
+              <td className="py-4 px-6 text-ds-text-secondary">SOC不平衡 3%</td>
+              <td className="py-4 px-6 text-ds-text-secondary flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 13:45:00</td>
+              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-ds-border-2 inline-block mr-2"></span>已确认</td>
               <td className="py-4 px-6 text-right">
-                <button className="text-slate-400 hover:text-slate-600 font-medium">详情</button>
+                <button className="text-ds-text-tertiary hover:text-ds-text-secondary font-medium">详情</button>
               </td>
             </tr>
 
             {/* 单相防逆流降级：BR-15 监测型告警，只提示不联动其他调控；BR-16 数据恢复自动切回 */}
-            <tr className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors bg-amber-50/20">
+            <tr className="border-b border-slate-50 hover:bg-ds-subtle transition-colors bg-amber-50/20">
               <td className="py-4 px-6">
-                <div className="flex items-center gap-2 text-amber-500 bg-amber-50 w-fit px-2.5 py-1 rounded-lg">
+                <div className="flex items-center gap-2 text-amber-500 bg-ds-warning-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <AlertTriangle className="w-4 h-4" />
                   <span className="font-semibold text-xs">警告</span>
                 </div>
               </td>
-              <td className="py-4 px-6 font-medium text-slate-700">
+              <td className="py-4 px-6 font-medium text-ds-text-primary">
                 {REVERSE_DEGRADE_EVENT.source}
-                <div className="text-[11px] text-slate-400 font-normal mt-0.5">防逆流 · 单相模式</div>
+                <div className="text-ds-caption text-ds-text-tertiary font-normal mt-0.5">防逆流 · 单相模式</div>
               </td>
-              <td className="py-4 px-6 text-slate-600">
+              <td className="py-4 px-6 text-ds-text-secondary">
                 单相防逆流降级执行：{REVERSE_DEGRADE_EVENT.reason}，已临时按总功率防逆流调控
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-ds-caption text-ds-text-tertiary mt-0.5">
                   数据恢复后已自动切回单相防逆流，切换平滑无功率突变
                 </div>
               </td>
-              <td className="py-4 px-6 text-slate-500">
+              <td className="py-4 px-6 text-ds-text-secondary">
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" />
                   {REVERSE_DEGRADE_EVENT.at.slice(5)}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5 pl-5">
+                <div className="text-ds-caption text-ds-text-tertiary mt-0.5 pl-5">
                   持续 {REVERSE_DEGRADE_EVENT.duration}
                 </div>
               </td>
               <td className="py-4 px-6">
-                <div className="flex items-center gap-2 text-emerald-600">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>已恢复
+                <div className="flex items-center gap-2 text-ds-primary-text">
+                  <span className="w-2 h-2 rounded-full bg-ds-primary inline-block"></span>已恢复
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5 pl-4">
+                <div className="text-ds-caption text-ds-text-tertiary mt-0.5 pl-4">
                   {REVERSE_DEGRADE_EVENT.recoveredAt.slice(11, 16)}
                 </div>
               </td>
               <td className="py-4 px-6 text-right">
-                <button className="text-slate-400 hover:text-slate-600 font-medium">详情</button>
+                <button className="text-ds-text-tertiary hover:text-ds-text-secondary font-medium">详情</button>
               </td>
             </tr>
           </tbody>

@@ -111,7 +111,7 @@ html[data-theme='light'] {
 
   /* ---------- Layout ---------- */
   --ds-sidebar-width: 240px;
-  --ds-sidebar-compact: 44px;
+  --ds-sidebar-compact: 72px;
   --ds-header-height: 64px;
   --ds-page-padding: 24px;
   --ds-content-max: 1600px;

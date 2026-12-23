@@ -619,9 +619,9 @@ export const BIZ_META = {
 export const BIZ_REVENUE = {
   totalWan: 6.12,
   items: [
-    { key: 'pv', label: '光伏收益', valueWan: 3.03, color: '#1E9C7E' },
-    { key: 'ess', label: '储能收益', valueWan: 3.09, color: '#3B82F6' },
-    { key: 'ev', label: '充电收益', valueWan: 0, color: '#F59E0B' },
+    { key: 'pv', label: '光伏收益', valueWan: 3.03, color: 'var(--ds-primary)' },
+    { key: 'ess', label: '储能收益', valueWan: 3.09, color: 'var(--ds-info)' },
+    { key: 'ev', label: '充电收益', valueWan: 0, color: 'var(--ds-warning)' },
   ],
 } as const;
 

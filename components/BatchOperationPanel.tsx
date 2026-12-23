@@ -149,10 +149,10 @@ const EXISTING_STRATEGIES: {
 ];
 
 const TONE_CLASS: Record<string, string> = {
-  indigo: 'bg-indigo-500',
-  emerald: 'bg-emerald-500',
+  indigo: 'bg-ds-secondary',
+  emerald: 'bg-ds-primary',
   slate: 'bg-slate-400',
-  amber: 'bg-amber-500',
+  amber: 'bg-ds-warning',
 };
 
 /* ---------------------------------- 面板 ---------------------------------- */
@@ -282,17 +282,17 @@ export default function BatchOperationPanel({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-slate-100 flex flex-col h-full max-h-[calc(100vh-196px)] overflow-hidden">
+    <div className="bg-ds-surface rounded-ds-card shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-slate-100 flex flex-col h-full max-h-[calc(100vh-196px)] overflow-hidden">
       {/* 头部 */}
       <div className="p-4 pb-3 border-b border-slate-100 shrink-0 flex justify-between items-start">
         <div className="min-w-0">
-          <h3 className="text-base font-black text-slate-800">批量操作</h3>
-          <p className="text-[11px] text-slate-400 mt-0.5">选时间段，批量铺排期</p>
+          <h3 className="text-base font-black text-ds-text-primary">批量操作</h3>
+          <p className="text-ds-caption text-ds-text-tertiary mt-0.5">选时间段，批量铺排期</p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+          className="w-7 h-7 shrink-0 rounded-ds-block flex items-center justify-center text-ds-text-tertiary hover:bg-ds-subtle hover:text-ds-text-secondary transition-colors"
           title="退出批量"
         >
           <X className="w-4 h-4" />
@@ -303,14 +303,14 @@ export default function BatchOperationPanel({
         {/* 目标时间：右栏仍是主入口，左侧日历只做同步回显 */}
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <p className="text-[13px] font-bold text-slate-700">
-              <span className="text-rose-500 mr-0.5">*</span>目标时间
+            <p className="text-ds-body font-bold text-ds-text-primary">
+              <span className="text-ds-danger-text mr-0.5">*</span>目标时间
             </p>
             {start && (
               <button
                 type="button"
                 onClick={onClearSelection}
-                className="text-[11px] font-bold text-slate-400 hover:text-slate-600"
+                className="text-ds-caption font-bold text-ds-text-tertiary hover:text-ds-text-secondary"
               >
                 清除
               </button>
@@ -319,7 +319,7 @@ export default function BatchOperationPanel({
 
           <RangePicker start={start} end={end} today={TODAY} onChange={onRangeChange} />
 
-          <p className="mt-1.5 text-[11px] text-slate-400">
+          <p className="mt-1.5 text-ds-caption text-ds-text-tertiary">
             {start
               ? `共 ${range.length} 天；也可以直接在左侧日历上点起止日`
               : '可在上面选区间，或直接在左侧日历上点起止日'}
@@ -332,7 +332,7 @@ export default function BatchOperationPanel({
           <>
             {/* 动作 */}
             <div>
-              <p className="mb-1.5 text-[13px] font-bold text-slate-700">要做什么</p>
+              <p className="mb-1.5 text-ds-body font-bold text-ds-text-primary">要做什么</p>
               <div className="grid grid-cols-2 gap-2">
                 {ACTIONS.map(a => (
                   <button
@@ -342,25 +342,25 @@ export default function BatchOperationPanel({
                       onActionChange(a);
                       setError('');
                     }}
-                    className={`h-9 rounded-lg text-[13px] font-bold border transition-colors ${
+                    className={`h-9 rounded-ds-block text-ds-body font-bold border transition-colors ${
                       action === a
-                        ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                        : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-300 hover:text-emerald-700'
+                        ? 'bg-ds-primary border-emerald-500 text-white shadow-ds-1'
+                        : 'bg-ds-surface border-ds-border text-ds-text-secondary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text'
                     }`}
                   >
                     {a}
                   </button>
                 ))}
               </div>
-              {action && <p className="mt-1.5 text-[11px] text-slate-400">{ACTION_HINT[action]}</p>}
+              {action && <p className="mt-1.5 text-ds-caption text-ds-text-tertiary">{ACTION_HINT[action]}</p>}
             </div>
 
             {/* 移除 / 生效 / 失效：先勾要操作哪些策略，可多选 */}
             {action && !isCreate && (
               <div>
                 <div className="mb-1.5 flex items-center justify-between">
-                  <p className="text-[13px] font-bold text-slate-700">
-                    <span className="text-rose-500 mr-0.5">*</span>要操作的策略
+                  <p className="text-ds-body font-bold text-ds-text-primary">
+                    <span className="text-ds-danger-text mr-0.5">*</span>要操作的策略
                   </p>
                   <button
                     type="button"
@@ -369,7 +369,7 @@ export default function BatchOperationPanel({
                       setPicked(picked.length === all.length ? [] : all);
                       setError('');
                     }}
-                    className="text-[11px] font-bold text-emerald-600 hover:text-emerald-700"
+                    className="text-ds-caption font-bold text-ds-primary-text hover:text-ds-primary-text"
                   >
                     {picked.length === strategyRows.filter(r => r.hits.length > 0).length ? '取消全选' : '全选'}
                   </button>
@@ -382,19 +382,19 @@ export default function BatchOperationPanel({
                     return (
                       <label
                         key={r.id}
-                        className={`flex items-center gap-2 px-2.5 py-2 rounded-lg border transition-colors ${
+                        className={`flex items-center gap-2 px-2.5 py-2 rounded-ds-block border transition-colors ${
                           disabled
-                            ? 'border-slate-100 bg-slate-50/60 cursor-not-allowed'
+                            ? 'border-slate-100 bg-ds-subtle cursor-not-allowed'
                             : checked
-                              ? 'border-emerald-300 bg-emerald-50/60 cursor-pointer'
-                              : 'border-slate-200 hover:border-slate-300 cursor-pointer'
+                              ? 'border-[var(--ds-primary-border)] bg-emerald-50/60 cursor-pointer'
+                              : 'border-ds-border hover:border-ds-border-2 cursor-pointer'
                         }`}
                       >
                         <span
                           className={`w-[15px] h-[15px] rounded-[3px] border flex items-center justify-center shrink-0 ${
                             checked && !disabled
-                              ? 'bg-emerald-500 border-emerald-500'
-                              : 'border-slate-300 bg-white'
+                              ? 'bg-ds-primary border-emerald-500'
+                              : 'border-ds-border-2 bg-ds-surface'
                           }`}
                         >
                           {checked && !disabled && (
@@ -418,13 +418,13 @@ export default function BatchOperationPanel({
                         />
                         <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${TONE_CLASS[r.tone]}`} />
                         <span
-                          className={`text-[13px] truncate ${
-                            disabled ? 'text-slate-400' : 'text-slate-700 font-medium'
+                          className={`text-ds-body truncate ${
+                            disabled ? 'text-ds-text-tertiary' : 'text-ds-text-primary font-medium'
                           }`}
                         >
                           {r.name}
                         </span>
-                        <span className="ml-auto text-[11px] text-slate-400 shrink-0">
+                        <span className="ml-auto text-ds-caption text-ds-text-tertiary shrink-0">
                           {disabled ? '区间内无排期' : `${r.hits.length} 天`}
                         </span>
                       </label>
@@ -433,7 +433,7 @@ export default function BatchOperationPanel({
                 </div>
 
                 {picked.length === 0 && (
-                  <p className="mt-1.5 text-[11px] text-slate-400">勾选后，只有这些策略的排期会被处理</p>
+                  <p className="mt-1.5 text-ds-caption text-ds-text-tertiary">勾选后，只有这些策略的排期会被处理</p>
                 )}
               </div>
             )}
@@ -442,7 +442,7 @@ export default function BatchOperationPanel({
             {isCreate && (
               <>
                 <div>
-                  <p className="mb-1.5 text-[13px] font-bold text-slate-700">策略模式</p>
+                  <p className="mb-1.5 text-ds-body font-bold text-ds-text-primary">策略模式</p>
                   <div className="flex items-center gap-x-4 gap-y-2 flex-wrap">
                     {MODE_OPTIONS.map(m => (
                       <label
@@ -451,10 +451,10 @@ export default function BatchOperationPanel({
                       >
                         <span
                           className={`w-[15px] h-[15px] rounded-full border flex items-center justify-center ${
-                            mode === m ? 'border-emerald-500' : 'border-slate-300'
+                            mode === m ? 'border-emerald-500' : 'border-ds-border-2'
                           }`}
                         >
-                          {mode === m && <span className="w-[7px] h-[7px] rounded-full bg-emerald-500" />}
+                          {mode === m && <span className="w-[7px] h-[7px] rounded-full bg-ds-primary" />}
                         </span>
                         <input
                           type="radio"
@@ -466,7 +466,7 @@ export default function BatchOperationPanel({
                             setError('');
                           }}
                         />
-                        <span className={`text-[13px] ${mode === m ? 'text-slate-800 font-bold' : 'text-slate-600'}`}>
+                        <span className={`text-ds-body ${mode === m ? 'text-ds-text-primary font-bold' : 'text-ds-text-secondary'}`}>
                           {m}
                         </span>
                       </label>
@@ -476,8 +476,8 @@ export default function BatchOperationPanel({
 
                 {mode === '自定义' && (
                   <div>
-                    <p className="mb-1.5 text-[13px] font-bold text-slate-700">
-                      <span className="text-rose-500 mr-0.5">*</span>策略组合
+                    <p className="mb-1.5 text-ds-body font-bold text-ds-text-primary">
+                      <span className="text-ds-danger-text mr-0.5">*</span>策略组合
                     </p>
                     <ComboSelect
                       value={combo}
@@ -493,8 +493,8 @@ export default function BatchOperationPanel({
                 {/* 智控版是个入口，里面挂了好几条策略，铺排期前得指明是哪一条 */}
                 {mode === '天盈AI智控版' && (
                   <div>
-                    <p className="mb-1.5 text-[13px] font-bold text-slate-700">
-                      <span className="text-rose-500 mr-0.5">*</span>智控版策略
+                    <p className="mb-1.5 text-ds-body font-bold text-ds-text-primary">
+                      <span className="text-ds-danger-text mr-0.5">*</span>智控版策略
                     </p>
                     <ComboSelect
                       value={ctlStrategy}
@@ -505,24 +505,24 @@ export default function BatchOperationPanel({
                         setError('');
                       }}
                     />
-                    <p className="mt-1.5 text-[11px] text-slate-400">
+                    <p className="mt-1.5 text-ds-caption text-ds-text-tertiary">
                       智控版可以配多条策略，这里选中的那条才会铺到区间里的每一天
                     </p>
                   </div>
                 )}
 
                 <div>
-                  <p className="mb-1.5 text-[13px] font-bold text-slate-700">循环方式</p>
+                  <p className="mb-1.5 text-ds-body font-bold text-ds-text-primary">循环方式</p>
                   <div className="flex gap-1.5 flex-wrap">
                     {CYCLE_KINDS.map(k => (
                       <button
                         key={k}
                         type="button"
                         onClick={() => setCycle(c => ({ ...c, kind: k }))}
-                        className={`h-7 px-2.5 rounded-md text-[12px] font-bold border transition-colors ${
+                        className={`h-7 px-2.5 rounded-ds-control text-ds-secondary font-bold border transition-colors ${
                           cycle.kind === k
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                            : 'border-slate-200 text-slate-500 hover:border-slate-300'
+                            ? 'border-emerald-500 bg-ds-primary-soft text-ds-primary-text'
+                            : 'border-ds-border text-ds-text-secondary hover:border-ds-border-2'
                         }`}
                       >
                         {k}
@@ -540,17 +540,17 @@ export default function BatchOperationPanel({
                             onClick={() =>
                               setCycle(c => ({ ...c, week: c.week.map((v, j) => (j === i ? !v : v)) }))
                             }
-                            className={`w-7 h-7 rounded-md text-[12px] font-bold border transition-colors ${
+                            className={`w-7 h-7 rounded-ds-control text-ds-secondary font-bold border transition-colors ${
                               cycle.week[i]
-                                ? 'border-emerald-500 bg-emerald-500 text-white'
-                                : 'border-slate-200 text-slate-500 hover:border-slate-300'
+                                ? 'border-emerald-500 bg-ds-primary text-white'
+                                : 'border-ds-border text-ds-text-secondary hover:border-ds-border-2'
                             }`}
                           >
                             {w}
                           </button>
                         ))}
                       </div>
-                      <div className="flex items-center gap-2 text-[12px] text-slate-600">
+                      <div className="flex items-center gap-2 text-ds-secondary text-ds-text-secondary">
                         <span>每</span>
                         <Stepper
                           value={cycle.everyWeek}
@@ -565,16 +565,16 @@ export default function BatchOperationPanel({
                 </div>
 
                 <div>
-                  <p className="mb-1.5 text-[13px] font-bold text-slate-700">生效状态</p>
+                  <p className="mb-1.5 text-ds-body font-bold text-ds-text-primary">生效状态</p>
                   <div className="flex items-center gap-x-6">
                     {(['立即生效', '暂不生效'] as EffectState[]).map(s => (
                       <label key={s} className="flex items-center gap-1.5 cursor-pointer select-none">
                         <span
                           className={`w-[15px] h-[15px] rounded-full border flex items-center justify-center ${
-                            effect === s ? 'border-emerald-500' : 'border-slate-300'
+                            effect === s ? 'border-emerald-500' : 'border-ds-border-2'
                           }`}
                         >
-                          {effect === s && <span className="w-[7px] h-[7px] rounded-full bg-emerald-500" />}
+                          {effect === s && <span className="w-[7px] h-[7px] rounded-full bg-ds-primary" />}
                         </span>
                         <input
                           type="radio"
@@ -582,7 +582,7 @@ export default function BatchOperationPanel({
                           checked={effect === s}
                           onChange={() => setEffect(s)}
                         />
-                        <span className={`text-[13px] ${effect === s ? 'text-slate-800 font-bold' : 'text-slate-600'}`}>
+                        <span className={`text-ds-body ${effect === s ? 'text-ds-text-primary font-bold' : 'text-ds-text-secondary'}`}>
                           {s}
                         </span>
                       </label>
@@ -594,19 +594,19 @@ export default function BatchOperationPanel({
 
             {/* 预览 */}
             {action && (
-              <div className="rounded-lg border border-slate-200 p-3">
+              <div className="rounded-ds-block border border-ds-border p-3">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[13px] font-bold text-slate-700">会落到哪几天</span>
-                  <span className="text-[12px] text-slate-400">{cycleNote}</span>
+                  <span className="text-ds-body font-bold text-ds-text-primary">会落到哪几天</span>
+                  <span className="text-ds-secondary text-ds-text-tertiary">{cycleNote}</span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {hit.length === 0 ? (
-                    <span className="text-[12px] text-slate-300">这个区间里没有可操作的日子</span>
+                    <span className="text-ds-secondary text-ds-disabled">这个区间里没有可操作的日子</span>
                   ) : (
                     hit.map(d => (
                       <span
                         key={d}
-                        className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-mono font-bold"
+                        className="px-1.5 py-0.5 rounded-ds-tag bg-ds-primary-soft text-ds-primary-text text-ds-caption font-mono font-bold"
                       >
                         {d.slice(5)}
                       </span>
@@ -614,7 +614,7 @@ export default function BatchOperationPanel({
                   )}
                 </div>
                 {isCreate && hit.length > 0 && (
-                  <p className="mt-2 text-[11px] text-slate-400">
+                  <p className="mt-2 text-ds-caption text-ds-text-tertiary">
                     已在执行的日子会被覆盖，确认后可在提示条上撤销。
                   </p>
                 )}
@@ -626,12 +626,12 @@ export default function BatchOperationPanel({
 
       {/* 底部 */}
       <div className="shrink-0 px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
-        <span className="text-[11px] text-rose-500 flex-1 min-w-0 truncate">{error}</span>
+        <span className="text-ds-caption text-ds-danger-text flex-1 min-w-0 truncate">{error}</span>
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-md text-[13px] font-bold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors"
+            className="px-4 py-2 rounded-ds-control text-ds-body font-bold text-ds-text-secondary border border-ds-border hover:bg-ds-subtle transition-colors"
           >
             取消
           </button>
@@ -639,10 +639,10 @@ export default function BatchOperationPanel({
             type="button"
             onClick={submit}
             disabled={!canSubmit}
-            className={`px-4 py-2 rounded-md text-[13px] font-bold shadow-sm transition-colors ${
+            className={`px-4 py-2 rounded-ds-control text-ds-body font-bold shadow-ds-1 transition-colors ${
               canSubmit
-                ? 'text-white bg-emerald-500 hover:bg-emerald-600'
-                : 'text-white bg-slate-300 cursor-not-allowed'
+                ? 'text-white bg-ds-primary hover:bg-ds-primary-hover'
+                : 'text-white bg-ds-border-2 cursor-not-allowed'
             }`}
           >
             确认
@@ -658,11 +658,11 @@ export default function BatchOperationPanel({
 function EmptyState() {
   return (
     <div className="flex flex-col items-center text-center gap-2 py-8">
-      <div className="w-11 h-11 rounded-full bg-emerald-50 flex items-center justify-center">
-        <CalendarDays className="w-5 h-5 text-emerald-600" />
+      <div className="w-11 h-11 rounded-full bg-ds-primary-soft flex items-center justify-center">
+        <CalendarDays className="w-5 h-5 text-ds-primary-text" />
       </div>
-      <p className="text-[13px] font-bold text-slate-700">选好时间，再挑一个动作</p>
-      <div className="mt-1 flex items-center gap-1 text-[11px] text-slate-300">
+      <p className="text-ds-body font-bold text-ds-text-primary">选好时间，再挑一个动作</p>
+      <div className="mt-1 flex items-center gap-1 text-ds-caption text-ds-disabled">
         <span>选时间</span>
         <ChevronRight className="w-3 h-3" />
         <span>选动作</span>
@@ -726,29 +726,29 @@ function RangePicker({
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className={`w-full h-9 px-3 rounded-md border bg-white flex items-center justify-between gap-2 text-[13px] transition-colors ${
-          open ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-slate-300 hover:border-slate-400'
+        className={`w-full h-9 px-3 rounded-ds-control border bg-ds-surface flex items-center justify-between gap-2 text-ds-body transition-colors ${
+          open ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-ds-border-2 hover:border-slate-400'
         }`}
       >
         <span className="flex items-center gap-2 min-w-0">
-          <CalendarDays className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <CalendarDays className="w-3.5 h-3.5 text-ds-text-tertiary shrink-0" />
           {start ? (
             <>
-              <span className="text-slate-800 font-mono">{start}</span>
-              <span className="text-slate-300">→</span>
-              <span className={`font-mono ${end ? 'text-slate-800' : 'text-slate-400'}`}>
+              <span className="text-ds-text-primary font-mono">{start}</span>
+              <span className="text-ds-disabled">→</span>
+              <span className={`font-mono ${end ? 'text-ds-text-primary' : 'text-ds-text-tertiary'}`}>
                 {end || '结束日期'}
               </span>
             </>
           ) : (
-            <span className="text-slate-400">开始日期　→　结束日期</span>
+            <span className="text-ds-text-tertiary">开始日期　→　结束日期</span>
           )}
         </span>
-        <ChevronRight className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
+        <ChevronRight className={`w-3.5 h-3.5 text-ds-text-tertiary shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
       </button>
 
       {open && (
-        <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
+        <div className="mt-2 rounded-ds-block border border-ds-border bg-ds-surface p-2">
           <MonthGrid
             year={view.y}
             month={view.m}
@@ -802,22 +802,22 @@ function MonthGrid({
   return (
     <div className="w-full">
       <div className="flex items-center justify-between mb-1.5 px-1">
-        <div className="flex items-center gap-1 text-slate-400">
-          <button type="button" onClick={onPrevYear} className="p-0.5 hover:text-slate-600">
+        <div className="flex items-center gap-1 text-ds-text-tertiary">
+          <button type="button" onClick={onPrevYear} className="p-0.5 hover:text-ds-text-secondary">
             <ChevronsLeft className="w-3.5 h-3.5" />
           </button>
-          <button type="button" onClick={onPrev} className="p-0.5 hover:text-slate-600">
+          <button type="button" onClick={onPrev} className="p-0.5 hover:text-ds-text-secondary">
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
         </div>
-        <span className="text-[13px] font-bold text-slate-700">
+        <span className="text-ds-body font-bold text-ds-text-primary">
           {year}年 {pad(month + 1)}月
         </span>
-        <div className="flex items-center gap-1 text-slate-400">
-          <button type="button" onClick={onNext} className="p-0.5 hover:text-slate-600">
+        <div className="flex items-center gap-1 text-ds-text-tertiary">
+          <button type="button" onClick={onNext} className="p-0.5 hover:text-ds-text-secondary">
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
-          <button type="button" onClick={onNextYear} className="p-0.5 hover:text-slate-600">
+          <button type="button" onClick={onNextYear} className="p-0.5 hover:text-ds-text-secondary">
             <ChevronsRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -825,7 +825,7 @@ function MonthGrid({
 
       <div className="grid grid-cols-7 mb-1">
         {WEEK_LABELS.map(w => (
-          <span key={w} className="text-center text-[10px] text-slate-400 font-bold">
+          <span key={w} className="text-center text-ds-caption text-ds-text-tertiary font-bold">
             {w}
           </span>
         ))}
@@ -843,12 +843,12 @@ function MonthGrid({
               key={d}
               type="button"
               onClick={() => pick(d)}
-              className={`h-8 text-[12px] rounded-md transition-colors ${
+              className={`h-8 text-ds-secondary rounded-ds-control transition-colors ${
                 isStart || isEnd
-                  ? 'bg-emerald-500 text-white font-bold'
+                  ? 'bg-ds-primary text-white font-bold'
                   : inRange
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-ds-primary-soft text-ds-primary-text'
+                    : 'text-ds-text-secondary hover:bg-ds-subtle'
               } ${isToday && !isStart && !isEnd ? 'ring-1 ring-emerald-400' : ''}`}
             >
               {Number(d.slice(8))}
@@ -889,20 +889,20 @@ function ComboSelect({
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className={`w-full h-9 px-3 rounded-md border bg-white flex items-center justify-between gap-2 text-[13px] transition-colors ${
-          open ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-slate-300 hover:border-slate-400'
+        className={`w-full h-9 px-3 rounded-ds-control border bg-ds-surface flex items-center justify-between gap-2 text-ds-body transition-colors ${
+          open ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-ds-border-2 hover:border-slate-400'
         }`}
       >
-        <span className={value ? 'text-slate-800 font-medium' : 'text-slate-400'}>
+        <span className={value ? 'text-ds-text-primary font-medium' : 'text-ds-text-tertiary'}>
           {value || placeholder}
         </span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 text-ds-text-tertiary shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
       {open && (
-        <div className="mt-1 rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div className="mt-1 rounded-ds-control border border-ds-border bg-ds-surface shadow-ds-1 overflow-hidden">
           {options.map(o => (
             <button
               key={o}
@@ -911,8 +911,8 @@ function ComboSelect({
                 onChange(o);
                 setOpen(false);
               }}
-              className={`w-full h-8 px-3 text-[13px] text-left flex items-center justify-between transition-colors ${
-                o === value ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:bg-slate-50'
+              className={`w-full h-8 px-3 text-ds-body text-left flex items-center justify-between transition-colors ${
+                o === value ? 'bg-ds-primary-soft text-ds-primary-text font-bold' : 'text-ds-text-secondary hover:bg-ds-subtle'
               }`}
             >
               {o}
@@ -937,19 +937,19 @@ function Stepper({
   onChange: (v: number) => void;
 }) {
   return (
-    <div className="inline-flex items-center border border-slate-200 rounded-md h-7 overflow-hidden">
+    <div className="inline-flex items-center border border-ds-border rounded-ds-control h-7 overflow-hidden">
       <button
         type="button"
         onClick={() => onChange(Math.max(min, value - 1))}
-        className="w-6 h-full flex items-center justify-center text-slate-500 hover:bg-slate-50"
+        className="w-6 h-full flex items-center justify-center text-ds-text-secondary hover:bg-ds-subtle"
       >
         <Minus className="w-3 h-3" />
       </button>
-      <span className="w-7 text-center font-mono font-bold text-slate-800">{value}</span>
+      <span className="w-7 text-center font-mono font-bold text-ds-text-primary">{value}</span>
       <button
         type="button"
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="w-6 h-full flex items-center justify-center text-slate-500 hover:bg-slate-50"
+        className="w-6 h-full flex items-center justify-center text-ds-text-secondary hover:bg-ds-subtle"
       >
         <Plus className="w-3 h-3" />
       </button>

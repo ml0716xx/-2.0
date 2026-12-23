@@ -12,22 +12,22 @@ const EnergyRevenueSection: React.FC = () => {
 
   const getMetrics = () => {
     switch (activeTab) {
-      case '光伏': return [{ label: '光伏收益', value: '¥2,036', trend: '+8.2%', color: 'text-amber-600', bg: 'bg-amber-50/40', icon: <Sun className="w-4 h-4" /> }, { label: '总发电量', value: '4,073', unit: 'kWh', trend: '+5.1%', color: 'text-slate-800', bg: 'bg-slate-50/40', icon: <Activity className="w-4 h-4" /> }];
-      case '储能': return [{ label: '充放电收益', value: '¥1,452', trend: '+12.5%', color: 'text-blue-600', bg: 'bg-blue-50/40', icon: <Battery className="w-4 h-4" /> }, { label: '充/放电量', value: '1240/1180', unit: 'kWh', trend: '+2.1%', color: 'text-slate-800', bg: 'bg-slate-50/40', icon: <Zap className="w-4 h-4" /> }];
-      case '电网': return [{ label: '上网收益', value: '¥312', trend: '+5.2%', color: 'text-emerald-600', bg: 'bg-emerald-50/40', icon: <ArrowUpRight className="w-4 h-4" /> }, { label: '下网费用', value: '¥1,850', trend: '-2.1%', color: 'text-rose-600', bg: 'bg-rose-50/40', icon: <ArrowDownLeft className="w-4 h-4" /> }];
-      case '充电桩': return [{ label: '服务费收益', value: '¥852', trend: '+18.4%', color: 'text-violet-600', bg: 'bg-violet-50/40', icon: <Zap className="w-4 h-4" /> }, { label: '总充电量', value: '3,120', unit: 'kWh', trend: '+12.1%', color: 'text-slate-800', bg: 'bg-slate-50/40', icon: <Activity className="w-4 h-4" /> }];
-      default: return [{ label: '本月累计总收益', value: '¥4,344', trend: '+9.8%', color: 'text-emerald-600', bg: 'bg-emerald-50/40', icon: <Wallet className="w-4 h-4" /> }, { label: '微网供电总量', value: '6,233', unit: 'kWh', trend: '+4.2%', color: 'text-slate-800', bg: 'bg-slate-50/40', icon: <Activity className="w-4 h-4" /> }];
+      case '光伏': return [{ label: '光伏收益', value: '¥2,036', trend: '+8.2%', color: 'text-ds-warning-text', bg: 'bg-amber-50/40', icon: <Sun className="w-4 h-4" /> }, { label: '总发电量', value: '4,073', unit: 'kWh', trend: '+5.1%', color: 'text-ds-text-primary', bg: 'bg-ds-subtle', icon: <Activity className="w-4 h-4" /> }];
+      case '储能': return [{ label: '充放电收益', value: '¥1,452', trend: '+12.5%', color: 'text-ds-info-text', bg: 'bg-blue-50/40', icon: <Battery className="w-4 h-4" /> }, { label: '充/放电量', value: '1240/1180', unit: 'kWh', trend: '+2.1%', color: 'text-ds-text-primary', bg: 'bg-ds-subtle', icon: <Zap className="w-4 h-4" /> }];
+      case '电网': return [{ label: '上网收益', value: '¥312', trend: '+5.2%', color: 'text-ds-primary-text', bg: 'bg-emerald-50/40', icon: <ArrowUpRight className="w-4 h-4" /> }, { label: '下网费用', value: '¥1,850', trend: '-2.1%', color: 'text-ds-danger-text', bg: 'bg-rose-50/40', icon: <ArrowDownLeft className="w-4 h-4" /> }];
+      case '充电桩': return [{ label: '服务费收益', value: '¥852', trend: '+18.4%', color: 'text-violet-600', bg: 'bg-violet-50/40', icon: <Zap className="w-4 h-4" /> }, { label: '总充电量', value: '3,120', unit: 'kWh', trend: '+12.1%', color: 'text-ds-text-primary', bg: 'bg-ds-subtle', icon: <Activity className="w-4 h-4" /> }];
+      default: return [{ label: '本月累计总收益', value: '¥4,344', trend: '+9.8%', color: 'text-ds-primary-text', bg: 'bg-emerald-50/40', icon: <Wallet className="w-4 h-4" /> }, { label: '微网供电总量', value: '6,233', unit: 'kWh', trend: '+4.2%', color: 'text-ds-text-primary', bg: 'bg-ds-subtle', icon: <Activity className="w-4 h-4" /> }];
     }
   };
 
   const getLegend = (): { label: string; color: string; isLine?: boolean }[] => {
-    const revenueLegend = { label: '日收益(¥)', color: 'bg-emerald-500', isLine: true };
+    const revenueLegend = { label: '日收益(¥)', color: 'bg-ds-primary', isLine: true };
     switch (activeTab) {
-      case '储能': return [{ label: '充电量(kWh)', color: 'bg-blue-400' }, { label: '放电量(kWh)', color: 'bg-indigo-600' }, revenueLegend];
-      case '电网': return [{ label: '上网量(kWh)', color: 'bg-emerald-400' }, { label: '下网量(kWh)', color: 'bg-slate-400' }, revenueLegend];
+      case '储能': return [{ label: '充电量(kWh)', color: 'bg-blue-400' }, { label: '放电量(kWh)', color: 'bg-ds-secondary' }, revenueLegend];
+      case '电网': return [{ label: '上网量(kWh)', color: 'bg-ds-primary' }, { label: '下网量(kWh)', color: 'bg-slate-400' }, revenueLegend];
       case '光伏': return [{ label: '发电量(kWh)', color: 'bg-amber-400' }, { label: '自用量(kWh)', color: 'bg-orange-600' }, revenueLegend];
       case '充电桩': return [{ label: '总电量(kWh)', color: 'bg-violet-400' }, { label: '快充量(kWh)', color: 'bg-fuchsia-600' }, revenueLegend];
-      default: return [{ label: '总供电(kWh)', color: 'bg-emerald-400' }, { label: '总用电(kWh)', color: 'bg-slate-500' }, revenueLegend];
+      default: return [{ label: '总供电(kWh)', color: 'bg-ds-primary' }, { label: '总用电(kWh)', color: 'bg-slate-500' }, revenueLegend];
     }
   };
 
@@ -38,13 +38,13 @@ const EnergyRevenueSection: React.FC = () => {
     <div className="apple-card p-5 flex flex-col gap-4 border border-slate-50">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-5 bg-emerald-500 rounded-full"></div>
-          <h2 className="text-base font-black text-slate-800 tracking-tight">电量趋势与收益分析</h2>
+          <div className="w-1.5 h-5 bg-ds-primary rounded-full"></div>
+          <h2 className="text-base font-black text-ds-text-primary tracking-tight">电量趋势与收益分析</h2>
         </div>
         <div className="flex items-center gap-4">
-          <div className="flex p-0.5 bg-slate-50 rounded-lg border border-slate-100">
+          <div className="flex p-0.5 bg-ds-subtle rounded-ds-block border border-slate-100">
             {['7天', '30天', '本年'].map((t) => (
-              <button key={t} className={`px-4 py-1 text-xs font-bold rounded-md transition-all ${t === '30天' ? 'bg-white shadow-xs text-emerald-600' : 'text-slate-400 hover:text-slate-600'}`}>{t}</button>
+              <button key={t} className={`px-4 py-1 text-xs font-bold rounded-ds-control transition-all ${t === '30天' ? 'bg-ds-surface shadow-ds-1 text-ds-primary-text' : 'text-ds-text-tertiary hover:text-ds-text-secondary'}`}>{t}</button>
             ))}
           </div>
         </div>
@@ -55,10 +55,10 @@ const EnergyRevenueSection: React.FC = () => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-5 py-1.5 rounded-xl text-xs font-black transition-all border ${
+            className={`px-5 py-1.5 rounded-ds-card text-xs font-black transition-all border ${
               activeTab === tab 
-                ? 'bg-slate-900 border-slate-900 text-white shadow-md' 
-                : 'bg-white border-slate-100 text-slate-400 hover:border-emerald-200 hover:text-emerald-500'
+                ? 'bg-slate-900 border-slate-900 text-white shadow-ds-2' 
+                : 'bg-ds-surface border-slate-100 text-ds-text-tertiary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text'
             }`}
           >
             {tab}
@@ -68,14 +68,14 @@ const EnergyRevenueSection: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {metrics.map((metric, idx) => (
-          <div key={idx} className={`${metric.bg} rounded-xl p-4 border border-white hover:shadow-md transition-all duration-300 cursor-pointer`}>
-            <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">
+          <div key={idx} className={`${metric.bg} rounded-ds-card p-4 border border-white hover:shadow-ds-2 transition-all duration-300 cursor-pointer`}>
+            <div className="flex items-center gap-2 text-ds-caption font-black text-ds-text-tertiary mb-2 uppercase tracking-widest">
               <span className={metric.color}>{metric.icon}</span> {metric.label}
             </div>
-            <div className={`text-2xl font-black ${metric.color.includes('slate') ? 'text-slate-800' : metric.color}`}>
-              {metric.value} <span className="text-xs font-normal text-slate-400 ml-0.5">{metric.unit || ''}</span>
+            <div className={`text-2xl font-black ${metric.color.includes('slate') ? 'text-ds-text-primary' : metric.color}`}>
+              {metric.value} <span className="text-xs font-normal text-ds-text-tertiary ml-0.5">{metric.unit || ''}</span>
             </div>
-            <div className={`text-[10px] flex items-center gap-1 mt-2 font-bold ${metric.trend.startsWith('+') ? 'text-emerald-500' : 'text-rose-500'}`}>
+            <div className={`text-ds-caption flex items-center gap-1 mt-2 font-bold ${metric.trend.startsWith('+') ? 'text-ds-primary-text' : 'text-ds-danger-text'}`}>
               <TrendingUp className={`w-3.5 h-3.5 ${metric.trend.startsWith('-') ? 'rotate-180' : ''}`} /> 同比上周期 {metric.trend}
             </div>
           </div>
@@ -86,10 +86,10 @@ const EnergyRevenueSection: React.FC = () => {
         {/* 图表画布区 - 增加底部外边距 */}
         <div className="h-[400px] w-full relative px-12 pb-12">
           {/* Y轴 */}
-          <div className="absolute left-0 top-0 bottom-12 flex flex-col justify-between text-[11px] text-slate-300 font-mono font-bold">
+          <div className="absolute left-0 top-0 bottom-12 flex flex-col justify-between text-ds-caption text-ds-disabled font-mono font-bold">
             {[200, 150, 100, 50, 0].map(v => <span key={v}>{v}</span>)}
           </div>
-          <div className="absolute right-0 top-0 bottom-12 flex flex-col justify-between text-[11px] text-slate-300 font-mono font-bold text-right">
+          <div className="absolute right-0 top-0 bottom-12 flex flex-col justify-between text-ds-caption text-ds-disabled font-mono font-bold text-right">
             {[140, 105, 70, 35, 0].map(v => <span key={v}>{v}</span>)}
           </div>
 
@@ -112,34 +112,34 @@ const EnergyRevenueSection: React.FC = () => {
                 >
                   {/* 柱状图本体 - 移除 Scale 动效，仅在 Hover 时微调亮度 */}
                   <div className={`w-full ${legend[0].color} rounded-t-sm transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h1}%` }}></div>
-                  {legend.length > 2 && <div className={`w-full ${legend[1].color} rounded-sm transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h2}%` }}></div>}
+                  {legend.length > 2 && <div className={`w-full ${legend[1].color} rounded-ds-tag transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h2}%` }}></div>}
                   
-                  <div className={`absolute -bottom-8 text-[10px] font-black tracking-tighter ${isHovered ? 'text-slate-900' : 'text-slate-300'}`}>{day}</div>
+                  <div className={`absolute -bottom-8 text-ds-caption font-black tracking-tighter ${isHovered ? 'text-ds-text-primary' : 'text-ds-disabled'}`}>{day}</div>
 
                   {isHovered && (
-                    <div className="absolute bottom-[105%] left-1/2 -translate-x-1/2 z-50 w-56 bg-slate-900/95 backdrop-blur-md border border-slate-700 shadow-2xl rounded-2xl p-4 pointer-events-none animate-in fade-in">
-                      <div className="text-[11px] font-black text-slate-400 border-b border-slate-800 pb-2 mb-3 flex items-center justify-between uppercase tracking-widest">
+                    <div className="absolute bottom-[105%] left-1/2 -translate-x-1/2 z-50 w-56 bg-slate-900/95 backdrop-blur-xs border border-slate-700 shadow-ds-2 rounded-ds-card p-4 pointer-events-none animate-in fade-in">
+                      <div className="text-ds-caption font-black text-ds-text-tertiary border-b border-slate-800 pb-2 mb-3 flex items-center justify-between uppercase tracking-widest">
                         <span>3月{day} 详情报告</span>
-                        <ChevronRight className="w-3 h-3 text-emerald-400" />
+                        <ChevronRight className="w-3 h-3 text-ds-primary-text" />
                       </div>
                       <div className="space-y-3">
                         <div className="flex justify-between items-center">
-                          <span className="text-[10px] text-slate-500 font-bold">估算收益</span>
-                          <span className="text-sm font-black text-emerald-400">¥{(80 + Math.random() * 40).toFixed(2)}</span>
+                          <span className="text-ds-caption text-ds-text-secondary font-bold">估算收益</span>
+                          <span className="text-sm font-black text-ds-primary-text">¥{(80 + Math.random() * 40).toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-[10px] text-slate-500 font-bold">{legend[0].label.split('(')[0]}</span>
-                          <span className="text-sm font-black text-slate-100">{(120 + Math.random() * 60).toFixed(1)} <span className="text-[9px] font-normal opacity-40">kWh</span></span>
+                          <span className="text-ds-caption text-ds-text-secondary font-bold">{legend[0].label.split('(')[0]}</span>
+                          <span className="text-sm font-black text-slate-100">{(120 + Math.random() * 60).toFixed(1)} <span className="text-ds-caption font-normal opacity-40">kWh</span></span>
                         </div>
                         {legend.length > 2 && (
                           <div className="flex justify-between items-center">
-                            <span className="text-[10px] text-slate-500 font-bold">{legend[1].label.split('(')[0]}</span>
-                            <span className="text-sm font-black text-slate-100">{(60 + Math.random() * 40).toFixed(1)} <span className="text-[9px] font-normal opacity-40">kWh</span></span>
+                            <span className="text-ds-caption text-ds-text-secondary font-bold">{legend[1].label.split('(')[0]}</span>
+                            <span className="text-sm font-black text-slate-100">{(60 + Math.random() * 40).toFixed(1)} <span className="text-ds-caption font-normal opacity-40">kWh</span></span>
                           </div>
                         )}
-                        <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-[10px]">
-                          <span className="text-slate-500 uppercase tracking-tighter font-bold italic">分析</span>
-                          <span className="text-emerald-500 font-black">+4.2% ↑</span>
+                        <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-ds-caption">
+                          <span className="text-ds-text-secondary uppercase tracking-tighter font-bold italic">分析</span>
+                          <span className="text-ds-primary-text font-black">+4.2% ↑</span>
                         </div>
                       </div>
                     </div>
@@ -149,9 +149,9 @@ const EnergyRevenueSection: React.FC = () => {
             })}
 
             <svg className="absolute inset-0 w-full h-full pointer-events-none z-10" preserveAspectRatio="none" viewBox="0 0 1000 200">
-              <path d="M0,150 C100,160 250,130 400,100 S700,80 850,110 L1000,120" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" className="drop-shadow-lg opacity-60" />
+              <path d="M0,150 C100,160 250,130 400,100 S700,80 850,110 L1000,120" fill="none" stroke="var(--ds-primary-border)" strokeWidth="2" strokeLinecap="round" className="drop-shadow-ds-2 opacity-60" />
               {[50, 200, 450, 700, 950].map((x, idx) => (
-                <circle key={idx} cx={x} cy={80 + Math.random()*70} r="2.5" fill="#10b981" stroke="white" strokeWidth="1.5" />
+                <circle key={idx} cx={x} cy={80 + Math.random()*70} r="2.5" fill="var(--ds-primary)" stroke="white" strokeWidth="1.5" />
               ))}
             </svg>
           </div>
@@ -167,9 +167,9 @@ const EnergyRevenueSection: React.FC = () => {
                   <div className={`w-2 h-2 rounded-full ${item.color} -ml-5 border-2 border-white`}></div>
                 </div>
               ) : (
-                <div className={`w-3.5 h-3.5 rounded-sm ${item.color} shadow-sm`}></div>
+                <div className={`w-3.5 h-3.5 rounded-ds-tag ${item.color} shadow-ds-1`}></div>
               )}
-              <span className="text-xs text-slate-500 font-black tracking-wide uppercase">{item.label}</span>
+              <span className="text-xs text-ds-text-secondary font-black tracking-wide uppercase">{item.label}</span>
             </div>
           ))}
         </div>

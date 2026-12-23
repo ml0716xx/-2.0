@@ -279,22 +279,22 @@ export const INITIAL_DR_PLANS: DrPlan[] = [
 /* ---------------------------- 状态样式 ---------------------------- */
 
 export const VPP_STATUS_CLS: Record<VppStatus, string> = {
-  [VppStatus.PENDING_CONFIRM]: 'bg-amber-50 text-amber-700 border-amber-200',
-  [VppStatus.CONFIRMING]: 'bg-blue-50 text-blue-700 border-blue-200',
-  [VppStatus.AGREED]: 'bg-[#e9f8f0] text-[#00B578] border-[#b8e6d2]',
-  [VppStatus.REJECTED]: 'bg-slate-100 text-slate-500 border-slate-200',
-  [VppStatus.EXPIRED]: 'bg-rose-50 text-rose-500 border-rose-200',
-  [VppStatus.EXECUTING]: 'bg-[#e9f8f0] text-[#00B578] border-[#b8e6d2]',
-  [VppStatus.COMPLETED]: 'bg-[#e9f8f0] text-[#00B578] border-[#b8e6d2]',
+  [VppStatus.PENDING_CONFIRM]: 'bg-ds-warning-soft text-ds-warning-text border-[var(--ds-warning-border)]',
+  [VppStatus.CONFIRMING]: 'bg-ds-info-soft text-ds-info-text border-[var(--ds-info-border)]',
+  [VppStatus.AGREED]: 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] border-[var(--ds-primary-border)]',
+  [VppStatus.REJECTED]: 'bg-ds-subtle text-ds-text-secondary border-ds-border',
+  [VppStatus.EXPIRED]: 'bg-ds-danger-soft text-ds-danger-text border-[var(--ds-danger-border)]',
+  [VppStatus.EXECUTING]: 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] border-[var(--ds-primary-border)]',
+  [VppStatus.COMPLETED]: 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] border-[var(--ds-primary-border)]',
 };
 
 export const PLAN_TYPE_CLS: Record<DrPlanType, string> = {
-  [DrPlanType.VPP]: 'bg-rose-50 text-rose-700 border-rose-100',
-  [DrPlanType.MANUAL]: 'bg-blue-50 text-blue-700 border-blue-100',
+  [DrPlanType.VPP]: 'bg-ds-danger-soft text-ds-danger-text border-rose-100',
+  [DrPlanType.MANUAL]: 'bg-ds-info-soft text-ds-info-text border-blue-100',
 };
 
 export const PLAN_STATUS_CLS: Record<DrPlanStatus, string> = {
-  待执行: 'bg-amber-50 text-amber-700 border-amber-200',
-  执行中: 'bg-blue-50 text-blue-700 border-blue-200',
-  已完成: 'bg-slate-100 text-slate-600 border-slate-200',
+  待执行: 'bg-ds-warning-soft text-ds-warning-text border-[var(--ds-warning-border)]',
+  执行中: 'bg-ds-info-soft text-ds-info-text border-[var(--ds-info-border)]',
+  已完成: 'bg-ds-subtle text-ds-text-secondary border-ds-border',
 };

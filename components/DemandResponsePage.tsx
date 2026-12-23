@@ -16,6 +16,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { Plus, Search, RotateCcw } from 'lucide-react';
+import { Tabs } from '../design-system/components/Tabs';
+import { Badge } from '../design-system/components/Feedback';
 import {
   VppInvitation,
   DrPlan,
@@ -65,8 +67,6 @@ import {
 
 /* ------------------------------ 工具 ------------------------------ */
 
-const TAB_CLS_ACTIVE = 'text-[#262626] font-semibold after:h-[2px] after:bg-[#00B578]';
-const TAB_CLS_IDLE = 'text-[#8e8e93] hover:text-[#262626] after:h-[2px] after:bg-transparent';
 
 /** 和源项目一致：打开「参与」时把目标容量平均分到每个 15 分钟段，尾段补差 */
 const buildIntervalDecls = (vpp: VppInvitation): IntervalDecl[] => {
@@ -88,7 +88,7 @@ const MAX_VISIBLE_PERIODS = 4;
 
 const PeriodsCell: React.FC<{ periods: string[]; onClick: () => void }> = ({ periods, onClick }) => {
   if (periods.length === 1) {
-    return <span className="font-mono font-semibold text-[#00B578]">{periods[0]}</span>;
+    return <span className="font-mono font-semibold text-[var(--ds-primary-text)]">{periods[0]}</span>;
   }
   const visible = periods.slice(0, MAX_VISIBLE_PERIODS);
   const rest = periods.length - visible.length;
@@ -101,19 +101,19 @@ const PeriodsCell: React.FC<{ periods: string[]; onClick: () => void }> = ({ per
       {visible.map((p) => (
         <span
           key={p}
-          className="font-mono text-[11px] font-bold text-[#00B578] bg-[#e9f8f0] border border-[#b8e6d2] px-1.5 py-0.5 rounded-md group-hover:bg-[#d5f1e4] transition-colors"
+          className="font-mono text-ds-caption font-bold text-[var(--ds-primary-text)] bg-[var(--ds-primary-soft)] border border-[var(--ds-primary-border)] px-1.5 py-0.5 rounded-ds-control group-hover:bg-[var(--ds-primary-soft)] transition-colors"
         >
           {p}
         </span>
       ))}
       {rest > 0 && (
-        <span className="font-mono text-[11px] font-bold text-[#595959] bg-[#fafafa] border border-[#e8e8e8] px-1.5 py-0.5 rounded-md">+{rest}</span>
+        <span className="font-mono text-ds-caption font-bold text-[var(--ds-text-secondary)] bg-[var(--ds-bg-subtle)] border border-[var(--ds-border-subtle)] px-1.5 py-0.5 rounded-ds-control">+{rest}</span>
       )}
     </button>
   );
 };
 
-const SECTION_CARD = 'bg-white rounded-2xl border border-slate-200/80 shadow-sm';
+const SECTION_CARD = 'bg-ds-surface rounded-ds-card border border-ds-border shadow-ds-1';
 
 /* ------------------------------ 页面 ------------------------------ */
 
@@ -452,37 +452,25 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
   /* ============================== 渲染 ============================== */
 
   return (
-    <div className="w-full bg-[#f8fafc] flex flex-col min-h-[calc(100vh-130px)] space-y-3 font-sans pb-4">
-      {/* Tab 栏：当前原型的绿下划线口径。站点跟随全局 Header，这里只做只读展示 */}
-      <div className={`${SECTION_CARD} px-4 flex items-center justify-between gap-3`}>
-        <div className="flex items-center gap-6">
-          {(
-            [
-              { key: 'plans', label: '需求响应计划列表', badge: 0 },
-              { key: 'vpp', label: 'VPP 调度邀约管理', badge: pendingCount },
-            ] as const
-          ).map((t) => (
-            <button
-              key={t.key}
-              onClick={() => setSubTab(t.key)}
-              className={`relative py-2.5 text-xs transition-colors after:block after:rounded-full ${subTab === t.key ? TAB_CLS_ACTIVE : TAB_CLS_IDLE}`}
-            >
-              {t.label}
-              {t.badge > 0 && (
-                <span className="absolute -top-1 -right-3.5 bg-rose-500 text-white font-mono text-[9px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center font-bold">
-                  {t.badge}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 text-xs shrink-0">
-          <span className="px-2 py-0.5 rounded-full bg-[#e9f8f0] text-[#00B578] text-[11px] font-bold border border-[#b8e6d2]">{selectedSite.name}</span>
-          <span className={`font-mono font-bold ${selectedSite.meterNo ? 'text-indigo-600' : 'text-rose-600'}`}>
-            {selectedSite.meterNo || '【未配置电表户号】'}
-          </span>
-        </div>
-      </div>
+    <div className="w-full bg-[var(--ds-bg-subtle)] flex flex-col min-h-[calc(100vh-130px)] space-y-3 font-sans pb-4">
+      {/* Tab 栏：复用公共 Tabs。站点跟随全局 Header，这里只做只读展示 */}
+      <Tabs
+        className={`${SECTION_CARD} px-4 !border-0`}
+        value={subTab}
+        onChange={(k) => setSubTab(k as 'plans' | 'vpp')}
+        items={[
+          { key: 'plans', label: '需求响应计划列表' },
+          { key: 'vpp', label: 'VPP 调度邀约管理', badge: pendingCount > 0 ? <Badge tone="danger" pill>{pendingCount}</Badge> : undefined },
+        ]}
+        right={
+          <div className="flex items-center gap-2 text-ds-secondary shrink-0">
+            <Badge tone="primary" pill>{selectedSite.name}</Badge>
+            <span className={`font-mono font-semibold ${selectedSite.meterNo ? 'text-ds-secondary-text' : 'text-ds-danger-text'}`}>
+              {selectedSite.meterNo || '【未配置电表户号】'}
+            </span>
+          </div>
+        }
+      />
 
       {/* ============ Tab 1：需求响应计划列表 ============ */}
       {subTab === 'plans' && (
@@ -490,7 +478,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
           {/* 筛选条 */}
           <div className={`${SECTION_CARD} p-4 flex flex-wrap items-center gap-3 text-xs`}>
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#8e8e93] absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 value={searchPlanName}
                 onChange={(e) => setSearchPlanName(e.target.value)}
@@ -509,8 +497,8 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
               重置
             </button>
             <div className="ml-auto flex items-center gap-3">
-              <span className="text-[#8e8e93]">
-                共 <strong className="text-[#262626]">{filteredPlans.length}</strong> 条
+              <span className="text-[var(--ds-text-tertiary)]">
+                共 <strong className="text-[var(--ds-text-primary)]">{filteredPlans.length}</strong> 条
               </span>
               <button
                 onClick={() => {
@@ -551,7 +539,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                 <tbody>
                   {filteredPlans.length === 0 ? (
                     <tr>
-                      <td colSpan={15} className="py-12 text-center text-xs text-[#8e8e93]">
+                      <td colSpan={15} className="py-12 text-center text-xs text-[var(--ds-text-tertiary)]">
                         没有匹配的需求响应计划
                       </td>
                     </tr>
@@ -561,7 +549,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                       const isVpp = plan.type === DrPlanType.VPP;
                       return (
                         <tr key={plan.id} className={TABLE_ROW}>
-                          <td className={TD + ' text-center text-[#8e8e93]'}>{idx + 1}</td>
+                          <td className={TD + ' text-center text-[var(--ds-text-tertiary)]'}>{idx + 1}</td>
                           <td className={TD + ' font-semibold max-w-[260px] truncate'} title={plan.name}>
                             {plan.name}
                           </td>
@@ -572,15 +560,15 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                           <td className={TD + ' whitespace-nowrap min-w-[120px]'}>
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: plan.id, planName: plan.name, date: plan.responseDate, periods })} />
                           </td>
-                          <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.targetCapacity.toFixed(2)}</td>
-                          <td className={TD_NUM + ' text-[#595959]'}>{plan.baselineAvgLoad.toFixed(2)}</td>
-                          <td className={TD_NUM + ' text-[#595959]'}>{plan.baselineMaxLoad.toFixed(2)}</td>
-                          <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.actualCapacity !== undefined ? plan.actualCapacity.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' text-[#595959]'}>{plan.avgLoad !== undefined ? plan.avgLoad.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' text-[#595959]'}>{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</td>
-                          <td className={TD_NUM + ' font-bold text-amber-700'}>{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</td>
+                          <td className={TD_NUM + ' font-bold text-[var(--ds-primary-text)]'}>{plan.targetCapacity.toFixed(2)}</td>
+                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineAvgLoad.toFixed(2)}</td>
+                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineMaxLoad.toFixed(2)}</td>
+                          <td className={TD_NUM + ' font-bold text-[var(--ds-primary-text)]'}>{plan.actualCapacity !== undefined ? plan.actualCapacity.toFixed(2) : '--'}</td>
+                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.avgLoad !== undefined ? plan.avgLoad.toFixed(2) : '--'}</td>
+                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</td>
+                          <td className={TD_NUM + ' font-bold text-[var(--ds-primary-text)]'}>{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</td>
+                          <td className={TD_NUM + ' font-bold text-ds-warning-text'}>{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</td>
+                          <td className={TD_NUM + ' font-bold text-[var(--ds-primary-text)]'}>{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</td>
                           <td className={TD + ' text-center'}>
                             <div className="flex items-center justify-center gap-2">
                               <button onClick={() => setPlanDetail(plan)} className={BTN_LINK}>
@@ -590,7 +578,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                                 onClick={() => handleDeletePlan(plan.id)}
                                 disabled={isVpp}
                                 title={isVpp ? 'VPP自动创建的计划不可删除' : '删除'}
-                                className={isVpp ? 'text-xs text-slate-300 cursor-not-allowed' : 'text-xs text-rose-600 hover:text-rose-700 hover:underline cursor-pointer'}
+                                className={isVpp ? 'text-xs text-ds-disabled cursor-not-allowed' : 'text-xs text-ds-danger-text hover:text-ds-danger-text hover:underline cursor-pointer'}
                               >
                                 删除
                               </button>
@@ -620,16 +608,16 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
               ))}
             </select>
             {!selectedSite.meterNo && (
-              <span className="text-[11px] text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
+              <span className="text-ds-caption text-ds-danger-text bg-ds-danger-soft border border-[var(--ds-danger-border)] px-2.5 py-1 rounded-ds-block">
                 该站点未维护电表户号，无法参与 VPP 调度
               </span>
             )}
             <div className="ml-auto flex items-center gap-3">
-              <span className="text-[#8e8e93]">
-                共 <strong className="text-[#262626]">{filteredInvitations.length}</strong> 条
+              <span className="text-[var(--ds-text-tertiary)]">
+                共 <strong className="text-[var(--ds-text-primary)]">{filteredInvitations.length}</strong> 条
                 {pendingCount > 0 && (
                   <>
-                    ，<strong className="text-amber-700">{pendingCount}</strong> 条待确认
+                    ，<strong className="text-ds-warning-text">{pendingCount}</strong> 条待确认
                   </>
                 )}
               </span>
@@ -661,7 +649,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                 <tbody>
                   {filteredInvitations.length === 0 ? (
                     <tr>
-                      <td colSpan={10} className="py-12 text-center text-xs text-[#8e8e93]">
+                      <td colSpan={10} className="py-12 text-center text-xs text-[var(--ds-text-tertiary)]">
                         没有匹配的调度邀约
                       </td>
                     </tr>
@@ -670,7 +658,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                       const periods = splitPeriods(vpp.responsePeriod);
                       return (
                         <tr key={vpp.id} className={TABLE_ROW}>
-                          <td className={TD + ' font-mono font-semibold text-[#595959]'}>{vpp.id}</td>
+                          <td className={TD + ' font-mono font-semibold text-[var(--ds-text-secondary)]'}>{vpp.id}</td>
                           <td className={TD + ' font-semibold max-w-[260px] truncate'} title={vpp.planName}>
                             {vpp.planName}
                           </td>
@@ -678,10 +666,10 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                           <td className={TD + ' whitespace-nowrap min-w-[120px]'}>
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: vpp.id, planName: vpp.planName, date: vpp.responseDate, periods })} />
                           </td>
-                          <td className={TD_NUM + ' font-bold text-[#00B578]'}>{vpp.targetCapacity.toFixed(2)}</td>
-                          <td className={TD_NUM + ' text-[#595959]'}>￥{vpp.subsidyPrice.toFixed(2)}</td>
-                          <td className={TD_NUM + ' font-bold text-indigo-700'}>￥{vpp.refRevenue.toFixed(2)}</td>
-                          <td className={TD + ' text-center font-mono text-[11px] text-[#8e8e93]'}>{vpp.expiryTime}</td>
+                          <td className={TD_NUM + ' font-bold text-[var(--ds-primary-text)]'}>{vpp.targetCapacity.toFixed(2)}</td>
+                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>￥{vpp.subsidyPrice.toFixed(2)}</td>
+                          <td className={TD_NUM + ' font-bold text-ds-secondary-text'}>￥{vpp.refRevenue.toFixed(2)}</td>
+                          <td className={TD + ' text-center font-mono text-ds-caption text-[var(--ds-text-tertiary)]'}>{vpp.expiryTime}</td>
                           <td className={TD + ' text-center'}>
                             <Tag cls={VPP_STATUS_CLS[vpp.status]} pulse={vpp.status === VppStatus.PENDING_CONFIRM}>
                               {vpp.status}
@@ -695,15 +683,15 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                                   disabled={!selectedSite.meterNo}
                                   title={selectedSite.meterNo ? '' : '该站点未配置电表户号，无法参与 VPP 调度'}
                                   className={
-                                    'px-3 py-1.5 text-[11px] font-bold text-white bg-[#00B578] hover:bg-[#009b67] rounded-lg shadow-sm transition-colors flex items-center gap-1' +
-                                    (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-[#00B578]')
+                                    'px-3 py-1.5 text-ds-caption font-bold text-white bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-hover)] rounded-ds-block shadow-ds-1 transition-colors flex items-center gap-1' +
+                                    (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-[var(--ds-primary)]')
                                   }
                                 >
                                   参与
                                 </button>
                                 <button
                                   onClick={() => openVppAction(vpp)}
-                                  className="px-2.5 py-1.5 text-[11px] text-[#595959] bg-white hover:bg-rose-50 hover:text-rose-600 border border-[#d9d9d9] rounded-lg transition-colors"
+                                  className="px-2.5 py-1.5 text-ds-caption text-[var(--ds-text-secondary)] bg-ds-surface hover:bg-ds-danger-soft hover:text-ds-danger-text border border-[var(--ds-border-default)] rounded-ds-block transition-colors"
                                 >
                                   拒绝
                                 </button>
@@ -714,8 +702,8 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                                 disabled={!selectedSite.meterNo}
                                 title="点击模拟外部电网对本次报量报价发出最终的回调批准，自动分割并下发执行策略"
                                 className={
-                                  'px-2.5 py-1.5 text-[11px] font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors flex items-center gap-1 mx-auto animate-pulse' +
-                                  (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-blue-600')
+                                  'px-2.5 py-1.5 text-ds-caption font-bold text-white bg-ds-info hover:bg-blue-700 rounded-ds-block shadow-ds-1 transition-colors flex items-center gap-1 mx-auto animate-pulse' +
+                                  (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-ds-info')
                                 }
                               >
                                 <CallbackIcon />
@@ -727,14 +715,14 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                                 disabled={!selectedSite.meterNo}
                                 title="模拟响应结束后 VPP 下发结算收益，回填计划的实际收益"
                                 className={
-                                  'px-2.5 py-1.5 text-[11px] font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm transition-colors flex items-center gap-1 mx-auto' +
-                                  (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-amber-600')
+                                  'px-2.5 py-1.5 text-ds-caption font-bold text-white bg-ds-warning-text hover:bg-amber-700 rounded-ds-block shadow-ds-1 transition-colors flex items-center gap-1 mx-auto' +
+                                  (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-ds-warning-text')
                                 }
                               >
                                 结算返回
                               </button>
                             ) : (
-                              <span className="font-mono text-[11px] text-[#8e8e93]">-- 已确认 --</span>
+                              <span className="font-mono text-ds-caption text-[var(--ds-text-tertiary)]">-- 已确认 --</span>
                             )}
                           </td>
                         </tr>

@@ -2,15 +2,20 @@
    需求响应 · 通用小组件
    --------------------------------------------------------------------------
    把源项目里散落的弹窗、toast、确认框统一成当前原型的口径：
-     · 弹窗：z-[80] bg-slate-900/50 遮罩 + rounded-2xl 白底
-     · 主按钮：#00B578；次按钮：白底 + border-slate-200
-     · 表头：bg-[#fafafa] 文字 #595959；行 hover #f5f7fa；分割线 #e8e8e8
+     · 弹窗：z-[80] bg-[var(--ds-bg-overlay)] 遮罩 + rounded-ds-card 白底
+     · 主按钮：#00B578；次按钮：白底 + border-ds-border
+     · 表头：bg-[var(--ds-bg-subtle)] 文字 var(--ds-text-secondary)；行 hover var(--ds-bg-hover)；分割线 var(--ds-border-subtle)
    ========================================================================== */
 
-import React, { useEffect } from 'react';
-import { X, AlertCircle, CheckCircle2, Info } from 'lucide-react';
+import React from 'react';
+import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
+import { Modal } from '../design-system/components/Overlay';
+import { Badge } from '../design-system/components/Feedback';
+import {
+  DS_CONTROL, DS_TH, DS_TD, DS_TD_NUM, DS_TABLE_HEAD, DS_TR, DS_TONE_CLS,
+} from '../design-system/components/shared';
 
-/* ------------------------------ 弹窗壳 ------------------------------ */
+/* ------------------------------ 弹窗壳（复用公共 Modal） ------------------------------ */
 
 interface ModalProps {
   title: string;
@@ -19,88 +24,61 @@ interface ModalProps {
   width?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  /** 头部图标，默认不显示 */
   icon?: React.ReactNode;
-  /** 追加到弹窗外壳的类名，例如需要更高的弹窗时传 max-h-[92vh] */
   className?: string;
 }
 
-export const DrModal: React.FC<ModalProps> = ({ title, subtitle, onClose, width = 'max-w-2xl', children, footer, icon, className }) => {
-  // Esc 关闭
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
-  return (
-    <div className="fixed inset-0 z-[80] bg-slate-900/50 flex items-center justify-center p-4" onClick={onClose}>
-      <div
-        className={`bg-white rounded-2xl shadow-2xl ${width} w-full max-h-[88vh] flex flex-col overflow-hidden ${className ?? ''}`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="px-5 py-4 border-b border-[#e8e8e8] flex items-start justify-between gap-3 shrink-0">
-          <div className="flex items-start gap-2.5 min-w-0">
-            {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-[#1d1d1f] leading-tight">{title}</h3>
-              {subtitle && <p className="text-[11px] text-[#8e8e93] mt-1">{subtitle}</p>}
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-lg text-[#8e8e93] hover:text-[#1d1d1f] hover:bg-[#f2f2f7] transition-colors cursor-pointer shrink-0"
-            aria-label="关闭"
-          >
-            <X className="w-4.5 h-4.5" />
-          </button>
-        </div>
-        <div className="px-5 py-4 overflow-y-auto flex-1 min-h-0">{children}</div>
-        {footer && (
-          <div className="px-5 py-3.5 border-t border-[#e8e8e8] bg-[#fafafa] flex items-center justify-end gap-2 shrink-0">
-            {footer}
-          </div>
-        )}
-      </div>
-    </div>
-  );
+const WIDTH_MAP: Record<string, 'sm' | 'md' | 'lg' | 'xl'> = {
+  'max-w-md': 'sm',
+  'max-w-2xl': 'md',
+  'max-w-4xl': 'lg',
+  'max-w-6xl': 'xl',
 };
 
-/* ------------------------------ 按钮 ------------------------------ */
+/** 兼容旧调用签名，实际渲染统一走 design-system 的 Modal */
+export const DrModal: React.FC<ModalProps> = ({
+  title, subtitle, onClose, width = 'max-w-2xl', children, footer, icon, className,
+}) => (
+  <Modal
+    open
+    onClose={onClose}
+    title={title}
+    subtitle={subtitle}
+    icon={icon}
+    width={WIDTH_MAP[width] ?? 'md'}
+    footer={footer}
+    className={className}
+  >
+    {children}
+  </Modal>
+);
 
-export const BTN_PRIMARY =
-  'px-4 py-2 text-xs font-bold text-white bg-[#00B578] hover:bg-[#009b67] rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed';
-export const BTN_SECONDARY =
-  'px-4 py-2 text-xs font-medium text-[#595959] bg-white hover:bg-[#fafafa] border border-[#d9d9d9] rounded-lg transition-colors cursor-pointer flex items-center gap-1.5';
-export const BTN_DANGER =
-  'px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5';
-export const BTN_LINK = 'text-xs text-[#00B578] hover:text-[#009b67] font-medium cursor-pointer hover:underline disabled:text-slate-300 disabled:no-underline disabled:cursor-not-allowed';
+/* ------------------------------ 按钮样式常量（对齐公共 Button） ------------------------------ */
 
-/* ------------------------------ 表单控件 ------------------------------ */
+export const BTN_PRIMARY = 'px-4 py-2 text-ds-secondary font-semibold text-ds-inverse bg-ds-primary hover:bg-ds-primary-hover rounded-ds-control shadow-ds-1 transition-colors cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none';
+export const BTN_SECONDARY = 'px-4 py-2 text-ds-secondary font-medium text-ds-text-2 bg-ds-surface hover:bg-ds-hover border border-ds-border-2 rounded-ds-control transition-colors cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none';
+export const BTN_DANGER = 'px-4 py-2 text-ds-secondary font-semibold text-ds-inverse bg-ds-danger hover:bg-ds-danger-hover rounded-ds-control shadow-ds-1 transition-colors cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none';
+export const BTN_LINK = 'text-ds-secondary text-ds-primary-text hover:underline font-medium cursor-pointer disabled:text-ds-disabled disabled:no-underline disabled:cursor-not-allowed';
 
-export const INPUT =
-  'bg-white border border-[#d9d9d9] rounded-lg px-3 py-2 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] focus:ring-2 focus:ring-[#00B578]/15 transition-colors w-full';
-export const INPUT_MONO = INPUT + ' font-mono font-bold text-center';
-export const SELECT =
-  'bg-white border border-[#d9d9d9] rounded-lg px-3 py-2 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] transition-colors cursor-pointer';
-export const LABEL = 'text-xs font-medium text-[#595959] flex items-center gap-1';
+/* ------------------------------ 表单控件（对齐公共 Input / Select） ------------------------------ */
 
-/* ------------------------------ 表格 ------------------------------ */
+export const INPUT = DS_CONTROL + ' w-full py-2';
+export const INPUT_MONO = INPUT + ' font-mono font-semibold text-center';
+export const SELECT = DS_CONTROL + ' w-full py-2 cursor-pointer';
+export const LABEL = 'text-ds-label text-ds-text-2 flex items-center gap-1';
 
-export const TH = 'py-2.5 px-3 text-xs font-medium text-[#595959] whitespace-nowrap';
-export const TD = 'py-2.5 px-3 text-xs text-[#262626] whitespace-nowrap';
-export const TD_NUM = TD + ' text-right font-mono';
-export const TABLE_HEAD = 'bg-[#fafafa] border-b border-[#e8e8e8]';
-export const TABLE_ROW = 'border-b border-[#e8e8e8] hover:bg-[#f5f7fa] transition-colors';
+/* ------------------------------ 表格（对齐公共 Table） ------------------------------ */
 
-/* ------------------------------ Tag ------------------------------ */
+export const TH = DS_TH;
+export const TD = DS_TD;
+export const TD_NUM = DS_TD_NUM;
+export const TABLE_HEAD = DS_TABLE_HEAD;
+export const TABLE_ROW = DS_TR;
+
+/* ------------------------------ Tag（复用公共 Badge） ------------------------------ */
 
 export const Tag: React.FC<{ cls: string; children: React.ReactNode; pulse?: boolean }> = ({ cls, children, pulse }) => (
-  <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border ${cls} ${pulse ? 'animate-pulse' : ''}`}>
-    {children}
-  </span>
+  <Badge className={cls + (pulse ? ' animate-pulse' : '')}>{children}</Badge>
 );
 
 /* ------------------------------ Toast ------------------------------ */
@@ -112,29 +90,17 @@ interface ToastProps {
   text: string;
 }
 
-const TOAST_CLS: Record<ToastType, { box: string; icon: React.ReactNode }> = {
-  success: {
-    box: 'bg-white border-[#b8e6d2] text-[#1d1d1f]',
-    icon: <CheckCircle2 className="w-4 h-4 text-[#00B578]" />,
-  },
-  error: {
-    box: 'bg-white border-rose-200 text-[#1d1d1f]',
-    icon: <AlertCircle className="w-4 h-4 text-rose-500" />,
-  },
-  warning: {
-    box: 'bg-white border-amber-200 text-[#1d1d1f]',
-    icon: <AlertCircle className="w-4 h-4 text-amber-500" />,
-  },
-  info: {
-    box: 'bg-white border-slate-200 text-[#1d1d1f]',
-    icon: <Info className="w-4 h-4 text-[#6e6e73]" />,
-  },
+const TOAST_CLS: Record<ToastType, { tone: keyof typeof DS_TONE_CLS; icon: React.ReactNode }> = {
+  success: { tone: 'success', icon: <CheckCircle2 className="w-4 h-4 shrink-0" /> },
+  error: { tone: 'danger', icon: <AlertCircle className="w-4 h-4 shrink-0" /> },
+  warning: { tone: 'warning', icon: <AlertCircle className="w-4 h-4 shrink-0" /> },
+  info: { tone: 'info', icon: <Info className="w-4 h-4 shrink-0" /> },
 };
 
 export const DrToast: React.FC<ToastProps> = ({ type, text }) => {
   const c = TOAST_CLS[type];
   return (
-    <div className={`fixed top-4 right-4 z-[90] px-4 py-3 rounded-xl shadow-lg border flex items-start gap-2.5 max-w-md text-xs font-medium ${c.box}`}>
+    <div className={`fixed top-4 right-4 z-[var(--ds-z-toast)] px-4 py-3 rounded-ds-block shadow-ds-2 border flex items-start gap-2.5 max-w-md text-ds-body font-medium ${DS_TONE_CLS[c.tone]}`}>
       <span className="shrink-0 mt-0.5">{c.icon}</span>
       <span className="leading-relaxed">{text}</span>
     </div>
@@ -152,27 +118,27 @@ interface ConfirmBoxProps {
   onConfirm: () => void;
 }
 
-/** 替代源项目里的 window.confirm()，和 StrategyRunConfigPage 的冲突确认框同款 */
+/** 替代源项目里的 window.confirm()，复用公共 Modal */
 export const DrConfirm: React.FC<ConfirmBoxProps> = ({ title, message, confirmText = '确认', danger, onCancel, onConfirm }) => (
-  <div className="fixed inset-0 z-[80] bg-slate-900/50 flex items-center justify-center p-4" onClick={onCancel}>
-    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
-      <div className="flex items-center gap-2.5">
-        <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border ${danger ? 'bg-rose-50 border-rose-200' : 'bg-amber-50 border-amber-200'}`}>
-          <AlertCircle className={`w-5 h-5 ${danger ? 'text-rose-500' : 'text-amber-500'}`} />
-        </span>
-        <h3 className="text-sm font-bold text-[#1d1d1f]">{title}</h3>
-      </div>
-      <p className="text-xs text-[#6e6e73] leading-relaxed">{message}</p>
-      <div className="flex justify-end gap-2 pt-1">
-        <button onClick={onCancel} className={BTN_SECONDARY}>
-          取消
-        </button>
-        <button onClick={onConfirm} className={danger ? BTN_DANGER : BTN_PRIMARY}>
-          {confirmText}
-        </button>
-      </div>
-    </div>
-  </div>
+  <Modal
+    open
+    onClose={onCancel}
+    width="sm"
+    title={
+      <span className="flex items-center gap-2.5">
+        <AlertCircle className={`w-5 h-5 shrink-0 ${danger ? 'text-ds-danger-text' : 'text-ds-warning-text'}`} />
+        {title}
+      </span>
+    }
+    footer={
+      <>
+        <button onClick={onCancel} className={BTN_SECONDARY}>取消</button>
+        <button onClick={onConfirm} className={danger ? BTN_DANGER : BTN_PRIMARY}>{confirmText}</button>
+      </>
+    }
+  >
+    <p className="text-ds-body text-ds-text-2 leading-relaxed">{message}</p>
+  </Modal>
 );
 
 /* ------------------------------ 时段解析工具 ------------------------------ */

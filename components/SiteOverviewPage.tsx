@@ -26,23 +26,23 @@ const DEVICE_INFO: { label: string; value: string; unit: string }[] = [
 ];
 
 const SOCIAL = [
-  { label: '等效减排', value: '1101.04', unit: '吨', bg: '#DBEAFE', fg: '#3B82F6', icon: <Leaf size={54} strokeWidth={1.2} /> },
-  { label: '等效植树', value: '1484', unit: '棵', bg: '#DCFCE7', fg: '#22C55E', icon: <TreePine size={54} strokeWidth={1.2} /> },
-  { label: '等效节煤', value: '566.25', unit: '吨', bg: '#FFEDD5', fg: '#F97316', icon: <Flame size={54} strokeWidth={1.2} /> },
+  { label: '等效减排', value: '1101.04', unit: '吨', bg: 'var(--ds-info-soft)', fg: 'var(--ds-info)', icon: <Leaf size={54} strokeWidth={1.2} /> },
+  { label: '等效植树', value: '1484', unit: '棵', bg: '#DCFCE7', fg: 'var(--ds-primary)', icon: <TreePine size={54} strokeWidth={1.2} /> },
+  { label: '等效节煤', value: '566.25', unit: '吨', bg: '#FFEDD5', fg: 'var(--ds-chart-3)', icon: <Flame size={54} strokeWidth={1.2} /> },
 ];
 
 /** 顶部指标项：无卡片，图标 + 数值 + 标签 */
 const MetricItem: React.FC<{ icon: React.ReactNode; value: string; unit: string; label: string }> = ({ icon, value, unit, label }) => (
   <div className="flex items-center gap-2.5 min-w-0">
-    <span className="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style={{ background: C.brandBg, color: C.brand }}>
+    <span className="w-8 h-8 rounded-ds-block shrink-0 flex items-center justify-center" style={{ background: C.brandBg, color: C.brand }}>
       {icon}
     </span>
     <div className="min-w-0">
-      <div className="font-mono text-[16px] font-bold text-slate-800 leading-[20px] whitespace-nowrap">
+      <div className="font-mono text-ds-h2 font-bold text-ds-text-primary leading-[20px] whitespace-nowrap">
         {value}
-        <span className="text-[10.5px] font-normal text-slate-400 ml-0.5">{unit}</span>
+        <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">{unit}</span>
       </div>
-      <div className="text-[11px] text-slate-500 leading-[16px] whitespace-nowrap">{label}</div>
+      <div className="text-ds-caption text-ds-text-secondary leading-[16px] whitespace-nowrap">{label}</div>
     </div>
   </div>
 );
@@ -53,7 +53,7 @@ const PeriodToggle: React.FC<{ value: Period; onChange: (p: Period) => void }> =
       <button
         key={p}
         onClick={() => onChange(p)}
-        className={`px-3 py-[4px] text-[11.5px] ${value === p ? 'is-active' : 'hover:text-[#1d1d1f]'}`}
+        className={`px-3 py-[4px] text-ds-secondary ${value === p ? 'is-active' : 'hover:text-[var(--ds-text-primary)]'}`}
       >
         {p === 'today' ? '今日数据' : '累计数据'}
       </button>
@@ -73,14 +73,14 @@ const ChartCard: React.FC<{
         <PillTabs tabs={tabs as { key: string; label: string }[]} value={tab} onChange={onTab} />
       </div>
       <div className="flex flex-col items-end gap-2">
-        <span className="text-[11px] text-[#6e6e73] apple-inset px-2.5 py-[3px]">近 30 天</span>
+        <span className="text-ds-caption text-[var(--ds-text-secondary)] apple-inset px-2.5 py-[3px]">近 30 天</span>
         <div className="flex items-center gap-3.5 flex-wrap justify-end">
           {legends.map((l) => <LegendLine key={l.label} color={l.color} label={l.label} />)}
         </div>
       </div>
     </div>
     <div className="relative mt-1.5 pl-0">
-      <span className="absolute left-1 top-0 text-[10px] text-slate-400 leading-none">{unit}</span>
+      <span className="absolute left-1 top-0 text-ds-caption text-ds-text-tertiary leading-none">{unit}</span>
       <div className="pt-3">{children}</div>
     </div>
   </Card>
@@ -196,10 +196,10 @@ const SiteOverviewPage: React.FC = () => {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <div className="font-mono font-black text-slate-800 leading-none tracking-tight" style={{ fontSize: total >= 1000 ? 17 : 20 }}>
+              <div className="font-mono font-black text-ds-text-primary leading-none tracking-tight" style={{ fontSize: total >= 1000 ? 17 : 20 }}>
                 {num(total)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-1">总收益（{unit}）</div>
+              <div className="text-ds-caption text-ds-text-secondary mt-1">总收益（{unit}）</div>
             </div>
           </div>
           <div className="flex-1 grid grid-cols-5 gap-2 min-w-0 max-w-[1180px]">
@@ -234,11 +234,11 @@ const SiteOverviewPage: React.FC = () => {
           <CardTitle className="mb-3">社会贡献</CardTitle>
           <div className="flex flex-col gap-2.5 flex-1">
             {SOCIAL.map((s) => (
-              <div key={s.label} className="relative overflow-hidden rounded-lg px-3.5 py-2.5 flex-1 flex flex-col justify-center" style={{ background: s.bg }}>
-                <div className="text-[11.5px] leading-4" style={{ color: s.fg }}>{s.label}</div>
-                <div className="mt-1 font-mono text-[17px] font-bold leading-5" style={{ color: s.fg }}>
+              <div key={s.label} className="relative overflow-hidden rounded-ds-block px-3.5 py-2.5 flex-1 flex flex-col justify-center" style={{ background: s.bg }}>
+                <div className="text-ds-secondary leading-4" style={{ color: s.fg }}>{s.label}</div>
+                <div className="mt-1 font-mono text-ds-h1 font-bold leading-5" style={{ color: s.fg }}>
                   {s.value}
-                  <span className="text-[10px] font-normal ml-0.5">{s.unit}</span>
+                  <span className="text-ds-caption font-normal ml-0.5">{s.unit}</span>
                 </div>
                 <div className="absolute right-1 bottom-0 opacity-30" style={{ color: s.fg }}>{s.icon}</div>
               </div>

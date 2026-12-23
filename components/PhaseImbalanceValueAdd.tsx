@@ -37,7 +37,7 @@ import {
 const tooltipStyle = {
   fontSize: 11,
   borderRadius: 8,
-  border: '1px solid #EAEDF2',
+  border: '1px solid var(--ds-bg-subtle)',
   boxShadow: '0 4px 12px rgba(26,42,58,0.08)',
 };
 
@@ -54,12 +54,12 @@ const PhaseImbalanceValueAdd: React.FC = () => {
   /* 未启用：给空态，不整段删掉 —— 否则客户不知道还有这个能力 */
   if (!cfg.on) {
     return (
-      <div className="rounded-xl border border-[#EAEDF2] bg-white px-5 py-8 flex flex-col items-center gap-2">
-        <div className="w-11 h-11 rounded-2xl bg-[#F4F6F9] flex items-center justify-center">
+      <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] bg-ds-surface px-5 py-8 flex flex-col items-center gap-2">
+        <div className="w-11 h-11 rounded-ds-card bg-[var(--ds-bg-subtle)] flex items-center justify-center">
           <Zap size={19} className="text-[#B6C1CC]" />
         </div>
-        <div className="text-[12px] font-bold text-[#8A98A6]">三相不平衡治理未启用</div>
-        <div className="text-[11px] text-[#9AA7B4] text-center leading-relaxed">
+        <div className="text-ds-secondary font-bold text-[var(--ds-text-tertiary)]">三相不平衡治理未启用</div>
+        <div className="text-ds-caption text-[var(--ds-text-tertiary)] text-center leading-relaxed">
           启用后储能按三相独立出力，压降防逆流边界。开关在「策略配置 · 增值服务」。
         </div>
       </div>
@@ -69,51 +69,51 @@ const PhaseImbalanceValueAdd: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* 小结头：四个数，只说结论 */}
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#3B1F3F] via-[#4A2545] to-[#17705A] text-white px-6 py-5">
+      <div className="relative overflow-hidden rounded-ds-card bg-gradient-to-br from-[#3B1F3F] via-[#4A2545] to-[#17705A] text-white px-6 py-5">
         <div className="absolute -right-8 -top-10 w-40 h-40 rounded-full bg-fuchsia-400/10 blur-2xl" />
         <div className="relative">
-          <div className="flex items-center gap-2 text-[11px] text-[#F0C4E8] font-bold">
+          <div className="flex items-center gap-2 text-ds-caption text-[#F0C4E8] font-bold">
             <Zap size={13} />
             三相不平衡治理 · 本月边界收益
           </div>
 
           <div className="mt-2.5 flex items-end gap-x-8 gap-y-3 flex-wrap">
             <div>
-              <div className="text-[10px] text-white/60">当月累计节约电费</div>
+              <div className="text-ds-caption text-white/60">当月累计节约电费</div>
               <div className="mt-0.5 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-black font-mono leading-none tracking-tight">
+                <span className="text-ds-display font-black font-mono leading-none tracking-tight">
                   ¥{month.totalSaving.toLocaleString()}
                 </span>
-                <span className="text-[11px] text-white/60">元</span>
+                <span className="text-ds-caption text-white/60">元</span>
               </div>
             </div>
 
             <div className="pb-1">
-              <div className="text-[10px] text-white/60">当月累计释放电量</div>
-              <div className="mt-0.5 text-[16px] font-black font-mono leading-none">
+              <div className="text-ds-caption text-white/60">当月累计释放电量</div>
+              <div className="mt-0.5 text-ds-h2 font-black font-mono leading-none">
                 {month.totalEnergy.toFixed(0)}
-                <span className="text-[10px] font-normal text-white/60 ml-1">kWh</span>
+                <span className="text-ds-caption font-normal text-white/60 ml-1">kWh</span>
               </div>
             </div>
 
             <div className="pb-1">
-              <div className="text-[10px] text-white/60">释放功率裕量</div>
-              <div className="mt-0.5 text-[16px] font-black font-mono leading-none">
+              <div className="text-ds-caption text-white/60">释放功率裕量</div>
+              <div className="mt-0.5 text-ds-h2 font-black font-mono leading-none">
                 {release.toFixed(0)}
-                <span className="text-[10px] font-normal text-white/60 ml-1">kW</span>
+                <span className="text-ds-caption font-normal text-white/60 ml-1">kW</span>
               </div>
             </div>
 
             <div className="pb-1">
-              <div className="text-[10px] text-white/60">有效治理</div>
-              <div className="mt-0.5 text-[16px] font-black font-mono leading-none">
+              <div className="text-ds-caption text-white/60">有效治理</div>
+              <div className="mt-0.5 text-ds-h2 font-black font-mono leading-none">
                 {month.activeDays}
-                <span className="text-[10px] font-normal text-white/60 ml-1">天</span>
+                <span className="text-ds-caption font-normal text-white/60 ml-1">天</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-white/70">
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-ds-caption text-white/70">
             <span>
               防逆流阈值 <span className="font-bold text-white">{cfg.baseline} kW</span>
               <span className="text-[#F0C4E8] mx-1">→</span>
@@ -132,10 +132,10 @@ const PhaseImbalanceValueAdd: React.FC = () => {
       </div>
 
       {/* 逐日明细 */}
-      <div className="bg-white rounded-xl border border-[#EAEDF2] p-4">
+      <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] p-4">
         <div className="flex items-center justify-between mb-1">
-          <h3 className="text-[13px] font-bold text-[#1A2A3A]">逐日释放电量 & 节约电费</h3>
-          <span className="text-[11px] text-[#93A1B0]">单位：kWh / 元</span>
+          <h3 className="text-ds-body font-bold text-[var(--ds-text-primary)]">逐日释放电量 & 节约电费</h3>
+          <span className="text-ds-caption text-[var(--ds-text-tertiary)]">单位：kWh / 元</span>
         </div>
         <div style={{ height: 230 }}>
           <ResponsiveContainer width="100%" height="100%">
@@ -143,16 +143,16 @@ const PhaseImbalanceValueAdd: React.FC = () => {
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFF2F5" />
               <XAxis
                 dataKey="day"
-                tick={{ fontSize: 10, fill: '#93A1B0' }}
-                axisLine={{ stroke: '#EAEDF2' }}
+                tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
+                axisLine={{ stroke: 'var(--ds-bg-subtle)' }}
                 tickLine={false}
                 interval={2}
               />
-              <YAxis yAxisId="l" tick={{ fontSize: 10, fill: '#93A1B0' }} axisLine={false} tickLine={false} />
+              <YAxis yAxisId="l" tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }} axisLine={false} tickLine={false} />
               <YAxis
                 yAxisId="r"
                 orientation="right"
-                tick={{ fontSize: 10, fill: '#93A1B0' }}
+                tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -177,19 +177,19 @@ const PhaseImbalanceValueAdd: React.FC = () => {
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <p className="text-[11px] text-[#7F8C8D] leading-relaxed mt-2 pt-2 border-t border-[#F1F4F7]">
-          <span className="font-bold text-[#5A6B7C]">分析：</span>
+        <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed mt-2 pt-2 border-t border-[#F1F4F7]">
+          <span className="font-bold text-[var(--ds-text-secondary)]">分析：</span>
           本月有效治理天数 {month.activeDays} 天，累计释放电量{' '}
-          <span className="font-mono font-bold text-[#1A2A3A]">{month.totalEnergy.toFixed(0)}</span> 度，共累计节约电费{' '}
-          <span className="font-mono font-bold text-[#1A2A3A]">{month.totalSaving.toLocaleString()}</span> 元。
+          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{month.totalEnergy.toFixed(0)}</span> 度，共累计节约电费{' '}
+          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{month.totalSaving.toLocaleString()}</span> 元。
         </p>
       </div>
 
       {/* 口径 */}
-      <div className="flex items-start gap-2 rounded-xl bg-white border border-[#EAEDF2] px-4 py-3">
-        <Info size={13} className="text-[#93A1B0] mt-0.5 shrink-0" />
-        <p className="text-[11px] text-[#7F8C8D] leading-relaxed">
-          <span className="font-bold text-[#5A6B7C]">口径说明：</span>
+      <div className="flex items-start gap-2 rounded-ds-card bg-ds-surface border border-[var(--ds-bg-subtle)] px-4 py-3">
+        <Info size={13} className="text-[var(--ds-text-tertiary)] mt-0.5 shrink-0" />
+        <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed">
+          <span className="font-bold text-[var(--ds-text-secondary)]">口径说明：</span>
           以 1 分钟为统计周期，仅在储能充放电、且关口总下网功率低于治理前阈值时核算收益。
           单周期节省功率 = min(治理前阈值 − 关口总下网功率, 最大释放裕量)，节省电量 = 节省功率 × 1/60 h，
           再按该分钟分时电价折算电费，全月逐分钟累加。治理前阈值取本页保存的数值，当前阈值取「公共配置 · 逆流参数」，

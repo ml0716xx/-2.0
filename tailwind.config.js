@@ -92,7 +92,7 @@ export default {
           'primary-soft': 'var(--ds-primary-soft)',
           'primary-border': 'var(--ds-primary-border)',
           'primary-text': 'var(--ds-primary-text)',
-          secondary: 'var(--ds-secondary)',
+          // 注意：不定义 colors.ds.secondary，避免 .text-ds-secondary 与字号层级同名冲突
           'secondary-soft': 'var(--ds-secondary-soft)',
           success: 'var(--ds-success)',
           'success-soft': 'var(--ds-success-soft)',

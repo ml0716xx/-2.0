@@ -73,7 +73,7 @@ Tailwind 对应类：`text-ds-display` / `text-ds-h1` / `text-ds-h2` / `text-ds-
 
 | 项目 | Token | 值 |
 |---|---|---|
-| 侧栏宽度 / 收起 | `--ds-sidebar-width` / `--ds-sidebar-compact` | 240px / 44px |
+| 侧栏宽度 / 收起 | `--ds-sidebar-width` / `--ds-sidebar-compact` | 240px / 72px |
 | 顶部 Header 高度 | `--ds-header-height` | 64px |
 | 页面边距 | `--ds-page-padding` | 24px（窄屏 16px） |
 | 内容区最大宽度 | `--ds-content-max` | 1600px（长表格允许横向滚动） |

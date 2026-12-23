@@ -1,0 +1,17 @@
+/*
+ * Design System · 弹窗遮罩兼容层
+ * ---------------------------------------------------------------------------
+ * 逐页迁移期间，尚未替换为公共 Modal 的弹窗统一使用 .ds-overlay，
+ * 保证 z-index、遮罩色、居中与内边距全站一致。
+ */
+
+.ds-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-overlay);
+  background: var(--ds-bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-4);
+}

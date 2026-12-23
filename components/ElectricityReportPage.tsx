@@ -480,15 +480,15 @@ export const ElectricityReportPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded border border-[#e8e8e8] shadow-sm">
+    <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-border-subtle)] shadow-ds-1">
       {/* Top Tabs - Exact design: Plain text tabs, green active underline */}
-      <div className="flex items-center gap-8 px-6 pt-3 border-b border-[#e8e8e8]">
+      <div className="flex items-center gap-8 px-6 pt-3 border-b border-[var(--ds-border-subtle)]">
         <button
           onClick={() => handleTabChange('microgrid')}
           className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
             activeTab === 'microgrid'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           总电量
@@ -497,8 +497,8 @@ export const ElectricityReportPage: React.FC = () => {
           onClick={() => handleTabChange('grid')}
           className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
             activeTab === 'grid'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           电网
@@ -507,8 +507,8 @@ export const ElectricityReportPage: React.FC = () => {
           onClick={() => handleTabChange('pv')}
           className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
             activeTab === 'pv'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           光伏
@@ -517,8 +517,8 @@ export const ElectricityReportPage: React.FC = () => {
           onClick={() => handleTabChange('ess')}
           className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
             activeTab === 'ess'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           储能
@@ -527,8 +527,8 @@ export const ElectricityReportPage: React.FC = () => {
           onClick={() => handleTabChange('ev')}
           className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
             activeTab === 'ev'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           充电站
@@ -537,8 +537,8 @@ export const ElectricityReportPage: React.FC = () => {
           onClick={() => handleTabChange('load')}
           className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
             activeTab === 'load'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           负载
@@ -551,14 +551,14 @@ export const ElectricityReportPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-4 text-xs">
           {/* 统计指标 */}
           <div className="flex items-center gap-2">
-            <span className="text-[#595959] whitespace-nowrap">统计指标:</span>
+            <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计指标:</span>
             <select
               value={selectedMetric}
               onChange={(e) => {
                 setSelectedMetric(e.target.value);
                 setIsCriteriaModified(true);
               }}
-              className="bg-white border border-[#d9d9d9] rounded px-3 py-1.5 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] min-w-[120px]"
+              className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control px-3 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] min-w-[120px]"
             >
               <option value="全部">全部时段</option>
               <option value="尖峰">尖峰</option>
@@ -571,11 +571,11 @@ export const ElectricityReportPage: React.FC = () => {
 
           {/* 时间单位 */}
           <div className="flex items-center gap-2">
-            <span className="text-[#595959] whitespace-nowrap">时间单位:</span>
+            <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">时间单位:</span>
             <select
               value={timeUnit}
               onChange={(e) => handleTimeUnitChange(e.target.value as any)}
-              className="bg-white border border-[#d9d9d9] rounded px-3 py-1.5 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] min-w-[80px]"
+              className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control px-3 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] min-w-[80px]"
             >
               <option value="小时">小时</option>
               <option value="日">日</option>
@@ -586,7 +586,7 @@ export const ElectricityReportPage: React.FC = () => {
 
           {/* 统计周期 */}
           <div className="flex items-center gap-2">
-            <span className="text-[#595959] whitespace-nowrap">统计周期:</span>
+            <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计周期:</span>
             <div className="relative">
               <input
                 type="text"
@@ -595,15 +595,15 @@ export const ElectricityReportPage: React.FC = () => {
                   setDateRange(e.target.value);
                   setIsCriteriaModified(true);
                 }}
-                className="bg-white border border-[#d9d9d9] rounded pl-3 pr-8 py-1.5 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] w-52"
+                className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control pl-3 pr-8 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] w-52"
               />
-              <Calendar className="w-3.5 h-3.5 text-[#8c8c8c] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Calendar className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
           {/* Hint tag if modified */}
           {isCriteriaModified && (
-            <div className="text-[11px] bg-[#262626] text-white px-2 py-1 rounded shadow-sm">
+            <div className="text-ds-caption bg-[var(--ds-bg-elevated)] text-white px-2 py-1 rounded-ds-control shadow-ds-1">
               生成条件已变更，点击重新生成
             </div>
           )}
@@ -611,7 +611,7 @@ export const ElectricityReportPage: React.FC = () => {
           {/* Action Buttons */}
           <button
             onClick={handleSearch}
-            className="bg-[#00B578] hover:bg-[#009b67] text-white text-xs px-4 py-1.5 rounded transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-hover)] text-white text-xs px-4 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Search className="w-3.5 h-3.5" />
             <span>查询</span>
@@ -619,9 +619,9 @@ export const ElectricityReportPage: React.FC = () => {
 
           <button
             onClick={handleReset}
-            className="bg-white hover:bg-[#fafafa] text-[#595959] border border-[#d9d9d9] text-xs px-4 py-1.5 rounded transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-ds-surface hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] border border-[var(--ds-border-default)] text-xs px-4 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#8c8c8c]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
             <span>重置</span>
           </button>
         </div>
@@ -630,7 +630,7 @@ export const ElectricityReportPage: React.FC = () => {
         <div>
           <button
             onClick={handleExport}
-            className="bg-white hover:bg-[#f6ffed] text-[#00B578] border border-[#00B578] text-xs px-3.5 py-1.5 rounded transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-ds-surface hover:bg-[#f6ffed] text-[var(--ds-primary-text)] border border-[var(--ds-primary-border)] text-xs px-3.5 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>导出</span>
@@ -639,72 +639,72 @@ export const ElectricityReportPage: React.FC = () => {
       </div>
 
       {/* Main Multi-level Header Table */}
-      <div className="overflow-x-auto border-t border-[#e8e8e8]">
+      <div className="overflow-x-auto border-t border-[var(--ds-border-subtle)]">
         {/* ===================== TAB 1: 总电量 (微网) ===================== */}
         {activeTab === 'microgrid' && (
           <table className="w-full text-xs text-left border-collapse min-w-[1280px]">
             <thead>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[#e8e8e8] w-36">时间</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">微网总用电量(kWh)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">微网总用电量(kWh)</th>
                 <th colSpan={6} className="py-2 px-3 text-center">微网总供电量(kWh)</th>
               </tr>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 用电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 供电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)]">合计</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedMicrogrid.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 用电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.consumption.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.consumption.total)}</td>
                   {/* 供电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.supply.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.supply.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.supply.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.supply.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.supply.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.supply.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.supply.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.supply.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.supply.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.supply.deepValley)}</td>
                   <td className="py-2.5 px-2.5 text-right font-medium">{fmt(row.supply.total)}</td>
                 </tr>
               ))}
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 用电量合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.consumption.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.consumption.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.consumption.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.consumption.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.consumption.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalMicrogrid.consumption.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.consumption.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.consumption.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.consumption.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.consumption.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.consumption.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalMicrogrid.consumption.total)}</td>
                 {/* 供电量合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.supply.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.supply.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.supply.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.supply.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalMicrogrid.supply.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.supply.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.supply.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.supply.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.supply.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalMicrogrid.supply.deepValley)}</td>
                 <td className="py-2.5 px-2.5 text-right font-medium">{fmt(totalMicrogrid.supply.total)}</td>
               </tr>
             </tbody>
@@ -715,77 +715,77 @@ export const ElectricityReportPage: React.FC = () => {
         {activeTab === 'grid' && (
           <table className="w-full text-xs text-left border-collapse min-w-[1480px]">
             <thead>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[#e8e8e8] w-36">时间</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">电网下网电量(kWh)</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">电网上网电量(kWh)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">电网下网电量(kWh)</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">电网上网电量(kWh)</th>
                 <th colSpan={2} className="py-2 px-3 text-center">防逆流电表(kWh)</th>
               </tr>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 下网 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 上网 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 防逆流电表 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">下网</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">下网</th>
                 <th className="py-2 px-2.5 text-right">上网</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedGrid.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 下网 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.importKwh.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.importKwh.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.importKwh.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.importKwh.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.importKwh.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.importKwh.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.importKwh.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.importKwh.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.importKwh.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.importKwh.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.importKwh.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.importKwh.total)}</td>
                   {/* 上网 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.exportKwh.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.exportKwh.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.exportKwh.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.exportKwh.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.exportKwh.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.exportKwh.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.exportKwh.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.exportKwh.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.exportKwh.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.exportKwh.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.exportKwh.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.exportKwh.total)}</td>
                   {/* 防逆流 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.antiBackflowImport)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.antiBackflowImport)}</td>
                   <td className="py-2.5 px-2.5 text-right">{fmt(row.antiBackflowExport)}</td>
                 </tr>
               ))}
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 下网合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.importKwh.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.importKwh.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.importKwh.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.importKwh.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.importKwh.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalGrid.importKwh.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.importKwh.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.importKwh.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.importKwh.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.importKwh.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.importKwh.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalGrid.importKwh.total)}</td>
                 {/* 上网合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.exportKwh.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.exportKwh.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.exportKwh.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.exportKwh.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.exportKwh.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalGrid.exportKwh.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.exportKwh.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.exportKwh.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.exportKwh.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.exportKwh.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.exportKwh.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalGrid.exportKwh.total)}</td>
                 {/* 防逆流合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalGrid.antiBackflowImport)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalGrid.antiBackflowImport)}</td>
                 <td className="py-2.5 px-2.5 text-right">{fmt(totalGrid.antiBackflowExport)}</td>
               </tr>
             </tbody>
@@ -796,89 +796,89 @@ export const ElectricityReportPage: React.FC = () => {
         {activeTab === 'pv' && (
           <table className="w-full text-xs text-left border-collapse min-w-[1600px]">
             <thead>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[#e8e8e8] w-36">时间</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">光伏发电量(kWh)</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">光伏上网电量(kWh)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">光伏发电量(kWh)</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">光伏上网电量(kWh)</th>
                 <th colSpan={6} className="py-2 px-3 text-center">光伏自用电量(kWh)</th>
               </tr>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 发电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 上网电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 自用电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)]">合计</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedPv.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 发电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.generation.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.generation.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.generation.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.generation.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.generation.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.generation.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.generation.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.generation.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.generation.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.generation.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.generation.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.generation.total)}</td>
                   {/* 上网电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.gridExport.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.gridExport.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.gridExport.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.gridExport.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.gridExport.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.gridExport.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.gridExport.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.gridExport.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.gridExport.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.gridExport.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.gridExport.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.gridExport.total)}</td>
                   {/* 自用电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.selfUse.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.selfUse.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.selfUse.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.selfUse.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.selfUse.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.selfUse.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.selfUse.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.selfUse.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.selfUse.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.selfUse.deepValley)}</td>
                   <td className="py-2.5 px-2.5 text-right font-medium">{fmt(row.selfUse.total)}</td>
                 </tr>
               ))}
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 发电量合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.generation.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.generation.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.generation.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.generation.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.generation.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalPv.generation.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.generation.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.generation.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.generation.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.generation.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.generation.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalPv.generation.total)}</td>
                 {/* 上网电量合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.gridExport.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.gridExport.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.gridExport.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.gridExport.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.gridExport.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalPv.gridExport.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.gridExport.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.gridExport.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.gridExport.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.gridExport.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.gridExport.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalPv.gridExport.total)}</td>
                 {/* 自用电量合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.selfUse.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.selfUse.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.selfUse.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.selfUse.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalPv.selfUse.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.selfUse.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.selfUse.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.selfUse.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.selfUse.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalPv.selfUse.deepValley)}</td>
                 <td className="py-2.5 px-2.5 text-right font-medium">{fmt(totalPv.selfUse.total)}</td>
               </tr>
             </tbody>
@@ -889,76 +889,76 @@ export const ElectricityReportPage: React.FC = () => {
         {activeTab === 'ess' && (
           <table className="w-full text-xs text-left border-collapse min-w-[1280px]">
             <thead>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[#e8e8e8] w-36">时间</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">储能充电量(kWh)</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">储能放电量(kWh)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">储能充电量(kWh)</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">储能放电量(kWh)</th>
                 {timeUnit === '小时' && (
                   <th rowSpan={2} className="py-2.5 px-3 text-right">截止SOC（%）</th>
                 )}
               </tr>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 充电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 放电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedEss.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 充电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.charge.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.charge.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.charge.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.charge.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.charge.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.charge.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.charge.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.charge.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.charge.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.charge.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.charge.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.charge.total)}</td>
                   {/* 放电量 */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.discharge.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.discharge.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.discharge.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.discharge.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.discharge.deepValley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(row.discharge.total)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.discharge.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.discharge.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.discharge.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.discharge.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.discharge.deepValley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(row.discharge.total)}</td>
                   {timeUnit === '小时' && (
                     <td className="py-2.5 px-3 text-right">{row.soc !== undefined ? fmt(row.soc) : '--'}</td>
                   )}
                 </tr>
               ))}
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 充电合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.charge.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.charge.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.charge.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.charge.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.charge.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalEss.charge.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.charge.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.charge.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.charge.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.charge.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.charge.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalEss.charge.total)}</td>
                 {/* 放电合计 */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.discharge.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.discharge.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.discharge.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.discharge.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalEss.discharge.deepValley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium">{fmt(totalEss.discharge.total)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.discharge.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.discharge.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.discharge.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.discharge.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalEss.discharge.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium">{fmt(totalEss.discharge.total)}</td>
                 {timeUnit === '小时' && (
-                  <td className="py-2.5 px-3 text-right text-[#8c8c8c]">--</td>
+                  <td className="py-2.5 px-3 text-right text-[var(--ds-text-tertiary)]">--</td>
                 )}
               </tr>
             </tbody>
@@ -969,64 +969,64 @@ export const ElectricityReportPage: React.FC = () => {
         {activeTab === 'ev' && (
           <table className="w-full text-xs text-left border-collapse min-w-[1280px]">
             <thead>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[#e8e8e8] w-36">时间</th>
-                <th colSpan={6} className="py-2 px-3 text-center border-r border-[#e8e8e8]">充电站充电量(kWh)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
+                <th colSpan={6} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">充电站充电量(kWh)</th>
                 <th colSpan={6} className="py-2 px-3 text-center">充电站放电量(kWh)</th>
               </tr>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 充电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626] border-r border-[#e8e8e8]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)] border-r border-[var(--ds-border-subtle)]">合计</th>
                 {/* 放电量 */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626]">合计</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)]">合计</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedEv.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                  <td className="py-2.5 px-2.5 text-right font-medium text-[#8c8c8c]">--</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                  <td className="py-2.5 px-2.5 text-right font-medium text-[var(--ds-text-tertiary)]">--</td>
                 </tr>
               ))}
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right font-medium text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right text-[#8c8c8c]">--</td>
-                <td className="py-2.5 px-2.5 text-right font-medium text-[#8c8c8c]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right font-medium text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right text-[var(--ds-text-tertiary)]">--</td>
+                <td className="py-2.5 px-2.5 text-right font-medium text-[var(--ds-text-tertiary)]">--</td>
               </tr>
             </tbody>
           </table>
@@ -1036,42 +1036,42 @@ export const ElectricityReportPage: React.FC = () => {
         {activeTab === 'load' && (
           <table className="w-full text-xs text-left border-collapse min-w-[900px]">
             <thead>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[#e8e8e8] w-36">时间</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
                 <th colSpan={6} className="py-2 px-3 text-center">负载用电量(kWh)</th>
               </tr>
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
-                <th className="py-2 px-2.5 text-right font-medium text-[#262626]">合计</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
+                <th className="py-2 px-2.5 text-right font-medium text-[var(--ds-text-primary)]">合计</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedLoad.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.sharp)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.peak)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.flat)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.valley)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.consumption.deepValley)}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.sharp)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.peak)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.flat)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.valley)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.consumption.deepValley)}</td>
                   <td className="py-2.5 px-2.5 text-right font-medium">{fmt(row.consumption.total)}</td>
                 </tr>
               ))}
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalLoad.consumption.sharp)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalLoad.consumption.peak)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalLoad.consumption.flat)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalLoad.consumption.valley)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalLoad.consumption.deepValley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalLoad.consumption.sharp)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalLoad.consumption.peak)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalLoad.consumption.flat)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalLoad.consumption.valley)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalLoad.consumption.deepValley)}</td>
                 <td className="py-2.5 px-2.5 text-right font-medium">{fmt(totalLoad.consumption.total)}</td>
               </tr>
             </tbody>
@@ -1080,7 +1080,7 @@ export const ElectricityReportPage: React.FC = () => {
       </div>
 
       {/* Pagination Bar */}
-      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#595959] border-t border-[#e8e8e8]">
+      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ds-text-secondary)] border-t border-[var(--ds-border-subtle)]">
         <div>
           共 {totalRecords} 条记录 第{currentPage}/{Math.max(1, totalPages)}页
         </div>
@@ -1090,7 +1090,7 @@ export const ElectricityReportPage: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
               disabled={currentPage === 1}
-              className="w-7 h-7 flex items-center justify-center border border-[#d9d9d9] rounded hover:border-[#00B578] disabled:opacity-40 disabled:hover:border-[#d9d9d9] cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center border border-[var(--ds-border-default)] rounded-ds-control hover:border-[var(--ds-primary-border)] disabled:opacity-40 disabled:hover:border-[var(--ds-border-default)] cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -1098,10 +1098,10 @@ export const ElectricityReportPage: React.FC = () => {
               <button
                 key={pageNum}
                 onClick={() => setCurrentPage(pageNum)}
-                className={`w-7 h-7 flex items-center justify-center rounded text-xs transition-colors cursor-pointer ${
+                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-xs transition-colors cursor-pointer ${
                   currentPage === pageNum
-                    ? 'border border-[#00B578] text-[#00B578] font-medium bg-white'
-                    : 'border border-[#d9d9d9] text-[#595959] hover:border-[#00B578] bg-white'
+                    ? 'border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-medium bg-ds-surface'
+                    : 'border border-[var(--ds-border-default)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-primary-border)] bg-ds-surface'
                 }`}
               >
                 {pageNum}
@@ -1110,7 +1110,7 @@ export const ElectricityReportPage: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="w-7 h-7 flex items-center justify-center border border-[#d9d9d9] rounded hover:border-[#00B578] disabled:opacity-40 disabled:hover:border-[#d9d9d9] cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center border border-[var(--ds-border-default)] rounded-ds-control hover:border-[var(--ds-primary-border)] disabled:opacity-40 disabled:hover:border-[var(--ds-border-default)] cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -1122,7 +1122,7 @@ export const ElectricityReportPage: React.FC = () => {
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="border border-[#d9d9d9] rounded px-2 py-1 bg-white text-xs text-[#262626] focus:outline-none focus:border-[#00B578]"
+            className="border border-[var(--ds-border-default)] rounded-ds-control px-2 py-1 bg-ds-surface text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)]"
           >
             <option value={10}>10 条/页</option>
             <option value={20}>20 条/页</option>
@@ -1143,7 +1143,7 @@ export const ElectricityReportPage: React.FC = () => {
                   }
                 }
               }}
-              className="w-10 h-7 border border-[#d9d9d9] rounded text-center text-xs text-[#262626] focus:outline-none focus:border-[#00B578]"
+              className="w-10 h-7 border border-[var(--ds-border-default)] rounded-ds-control text-center text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)]"
             />
             <span>页</span>
           </div>

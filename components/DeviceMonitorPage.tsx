@@ -109,7 +109,7 @@ const PageTabs: React.FC<{
   value: 'data' | 'compare';
   onChange: (v: 'data' | 'compare') => void;
 }> = ({ value, onChange }) => (
-  <div className="flex items-center gap-6 border-b border-slate-200">
+  <div className="flex items-center gap-6 border-b border-ds-border">
     {[
       { key: 'data' as const, label: '设备数据' },
       { key: 'compare' as const, label: '对比分析' },
@@ -118,12 +118,12 @@ const PageTabs: React.FC<{
         key={t.key}
         onClick={() => onChange(t.key)}
         className={`relative pb-2.5 text-title transition-colors ${
-          value === t.key ? 'font-black text-slate-800' : 'font-bold text-slate-400 hover:text-slate-600'
+          value === t.key ? 'font-black text-ds-text-primary' : 'font-bold text-ds-text-tertiary hover:text-ds-text-secondary'
         }`}
       >
         {t.label}
         {value === t.key && (
-          <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-emerald-500" />
+          <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-ds-primary" />
         )}
       </button>
     ))}
@@ -139,13 +139,13 @@ const CheckBox: React.FC<{ checked: boolean; onChange: () => void; label: React.
 }) => (
   <button
     onClick={onChange}
-    className={`w-full min-w-0 flex items-center gap-1.5 text-left rounded-md transition-colors ${
+    className={`w-full min-w-0 flex items-center gap-1.5 text-left rounded-ds-control transition-colors ${
       dense ? 'py-[3px]' : 'py-1'
-    } ${checked ? 'text-slate-800' : 'text-slate-500 hover:text-slate-700'}`}
+    } ${checked ? 'text-ds-text-primary' : 'text-ds-text-secondary hover:text-ds-text-primary'}`}
   >
     <span
       className={`w-[13px] h-[13px] rounded-[3px] border flex items-center justify-center shrink-0 transition-colors ${
-        checked ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300 bg-white'
+        checked ? 'bg-ds-primary border-emerald-500' : 'border-ds-border-2 bg-ds-surface'
       }`}
     >
       {checked && <Check size={9} className="text-white" strokeWidth={3.5} />}
@@ -159,7 +159,7 @@ const DeviceThumb: React.FC<{ kind: DeviceKind; size?: 'sm' | 'lg' }> = ({ kind,
   const tone = KIND_TONE[kind];
   return (
     <div
-      className={`rounded-xl flex items-center justify-center shrink-0 border border-white/60 ${
+      className={`rounded-ds-card flex items-center justify-center shrink-0 border border-white/60 ${
         size === 'lg' ? 'w-[96px] h-[70px]' : 'w-7 h-7'
       }`}
       style={{ background: `linear-gradient(135deg, ${tone.from}, ${tone.to})`, color: tone.text }}
@@ -171,17 +171,17 @@ const DeviceThumb: React.FC<{ kind: DeviceKind; size?: 'sm' | 'lg' }> = ({ kind,
 
 /** 图例小条 */
 const LegendChip: React.FC<{ color: string; label: string }> = ({ color, label }) => (
-  <span className="flex items-center gap-1.5 text-body font-bold text-slate-600">
+  <span className="flex items-center gap-1.5 text-body font-bold text-ds-text-secondary">
     <span className="w-4 h-0.5 rounded-full" style={{ background: color }} />
     {label}
   </span>
 );
 
 const EmptyState: React.FC<{ icon: React.ReactNode; title: string; hint?: string }> = ({ icon, title, hint }) => (
-  <div className="h-full min-h-[220px] flex flex-col items-center justify-center gap-2 text-slate-300">
+  <div className="h-full min-h-[220px] flex flex-col items-center justify-center gap-2 text-ds-disabled">
     {icon}
-    <div className="text-sub font-bold text-slate-400">{title}</div>
-    {hint && <div className="text-body text-slate-400">{hint}</div>}
+    <div className="text-sub font-bold text-ds-text-tertiary">{title}</div>
+    {hint && <div className="text-body text-ds-text-tertiary">{hint}</div>}
   </div>
 );
 
@@ -217,18 +217,18 @@ const PowerModal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/30 flex items-center justify-center p-6"
+      className="ds-overlay "
       onClick={onClose}
     >
       <div
-        className="w-[400px] max-w-full bg-white rounded-2xl border border-slate-100 shadow-2xl"
+        className="w-[400px] max-w-full bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-2"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-3 border-b border-slate-50 flex items-center justify-between">
-          <span className="text-title font-black text-slate-800">{title}</span>
+          <span className="text-title font-black text-ds-text-primary">{title}</span>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-50"
+            className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
           >
             <X size={14} />
           </button>
@@ -236,9 +236,9 @@ const PowerModal: React.FC<{
 
         <div className="px-5 py-4 space-y-3.5">
           <div>
-            <label className="block text-label font-bold text-slate-500 mb-1">
+            <label className="block text-label font-bold text-ds-text-secondary mb-1">
               {mode === 'charge' ? '充电' : '放电'}功率（kW）
-              <span className="ml-1.5 font-normal text-slate-300">选填</span>
+              <span className="ml-1.5 font-normal text-ds-disabled">选填</span>
             </label>
             <input
               autoFocus
@@ -249,11 +249,11 @@ const PowerModal: React.FC<{
               }}
               onKeyDown={(e) => e.key === 'Enter' && submit()}
               placeholder={`默认按额定功率 ${ratedKw} kW 执行`}
-              className="h-8 w-full px-2.5 rounded-md border border-slate-200 text-body text-slate-700 outline-none focus:border-emerald-400"
+              className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
             />
-            {err && <div className="mt-1.5 text-label font-bold text-amber-600">{err}</div>}
+            {err && <div className="mt-1.5 text-label font-bold text-ds-warning-text">{err}</div>}
           </div>
-          <div className="text-label text-slate-300">
+          <div className="text-label text-ds-disabled">
             不填则按额定功率全功率{mode === 'charge' ? '充电' : '放电'}；下发后可在工作状态里看实时功率
           </div>
         </div>
@@ -261,13 +261,13 @@ const PowerModal: React.FC<{
         <div className="px-5 py-3 border-t border-slate-50 flex items-center justify-end gap-2">
           <button
             onClick={onClose}
-            className="h-7 px-3 rounded-md border border-slate-200 text-label font-bold text-slate-600 hover:bg-slate-50"
+            className="h-7 px-3 rounded-ds-control border border-ds-border text-label font-bold text-ds-text-secondary hover:bg-ds-subtle"
           >
             取消
           </button>
           <button
             onClick={submit}
-            className="h-7 px-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-label font-bold"
+            className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-label font-bold"
           >
             确认下发
           </button>
@@ -292,8 +292,8 @@ const GunControl: React.FC<{
   const [sheet, setSheet] = useState<'charge' | 'discharge' | null>(null);
 
   const STATE_META: Record<ChargerWorkState, { text: string; cls: string }> = {
-    idle: { text: '待机', cls: 'bg-slate-100 text-slate-500 border-slate-200' },
-    charging: { text: '充电中', cls: 'bg-emerald-50 text-emerald-600 border-emerald-100' },
+    idle: { text: '待机', cls: 'bg-ds-subtle text-ds-text-secondary border-ds-border' },
+    charging: { text: '充电中', cls: 'bg-ds-primary-soft text-ds-primary-text border-emerald-100' },
     discharging: { text: '放电中', cls: 'bg-sky-50 text-sky-600 border-sky-100' },
   };
 
@@ -307,14 +307,14 @@ const GunControl: React.FC<{
   const meta = STATE_META[workState];
 
   return (
-    <div className="shrink-0 mx-4 mt-3 rounded-xl border border-slate-100 bg-slate-50/40 px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <div className="shrink-0 mx-4 mt-3 rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="text-sub font-black text-slate-800 shrink-0">充放电控制</span>
-        <span className={`px-1.5 py-[1px] rounded text-label font-bold border ${meta.cls}`}>
+        <span className="text-sub font-black text-ds-text-primary shrink-0">充放电控制</span>
+        <span className={`px-1.5 py-[1px] rounded-ds-tag text-label font-bold border ${meta.cls}`}>
           {meta.text}
         </span>
         {workState !== 'idle' && (
-          <span className="text-label text-slate-400 truncate">
+          <span className="text-label text-ds-text-tertiary truncate">
             按下发功率 {lastPower ?? ratedKw} kW 运行（原型示意，数值不动）
           </span>
         )}
@@ -323,21 +323,21 @@ const GunControl: React.FC<{
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={() => setSheet('charge')}
-          className="h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border border-emerald-200 text-emerald-700 hover:bg-emerald-50 transition-colors"
+          className="h-7 px-3 rounded-ds-control text-label font-bold flex items-center gap-1 border border-[var(--ds-primary-border)] text-ds-primary-text hover:bg-ds-primary-soft transition-colors"
         >
           <BatteryCharging size={12} />
           开始充电
         </button>
         <button
           onClick={() => setSheet('discharge')}
-          className="h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border border-sky-200 text-sky-700 hover:bg-sky-50 transition-colors"
+          className="h-7 px-3 rounded-ds-control text-label font-bold flex items-center gap-1 border border-sky-200 text-sky-700 hover:bg-sky-50 transition-colors"
         >
           <PlugZap size={12} />
           开始放电
         </button>
         <button
           onClick={stop}
-          className="h-7 px-3 rounded-md text-label font-bold flex items-center gap-1 border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors"
+          className="h-7 px-3 rounded-ds-control text-label font-bold flex items-center gap-1 border border-[var(--ds-danger-border)] text-ds-danger-text hover:bg-ds-danger-soft transition-colors"
         >
           <CircleStop size={12} />
           停止
@@ -362,20 +362,20 @@ const ChartTooltip = ({ active, payload, label, points }: any) => {
   const list = payload.filter((p: any) => p.value !== null && p.value !== undefined);
   if (!list.length) return null;
   return (
-    <div className="bg-white/95 backdrop-blur border border-slate-200 rounded-xl shadow-lg px-3 py-2 min-w-[160px]">
-      <div className="text-body font-mono font-bold text-slate-500 mb-1.5">{label}</div>
+    <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3 py-2 min-w-[160px]">
+      <div className="text-body font-mono font-bold text-ds-text-secondary mb-1.5">{label}</div>
       <div className="space-y-1">
         {list.map((p: any) => {
           const meta = points.find((x: DevicePoint) => x.key === p.dataKey);
           return (
             <div key={p.dataKey} className="flex items-center justify-between gap-4 text-body">
-              <span className="flex items-center gap-1.5 font-bold text-slate-600">
+              <span className="flex items-center gap-1.5 font-bold text-ds-text-secondary">
                 <span className="w-2 h-2 rounded-full" style={{ background: p.color }} />
                 {meta?.label ?? p.dataKey}
               </span>
-              <span className="font-mono font-bold text-slate-800">
+              <span className="font-mono font-bold text-ds-text-primary">
                 {typeof p.value === 'number' ? p.value.toFixed(meta?.decimals ?? 1) : p.value}
-                <span className="text-label font-normal text-slate-400 ml-0.5">
+                <span className="text-label font-normal text-ds-text-tertiary ml-0.5">
                   {meta ? pointUnit(meta) : ''}
                 </span>
               </span>
@@ -399,11 +399,11 @@ const DeviceMonitorPage: React.FC = () => {
       {/* 标题 */}
       <div className="flex items-end justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-base font-black text-slate-800 tracking-tight">设备监控</h2>
+          <h2 className="text-base font-black text-ds-text-primary tracking-tight">设备监控</h2>
           <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-600 text-label font-bold border border-sky-100">
             站点 #0241
           </span>
-          <span className="text-body text-slate-400 font-medium">
+          <span className="text-body text-ds-text-tertiary font-medium">
             按设备查测点，或跨设备把测点摆在一起比
           </span>
         </div>
@@ -505,7 +505,7 @@ const DeviceDataPanel: React.FC = () => {
         {/* 充电桩操作提示：挂在设备卡片上方，跟其他页的 flash 一致 */}
         {chargerHint && (
           <div
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-body font-bold ${
+            className={`shrink-0 px-3 py-1.5 rounded-ds-block text-body font-bold ${
               chargerHint.tone === 'warn'
                 ? 'bg-amber-500/90 text-white'
                 : 'bg-slate-900/90 text-white'
@@ -516,27 +516,27 @@ const DeviceDataPanel: React.FC = () => {
         )}
 
         {/* 设备信息 */}
-        <div className="shrink-0 bg-white rounded-2xl border border-slate-100 shadow-sm px-4 py-3.5 flex items-start gap-4">
+        <div className="shrink-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 px-4 py-3.5 flex items-start gap-4">
           <DeviceThumb kind={device.kind} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-heading font-black text-slate-800">{device.name}</span>
+              <span className="text-heading font-black text-ds-text-primary">{device.name}</span>
               <span
-                className={`px-1.5 py-[1px] rounded text-label font-bold border ${
+                className={`px-1.5 py-[1px] rounded-ds-tag text-label font-bold border ${
                   device.online
-                    ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
-                    : 'bg-slate-100 text-slate-500 border-slate-200'
+                    ? 'bg-ds-primary-soft text-ds-primary-text border-emerald-100'
+                    : 'bg-ds-subtle text-ds-text-secondary border-ds-border'
                 }`}
               >
                 {device.online ? '在线' : '离线'}
               </span>
-              <span className="px-1.5 py-[1px] rounded text-label font-bold bg-amber-50 text-amber-600 border border-amber-100 flex items-center gap-0.5">
+              <span className="px-1.5 py-[1px] rounded-ds-tag text-label font-bold bg-ds-warning-soft text-ds-warning-text border border-amber-100 flex items-center gap-0.5">
                 <AlertTriangle size={9} />
                 正常 ({device.alarms})
               </span>
             </div>
-            <div className="mt-1.5 text-body text-slate-400 font-mono truncate" title={`SN：${device.sn}`}>SN：{device.sn}</div>
-            <div className="mt-1 text-body text-slate-400">
+            <div className="mt-1.5 text-body text-ds-text-tertiary font-mono truncate" title={`SN：${device.sn}`}>SN：{device.sn}</div>
+            <div className="mt-1 text-body text-ds-text-tertiary">
               共 {device.points.length} 个测点
               {device.children?.length ? ` · 下挂 ${device.children.length} 台设备` : ''}
             </div>
@@ -547,14 +547,14 @@ const DeviceDataPanel: React.FC = () => {
               { label: '最近上报', value: `${date} 14:26:08` },
             ].map((it) => (
               <div key={it.label}>
-                <div className="text-label font-bold text-slate-400 mb-0.5">{it.label}</div>
-                <div className="text-body font-bold text-slate-700 font-mono">{it.value}</div>
+                <div className="text-label font-bold text-ds-text-tertiary mb-0.5">{it.label}</div>
+                <div className="text-body font-bold text-ds-text-primary font-mono">{it.value}</div>
               </div>
             ))}
           </div>
           {device.kind !== 'charger' && device.kind !== 'gun' && (
             <button
-              className="p-1.5 rounded-lg text-slate-300 hover:text-slate-500 hover:bg-slate-50 transition-colors shrink-0"
+              className="p-1.5 rounded-ds-block text-ds-disabled hover:text-ds-text-secondary hover:bg-ds-subtle transition-colors shrink-0"
               title="编辑设备信息"
             >
               <Pencil size={14} />
@@ -564,8 +564,8 @@ const DeviceDataPanel: React.FC = () => {
 
         {/* 充电桩本身不放控制条，只提示去枪上操作；每把枪各有一套充放电控制 */}
         {device.kind === 'charger' && (
-          <div className="shrink-0 mx-4 mt-3 rounded-xl border border-slate-100 bg-slate-50/40 px-4 py-2.5 flex items-center gap-2 text-label text-slate-500">
-            <BatteryCharging size={12} className="text-emerald-500" />
+          <div className="shrink-0 mx-4 mt-3 rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-2.5 flex items-center gap-2 text-label text-ds-text-secondary">
+            <BatteryCharging size={12} className="text-ds-primary-text" />
             充放电控制已下沉到充电枪，在左侧设备树展开本桩，选择具体充电枪操作
           </div>
         )}
@@ -580,7 +580,7 @@ const DeviceDataPanel: React.FC = () => {
         )}
 
         {/* 数据区 */}
-        <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="flex-1 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
           <div className="shrink-0 px-4 pt-3 flex items-center justify-between border-b border-slate-100 flex-wrap gap-2">
             <div className="flex items-center gap-5">
               {[
@@ -594,12 +594,12 @@ const DeviceDataPanel: React.FC = () => {
                   key={t.key}
                   onClick={() => setInnerTab(t.key)}
                   className={`relative pb-2.5 text-sub transition-colors ${
-                    innerTab === t.key ? 'font-black text-slate-800' : 'font-bold text-slate-400 hover:text-slate-600'
+                    innerTab === t.key ? 'font-black text-ds-text-primary' : 'font-bold text-ds-text-tertiary hover:text-ds-text-secondary'
                   }`}
                 >
                   {t.label}
                   {innerTab === t.key && (
-                    <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-emerald-500" />
+                    <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-ds-primary" />
                   )}
                 </button>
               ))}
@@ -608,22 +608,22 @@ const DeviceDataPanel: React.FC = () => {
             <div className={`flex items-center gap-1 pb-1.5 ${innerTab === 'control' ? 'invisible' : ''}`}>
               <button
                 onClick={() => shiftDate(-1)}
-                className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-50"
+                className="p-1 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
               >
                 <ChevronRight size={14} className="rotate-180" />
               </button>
-              <div className="flex items-center gap-1.5 px-2 h-7 rounded-md border border-slate-200 bg-white min-w-[142px]">
-                <CalendarRange size={12} className="text-slate-400 shrink-0" />
+              <div className="flex items-center gap-1.5 px-2 h-7 rounded-ds-control border border-ds-border bg-ds-surface min-w-[142px]">
+                <CalendarRange size={12} className="text-ds-text-tertiary shrink-0" />
                 <input
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="text-body font-bold font-mono text-slate-700 bg-transparent outline-none w-full min-w-0"
+                  className="text-body font-bold font-mono text-ds-text-primary bg-transparent outline-none w-full min-w-0"
                 />
               </div>
               <button
                 onClick={() => shiftDate(1)}
-                className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-50"
+                className="p-1 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
               >
                 <ChevronRight size={14} />
               </button>
@@ -633,16 +633,16 @@ const DeviceDataPanel: React.FC = () => {
           {innerTab === 'history' ? (
             <div className="flex-1 min-h-0 p-4 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-body font-bold text-slate-400">
+                <span className="text-body font-bold text-ds-text-tertiary">
                   设备测点
-                  <span className="ml-1.5 font-normal text-slate-300">勾选后画到同一张图，可多选</span>
+                  <span className="ml-1.5 font-normal text-ds-disabled">勾选后画到同一张图，可多选</span>
                 </span>
-                <span className="text-body text-slate-400">
-                  已选 <b className="text-emerald-600">{activePoints.length}</b> / {chartPoints.length}
+                <span className="text-body text-ds-text-tertiary">
+                  已选 <b className="text-ds-primary-text">{activePoints.length}</b> / {chartPoints.length}
                 </span>
               </div>
 
-              <div className="rounded-xl border border-slate-100 bg-slate-50/40 px-3 py-2 max-h-[134px] overflow-y-auto grid grid-cols-2 lg:grid-cols-3 min-[1400px]:grid-cols-4 gap-x-5">
+              <div className="rounded-ds-card border border-slate-100 bg-ds-subtle px-3 py-2 max-h-[134px] overflow-y-auto grid grid-cols-2 lg:grid-cols-3 min-[1400px]:grid-cols-4 gap-x-5">
                 {chartPoints.map((p) => {
                   const on = selected.includes(p.key);
                   return (
@@ -654,8 +654,8 @@ const DeviceDataPanel: React.FC = () => {
                       label={
                         <span className="flex items-center gap-1.5">
                           <span className="truncate">{p.label}</span>
-                          {p.unit !== '-' && <span className="text-label text-slate-400">{p.unit}</span>}
-                          {p.noData && <span className="text-caption text-slate-300">无数据</span>}
+                          {p.unit !== '-' && <span className="text-label text-ds-text-tertiary">{p.unit}</span>}
+                          {p.noData && <span className="text-caption text-ds-disabled">无数据</span>}
                         </span>
                       }
                     />
@@ -680,13 +680,13 @@ const DeviceDataPanel: React.FC = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
                         <XAxis
                           dataKey="t"
-                          tick={{ fontSize: 10, fill: '#94A3B8' }}
-                          axisLine={{ stroke: '#E2E8F0' }}
+                          tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
+                          axisLine={{ stroke: 'var(--ds-border-default)' }}
                           tickLine={false}
                           interval={Math.ceil(DAY_BUCKETS / 8)}
                         />
                         <YAxis
-                          tick={{ fontSize: 10, fill: '#94A3B8' }}
+                          tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
                           axisLine={false}
                           tickLine={false}
                           width={52}
@@ -708,7 +708,7 @@ const DeviceDataPanel: React.FC = () => {
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="text-label text-slate-300 mt-1">
+                  <div className="text-label text-ds-disabled mt-1">
                     采样间隔 15 分钟 · 共 {DAY_BUCKETS} 个点 · {date} 00:00 ~ 23:59
                   </div>
                 </>
@@ -718,9 +718,9 @@ const DeviceDataPanel: React.FC = () => {
             </div>
           ) : innerTab === 'latest' ? (
             <div className="flex-1 min-h-0 p-4 overflow-y-auto">
-              <div className="text-body font-bold text-slate-400 mb-2">
+              <div className="text-body font-bold text-ds-text-tertiary mb-2">
                 设备测点 · 最新值
-                <span className="ml-1.5 font-normal text-slate-300">采集时间 {date} 10:49:30</span>
+                <span className="ml-1.5 font-normal text-ds-disabled">采集时间 {date} 10:49:30</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 border-t border-slate-100">
                 {device.points.map((p) => (
@@ -728,16 +728,16 @@ const DeviceDataPanel: React.FC = () => {
                     key={p.key}
                     className="flex items-center justify-between gap-3 py-2 border-b border-slate-50"
                   >
-                    <span className="text-body text-slate-500 truncate">{p.label}</span>
+                    <span className="text-body text-ds-text-secondary truncate">{p.label}</span>
                     <span className="flex items-baseline gap-1 shrink-0">
                       <span
                         className={`font-mono text-sub font-bold ${
-                          liveText(p) === '--' ? 'text-slate-300' : 'text-slate-800'
+                          liveText(p) === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
                         }`}
                       >
                         {liveText(p)}
                       </span>
-                      {pointUnit(p) && <span className="text-label text-slate-400">{pointUnit(p)}</span>}
+                      {pointUnit(p) && <span className="text-label text-ds-text-tertiary">{pointUnit(p)}</span>}
                     </span>
                   </div>
                 ))}
@@ -923,8 +923,8 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       <div className="shrink-0 flex items-start justify-between gap-4 mb-3 flex-wrap">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-title font-black text-slate-800">DO 口配置</span>
-            <span className="px-1.5 py-[1px] rounded bg-slate-50 border border-slate-100 text-label font-bold text-slate-500">
+            <span className="text-title font-black text-ds-text-primary">DO 口配置</span>
+            <span className="px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100 text-label font-bold text-ds-text-secondary">
               已用 {controls.length} / {count} 路
             </span>
           </div>
@@ -932,12 +932,12 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
           <div className="mt-1 text-label truncate">
             {hint ? (
               <span
-                className={`font-bold ${hint.tone === 'warn' ? 'text-amber-600' : 'text-emerald-600'}`}
+                className={`font-bold ${hint.tone === 'warn' ? 'text-ds-warning-text' : 'text-ds-primary-text'}`}
               >
                 {hint.text}
               </span>
             ) : (
-              <span className="text-slate-400">
+              <span className="text-ds-text-tertiary">
                 每条控制绑定一个 DO 口；口数由设备上报（{device.sn}），没用到的口不在这里列
               </span>
             )}
@@ -946,14 +946,14 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => flash(`已从网关重新读取 DO 口数量：${count} 路`)}
-            className="h-7 px-2.5 rounded-md border border-slate-200 text-label font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-1"
+            className="h-7 px-2.5 rounded-ds-control border border-ds-border text-label font-bold text-ds-text-secondary hover:bg-ds-subtle flex items-center gap-1"
           >
             <RefreshCw size={11} />
             重新读取
           </button>
           <button
             onClick={openNew}
-            className="h-7 px-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-label font-bold flex items-center gap-1"
+            className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-label font-bold flex items-center gap-1"
           >
             <Plus size={12} />
             新建控制
@@ -962,33 +962,33 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       </div>
 
       {sorted.length === 0 ? (
-        <div className="flex-1 min-h-[180px] rounded-xl border border-dashed border-slate-200 bg-slate-50/30 flex flex-col items-center justify-center gap-1.5">
-          <span className="text-sub font-bold text-slate-400">还没有设备控制</span>
-          <span className="text-label text-slate-300">
+        <div className="flex-1 min-h-[180px] rounded-ds-card border border-dashed border-ds-border bg-ds-subtle flex flex-col items-center justify-center gap-1.5">
+          <span className="text-sub font-bold text-ds-text-tertiary">还没有设备控制</span>
+          <span className="text-label text-ds-disabled">
             选一个没用到的 DO 口，配上高/低电平各要做什么
           </span>
           <button
             onClick={openNew}
-            className="mt-1.5 h-7 px-3 rounded-md border border-emerald-200 text-emerald-700 text-label font-bold hover:bg-emerald-50 flex items-center gap-1"
+            className="mt-1.5 h-7 px-3 rounded-ds-control border border-[var(--ds-primary-border)] text-ds-primary-text text-label font-bold hover:bg-ds-primary-soft flex items-center gap-1"
           >
             <Plus size={12} />
             新建控制
           </button>
         </div>
       ) : (
-        <div className="shrink-0 overflow-auto rounded-xl border border-slate-100">
+        <div className="shrink-0 overflow-auto rounded-ds-card border border-slate-100">
           <table className="w-full text-body">
             <thead>
-              <tr className="bg-slate-50/70">
-                <th className="text-left px-4 py-2 font-bold text-slate-500">控制名称</th>
-                <th className="text-left px-4 py-2 font-bold text-slate-500 whitespace-nowrap w-[120px]">
+              <tr className="bg-ds-subtle">
+                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary">控制名称</th>
+                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary whitespace-nowrap w-[120px]">
                   绑定 DO 口
                 </th>
-                <th className="text-left px-4 py-2 font-bold text-slate-500 whitespace-nowrap w-[170px]">
+                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary whitespace-nowrap w-[170px]">
                   当前状态
                 </th>
-                <th className="text-left px-4 py-2 font-bold text-slate-500">执行动作</th>
-                <th className="text-right px-4 py-2 font-bold text-slate-500 whitespace-nowrap w-[96px]">
+                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary">执行动作</th>
+                <th className="text-right px-4 py-2 font-bold text-ds-text-secondary whitespace-nowrap w-[96px]">
                   操作
                 </th>
               </tr>
@@ -998,18 +998,18 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                 const isHigh = c.state === 'high';
                 const current = isHigh ? c.high : c.low;
                 return (
-                  <tr key={c.id} className="border-t border-slate-50 hover:bg-slate-50/40">
+                  <tr key={c.id} className="border-t border-slate-50 hover:bg-ds-subtle">
                     <td className="px-4 py-2.5">
                       <span
                         title={c.name}
-                        className="block max-w-[190px] truncate font-bold text-slate-800"
+                        className="block max-w-[190px] truncate font-bold text-ds-text-primary"
                       >
                         {c.name}
                       </span>
                     </td>
 
                     <td className="px-4 py-2.5">
-                      <span className="font-mono font-bold text-slate-600 px-1.5 py-[1px] rounded bg-slate-50 border border-slate-100">
+                      <span className="font-mono font-bold text-ds-text-secondary px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100">
                         {c.port}
                       </span>
                     </td>
@@ -1018,20 +1018,20 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                       <span className="flex items-center gap-1.5 min-w-0">
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isHigh ? 'bg-emerald-500' : 'bg-slate-300'
+                            isHigh ? 'bg-ds-primary' : 'bg-ds-border-2'
                           }`}
                         />
                         <span
                           title={current}
                           className={`font-bold truncate max-w-[130px] ${
-                            isHigh ? 'text-emerald-600' : 'text-slate-500'
+                            isHigh ? 'text-ds-primary-text' : 'text-ds-text-secondary'
                           }`}
                         >
                           {current}
                         </span>
                         {/* 名字就是「高电平/低电平」时不用再补一遍电平，改名了才需要 */}
                         {current !== (isHigh ? '高电平' : '低电平') && (
-                          <span className="text-label text-slate-300 shrink-0">
+                          <span className="text-label text-ds-disabled shrink-0">
                             （{isHigh ? '高' : '低'}）
                           </span>
                         )}
@@ -1042,20 +1042,20 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => applyLevel(c, 'high')}
-                          className={`h-7 px-3 rounded-md border text-label font-bold transition-colors ${
+                          className={`h-7 px-3 rounded-ds-control border text-label font-bold transition-colors ${
                             isHigh
-                              ? 'bg-emerald-500 border-emerald-500 text-white'
-                              : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'
+                              ? 'bg-ds-primary border-emerald-500 text-white'
+                              : 'border-[var(--ds-primary-border)] text-ds-primary-text hover:bg-ds-primary-soft'
                           }`}
                         >
                           {c.high}
                         </button>
                         <button
                           onClick={() => applyLevel(c, 'low')}
-                          className={`h-7 px-3 rounded-md border text-label font-bold transition-colors ${
+                          className={`h-7 px-3 rounded-ds-control border text-label font-bold transition-colors ${
                             !isHigh
                               ? 'bg-slate-700 border-slate-700 text-white'
-                              : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                              : 'border-ds-border text-ds-text-secondary hover:bg-ds-subtle'
                           }`}
                         >
                           {c.low}
@@ -1067,14 +1067,14 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => openEdit(c)}
-                          className="p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-50"
+                          className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
                           title="编辑这条控制"
                         >
                           <Pencil size={13} />
                         </button>
                         <button
                           onClick={() => remove(c)}
-                          className="p-1.5 rounded-md text-slate-300 hover:text-rose-500 hover:bg-rose-50"
+                          className="p-1.5 rounded-ds-control text-ds-disabled hover:text-ds-danger-text hover:bg-ds-danger-soft"
                           title="删除这条控制，DO 口回收"
                         >
                           <Trash2 size={13} />
@@ -1092,13 +1092,13 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       {/* 空态时不再叠一个预留框，两个虚线框摞一起太像占位符 */}
       {sorted.length > 0 && (
         <>
-          <div className="shrink-0 text-label text-slate-300 mt-2">
+          <div className="shrink-0 text-label text-ds-disabled mt-2">
             点动作按钮即下发控制指令（原型只切换状态，不下发到真实设备）· 配置存在本机，刷新后仍在
           </div>
 
           {/* 预留位：后续的网关其他配置（如 DI 口、上电状态、联动）放这块，先留空 */}
-          <div className="flex-1 min-h-[96px] mt-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/40 flex flex-col items-center justify-center gap-1">
-            <span className="text-label font-bold text-slate-300">预留区域</span>
+          <div className="flex-1 min-h-[96px] mt-3 rounded-ds-card border border-dashed border-ds-border bg-ds-subtle flex flex-col items-center justify-center gap-1">
+            <span className="text-label font-bold text-ds-disabled">预留区域</span>
             <span className="text-label text-slate-300/70">后续网关的其他配置放这里</span>
           </div>
         </>
@@ -1107,20 +1107,20 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       {/* 新建 / 编辑：先选口，再配两个电平的动作名 */}
       {sheet && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/30 flex items-center justify-center p-6"
+          className="ds-overlay "
           onClick={closeSheet}
         >
           <div
-            className="w-[460px] max-w-full bg-white rounded-2xl border border-slate-100 shadow-2xl"
+            className="w-[460px] max-w-full bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-2"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 py-3 border-b border-slate-50 flex items-center justify-between">
-              <span className="text-title font-black text-slate-800">
+              <span className="text-title font-black text-ds-text-primary">
                 {editing ? '编辑控制' : '新建控制'}
               </span>
               <button
                 onClick={closeSheet}
-                className="p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-50"
+                className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
               >
                 <X size={14} />
               </button>
@@ -1128,26 +1128,26 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
 
             <div className="px-5 py-4 space-y-3.5">
               <div>
-                <label className="block text-label font-bold text-slate-500 mb-1">控制名称</label>
+                <label className="block text-label font-bold text-ds-text-secondary mb-1">控制名称</label>
                 <input
                   value={draft.name}
                   onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
                   placeholder="如：1 号补光灯"
-                  className="h-8 w-full px-2.5 rounded-md border border-slate-200 text-body text-slate-700 outline-none focus:border-emerald-400"
+                  className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
                 />
               </div>
 
               <div>
-                <label className="block text-label font-bold text-slate-500 mb-1">
+                <label className="block text-label font-bold text-ds-text-secondary mb-1">
                   绑定 DO 口
-                  <span className="ml-1.5 font-normal text-slate-300">
+                  <span className="ml-1.5 font-normal text-ds-disabled">
                     只剩 {freePorts.length} 个没用到的口
                   </span>
                 </label>
                 <select
                   value={draft.port}
                   onChange={(e) => setDraft((d) => ({ ...d, port: e.target.value }))}
-                  className="h-8 w-full px-2 rounded-md border border-slate-200 text-body text-slate-700 outline-none focus:border-emerald-400 bg-white"
+                  className="h-8 w-full px-2 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400 bg-ds-surface"
                 >
                   {freePorts.map((p) => (
                     <option key={p} value={p}>
@@ -1159,42 +1159,42 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-label font-bold text-slate-500 mb-1">高电平动作</label>
+                  <label className="block text-label font-bold text-ds-text-secondary mb-1">高电平动作</label>
                   <input
                     value={draft.high}
                     onChange={(e) => setDraft((d) => ({ ...d, high: e.target.value }))}
                     placeholder="如：开灯"
-                    className="h-8 w-full px-2.5 rounded-md border border-slate-200 text-body text-slate-700 outline-none focus:border-emerald-400"
+                    className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-label font-bold text-slate-500 mb-1">低电平动作</label>
+                  <label className="block text-label font-bold text-ds-text-secondary mb-1">低电平动作</label>
                   <input
                     value={draft.low}
                     onChange={(e) => setDraft((d) => ({ ...d, low: e.target.value }))}
                     placeholder="如：关灯"
-                    className="h-8 w-full px-2.5 rounded-md border border-slate-200 text-body text-slate-700 outline-none focus:border-emerald-400"
+                    className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
                   />
                 </div>
               </div>
 
-              <div className="text-label text-slate-300">
+              <div className="text-label text-ds-disabled">
                 动作名按现场说法填，比如「开启 / 关闭」「切入 / 切出」，列表里显示的就是这两个名字
               </div>
 
-              {err && <div className="text-label font-bold text-amber-600">{err}</div>}
+              {err && <div className="text-label font-bold text-ds-warning-text">{err}</div>}
             </div>
 
             <div className="px-5 py-3 border-t border-slate-50 flex items-center justify-end gap-2">
               <button
                 onClick={closeSheet}
-                className="h-7 px-3 rounded-md border border-slate-200 text-label font-bold text-slate-600 hover:bg-slate-50"
+                className="h-7 px-3 rounded-ds-control border border-ds-border text-label font-bold text-ds-text-secondary hover:bg-ds-subtle"
               >
                 取消
               </button>
               <button
                 onClick={submit}
-                className="h-7 px-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-label font-bold"
+                className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-label font-bold"
               >
                 保存
               </button>
@@ -1262,20 +1262,20 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
             if (hasKids) toggle(node.id);
             onSelect(node.id);
           }}
-          className={`w-full flex items-center gap-1.5 pr-2 py-[5px] rounded-lg transition-colors ${
-            active ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-50'
+          className={`w-full flex items-center gap-1.5 pr-2 py-[5px] rounded-ds-block transition-colors ${
+            active ? 'bg-ds-primary-soft text-ds-primary-text' : 'text-ds-text-secondary hover:bg-ds-subtle'
           }`}
           style={{ paddingLeft: 6 + depth * 11 }}
         >
           {hasKids ? (
             <ChevronRight
               size={12}
-              className={`shrink-0 text-slate-400 transition-transform ${open ? 'rotate-90' : ''}`}
+              className={`shrink-0 text-ds-text-tertiary transition-transform ${open ? 'rotate-90' : ''}`}
             />
           ) : (
             <span className="w-3 shrink-0" />
           )}
-          <span className="shrink-0" style={{ color: active ? '#059669' : tone.text }}>
+          <span className="shrink-0" style={{ color: active ? 'var(--ds-primary-hover)' : tone.text }}>
             {KIND_ICON_SM[node.kind]}
           </span>
           <span
@@ -1284,7 +1284,7 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
           >
             {node.name}
           </span>
-          <span className="shrink-0 text-label font-mono text-slate-300">{node.points.length}</span>
+          <span className="shrink-0 text-label font-mono text-ds-disabled">{node.points.length}</span>
         </button>
 
         {hasKids && open && (
@@ -1295,16 +1295,16 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
   };
 
   return (
-    <aside className="w-[286px] shrink-0 min-h-0 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col">
+    <aside className="w-[286px] shrink-0 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
       <div className="shrink-0 px-3 pt-3 pb-2">
-        <div className="text-title font-black text-slate-800 mb-2">设备列表</div>
+        <div className="text-title font-black text-ds-text-primary mb-2">设备列表</div>
         <div className="relative">
-          <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-300" />
+          <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-ds-disabled" />
           <input
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜索设备名称或 SN"
-            className="w-full h-7 pl-7 pr-2 rounded-md border border-slate-200 bg-white text-body text-slate-700 placeholder:text-slate-300 outline-none focus:border-emerald-400"
+            className="w-full h-7 pl-7 pr-2 rounded-ds-control border border-ds-border bg-ds-surface text-body text-ds-text-primary placeholder:text-ds-disabled outline-none focus:border-emerald-400"
           />
         </div>
       </div>
@@ -1312,7 +1312,7 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
         {visible.length ? (
           visible.map((n) => renderNode(n, 0))
         ) : (
-          <div className="py-10 text-center text-body text-slate-300">没有匹配的设备</div>
+          <div className="py-10 text-center text-body text-ds-disabled">没有匹配的设备</div>
         )}
       </div>
     </aside>
@@ -1511,23 +1511,23 @@ const ComparePanel: React.FC = () => {
               return next;
             })
           }
-          className="w-full flex items-center gap-1.5 pr-2 py-[5px] rounded-lg text-slate-600 hover:bg-slate-50 transition-colors"
+          className="w-full flex items-center gap-1.5 pr-2 py-[5px] rounded-ds-block text-ds-text-secondary hover:bg-ds-subtle transition-colors"
           style={{ paddingLeft: 6 + depth * 11 }}
         >
           <ChevronRight
             size={12}
-            className={`shrink-0 text-slate-400 transition-transform ${open ? 'rotate-90' : ''}`}
+            className={`shrink-0 text-ds-text-tertiary transition-transform ${open ? 'rotate-90' : ''}`}
           />
           <span className="shrink-0" style={{ color: tone.text }}>
             {KIND_ICON_SM[node.kind]}
           </span>
           <span className="flex-1 min-w-0 text-left text-sub truncate">{node.name}</span>
           {pickedHere > 0 && (
-            <span className="shrink-0 px-1 rounded bg-emerald-50 text-emerald-600 text-caption font-bold">
+            <span className="shrink-0 px-1 rounded-ds-tag bg-ds-primary-soft text-ds-primary-text text-caption font-bold">
               {pickedHere}
             </span>
           )}
-          <span className="shrink-0 text-label font-mono text-slate-300">{own.length}</span>
+          <span className="shrink-0 text-label font-mono text-ds-disabled">{own.length}</span>
         </button>
 
         {open && (
@@ -1541,7 +1541,7 @@ const ComparePanel: React.FC = () => {
                   label={
                     <span className="flex items-center gap-1">
                       {p.label}
-                      {p.unit !== '-' && <span className="text-label text-slate-300">{p.unit}</span>}
+                      {p.unit !== '-' && <span className="text-label text-ds-disabled">{p.unit}</span>}
                     </span>
                   }
                 />
@@ -1557,15 +1557,15 @@ const ComparePanel: React.FC = () => {
   return (
     <div className="flex-1 min-h-[560px] flex gap-3 items-stretch">
       {/* 左：站点设备 / 测点 */}
-      <aside className="w-[286px] shrink-0 min-h-0 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col">
+      <aside className="w-[286px] shrink-0 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
         <div className="shrink-0 px-3 pt-3">
-          <div className="text-title font-black text-slate-800 mb-2">站点设备</div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-2 space-y-1.5">
-            <div className="text-label font-bold text-slate-400">快速选择站点</div>
+          <div className="text-title font-black text-ds-text-primary mb-2">站点设备</div>
+          <div className="rounded-ds-card border border-ds-border bg-ds-subtle p-2 space-y-1.5">
+            <div className="text-label font-bold text-ds-text-tertiary">快速选择站点</div>
             <select
               value={zone}
               onChange={(e) => setZone(e.target.value)}
-              className="w-full h-7 px-1.5 rounded-md border border-slate-200 bg-white text-body text-slate-700 outline-none focus:border-emerald-400"
+              className="w-full h-7 px-1.5 rounded-ds-control border border-ds-border bg-ds-surface text-body text-ds-text-primary outline-none focus:border-emerald-400"
             >
               {Object.keys(ZONE_DEVICES).map((z) => (
                 <option key={z} value={z}>
@@ -1578,7 +1578,7 @@ const ComparePanel: React.FC = () => {
               onChange={(e) => {
                 if (e.target.value) applyQuickPick(e.target.value);
               }}
-              className="w-full h-7 px-1.5 rounded-md border border-slate-200 bg-white text-body text-slate-500 outline-none focus:border-emerald-400"
+              className="w-full h-7 px-1.5 rounded-ds-control border border-ds-border bg-ds-surface text-body text-ds-text-secondary outline-none focus:border-emerald-400"
             >
               <option value="">快速选择测点（多设备）</option>
               {QUICK_PICKS.map((q) => (
@@ -1594,52 +1594,52 @@ const ComparePanel: React.FC = () => {
           {visibleTree.map((n) => renderCompareNode(n, 0))}
         </div>
 
-        <div className="px-3 py-2 border-t border-slate-100 text-label text-slate-400">
-          已选 <b className="text-emerald-600 font-mono">{picked.length}</b> / {MAX_COMPARE_POINTS} 个测点
+        <div className="px-3 py-2 border-t border-slate-100 text-label text-ds-text-tertiary">
+          已选 <b className="text-ds-primary-text font-mono">{picked.length}</b> / {MAX_COMPARE_POINTS} 个测点
         </div>
       </aside>
 
       {/* 右：统计周期 + 图/表 */}
       <div className="flex-1 min-w-0 min-h-0 flex flex-col gap-3">
-        <div className="shrink-0 bg-white rounded-2xl border border-slate-100 shadow-sm px-4 py-3 flex items-stretch gap-x-4 gap-y-3 flex-wrap">
+        <div className="shrink-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 px-4 py-3 flex items-stretch gap-x-4 gap-y-3 flex-wrap">
           <div className="flex-[2] min-w-[392px]">
-            <div className="text-label font-bold text-slate-400 mb-1">统计周期</div>
+            <div className="text-label font-bold text-ds-text-tertiary mb-1">统计周期</div>
             <div className="flex items-center gap-1.5">
               <input
                 type="datetime-local"
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
-                className="h-7 w-[176px] shrink-0 px-1.5 rounded-md border border-slate-200 text-label font-mono text-slate-700 outline-none focus:border-emerald-400"
+                className="h-7 w-[176px] shrink-0 px-1.5 rounded-ds-control border border-ds-border text-label font-mono text-ds-text-primary outline-none focus:border-emerald-400"
               />
-              <span className="text-slate-300 text-body">~</span>
+              <span className="text-ds-disabled text-body">~</span>
               <input
                 type="datetime-local"
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
-                className="h-7 w-[176px] shrink-0 px-1.5 rounded-md border border-slate-200 text-label font-mono text-slate-700 outline-none focus:border-emerald-400"
+                className="h-7 w-[176px] shrink-0 px-1.5 rounded-ds-control border border-ds-border text-label font-mono text-ds-text-primary outline-none focus:border-emerald-400"
               />
             </div>
           </div>
 
-          <div className="w-px bg-slate-100 hidden min-[1600px]:block" />
+          <div className="w-px bg-ds-subtle hidden min-[1600px]:block" />
 
           <div className="w-[104px] shrink-0">
-            <div className="text-label font-bold text-slate-400 mb-1">已选设备</div>
+            <div className="text-label font-bold text-ds-text-tertiary mb-1">已选设备</div>
             <div className="h-7 flex items-baseline gap-1">
-              <span className="font-mono text-[18px] font-black leading-none text-slate-800">{deviceCount}</span>
-              <span className="text-label text-slate-400">台</span>
+              <span className="font-mono text-ds-h1 font-black leading-none text-ds-text-primary">{deviceCount}</span>
+              <span className="text-label text-ds-text-tertiary">台</span>
             </div>
           </div>
 
-          <div className="w-px bg-slate-100 hidden min-[1600px]:block" />
+          <div className="w-px bg-ds-subtle hidden min-[1600px]:block" />
 
           <div className="w-[104px] shrink-0">
-            <div className="text-label font-bold text-slate-400 mb-1">已选测点</div>
+            <div className="text-label font-bold text-ds-text-tertiary mb-1">已选测点</div>
             <div className="h-7 flex items-baseline gap-1">
-              <span className="font-mono text-[18px] font-black leading-none text-emerald-600">
+              <span className="font-mono text-ds-h1 font-black leading-none text-ds-primary-text">
                 {picked.length}
               </span>
-              <span className="text-label text-slate-400">/ {MAX_COMPARE_POINTS}</span>
+              <span className="text-label text-ds-text-tertiary">/ {MAX_COMPARE_POINTS}</span>
             </div>
           </div>
 
@@ -1662,20 +1662,20 @@ const ComparePanel: React.FC = () => {
                 setExpanded(all);
                 flash('展开全部设备，在左侧勾选要对比的测点');
               }}
-              className="h-7 px-2.5 rounded-md border border-slate-200 text-body font-bold text-slate-600 hover:bg-slate-50"
+              className="h-7 px-2.5 rounded-ds-control border border-ds-border text-body font-bold text-ds-text-secondary hover:bg-ds-subtle"
             >
               编辑已选
             </button>
             <button
               onClick={reset}
-              className="h-7 px-2.5 rounded-md border border-slate-200 text-body font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-1"
+              className="h-7 px-2.5 rounded-ds-control border border-ds-border text-body font-bold text-ds-text-secondary hover:bg-ds-subtle flex items-center gap-1"
             >
               <RotateCcw size={11} />
               重置
             </button>
             <button
               onClick={applyChart}
-              className="h-7 px-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-body font-bold flex items-center gap-1 transition-colors"
+              className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-body font-bold flex items-center gap-1 transition-colors"
             >
               <Sparkles size={11} />
               生成图表
@@ -1684,13 +1684,13 @@ const ComparePanel: React.FC = () => {
         </div>
 
         {hint && (
-          <div className="px-3 py-1.5 rounded-lg bg-slate-900/90 text-white text-body font-bold">{hint}</div>
+          <div className="px-3 py-1.5 rounded-ds-block bg-slate-900/90 text-white text-body font-bold">{hint}</div>
         )}
 
-        <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="flex-1 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
           <div className="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-slate-100">
-            <span className="text-sub font-black text-slate-800">测点对比结果</span>
-            <div className="flex items-center gap-1 bg-slate-100/80 p-0.5 rounded-lg">
+            <span className="text-sub font-black text-ds-text-primary">测点对比结果</span>
+            <div className="flex items-center gap-1 bg-ds-subtle p-0.5 rounded-ds-block">
               {[
                 { key: 'list' as const, label: '列表', icon: <List size={11} /> },
                 { key: 'chart' as const, label: '图表', icon: <BarChart3 size={11} /> },
@@ -1698,8 +1698,8 @@ const ComparePanel: React.FC = () => {
                 <button
                   key={v.key}
                   onClick={() => setView(v.key)}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-body font-bold transition-colors ${
-                    view === v.key ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-control text-body font-bold transition-colors ${
+                    view === v.key ? 'bg-ds-surface text-ds-text-primary shadow-ds-1' : 'text-ds-text-secondary hover:text-ds-text-primary'
                   }`}
                 >
                   {v.icon}
@@ -1740,13 +1740,13 @@ const ComparePanel: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
                     <XAxis
                       dataKey="t"
-                      tick={{ fontSize: 10, fill: '#94A3B8' }}
-                      axisLine={{ stroke: '#E2E8F0' }}
+                      tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
+                      axisLine={{ stroke: 'var(--ds-border-default)' }}
                       tickLine={false}
                       interval={Math.ceil(COMPARE_BUCKETS / 9)}
                     />
                     <YAxis
-                      tick={{ fontSize: 10, fill: '#94A3B8' }}
+                      tick={{ fontSize: 10, fill: 'var(--ds-text-tertiary)' }}
                       axisLine={false}
                       tickLine={false}
                       width={48}
@@ -1767,7 +1767,7 @@ const ComparePanel: React.FC = () => {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <div className="text-label text-slate-300 mt-1">
+              <div className="text-label text-ds-disabled mt-1">
                 原始采样 15 秒 · 图上按 10 分钟聚合 · 共 {COMPARE_BUCKETS} 个点
               </div>
             </div>
@@ -1777,20 +1777,20 @@ const ComparePanel: React.FC = () => {
                 {/* auto 布局：列少时各列自动摊平铺满，列多时靠 minWidth 触发横向滚动 */}
                 <table className="w-full text-body">
                   <thead>
-                    <tr className="bg-slate-50/70">
-                      <th className="sticky left-0 bg-slate-50/70 text-left px-3 py-2 font-bold text-slate-500 whitespace-nowrap">
+                    <tr className="bg-ds-subtle">
+                      <th className="sticky left-0 bg-ds-subtle text-left px-3 py-2 font-bold text-ds-text-secondary whitespace-nowrap">
                         日期时间
                       </th>
                       {appliedPoints.map((p) => (
                         <th
                           key={p.key}
-                          className="text-left px-3 py-2 font-bold text-slate-500 whitespace-nowrap"
+                          className="text-left px-3 py-2 font-bold text-ds-text-secondary whitespace-nowrap"
                         >
-                          <div className="text-label text-slate-400 font-normal">{p.deviceName}</div>
+                          <div className="text-label text-ds-text-tertiary font-normal">{p.deviceName}</div>
                           <div>
                             {p.point.label}
                             {pointUnit(p.point) && (
-                              <span className="text-label text-slate-400 font-normal ml-1">
+                              <span className="text-label text-ds-text-tertiary font-normal ml-1">
                                 ({pointUnit(p.point)})
                               </span>
                             )}
@@ -1801,8 +1801,8 @@ const ComparePanel: React.FC = () => {
                   </thead>
                   <tbody>
                     {rowsOfPage.map((idx) => (
-                      <tr key={idx} className="border-t border-slate-50 hover:bg-slate-50/50">
-                        <td className="sticky left-0 bg-white px-3 py-[5px] font-mono text-slate-500 whitespace-nowrap">
+                      <tr key={idx} className="border-t border-slate-50 hover:bg-ds-subtle">
+                        <td className="sticky left-0 bg-ds-surface px-3 py-[5px] font-mono text-ds-text-secondary whitespace-nowrap">
                           {compareRowTime(applied.from, idx)}
                         </td>
                         {appliedPoints.map((p) => {
@@ -1811,7 +1811,7 @@ const ComparePanel: React.FC = () => {
                             <td
                               key={p.key}
                               className={`px-3 py-[5px] font-mono ${
-                                text === '--' ? 'text-slate-300' : 'text-slate-700'
+                                text === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
                               }`}
                             >
                               {text}
@@ -1826,10 +1826,10 @@ const ComparePanel: React.FC = () => {
 
               {/* 分页 */}
               <div className="shrink-0 flex items-center justify-between gap-3 px-3 py-2.5 border-t border-slate-100 flex-wrap">
-                <div className="flex items-center gap-2 text-label text-slate-400">
+                <div className="flex items-center gap-2 text-label text-ds-text-tertiary">
                   <span>
-                    共 <b className="text-slate-600 font-mono">{TOTAL_COMPARE_ROWS}</b> 条记录 /{' '}
-                    <b className="text-slate-600 font-mono">{totalPages}</b> 页
+                    共 <b className="text-ds-text-secondary font-mono">{TOTAL_COMPARE_ROWS}</b> 条记录 /{' '}
+                    <b className="text-ds-text-secondary font-mono">{totalPages}</b> 页
                   </span>
                   <select
                     value={pageSize}
@@ -1837,7 +1837,7 @@ const ComparePanel: React.FC = () => {
                       setPageSize(Number(e.target.value));
                       setPage(1);
                     }}
-                    className="h-6 px-1 rounded border border-slate-200 text-label text-slate-600 outline-none"
+                    className="h-6 px-1 rounded-ds-tag border border-ds-border text-label text-ds-text-secondary outline-none"
                   >
                     {[10, 20, 50].map((n) => (
                       <option key={n} value={n}>
@@ -1851,23 +1851,23 @@ const ComparePanel: React.FC = () => {
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="h-6 px-2 rounded border border-slate-200 text-label text-slate-500 disabled:opacity-40 hover:bg-slate-50"
+                    className="h-6 px-2 rounded-ds-tag border border-ds-border text-label text-ds-text-secondary disabled:opacity-40 hover:bg-ds-subtle"
                   >
                     上一页
                   </button>
                   {pageButtons.map((b, i) =>
                     b === '...' ? (
-                      <span key={`e${i}`} className="px-1 text-label text-slate-300">
+                      <span key={`e${i}`} className="px-1 text-label text-ds-disabled">
                         …
                       </span>
                     ) : (
                       <button
                         key={b}
                         onClick={() => setPage(b)}
-                        className={`h-6 min-w-6 px-1.5 rounded text-label font-bold ${
+                        className={`h-6 min-w-6 px-1.5 rounded-ds-tag text-label font-bold ${
                           b === currentPage
-                            ? 'bg-emerald-500 text-white'
-                            : 'border border-slate-200 text-slate-500 hover:bg-slate-50'
+                            ? 'bg-ds-primary text-white'
+                            : 'border border-ds-border text-ds-text-secondary hover:bg-ds-subtle'
                         }`}
                       >
                         {b}
@@ -1877,11 +1877,11 @@ const ComparePanel: React.FC = () => {
                   <button
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="h-6 px-2 rounded border border-slate-200 text-label text-slate-500 disabled:opacity-40 hover:bg-slate-50"
+                    className="h-6 px-2 rounded-ds-tag border border-ds-border text-label text-ds-text-secondary disabled:opacity-40 hover:bg-ds-subtle"
                   >
                     下一页
                   </button>
-                  <span className="ml-1 flex items-center gap-1 text-label text-slate-400">
+                  <span className="ml-1 flex items-center gap-1 text-label text-ds-text-tertiary">
                     跳至
                     <input
                       value={jump}
@@ -1892,7 +1892,7 @@ const ComparePanel: React.FC = () => {
                           setJump('');
                         }
                       }}
-                      className="w-9 h-6 px-1 rounded border border-slate-200 text-center font-mono text-slate-600 outline-none focus:border-emerald-400"
+                      className="w-9 h-6 px-1 rounded-ds-tag border border-ds-border text-center font-mono text-ds-text-secondary outline-none focus:border-emerald-400"
                     />
                     页
                   </span>

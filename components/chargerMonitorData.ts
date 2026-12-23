@@ -28,20 +28,20 @@ export const GUN_STATE_TEXT: Record<GunState, string> = {
 };
 
 export const GUN_STATE_TONE: Record<GunState, { text: string; bg: string; border: string }> = {
-  0: { text: '#94A3B8', bg: '#F1F5F9', border: '#E2E8F0' },
+  0: { text: 'var(--ds-text-tertiary)', bg: '#F1F5F9', border: 'var(--ds-border-default)' },
   1: { text: '#16A34A', bg: '#F0FDF4', border: '#BBF7D0' },
   2: { text: '#DC2626', bg: '#FEF2F2', border: '#FECACA' },
   3: { text: '#16A34A', bg: '#F0FDF4', border: '#BBF7D0' },
-  10: { text: '#2563EB', bg: '#EFF6FF', border: '#BFDBFE' },
+  10: { text: 'var(--ds-info)', bg: '#EFF6FF', border: '#BFDBFE' },
 };
 
 /** 运行状态图例，和光伏监控的提示条保持一套 */
 export const STATE_LEGEND: { key: GunState; label: string; color: string }[] = [
-  { key: 1, label: '空闲', color: '#22C55E' },
+  { key: 1, label: '空闲', color: 'var(--ds-primary)' },
   { key: 3, label: '充电中', color: '#16A34A' },
-  { key: 10, label: '放电中', color: '#3B82F6' },
-  { key: 2, label: '故障', color: '#EF4444' },
-  { key: 0, label: '离线', color: '#94A3B8' },
+  { key: 10, label: '放电中', color: 'var(--ds-info)' },
+  { key: 2, label: '故障', color: 'var(--ds-danger)' },
+  { key: 0, label: '离线', color: 'var(--ds-text-tertiary)' },
 ];
 
 export interface Gun {
@@ -318,9 +318,9 @@ export type Granularity = 15 | 30 | 60;
 
 /** 分时时段：跟电价配置一致。尖 / 峰 / 平 / 谷 */
 export const TOU_PERIODS: { key: string; label: string; color: string; from: number; to: number }[] = [
-  { key: 'sharp', label: '尖峰', color: '#F97316', from: 19 * 60, to: 21 * 60 },
-  { key: 'peak', label: '峰段', color: '#22C55E', from: 8 * 60, to: 11 * 60 },
-  { key: 'flat', label: '平段', color: '#3B82F6', from: 13 * 60, to: 17 * 60 },
+  { key: 'sharp', label: '尖峰', color: 'var(--ds-chart-3)', from: 19 * 60, to: 21 * 60 },
+  { key: 'peak', label: '峰段', color: 'var(--ds-primary)', from: 8 * 60, to: 11 * 60 },
+  { key: 'flat', label: '平段', color: 'var(--ds-info)', from: 13 * 60, to: 17 * 60 },
   { key: 'valley', label: '谷段', color: '#06B6D4', from: 23 * 60, to: 7 * 60 },
 ];
 

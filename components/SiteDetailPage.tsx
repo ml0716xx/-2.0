@@ -15,23 +15,23 @@ import { Card, CardTitle, PillTabs, LegendLine, C, AXIS, GRID, TOOLTIP, num } fr
    ========================================================================== */
 
 const SOCIAL = [
-  { label: '等效减排', value: '1101.04', unit: '吨', bg: '#DBEAFE', fg: '#3B82F6', icon: <Leaf size={52} strokeWidth={1.2} /> },
-  { label: '等效植树', value: '1484', unit: '棵', bg: '#DCFCE7', fg: '#22C55E', icon: <TreePine size={52} strokeWidth={1.2} /> },
-  { label: '等效节煤', value: '566.25', unit: '吨', bg: '#FFEDD5', fg: '#F97316', icon: <Flame size={52} strokeWidth={1.2} /> },
+  { label: '等效减排', value: '1101.04', unit: '吨', bg: 'var(--ds-info-soft)', fg: 'var(--ds-info)', icon: <Leaf size={52} strokeWidth={1.2} /> },
+  { label: '等效植树', value: '1484', unit: '棵', bg: '#DCFCE7', fg: 'var(--ds-primary)', icon: <TreePine size={52} strokeWidth={1.2} /> },
+  { label: '等效节煤', value: '566.25', unit: '吨', bg: '#FFEDD5', fg: 'var(--ds-chart-3)', icon: <Flame size={52} strokeWidth={1.2} /> },
 ];
 
 /** 左列小卡：标签 / 数值 / 可选环比 */
 const MiniStat: React.FC<{ label: string; value: string; unit: string; delta?: string; up?: boolean }> = ({ label, value, unit, delta, up = true }) => (
   <Card className="px-2.5 py-2.5 min-w-0">
-    <div className="text-[11px] text-slate-500 leading-4 whitespace-nowrap">{label}</div>
-    <div className="mt-1 font-mono text-[15px] font-bold text-slate-800 leading-5 whitespace-nowrap">
+    <div className="text-ds-caption text-ds-text-secondary leading-4 whitespace-nowrap">{label}</div>
+    <div className="mt-1 font-mono text-ds-h2 font-bold text-ds-text-primary leading-5 whitespace-nowrap">
       {value}
-      <span className="text-[10px] font-normal text-slate-400 ml-0.5">{unit}</span>
+      <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">{unit}</span>
     </div>
     {delta && (
-      <div className="mt-1 text-[10px] leading-4 whitespace-nowrap">
-        <span className="text-slate-400">较昨日 </span>
-        <span className={up ? 'text-emerald-500' : 'text-rose-500'}>{delta}</span>
+      <div className="mt-1 text-ds-caption leading-4 whitespace-nowrap">
+        <span className="text-ds-text-tertiary">较昨日 </span>
+        <span className={up ? 'text-ds-primary-text' : 'text-ds-danger-text'}>{delta}</span>
       </div>
     )}
   </Card>
@@ -39,11 +39,11 @@ const MiniStat: React.FC<{ label: string; value: string; unit: string; delta?: s
 
 /** 右列概览卡里的数据格：标签左上、右上图标、数值在下 */
 const Cell: React.FC<{ label: string; value: string; unit: string; icon?: React.ReactNode }> = ({ label, value, unit, icon }) => (
-  <div className="relative bg-[#F7F8FA] rounded-lg px-2.5 py-2 min-w-0">
-    <div className="text-[11px] text-slate-500 leading-4 pr-4 whitespace-nowrap">{label}</div>
-    <div className="mt-1.5 font-mono text-[13.5px] font-bold text-slate-800 leading-5 whitespace-nowrap">
+  <div className="relative bg-[#F7F8FA] rounded-ds-block px-2.5 py-2 min-w-0">
+    <div className="text-ds-caption text-ds-text-secondary leading-4 pr-4 whitespace-nowrap">{label}</div>
+    <div className="mt-1.5 font-mono text-ds-body font-bold text-ds-text-primary leading-5 whitespace-nowrap">
       {value}
-      <span className="text-[9.5px] font-normal text-slate-400 ml-0.5">{unit}</span>
+      <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">{unit}</span>
     </div>
     {icon && <span className="absolute right-2 top-2 text-emerald-400/80">{icon}</span>}
   </div>
@@ -56,25 +56,25 @@ const OverviewCard: React.FC<{
   rows: { label: string; icon: React.ReactNode; today: string; total: string }[];
 }> = ({ title, accent, icon, cells, rows }) => (
   <div className="flex flex-col gap-1.5">
-    <div className="text-[12.5px] font-bold text-slate-700 px-0.5">{title}</div>
+    <div className="text-ds-body font-bold text-ds-text-primary px-0.5">{title}</div>
     <div className="grid grid-cols-2 gap-2">
       {cells.map((c) => <Cell key={c.label} label={c.label} value={c.value} unit={c.unit} icon={icon} />)}
     </div>
     {rows.length > 0 && (
       <Card className="px-2.5 py-2">
         {/* 列头 */}
-        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 text-[10.5px] text-slate-400 pb-1">
+        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 text-ds-caption text-ds-text-tertiary pb-1">
           <span />
           <span className="w-[74px] text-right">今日</span>
           <span className="w-[74px] text-right">累计</span>
         </div>
         {rows.map((r) => (
           <div key={r.label} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 py-1.5 border-t border-[#F1F4F8]">
-            <span className="flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: accent }}>
+            <span className="flex items-center gap-1.5 text-ds-secondary font-medium" style={{ color: accent }}>
               {r.icon}{r.label}
             </span>
-            <span className="w-[74px] text-right font-mono text-[11.5px] text-slate-800 whitespace-nowrap">{r.today}</span>
-            <span className="w-[74px] text-right font-mono text-[11.5px] text-slate-800 whitespace-nowrap">{r.total}</span>
+            <span className="w-[74px] text-right font-mono text-ds-secondary text-ds-text-primary whitespace-nowrap">{r.today}</span>
+            <span className="w-[74px] text-right font-mono text-ds-secondary text-ds-text-primary whitespace-nowrap">{r.total}</span>
           </div>
         ))}
       </Card>
@@ -93,11 +93,11 @@ const GreenBar: React.FC = () => {
     { v: '156.21 万', l: '累计下网(kWh)' },
   ];
   return (
-    <div className="rounded-lg overflow-hidden flex" style={{ background: 'linear-gradient(90deg,#0FB86B 0%,#12C578 50%,#0FB86B 100%)' }}>
+    <div className="rounded-ds-block overflow-hidden flex" style={{ background: 'linear-gradient(90deg,var(--ds-primary) 0%,var(--ds-primary-hover) 50%,var(--ds-primary) 100%)' }}>
       {items.map((it, i) => (
         <div key={it.l} className={`flex-1 text-center text-white py-3 ${i > 0 ? 'border-l border-white/25' : ''}`}>
-          <div className="font-mono text-[22px] font-black leading-none">{it.v}</div>
-          <div className="text-[11px] opacity-90 mt-1.5">{it.l}</div>
+          <div className="font-mono text-ds-display font-black leading-none">{it.v}</div>
+          <div className="text-ds-caption opacity-90 mt-1.5">{it.l}</div>
         </div>
       ))}
     </div>
@@ -110,13 +110,13 @@ const MapCard: React.FC = () => (
     <div className="absolute inset-0" style={{ background: '#F1F4F2' }}>
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 800 300" preserveAspectRatio="none">
         <rect x="0" y="0" width="800" height="300" fill="#F1F4F2" />
-        <path d="M0 210 C160 186, 300 250, 460 214 S700 168, 800 186" stroke="#FFFFFF" strokeWidth="16" fill="none" />
+        <path d="M0 210 C160 186, 300 250, 460 214 S700 168, 800 186" stroke="var(--ds-border-subtle)" strokeWidth="16" fill="none" />
         <path d="M0 252 C170 228, 320 288, 500 250 S720 206, 800 222" stroke="#E6EAE7" strokeWidth="9" fill="none" />
-        <path d="M175 0 C186 90, 150 190, 196 300" stroke="#FFFFFF" strokeWidth="11" fill="none" />
-        <path d="M470 0 C482 96, 448 196, 492 300" stroke="#FFFFFF" strokeWidth="13" fill="none" />
+        <path d="M175 0 C186 90, 150 190, 196 300" stroke="var(--ds-border-subtle)" strokeWidth="11" fill="none" />
+        <path d="M470 0 C482 96, 448 196, 492 300" stroke="var(--ds-border-subtle)" strokeWidth="13" fill="none" />
         <path d="M636 0 C644 80, 620 170, 652 300" stroke="#E6EAE7" strokeWidth="7" fill="none" />
-        <path d="M212 96 L470 96" stroke="#FFFFFF" strokeWidth="8" fill="none" />
-        <path d="M492 150 L800 150" stroke="#FFFFFF" strokeWidth="8" fill="none" />
+        <path d="M212 96 L470 96" stroke="var(--ds-border-subtle)" strokeWidth="8" fill="none" />
+        <path d="M492 150 L800 150" stroke="var(--ds-border-subtle)" strokeWidth="8" fill="none" />
         {/* 绿地 */}
         <path d="M0 0 L164 0 L150 92 L0 78 Z" fill="#DFEBDA" opacity="0.9" />
         <path d="M505 210 L800 196 L800 300 L520 300 Z" fill="#DFEBDA" opacity="0.9" />
@@ -125,16 +125,16 @@ const MapCard: React.FC = () => (
         <rect x="24" y="120" width="120" height="62" rx="6" fill="#E4EAE5" />
       </svg>
       <div className="absolute left-[58%] top-1/2 -translate-x-1/2 -translate-y-full flex flex-col items-center">
-        <div className="px-2 py-0.5 rounded bg-white/95 border border-emerald-200 shadow-sm text-[11px] text-emerald-700 font-bold whitespace-nowrap mb-1">孚瑞克森 1# 站</div>
-        <MapPin size={24} className="text-emerald-500 drop-shadow" fill="#22C55E" stroke="white" strokeWidth={2} />
+        <div className="px-2 py-0.5 rounded-ds-tag bg-white/95 border border-[var(--ds-primary-border)] shadow-ds-1 text-ds-caption text-ds-primary-text font-bold whitespace-nowrap mb-1">孚瑞克森 1# 站</div>
+        <MapPin size={24} className="text-ds-primary-text drop-shadow-ds-1" fill="var(--ds-primary)" stroke="white" strokeWidth={2} />
       </div>
     </div>
-    <div className="absolute right-2.5 bottom-3 flex flex-col rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden">
-      <button className="w-7 h-7 flex items-center justify-center text-slate-500 hover:bg-slate-50"><Plus size={14} /></button>
-      <div className="h-px bg-slate-200" />
-      <button className="w-7 h-7 flex items-center justify-center text-slate-500 hover:bg-slate-50"><Minus size={14} /></button>
+    <div className="absolute right-2.5 bottom-3 flex flex-col rounded-ds-control border border-ds-border bg-ds-surface shadow-ds-1 overflow-hidden">
+      <button className="w-7 h-7 flex items-center justify-center text-ds-text-secondary hover:bg-ds-subtle"><Plus size={14} /></button>
+      <div className="h-px bg-ds-border-2" />
+      <button className="w-7 h-7 flex items-center justify-center text-ds-text-secondary hover:bg-ds-subtle"><Minus size={14} /></button>
     </div>
-    <div className="absolute left-2.5 bottom-2 text-[10px] text-slate-400">高德地图 · GS(2025)5996号</div>
+    <div className="absolute left-2.5 bottom-2 text-ds-caption text-ds-text-tertiary">高德地图 · GS(2025)5996号</div>
   </Card>
 );
 
@@ -183,20 +183,20 @@ const RevenueBars: React.FC = () => {
               <button
                 key={g.k}
                 onClick={() => setGran(g.k)}
-                className={`px-2.5 py-[4px] text-[11px] ${gran === g.k ? 'is-active' : ''}`}
+                className={`px-2.5 py-[4px] text-ds-caption ${gran === g.k ? 'is-active' : ''}`}
               >
                 {g.l}
               </button>
             ))}
           </div>
-          <span className="text-[11px] text-[#6e6e73] apple-inset px-2.5 py-[3px] font-mono">{gran === 'month' ? '2026' : '2026-11'}</span>
+          <span className="text-ds-caption text-[var(--ds-text-secondary)] apple-inset px-2.5 py-[3px] font-mono">{gran === 'month' ? '2026' : '2026-11'}</span>
           <div className="flex items-center gap-3 ml-1">
             {bars.map((b) => <LegendLine key={b.key} color={b.color} label={b.name} />)}
           </div>
         </div>
       </div>
       <div className="relative mt-1.5">
-        <span className="absolute left-1 top-0 text-[10px] text-slate-400 leading-none">元</span>
+        <span className="absolute left-1 top-0 text-ds-caption text-ds-text-tertiary leading-none">元</span>
         <div className="pt-3 h-[196px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 4, right: 4, left: -8, bottom: 0 }} barCategoryGap="26%">
@@ -259,7 +259,7 @@ const SiteDetailPage: React.FC = () => {
         {/* 三个列头 */}
         <div className="grid grid-cols-3 gap-2.5">
           {cols.map((c) => (
-            <div key={c.name} className="flex items-center gap-1.5 py-1 text-[11.5px] font-medium" style={{ color: c.color }}>
+            <div key={c.name} className="flex items-center gap-1.5 py-1 text-ds-secondary font-medium" style={{ color: c.color }}>
               {c.icon}{c.name}
             </div>
           ))}
@@ -283,7 +283,7 @@ const SiteDetailPage: React.FC = () => {
         <div className="grid grid-cols-3 gap-2.5">
           {cols.map((c) => (
             <Card key={`s-${c.name}`} className="px-2 pt-2 pb-1.5">
-              <div className="text-[11px] text-slate-500 leading-4 whitespace-nowrap">近七日收益</div>
+              <div className="text-ds-caption text-ds-text-secondary leading-4 whitespace-nowrap">近七日收益</div>
               <Spark color={c.color} data={c.spark} />
             </Card>
           ))}
@@ -294,10 +294,10 @@ const SiteDetailPage: React.FC = () => {
           <CardTitle className="mb-2.5">社会贡献</CardTitle>
           <div className="flex flex-col gap-2">
             {SOCIAL.map((s) => (
-              <div key={s.label} className="relative overflow-hidden rounded-lg px-3 py-2" style={{ background: s.bg }}>
-                <div className="text-[11px] leading-4" style={{ color: s.fg }}>{s.label}</div>
-                <div className="mt-0.5 font-mono text-[15px] font-bold leading-5" style={{ color: s.fg }}>
-                  {s.value}<span className="text-[9.5px] font-normal ml-0.5">{s.unit}</span>
+              <div key={s.label} className="relative overflow-hidden rounded-ds-block px-3 py-2" style={{ background: s.bg }}>
+                <div className="text-ds-caption leading-4" style={{ color: s.fg }}>{s.label}</div>
+                <div className="mt-0.5 font-mono text-ds-h2 font-bold leading-5" style={{ color: s.fg }}>
+                  {s.value}<span className="text-ds-caption font-normal ml-0.5">{s.unit}</span>
                 </div>
                 <div className="absolute right-1 bottom-0 opacity-30" style={{ color: s.fg }}>{s.icon}</div>
               </div>

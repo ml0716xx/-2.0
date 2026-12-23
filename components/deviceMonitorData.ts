@@ -363,26 +363,26 @@ export function compareCellText(p: DevicePoint, rowIndex: number): string {
 
 /* ---------- 视觉：设备类型对应的图标底色 ---------- */
 export const KIND_TONE: Record<DeviceKind, { from: string; to: string; text: string; label: string }> = {
-  gateway: { from: '#EFF6FF', to: '#DBEAFE', text: '#2563EB', label: '网关' },
-  transformer: { from: '#FFFBEB', to: '#FEF3C7', text: '#D97706', label: '变压器' },
-  meter: { from: '#EEF2FF', to: '#E0E7FF', text: '#4F46E5', label: '电表' },
-  sensor: { from: '#FFF1F2', to: '#FFE4E6', text: '#E11D48', label: '传感器' },
-  cabinet: { from: '#ECFDF5', to: '#D1FAE5', text: '#059669', label: '储能柜' },
+  gateway: { from: '#EFF6FF', to: 'var(--ds-info-soft)', text: 'var(--ds-info)', label: '网关' },
+  transformer: { from: '#FFFBEB', to: 'var(--ds-warning-soft)', text: 'var(--ds-warning-text)', label: '变压器' },
+  meter: { from: 'var(--ds-secondary-soft)', to: '#E0E7FF', text: 'var(--ds-secondary)', label: '电表' },
+  sensor: { from: '#FFF1F2', to: 'var(--ds-danger-soft)', text: '#E11D48', label: '传感器' },
+  cabinet: { from: '#ECFDF5', to: '#D1FAE5', text: 'var(--ds-primary-hover)', label: '储能柜' },
   pcs: { from: '#F5F3FF', to: '#EDE9FE', text: '#7C3AED', label: 'PCS' },
   charger: { from: '#F0FDFA', to: '#CCFBF1', text: '#0D9488', label: '充电桩' },
-  gun: { from: '#ECFDF5', to: '#D1FAE5', text: '#059669', label: '充电枪' },
+  gun: { from: '#ECFDF5', to: '#D1FAE5', text: 'var(--ds-primary-hover)', label: '充电枪' },
 };
 
 /** 多条曲线的配色，按选中顺序取 */
 export const SERIES_COLORS = [
-  '#2563EB',
-  '#10B981',
-  '#F59E0B',
-  '#8B5CF6',
-  '#EF4444',
+  'var(--ds-info)',
+  'var(--ds-primary)',
+  'var(--ds-warning)',
+  'var(--ds-secondary)',
+  'var(--ds-danger)',
   '#0EA5E9',
   '#14B8A6',
-  '#D946EF',
+  'var(--ds-chart-5)',
   '#84CC16',
-  '#F97316',
+  'var(--ds-chart-3)',
 ];

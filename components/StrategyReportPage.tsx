@@ -59,7 +59,7 @@ import CurtailmentValueAdd from "./CurtailmentValueAdd";
 import { curtailmentTotalSaved, curtailmentTotalEnergy } from "./curtailmentData";
 import { ABNORMAL_COLOR, findAbnormalDay } from "./abnormalDayData";
 
-const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
+const COLORS = ["var(--ds-info)", "var(--ds-primary)", "var(--ds-warning)", "var(--ds-danger)", "var(--ds-secondary)"];
 
 const dailyRevenueData = Array.from({ length: 31 }, (_, i) => {
   const base = Math.round(3000 + Math.random() * 1000);
@@ -124,8 +124,8 @@ const CustomXAxisTick = (props: any) => {
         y={0}
         dy={14}
         textAnchor="middle"
-        fill="#64748b"
-        className="text-[10px]"
+        fill="var(--ds-text-secondary)"
+        className="text-ds-caption"
         style={{ fontWeight: "500" }}
       >
         {payload.value}
@@ -183,31 +183,31 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
     <defs>
       {/* Emerald Green Pattern for Actual AI Optimized */}
       <pattern id="aiSimGridPatternEmerald" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#10b981" fillOpacity="0.25" />
-        <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="#059669" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
+        <rect width="6" height="6" fill="var(--ds-primary)" fillOpacity="0.25" />
+        <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="var(--ds-primary-hover)" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
       </pattern>
 
       {/* Blue Dashed Grid Pattern for Simulated baseline */}
       <pattern id="aiSimGridPatternBlue" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#3b82f6" fillOpacity="0.25" />
-        <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="#2563eb" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
+        <rect width="6" height="6" fill="var(--ds-info)" fillOpacity="0.25" />
+        <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="var(--ds-info)" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
       </pattern>
 
       {/* Amber Gold Pattern for Simulated PV */}
       <pattern id="aiSimGridPatternAmber" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#f59e0b" fillOpacity="0.25" />
-        <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="#d97706" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
+        <rect width="6" height="6" fill="var(--ds-warning)" fillOpacity="0.25" />
+        <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="var(--ds-warning-text)" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
       </pattern>
 
       {/* Orange Pattern for Simulated ESS Discharge */}
       <pattern id="aiSimGridPatternOrange" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#f97316" fillOpacity="0.25" />
+        <rect width="6" height="6" fill="var(--ds-chart-3)" fillOpacity="0.25" />
         <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="#ea580c" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
       </pattern>
 
       {/* Dark Emerald Pattern for ESS Charge */}
       <pattern id="aiSimGridPatternDarkEmerald" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#059669" fillOpacity="0.25" />
+        <rect width="6" height="6" fill="var(--ds-primary-hover)" fillOpacity="0.25" />
         <path d="M 0 0 L 6 6 M 6 0 L 0 6" stroke="#047857" strokeWidth="1.2" strokeDasharray="1.5 1.5" />
       </pattern>
     </defs>
@@ -232,7 +232,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           y={0}
           dy={14}
           textAnchor="middle"
-          fill={abnormal ? ABNORMAL_COLOR : isAiDay ? "#1E9C7E" : "#7F8C8D"}
+          fill={abnormal ? ABNORMAL_COLOR : isAiDay ? "var(--ds-primary)" : "var(--ds-text-secondary)"}
           fontSize={10}
           fontWeight={abnormal || isAiDay ? "bold" : "normal"}
         >
@@ -240,13 +240,13 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
         </text>
         {abnormal && (
           <g transform={`translate(8, 6)`}>
-            <circle r={4.5} fill={ABNORMAL_COLOR} stroke="#fff" strokeWidth={1} />
+            <circle r={4.5} fill={ABNORMAL_COLOR} stroke="var(--ds-bg-surface)" strokeWidth={1} />
             <text
               x={0}
               y={0}
               dy={3}
               textAnchor="middle"
-              fill="#fff"
+              fill="var(--ds-bg-surface)"
               fontSize={7}
               fontWeight={900}
             >
@@ -551,15 +551,15 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           width={44} 
           height={14} 
           rx={4} 
-          fill="#10b981" 
-          stroke="#ffffff" 
+          fill="var(--ds-primary)" 
+          stroke="var(--ds-border-subtle)" 
           strokeWidth={1.5} 
-          className="drop-shadow-md"
+          className="drop-shadow-ds-2"
         />
         <text
           textAnchor="middle"
           y={-2}
-          fill="#ffffff"
+          fill="var(--ds-bg-surface)"
           fontSize={8.5}
           fontWeight="bold"
         >
@@ -585,15 +585,15 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           width={36} 
           height={14} 
           rx={4} 
-          fill="#10b981" 
-          stroke="#ffffff" 
+          fill="var(--ds-primary)" 
+          stroke="var(--ds-border-subtle)" 
           strokeWidth={1.5} 
-          className="drop-shadow-md"
+          className="drop-shadow-ds-2"
         />
         <text
           textAnchor="middle"
           y={-2}
-          fill="#ffffff"
+          fill="var(--ds-bg-surface)"
           fontSize={8.5}
           fontWeight="bold"
         >
@@ -619,15 +619,15 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           width={48} 
           height={14} 
           rx={4} 
-          fill="#10b981" 
-          stroke="#ffffff" 
+          fill="var(--ds-primary)" 
+          stroke="var(--ds-border-subtle)" 
           strokeWidth={1.5} 
-          className="drop-shadow-md"
+          className="drop-shadow-ds-2"
         />
         <text
           textAnchor="middle"
           y={-2}
-          fill="#ffffff"
+          fill="var(--ds-bg-surface)"
           fontSize={8.5}
           fontWeight="bold"
         >
@@ -653,15 +653,15 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           width={48} 
           height={14} 
           rx={4} 
-          fill="#059669" 
-          stroke="#ffffff" 
+          fill="var(--ds-primary-hover)" 
+          stroke="var(--ds-border-subtle)" 
           strokeWidth={1.5} 
-          className="drop-shadow-md"
+          className="drop-shadow-ds-2"
         />
         <text
           textAnchor="middle"
           y={8}
-          fill="#ffffff"
+          fill="var(--ds-bg-surface)"
           fontSize={8.5}
           fontWeight="bold"
         >
@@ -687,15 +687,15 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           width={56} 
           height={14} 
           rx={4} 
-          fill="#6366f1" 
-          stroke="#ffffff" 
+          fill="var(--ds-secondary)" 
+          stroke="var(--ds-border-subtle)" 
           strokeWidth={1.5} 
-          className="drop-shadow-md"
+          className="drop-shadow-ds-2"
         />
         <text
           textAnchor="middle"
           y={-2}
-          fill="#ffffff"
+          fill="var(--ds-bg-surface)"
           fontSize={8.5}
           fontWeight="bold"
         >
@@ -727,40 +727,40 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
   }
 
   return (
-    <div className="p-4 sm:p-6 h-full overflow-y-auto bg-[#F4F6F9] space-y-4 sm:space-y-6 flex flex-col">
+    <div className="p-4 sm:p-6 h-full overflow-y-auto bg-[var(--ds-bg-subtle)] space-y-4 sm:space-y-6 flex flex-col">
       {/* Simulation update toast notification */}
       {showSimulationToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2A3A]/95 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-[#2C3E50] animate-in fade-in slide-in-from-bottom-5 backdrop-blur-xs">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#1E9C7E] animate-ping shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 bg-[var(--ds-bg-elevated)]/95 text-white px-5 py-3 rounded-ds-card shadow-ds-2 flex items-center gap-3 text-xs font-bold border border-[var(--ds-text-primary)] animate-in fade-in slide-in-from-bottom-5 backdrop-blur-xs">
+          <div className="w-2.5 h-2.5 rounded-full bg-[var(--ds-primary)] animate-ping shrink-0" />
           <span>月度基准策略排程已应用，全月 31 天多基准对比收益与指标已重新完成算法回测！</span>
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between bg-white px-6 py-4 rounded-xl shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[#EAEDF2] gap-4 shrink-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between bg-ds-surface px-6 py-4 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] gap-4 shrink-0">
         <div className="flex flex-wrap items-center gap-4">
-          <h1 className="text-xl font-bold text-[#1A2A3A] tracking-tight">
+          <h1 className="text-xl font-bold text-[var(--ds-text-primary)] tracking-tight">
             策略运行报告
           </h1>
 
           {/* 生命周期状态不在此处展示：AI 状态统一由正文顶部条承担，
               否则「剩余 12 天」这类数字会在页头与顶部条各出现一次 */}
-          <div className="flex items-center gap-2 border border-[#EAEDF2] bg-white rounded-md px-3 py-1.5 shadow-xs">
-            <Calendar className="w-4 h-4 text-[#7F8C8D]" />
+          <div className="flex items-center gap-2 border border-[var(--ds-bg-subtle)] bg-ds-surface rounded-ds-control px-3 py-1.5 shadow-ds-1">
+            <Calendar className="w-4 h-4 text-[var(--ds-text-secondary)]" />
             <input
               type="month"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-transparent text-sm font-medium outline-none text-[#2C3E50] w-28 cursor-pointer"
+              className="bg-transparent text-sm font-medium outline-none text-[var(--ds-text-primary)] w-28 cursor-pointer"
             />
           </div>
 
           {/* AI 策略运行时长占比展示 */}
-          <div className="flex items-center gap-1.5 border border-[#EAEDF2] bg-white rounded-md px-3 py-1.5 shadow-xs text-xs">
-            <Clock className="w-3.5 h-3.5 text-[#7F8C8D]" />
-            <span className="text-[#7F8C8D] font-medium">AI运行时长:</span>
-            <span className="font-bold text-[#1A2A3A]">{simulationSchedule ? "100%" : "83.52%"}</span>
-            <span className="text-[#7F8C8D] font-medium text-[11px]">({simulationSchedule ? "720.0" : "431.41"}h)</span>
+          <div className="flex items-center gap-1.5 border border-[var(--ds-bg-subtle)] bg-ds-surface rounded-ds-control px-3 py-1.5 shadow-ds-1 text-xs">
+            <Clock className="w-3.5 h-3.5 text-[var(--ds-text-secondary)]" />
+            <span className="text-[var(--ds-text-secondary)] font-medium">AI运行时长:</span>
+            <span className="font-bold text-[var(--ds-text-primary)]">{simulationSchedule ? "100%" : "83.52%"}</span>
+            <span className="text-[var(--ds-text-secondary)] font-medium text-ds-caption">({simulationSchedule ? "720.0" : "431.41"}h)</span>
           </div>
         </div>
         
@@ -768,10 +768,10 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           <button 
             onClick={() => setIsConfigSubpageOpen(true)}
             disabled={isAnalyzing}
-            className={`flex items-center gap-1.5 px-4 py-1.5 text-sm font-bold rounded-md transition-all shadow-xs ${
+            className={`flex items-center gap-1.5 px-4 py-1.5 text-sm font-bold rounded-ds-control transition-all shadow-ds-1 ${
               isAnalyzing 
-                ? "bg-[#1E9C7E]/70 text-white cursor-not-allowed opacity-90" 
-                : "bg-[#1E9C7E] hover:bg-[#2C7A6E] text-white cursor-pointer"
+                ? "bg-[var(--ds-primary)]/70 text-white cursor-not-allowed opacity-90" 
+                : "bg-[var(--ds-primary)] hover:bg-[#2C7A6E] text-white cursor-pointer"
             }`}
           >
             {isAnalyzing ? (
@@ -791,12 +791,12 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
 
       {/* 生命周期专属模块：未开通态挂一条引导，已开通直接进正文 */}
       {lifecycle === 'presale' && (
-        <div className="rounded-xl border border-[#E3E8EE] bg-white px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shrink-0">
+        <div className="rounded-ds-card border border-[#E3E8EE] bg-ds-surface px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shrink-0">
           <div className="flex items-start gap-3">
-            <Sparkles className="w-4 h-4 text-[#1E9C7E] mt-0.5 shrink-0" />
+            <Sparkles className="w-4 h-4 text-[var(--ds-primary-text)] mt-0.5 shrink-0" />
             <div>
-              <div className="text-[13px] font-bold text-[#1A2A3A]">尚未开通 AI 智能调度</div>
-              <p className="text-[11px] text-[#7F8C8D] mt-0.5 leading-relaxed">
+              <div className="text-ds-body font-bold text-[var(--ds-text-primary)]">尚未开通 AI 智能调度</div>
+              <p className="text-ds-caption text-[var(--ds-text-secondary)] mt-0.5 leading-relaxed">
                 下方为《天盈 AI 站点策略&收益体检报告》的体检结果。开通后，本报告将自动切换为
                 「实测 AI 轨迹 vs 后台基线仿真」的双轨迹口径。
               </p>
@@ -805,13 +805,13 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenSimReport}
-              className="px-3.5 py-2 rounded-md text-[12px] font-bold text-[#2C3E50] border border-[#EAEDF2] hover:bg-[#F7F9FB] transition-colors"
+              className="px-3.5 py-2 rounded-ds-control text-ds-secondary font-bold text-[var(--ds-text-primary)] border border-[var(--ds-bg-subtle)] hover:bg-[#F7F9FB] transition-colors"
             >
               查看体检报告
             </button>
             <button
               onClick={onActivate}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-md text-[12px] font-bold bg-[#1E9C7E] hover:bg-[#17705A] text-white transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-ds-control text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] text-white transition-colors"
             >
               <QrCode className="w-3.5 h-3.5" />
               扫码开通
@@ -829,14 +829,14 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
       ) : (
         <>
           {/* tab 栏：增值特性单独成 tab，并在标签上直接标出本月收益 */}
-          <div className="bg-white rounded-xl border border-[#EAEDF2] shadow-[0_2px_8px_rgba(26,42,58,0.06)] px-5 pt-3 shrink-0">
+          <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-[0_2px_8px_rgba(26,42,58,0.06)] px-5 pt-3 shrink-0">
             <div className="flex items-center gap-8">
               <button
                 onClick={() => setActiveTab('report')}
                 className={`pb-2.5 text-sm font-medium transition-colors relative ${
                   activeTab === 'report'
-                    ? 'text-[#1A2A3A] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#1E9C7E]'
-                    : 'text-[#7F8C8D] hover:text-[#1A2A3A]'
+                    ? 'text-[var(--ds-text-primary)] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+                    : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
                 }`}
               >
                 策略运行报告
@@ -846,19 +846,19 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                 onClick={() => setActiveTab('valueadd')}
                 className={`pb-2.5 text-sm font-medium transition-colors relative flex items-center gap-2 ${
                   activeTab === 'valueadd'
-                    ? 'text-[#B45309] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#D97706]'
-                    : 'text-[#7F8C8D] hover:text-[#1A2A3A]'
+                    ? 'text-[#B45309] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-warning-text)]'
+                    : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--ds-warning-text)]" />
                   增值特性
                 </span>
                 {/* 金色增值角标 + 本月收益，制造点击欲望 */}
-                <span className="px-1.5 py-0.5 rounded bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#B45309] text-[10px] font-bold border border-[#FDE68A]">
+                <span className="px-1.5 py-0.5 rounded-ds-tag bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#B45309] text-ds-caption font-bold border border-[#FDE68A]">
                   增值
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#C2410C] text-[11px] font-bold font-mono border border-[#FED7AA]">
+                <span className="px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#C2410C] text-ds-caption font-bold font-mono border border-[#FED7AA]">
                   本月 +¥{curtailmentTotalSaved.toLocaleString()}
                 </span>
               </button>
@@ -952,54 +952,54 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
         const aiRunningDays = chartRevenueData.filter(d => d.hasAi).length;
 
         return (
-          <div className="bg-white rounded-2xl border border-[#EAEDF2] shadow-[0_2px_8px_rgba(26,42,58,0.06)] p-6 space-y-6 relative overflow-hidden">
+          <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-[0_2px_8px_rgba(26,42,58,0.06)] p-6 space-y-6 relative overflow-hidden">
 
             {/* LEVEL 1: 全月综合运行总收益 HUB BANNER */}
-            <div className="bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[#EAEDF2] relative overflow-hidden z-10">
+            <div className="bg-ds-surface rounded-ds-card p-5 shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] relative overflow-hidden z-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center relative z-10">
                 {/* Left Total Info (5 cols) */}
-                <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#EAEDF2] pb-4 lg:pb-0 lg:pr-5">
-                  <div className="flex items-center justify-between text-[#7F8C8D] mb-1">
-                    <span className="text-xs font-bold tracking-wider uppercase flex items-center gap-1.5 text-[#2C3E50]">
-                      <div className="w-2 h-2 rounded-full bg-[#1E9C7E]" />
+                <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[var(--ds-bg-subtle)] pb-4 lg:pb-0 lg:pr-5">
+                  <div className="flex items-center justify-between text-[var(--ds-text-secondary)] mb-1">
+                    <span className="text-xs font-bold tracking-wider uppercase flex items-center gap-1.5 text-[var(--ds-text-primary)]">
+                      <div className="w-2 h-2 rounded-full bg-[var(--ds-primary)]" />
                       全月综合运行总收益
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F8FAFC] text-[#7F8C8D] border border-[#EAEDF2]">
+                      <span className="text-ds-caption font-bold px-2 py-0.5 rounded-full bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] border border-[var(--ds-bg-subtle)]">
                         当月 31 天
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 shadow-2xs">
-                        <Sparkles className="w-2.5 h-2.5 text-emerald-600" />
+                      <span className="text-ds-caption font-bold px-2 py-0.5 rounded-full bg-ds-primary-soft text-ds-primary-text border border-[var(--ds-primary-border)] flex items-center gap-1 shadow-ds-1">
+                        <Sparkles className="w-2.5 h-2.5 text-ds-primary-text" />
                         AI 运行 {aiRunningDays} 天
                       </span>
                     </div>
                   </div>
                   <div className="flex items-baseline gap-3 mt-1">
-                    <div className="text-3xl sm:text-4xl font-black text-[#1E9C7E] font-sans tracking-tight">
+                    <div className="text-3xl sm:text-4xl font-black text-[var(--ds-primary-text)] font-sans tracking-tight">
                       {(totalOperationalRevenue / 10000).toFixed(2)}
-                      <span className="text-base font-bold text-[#7F8C8D] ml-1.5 font-sans">万元</span>
+                      <span className="text-base font-bold text-[var(--ds-text-secondary)] ml-1.5 font-sans">万元</span>
                     </div>
-                    <span className="text-xs font-sans text-[#7F8C8D]">
+                    <span className="text-xs font-sans text-[var(--ds-text-secondary)]">
                       (¥{totalOperationalRevenue.toLocaleString()})
                     </span>
                   </div>
 
                   {/* AI提升收益与综合度电成本指标栏（页头状态条已不重复展示，此处为唯一数据位） */}
-                  <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#EAEDF2] text-xs">
-                    <div className="bg-[#F8FAFC] rounded-xl p-3 border border-[#EAEDF2] hover:border-[#C5CCD6] transition-all">
-                      <span className="text-[11px] text-[#7F8C8D] font-medium block">AI提升收益</span>
+                  <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[var(--ds-bg-subtle)] text-xs">
+                    <div className="bg-[var(--ds-bg-subtle)] rounded-ds-card p-3 border border-[var(--ds-bg-subtle)] hover:border-[#C5CCD6] transition-all">
+                      <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium block">AI提升收益</span>
                       <div className="flex items-baseline gap-1.5 mt-1">
-                        <strong className="text-[#1A2A3A] font-sans font-bold text-base">¥{(totalCostSavings / 10000).toFixed(2)}万</strong>
-                        <span className="text-[10px] text-[#1E9C7E] bg-[#E6F4F0] px-1.5 py-0.5 rounded font-bold font-sans">
+                        <strong className="text-[var(--ds-text-primary)] font-sans font-bold text-base">¥{(totalCostSavings / 10000).toFixed(2)}万</strong>
+                        <span className="text-ds-caption text-[var(--ds-primary-text)] bg-[#E6F4F0] px-1.5 py-0.5 rounded-ds-tag font-bold font-sans">
                           +{unitCostReducedPct}%
                         </span>
                       </div>
                     </div>
-                    <div className="bg-[#F8FAFC] rounded-xl p-3 border border-[#EAEDF2] hover:border-[#C5CCD6] transition-all">
-                      <span className="text-[11px] text-[#7F8C8D] font-medium block">综合度电成本</span>
+                    <div className="bg-[var(--ds-bg-subtle)] rounded-ds-card p-3 border border-[var(--ds-bg-subtle)] hover:border-[#C5CCD6] transition-all">
+                      <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium block">综合度电成本</span>
                       <div className="flex items-baseline gap-1.5 mt-1">
-                        <strong className="text-[#1A2A3A] font-sans font-bold text-base">¥{avgUnitCost}</strong>
-                        <span className="text-[10px] text-[#1E9C7E] bg-[#E6F4F0] px-1.5 py-0.5 rounded font-bold font-sans">
+                        <strong className="text-[var(--ds-text-primary)] font-sans font-bold text-base">¥{avgUnitCost}</strong>
+                        <span className="text-ds-caption text-[var(--ds-primary-text)] bg-[#E6F4F0] px-1.5 py-0.5 rounded-ds-tag font-bold font-sans">
                           -¥{unitCostReduced}
                         </span>
                       </div>
@@ -1011,47 +1011,47 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                 <div className="lg:col-span-7 space-y-3">
                   {/* 金额在上 */}
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-[#D97706] flex items-center gap-1.5">
-                      <Sun className="w-4 h-4 text-[#F59E0B]" />
+                    <span className="text-[var(--ds-warning-text)] flex items-center gap-1.5">
+                      <Sun className="w-4 h-4 text-[var(--ds-warning-text)]" />
                       光伏收益: ¥{(pvTotalRevenue / 10000).toFixed(2)}万元
                     </span>
-                    <span className="text-[#2563EB] flex items-center gap-1.5">
-                      <Zap className="w-4 h-4 text-[#2563EB]" />
+                    <span className="text-[var(--ds-info-text)] flex items-center gap-1.5">
+                      <Zap className="w-4 h-4 text-[var(--ds-info-text)]" />
                       储能收益: ¥{(essTotalRevenue / 10000).toFixed(2)}万元
                     </span>
                   </div>
 
                   {/* Dual Proportional Bar with Sharp Color Distinction: Solar (Amber Gold) vs ESS (Electric Blue) */}
-                  <div className="w-full h-3.5 bg-[#EAEDF2] rounded-full overflow-hidden flex p-0.5 border border-[#EAEDF2]">
+                  <div className="w-full h-3.5 bg-[var(--ds-bg-subtle)] rounded-full overflow-hidden flex p-0.5 border border-[var(--ds-bg-subtle)]">
                     <div
-                      className="h-full bg-[#F59E0B] rounded-l-full transition-all duration-500 shadow-xs"
+                      className="h-full bg-[var(--ds-warning)] rounded-l-full transition-all duration-500 shadow-ds-1"
                       style={{ width: `${pvSharePercent}%` }}
                       title={`光伏收益: ${pvSharePercent}%`}
                     />
                     <div
-                      className="h-full bg-[#2563EB] rounded-r-full transition-all duration-500 shadow-xs"
+                      className="h-full bg-[var(--ds-info)] rounded-r-full transition-all duration-500 shadow-ds-1"
                       style={{ width: `${essSharePercent}%` }}
                       title={`储能收益: ${essSharePercent}%`}
                     />
                   </div>
 
                   {/* 比例在下 */}
-                  <div className="flex items-center justify-between text-[11px] text-[#7F8C8D]">
+                  <div className="flex items-center justify-between text-ds-caption text-[var(--ds-text-secondary)]">
                     <span>
                       光伏收益占比 <strong className="text-[#B45309]">{pvSharePercent}%</strong>
                     </span>
                     <span>
-                      储能收益占比 <strong className="text-[#2563EB]">{essSharePercent}%</strong>
+                      储能收益占比 <strong className="text-[var(--ds-info-text)]">{essSharePercent}%</strong>
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-[#7F8C8D]">
+                  <div className="flex items-center justify-between text-ds-caption text-[var(--ds-text-secondary)]">
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--ds-warning)]" />
                       AI驱动光伏: 消纳率提升 + 光伏入储提升 + 限电止损
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--ds-info)]" />
                       AI驱动储能: 利用率提升 + 充电量提升 + 放电量提升
                     </span>
                   </div>
@@ -1063,28 +1063,28 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative z-10">
               
               {/* 1. 光伏收益板块 (暖琥珀金视觉标识) */}
-              <div className="bg-white rounded-2xl p-5 border border-[#EAEDF2] shadow-[0_2px_8px_rgba(26,42,58,0.06)] hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4">
+              <div className="bg-ds-surface rounded-ds-card p-5 border border-[var(--ds-bg-subtle)] shadow-[0_2px_8px_rgba(26,42,58,0.06)] hover:shadow-ds-2 transition-all duration-200 flex flex-col justify-between space-y-4">
                 {/* Header */}
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#EAEDF2] pb-3">
+                  <div className="flex items-center justify-between border-b border-[var(--ds-bg-subtle)] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-2 h-5 rounded-full bg-[#F59E0B]" />
+                      <div className="w-2 h-5 rounded-full bg-[var(--ds-warning)]" />
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-extrabold text-[#1A2A3A] tracking-tight flex items-center gap-1.5">
-                            <Sun className="w-4 h-4 text-[#F59E0B]" />
+                          <h3 className="text-base font-extrabold text-[var(--ds-text-primary)] tracking-tight flex items-center gap-1.5">
+                            <Sun className="w-4 h-4 text-[var(--ds-warning-text)]" />
                             1. 光伏收益
                           </h3>
-                          <span className="px-2 py-0.5 bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] rounded-full text-[10px] font-bold">
+                          <span className="px-2 py-0.5 bg-[var(--ds-warning-soft)] text-[#B45309] border border-[#FDE68A] rounded-full text-ds-caption font-bold">
                             占比 {pvSharePercent}%
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-[#7F8C8D] block font-medium">光伏总收益</span>
-                      <div className="text-xl font-black text-[#D97706] font-sans leading-none mt-0.5">
-                        {(pvTotalRevenue / 10000).toFixed(2)}<span className="text-xs font-bold text-[#7F8C8D] ml-0.5">万元</span>
+                      <span className="text-ds-caption text-[var(--ds-text-secondary)] block font-medium">光伏总收益</span>
+                      <div className="text-xl font-black text-[var(--ds-warning-text)] font-sans leading-none mt-0.5">
+                        {(pvTotalRevenue / 10000).toFixed(2)}<span className="text-xs font-bold text-[var(--ds-text-secondary)] ml-0.5">万元</span>
                       </div>
                     </div>
                   </div>
@@ -1092,111 +1092,111 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                   {/* 3 Sub-items Grid */}
                   <div className="space-y-2.5 mt-3.5">
                     {/* 1.1 消纳率提升 — 与小卡片同构：标题+右上徽章 / 主值+基准 */}
-                    <div className="bg-[#F8FAFC] p-3.5 rounded-xl border border-[#EAEDF2] hover:border-[#FDE68A] transition-all duration-200">
+                    <div className="bg-[var(--ds-bg-subtle)] p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#FDE68A] transition-all duration-200">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#2C3E50]">
+                        <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                           消纳率提升
                         </span>
-                        <span className="text-[10px] font-bold text-[#B45309] bg-[#FEF3C7] px-1.5 py-0.5 rounded font-sans">
+                        <span className="text-ds-caption font-bold text-[#B45309] bg-[var(--ds-warning-soft)] px-1.5 py-0.5 rounded-ds-tag font-sans">
                           +8.7%
                         </span>
                       </div>
                       <div className="flex items-baseline justify-between mt-1.5">
                         <div className="flex items-baseline gap-1">
-                          <span className="text-base font-black text-[#1A2A3A] font-sans">
+                          <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                             {pvConsumptionRate}%
                           </span>
-                          <span className="text-[11px] font-bold text-[#7F8C8D]">消纳率</span>
+                          <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">消纳率</span>
                         </div>
-                        <span className="text-[10px] text-[#7F8C8D]">基准 88.1%</span>
+                        <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 88.1%</span>
                       </div>
                     </div>
 
                     {/* 1.2~1.4 光伏电量三卡 (发电量 / 上网电量 / 入储电量) — 右上角增幅降幅徽章 + 底部基准值 */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {/* 1.2 光伏发电量 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#FDE68A] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#FDE68A] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             光伏发电量
                           </span>
-                          <span className="text-[10px] font-bold text-[#B45309] bg-[#FEF3C7] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#B45309] bg-[var(--ds-warning-soft)] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             +2.1%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               {pvGenerationTotal}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">万kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">万kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 {pvGenerationBaseline}万kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 {pvGenerationBaseline}万kWh</span>
                         </div>
                       </div>
 
                       {/* 1.3 光伏上网电量 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#FDE68A] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#FDE68A] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             光伏上网电量
                           </span>
-                          <span className="text-[10px] font-bold text-[#B45309] bg-[#FEF3C7] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#B45309] bg-[var(--ds-warning-soft)] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             -11.5%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               {pvGridExportTotal}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">万kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">万kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 {pvGridExportBaseline}万kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 {pvGridExportBaseline}万kWh</span>
                         </div>
                       </div>
 
                       {/* 1.4 光伏入储电量 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#FDE68A] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#FDE68A] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             光伏入储电量
                           </span>
-                          <span className="text-[10px] font-bold text-[#B45309] bg-[#FEF3C7] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#B45309] bg-[var(--ds-warning-soft)] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             +24.6%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               {pvToStorageTotal}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">万kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">万kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 {pvToStorageBaseline}万kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 {pvToStorageBaseline}万kWh</span>
                         </div>
                       </div>
                     </div>
 
                     {/* 1.5 限电止损 (主指标为止损电量，右上角为止损金额徽章，徽章下为日均减亏) */}
-                    <div className="bg-[#F8FAFC] p-3.5 rounded-xl border border-[#EAEDF2] hover:border-[#FDE68A] transition-all duration-200">
+                    <div className="bg-[var(--ds-bg-subtle)] p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#FDE68A] transition-all duration-200">
                       <div className="flex items-start justify-between">
                         <div>
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             限电止损
                           </span>
                           <div className="flex items-baseline gap-1 mt-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               {totalCurtailedEnergy.toFixed(1)}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">kWh 止损电量</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">kWh 止损电量</span>
                           </div>
                         </div>
                         <div className="flex flex-col items-end gap-1">
-                          <span className="text-[10px] font-bold text-[#D97706] bg-[#FEF3C7] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[var(--ds-warning-text)] bg-[var(--ds-warning-soft)] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             +¥{pvCurtailmentGain.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </span>
-                          <span className="text-[10px] text-[#7F8C8D]">日均减亏 +¥{avgCurtailmentSavedDaily}/天</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">日均减亏 +¥{avgCurtailmentSavedDaily}/天</span>
                         </div>
                       </div>
                     </div>
@@ -1204,37 +1204,37 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                 </div>
 
                 {/* Subtotal Footer */}
-                <div className="border-t border-[#EAEDF2] pt-3 flex items-center justify-between text-xs text-[#7F8C8D]">
+                <div className="border-t border-[var(--ds-bg-subtle)] pt-3 flex items-center justify-between text-xs text-[var(--ds-text-secondary)]">
                   <span>AI驱动光伏：消纳率 · 入储量 · 限电止损</span>
-                  <span className="text-[#D97706] font-bold font-sans">
+                  <span className="text-[var(--ds-warning-text)] font-bold font-sans">
                     当月光伏收益: ¥{pvTotalRevenue.toLocaleString()}
                   </span>
                 </div>
               </div>
 
               {/* 2. 储能收益板块 (科技电能蓝视觉标识) */}
-              <div className="bg-white rounded-2xl p-5 border border-[#EAEDF2] shadow-[0_2px_8px_rgba(26,42,58,0.06)] hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4">
+              <div className="bg-ds-surface rounded-ds-card p-5 border border-[var(--ds-bg-subtle)] shadow-[0_2px_8px_rgba(26,42,58,0.06)] hover:shadow-ds-2 transition-all duration-200 flex flex-col justify-between space-y-4">
                 {/* Header */}
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#EAEDF2] pb-3">
+                  <div className="flex items-center justify-between border-b border-[var(--ds-bg-subtle)] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-2 h-5 rounded-full bg-[#2563EB]" />
+                      <div className="w-2 h-5 rounded-full bg-[var(--ds-info)]" />
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-extrabold text-[#1A2A3A] tracking-tight flex items-center gap-1.5">
-                            <Zap className="w-4 h-4 text-[#2563EB]" />
+                          <h3 className="text-base font-extrabold text-[var(--ds-text-primary)] tracking-tight flex items-center gap-1.5">
+                            <Zap className="w-4 h-4 text-[var(--ds-info-text)]" />
                             2. 储能收益
                           </h3>
-                          <span className="px-2 py-0.5 bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] rounded-full text-[10px] font-bold">
+                          <span className="px-2 py-0.5 bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] rounded-full text-ds-caption font-bold">
                             占比 {essSharePercent}%
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-[#7F8C8D] block font-medium">储能总收益</span>
-                      <div className="text-xl font-black text-[#2563EB] font-sans leading-none mt-0.5">
-                        {(essTotalRevenue / 10000).toFixed(2)}<span className="text-xs font-bold text-[#7F8C8D] ml-0.5">万元</span>
+                      <span className="text-ds-caption text-[var(--ds-text-secondary)] block font-medium">储能总收益</span>
+                      <div className="text-xl font-black text-[var(--ds-info-text)] font-sans leading-none mt-0.5">
+                        {(essTotalRevenue / 10000).toFixed(2)}<span className="text-xs font-bold text-[var(--ds-text-secondary)] ml-0.5">万元</span>
                       </div>
                     </div>
                   </div>
@@ -1242,67 +1242,67 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                   {/* 2 Sub-items Grid */}
                   <div className="space-y-2.5 mt-3.5">
                     {/* 2.1 储能利用率提升 — 与小卡片同构：标题+右上徽章 / 主值+基准 */}
-                    <div className="bg-[#F8FAFC] p-3.5 rounded-xl border border-[#EAEDF2] hover:border-[#BFDBFE] transition-all duration-200">
+                    <div className="bg-[var(--ds-bg-subtle)] p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#BFDBFE] transition-all duration-200">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#2C3E50]">
+                        <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                           储能利用率提升
                         </span>
-                        <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded font-sans">
+                        <span className="text-ds-caption font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded-ds-tag font-sans">
                           +12.4%
                         </span>
                       </div>
                       <div className="flex items-baseline justify-between mt-1.5">
                         <div className="flex items-baseline gap-1">
-                          <span className="text-base font-black text-[#1A2A3A] font-sans">
+                          <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                             {essUtilRate}%
                           </span>
-                          <span className="text-[11px] font-bold text-[#7F8C8D]">综合利用率</span>
+                          <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">综合利用率</span>
                         </div>
-                        <span className="text-[10px] text-[#7F8C8D]">基准 84.8%</span>
+                        <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 84.8%</span>
                       </div>
                     </div>
 
                     {/* 2.2 & 2.3 充电量提升 与 放电量提升 (并排一行展示) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {/* 2.2 充电量提升 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#BFDBFE] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#BFDBFE] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             充电量提升
                           </span>
-                          <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             +26.8%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               {essChargeTotal}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">万kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">万kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 {essChargeBaseline}万kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 {essChargeBaseline}万kWh</span>
                         </div>
                       </div>
 
                       {/* 2.3 放电量提升 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#BFDBFE] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#BFDBFE] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             放电量提升
                           </span>
-                          <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             +30.2%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               {essDischargeTotal}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">万kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">万kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 {essDischargeBaseline}万kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 {essDischargeBaseline}万kWh</span>
                         </div>
                       </div>
                     </div>
@@ -1310,44 +1310,44 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                     {/* 储能充电成本与放电价格对比提升 Indicator Box — 与小卡片同构 */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {/* 储能充电成本 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#BFDBFE] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#BFDBFE] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             储能充电成本
                           </span>
-                          <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             -{chargeCostDiffPct}%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               ¥{chargeCostAvg}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">/kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">/kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 ¥{baselineChargeCostAvg}/kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 ¥{baselineChargeCostAvg}/kWh</span>
                         </div>
                       </div>
 
                       {/* 储能放电价格 */}
-                      <div className="bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2] hover:border-[#BFDBFE] transition-all duration-200">
+                      <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] hover:border-[#BFDBFE] transition-all duration-200">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2C3E50]">
+                          <span className="text-xs font-bold text-[var(--ds-text-primary)]">
                             储能放电价格
                           </span>
-                          <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded font-sans">
+                          <span className="text-ds-caption font-bold text-[#1D4ED8] bg-[#EFF6FF] px-1.5 py-0.5 rounded-ds-tag font-sans">
                             +{dischargePriceDiffPct}%
                           </span>
                         </div>
                         <div className="flex items-baseline justify-between mt-1.5">
                           <div className="flex items-baseline gap-1">
-                            <span className="text-base font-black text-[#1A2A3A] font-sans">
+                            <span className="text-base font-black text-[var(--ds-text-primary)] font-sans">
                               ¥{dischargePriceAvg}
                             </span>
-                            <span className="text-[11px] font-bold text-[#7F8C8D]">/kWh</span>
+                            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">/kWh</span>
                           </div>
-                          <span className="text-[10px] text-[#7F8C8D]">基准 ¥{baselineDischargePriceAvg}/kWh</span>
+                          <span className="text-ds-caption text-[var(--ds-text-secondary)]">基准 ¥{baselineDischargePriceAvg}/kWh</span>
                         </div>
                       </div>
                     </div>
@@ -1355,9 +1355,9 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                 </div>
 
                 {/* Subtotal Footer */}
-                <div className="border-t border-[#EAEDF2] pt-3 flex items-center justify-between text-xs text-[#7F8C8D]">
+                <div className="border-t border-[var(--ds-bg-subtle)] pt-3 flex items-center justify-between text-xs text-[var(--ds-text-secondary)]">
                   <span>AI驱动储能：利用率 · 充放电量 · 充放价差</span>
-                  <span className="text-[#2563EB] font-bold font-sans">
+                  <span className="text-[var(--ds-info-text)] font-bold font-sans">
                     当月储能收益: ¥{essTotalRevenue.toLocaleString()}
                   </span>
                 </div>
@@ -1372,31 +1372,31 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-6">
           {/* Chart 1: 本月运行策略收益统计 (日收益对比 + 差值标记) */}
-          <div className="bg-white p-6 rounded-2xl shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[#EAEDF2] flex flex-col">
+          <div className="bg-ds-surface p-6 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] flex flex-col">
             <div className="flex items-center justify-between gap-3 mb-2">
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-blue-600" />
-                <h3 className="text-lg font-bold text-[#1A2A3A]">
+                <BarChart3 className="w-5 h-5 text-ds-info-text" />
+                <h3 className="text-lg font-bold text-[var(--ds-text-primary)]">
                   本月运行策略收益统计 (策略对比)
                 </h3>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full border border-blue-200">
+                <span className="text-ds-caption font-extrabold px-2 py-0.5 bg-ds-info-soft text-ds-info-text rounded-full border border-[var(--ds-info-border)]">
                   日收益对比
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2]">
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)]">
               <div className="flex flex-wrap items-center gap-4">
                 {/* Comparative Legends */}
                 <div className="flex items-center gap-1.5">
-                  <div className="w-3 h-3 rounded-xs bg-[#3B82F6]"></div>
-                  <span className="text-[#2C3E50] font-bold text-xs">
+                  <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-info)]"></div>
+                  <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                     模拟策略收益 (基准)
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <div className="w-3 h-3 rounded-xs bg-[#10B981]"></div>
-                  <span className="text-[#2C3E50] font-bold text-xs">
+                  <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary)]"></div>
+                  <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                     当日实际收益
                   </span>
                 </div>
@@ -1421,24 +1421,24 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                   <CartesianGrid
                     strokeDasharray="3 3"
                     vertical={false}
-                    stroke="#EAEDF2"
+                    stroke="var(--ds-bg-subtle)"
                   />
                   <XAxis
                     dataKey="day"
                     scale="band"
-                    axisLine={{ stroke: "#EAEDF2" }}
+                    axisLine={{ stroke: "var(--ds-bg-subtle)" }}
                     tickLine={false}
                     tick={<DynamicXAxisTick />}
                     interval={0}
                   />
                   <YAxis
-                    axisLine={{ stroke: "#EAEDF2" }}
+                    axisLine={{ stroke: "var(--ds-bg-subtle)" }}
                     tickLine={false}
-                    tick={{ fill: "#7F8C8D", fontSize: 10 }}
+                    tick={{ fill: "var(--ds-text-secondary)", fontSize: 10 }}
                     tickFormatter={(val) => `¥${val}`}
                   />
                   <Tooltip
-                    cursor={{ fill: "#F4F6F9" }}
+                    cursor={{ fill: "var(--ds-bg-subtle)" }}
                     content={({ active, payload, label }) => {
                       if (!active || !payload || !payload.length) return null;
                       const data = payload[0].payload;
@@ -1450,41 +1450,41 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       const strategyName = data.strategyName;
                       
                       return (
-                        <div className="bg-white p-3.5 rounded-xl border border-[#EAEDF2] shadow-xl min-w-[240px]">
-                          <div className="flex items-center justify-between font-bold text-[#1A2A3A] text-xs mb-2 pb-1.5 border-b border-[#EAEDF2]">
+                        <div className="bg-ds-surface p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 min-w-[240px]">
+                          <div className="flex items-center justify-between font-bold text-[var(--ds-text-primary)] text-xs mb-2 pb-1.5 border-b border-[var(--ds-bg-subtle)]">
                             <span className="text-sm font-extrabold">{label} · 收益对比</span>
                             {isSimulated && (
-                              <span className="bg-blue-50 text-blue-700 border border-blue-200 text-[9px] px-1.5 py-0.5 rounded font-bold flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+                              <span className="bg-ds-info-soft text-ds-info-text border border-[var(--ds-info-border)] text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-bold flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-ds-info animate-pulse" />
                                 天盈AI策略模拟
                               </span>
                             )}
                           </div>
                           {/* 当天模拟策略名称 */}
-                          <div className="flex items-center justify-between text-xs text-[#2C3E50] bg-[#F8FAFC] p-2 rounded-lg border border-[#EAEDF2] mb-2">
-                            <span className="text-[11px] text-[#7F8C8D] font-medium">当天模拟策略:</span>
-                            <span className="font-bold text-[#1A2A3A] truncate max-w-[145px] text-right" title={strategyName}>
+                          <div className="flex items-center justify-between text-xs text-[var(--ds-text-primary)] bg-[var(--ds-bg-subtle)] p-2 rounded-ds-block border border-[var(--ds-bg-subtle)] mb-2">
+                            <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium">当天模拟策略:</span>
+                            <span className="font-bold text-[var(--ds-text-primary)] truncate max-w-[145px] text-right" title={strategyName}>
                               {strategyName}
                             </span>
                           </div>
                           <div className="space-y-2">
                             <div className="flex items-center justify-between text-xs">
                               <div className="flex items-center gap-1.5">
-                                <div className="w-2.5 h-2.5 rounded-xs bg-[#3B82F6]" />
-                                <span className="text-[#7F8C8D] font-medium">模拟策略收益:</span>
+                                <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-info)]" />
+                                <span className="text-[var(--ds-text-secondary)] font-medium">模拟策略收益:</span>
                               </div>
-                              <span className="font-bold text-[#2C3E50]">¥{Number(simVal).toLocaleString()}</span>
+                              <span className="font-bold text-[var(--ds-text-primary)]">¥{Number(simVal).toLocaleString()}</span>
                             </div>
                             <div className="flex items-center justify-between text-xs">
                               <div className="flex items-center gap-1.5">
-                                <div className="w-2.5 h-2.5 rounded-xs bg-[#10B981]" />
-                                <span className="text-[#7F8C8D] font-medium">当日实际收益:</span>
+                                <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-primary)]" />
+                                <span className="text-[var(--ds-text-secondary)] font-medium">当日实际收益:</span>
                               </div>
-                              <span className="font-bold text-[#10B981]">¥{Number(aiVal).toLocaleString()}</span>
+                              <span className="font-bold text-[var(--ds-primary-text)]">¥{Number(aiVal).toLocaleString()}</span>
                             </div>
-                            <div className="pt-2 border-t border-[#EAEDF2] flex items-center justify-between text-xs bg-emerald-50 p-2 rounded-lg">
+                            <div className="pt-2 border-t border-[var(--ds-bg-subtle)] flex items-center justify-between text-xs bg-ds-primary-soft p-2 rounded-ds-block">
                               <span className="text-emerald-800 font-bold">差值 (实际提升):</span>
-                              <span className="font-black text-[#10B981]">
+                              <span className="font-black text-[var(--ds-primary-text)]">
                                 {diff >= 0 ? `+¥${diff.toLocaleString()} (+${diffPct}%)` : `-¥${Math.abs(diff).toLocaleString()}`}
                               </span>
                             </div>
@@ -1506,9 +1506,9 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       return (
                         <Cell
                           key={`cell-rev-sim-${index}`}
-                          fill={isSimWithAi ? "url(#aiSimGridPatternBlue)" : "#3B82F6"}
+                          fill={isSimWithAi ? "url(#aiSimGridPatternBlue)" : "var(--ds-info)"}
                           fillOpacity={isSimWithAi ? 1 : 0.85}
-                          stroke={isSimWithAi ? "#2563EB" : "none"}
+                          stroke={isSimWithAi ? "var(--ds-info)" : "none"}
                           strokeDasharray={isSimWithAi ? "2 2" : "none"}
                           strokeWidth={isSimWithAi ? 1 : 0}
                         />
@@ -1526,8 +1526,8 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       return (
                         <Cell
                           key={`cell-rev-ai-${index}`}
-                          fill={isAiSim ? "url(#aiSimGridPatternEmerald)" : "#10B981"}
-                          stroke={isAiSim ? "#059669" : "none"}
+                          fill={isAiSim ? "url(#aiSimGridPatternEmerald)" : "var(--ds-primary)"}
+                          stroke={isAiSim ? "var(--ds-primary-hover)" : "none"}
                           strokeDasharray={isAiSim ? "2 2" : "none"}
                           strokeWidth={isAiSim ? 1 : 0}
                         />
@@ -1541,14 +1541,14 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           </div>
 
           {/* Chart 2: 天盈AI策略光伏数据评估 (日消纳率对比 + 差值标记) */}
-          <div className="bg-white p-6 rounded-2xl shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[#EAEDF2] flex flex-col" id="chart-solar-and-curtailment">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-2 border-b border-[#EAEDF2]">
+          <div className="bg-ds-surface p-6 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] flex flex-col" id="chart-solar-and-curtailment">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-2 border-b border-[var(--ds-bg-subtle)]">
               <div className="flex items-center gap-2">
-                <Sun className="w-5 h-5 text-[#F59E0B]" />
-                <h3 className="text-lg font-bold text-[#1A2A3A]">
+                <Sun className="w-5 h-5 text-[var(--ds-warning-text)]" />
+                <h3 className="text-lg font-bold text-[var(--ds-text-primary)]">
                   天盈AI策略光伏数据评估
                 </h3>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 bg-amber-50 text-amber-700 rounded-full border border-amber-200">
+                <span className="text-ds-caption font-extrabold px-2 py-0.5 bg-ds-warning-soft text-ds-warning-text rounded-full border border-[var(--ds-warning-border)]">
                   日消纳率对比
                 </span>
               </div>
@@ -1558,20 +1558,20 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
             <div className="mb-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#2C3E50]">每日光伏消纳率对比统计</span>
-                  <span className="text-[10px] text-[#7F8C8D] bg-[#F8FAFC] border border-[#EAEDF2] px-2 py-0.5 rounded">1日 ~ 31日</span>
+                  <span className="text-xs font-bold text-[var(--ds-text-primary)]">每日光伏消纳率对比统计</span>
+                  <span className="text-ds-caption text-[var(--ds-text-secondary)] bg-[var(--ds-bg-subtle)] border border-[var(--ds-bg-subtle)] px-2 py-0.5 rounded-ds-tag">1日 ~ 31日</span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2]">
+              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                 <div className="flex flex-wrap items-center gap-4">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-xs bg-[#F59E0B]"></div>
-                    <span className="text-[#2C3E50] font-bold text-xs">模拟策略消纳率 (基准)</span>
+                    <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-warning)]"></div>
+                    <span className="text-[var(--ds-text-primary)] font-bold text-xs">模拟策略消纳率 (基准)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-xs bg-[#10B981]"></div>
-                    <span className="text-[#2C3E50] font-bold text-xs">当日实际消纳率</span>
+                    <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary)]"></div>
+                    <span className="text-[var(--ds-text-primary)] font-bold text-xs">当日实际消纳率</span>
                   </div>
                 </div>
               </div>
@@ -1591,11 +1591,11 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                     onMouseLeave={() => setHoveredPvIndex(null)}
                   >
                     <AiSimChartDefs />
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EAEDF2" />
-                    <XAxis dataKey="day" scale="band" axisLine={{ stroke: "#EAEDF2" }} tickLine={false} tick={<DynamicXAxisTick />} interval={0} />
-                    <YAxis axisLine={{ stroke: "#EAEDF2" }} tickLine={false} tick={{ fill: "#7F8C8D", fontSize: 10 }} tickFormatter={(val) => `${val}%`} domain={[0, 110]} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--ds-bg-subtle)" />
+                    <XAxis dataKey="day" scale="band" axisLine={{ stroke: "var(--ds-bg-subtle)" }} tickLine={false} tick={<DynamicXAxisTick />} interval={0} />
+                    <YAxis axisLine={{ stroke: "var(--ds-bg-subtle)" }} tickLine={false} tick={{ fill: "var(--ds-text-secondary)", fontSize: 10 }} tickFormatter={(val) => `${val}%`} domain={[0, 110]} />
                     <Tooltip
-                      cursor={{ fill: "#F4F6F9" }}
+                      cursor={{ fill: "var(--ds-bg-subtle)" }}
                       content={({ active, payload, label }) => {
                         if (!active || !payload || !payload.length) return null;
                         const data = payload[0].payload;
@@ -1606,41 +1606,41 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         const strategyName = data.strategyName;
 
                         return (
-                          <div className="bg-white p-3.5 rounded-xl border border-[#EAEDF2] shadow-xl min-w-[240px]">
-                            <div className="flex items-center justify-between font-bold text-[#1A2A3A] text-xs mb-2 pb-1 border-b border-[#EAEDF2]">
+                          <div className="bg-ds-surface p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 min-w-[240px]">
+                            <div className="flex items-center justify-between font-bold text-[var(--ds-text-primary)] text-xs mb-2 pb-1 border-b border-[var(--ds-bg-subtle)]">
                               <span className="text-sm font-extrabold">{label} · 光伏消纳对比</span>
                               {isSimulated && (
-                                <span className="bg-amber-50 text-amber-700 border border-amber-200 text-[9px] px-1.5 py-0.5 rounded font-bold flex items-center gap-1">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                                <span className="bg-ds-warning-soft text-ds-warning-text border border-[var(--ds-warning-border)] text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-bold flex items-center gap-1">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-ds-warning animate-pulse" />
                                   天盈AI策略模拟
                                 </span>
                               )}
                             </div>
                             {/* 当天模拟策略名称 */}
-                            <div className="flex items-center justify-between text-xs text-[#2C3E50] bg-[#F8FAFC] p-2 rounded-lg border border-[#EAEDF2] mb-2">
-                              <span className="text-[11px] text-[#7F8C8D] font-medium">当天模拟策略:</span>
-                              <span className="font-bold text-[#1A2A3A] truncate max-w-[145px] text-right" title={strategyName}>
+                            <div className="flex items-center justify-between text-xs text-[var(--ds-text-primary)] bg-[var(--ds-bg-subtle)] p-2 rounded-ds-block border border-[var(--ds-bg-subtle)] mb-2">
+                              <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium">当天模拟策略:</span>
+                              <span className="font-bold text-[var(--ds-text-primary)] truncate max-w-[145px] text-right" title={strategyName}>
                                 {strategyName}
                               </span>
                             </div>
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between text-xs">
                                 <div className="flex items-center gap-1.5">
-                                  <div className="w-2.5 h-2.5 rounded-xs bg-[#F59E0B]" />
-                                  <span className="text-[#7F8C8D] font-medium">模拟策略消纳率:</span>
+                                  <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-warning)]" />
+                                  <span className="text-[var(--ds-text-secondary)] font-medium">模拟策略消纳率:</span>
                                 </div>
-                                <span className="font-bold text-[#2C3E50]">{simPv}%</span>
+                                <span className="font-bold text-[var(--ds-text-primary)]">{simPv}%</span>
                               </div>
                               <div className="flex items-center justify-between text-xs">
                                 <div className="flex items-center gap-1.5">
-                                  <div className="w-2.5 h-2.5 rounded-xs bg-[#10B981]" />
-                                  <span className="text-[#7F8C8D] font-medium">当日实际消纳率:</span>
+                                  <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-primary)]" />
+                                  <span className="text-[var(--ds-text-secondary)] font-medium">当日实际消纳率:</span>
                                 </div>
-                                <span className="font-bold text-[#10B981]">{aiPv}%</span>
+                                <span className="font-bold text-[var(--ds-primary-text)]">{aiPv}%</span>
                               </div>
-                              <div className="pt-2 border-t border-[#EAEDF2] flex items-center justify-between text-xs bg-emerald-50 p-2 rounded-lg">
+                              <div className="pt-2 border-t border-[var(--ds-bg-subtle)] flex items-center justify-between text-xs bg-ds-primary-soft p-2 rounded-ds-block">
                                 <span className="text-emerald-800 font-bold">消纳率提升差值:</span>
-                                <span className="font-black text-[#10B981]">+{diff}%</span>
+                                <span className="font-black text-[var(--ds-primary-text)]">+{diff}%</span>
                               </div>
                             </div>
                           </div>
@@ -1660,9 +1660,9 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         return (
                           <Cell
                             key={`cell-pv-sim-${index}`}
-                            fill={isSimWithAi ? "url(#aiSimGridPatternAmber)" : "#F59E0B"}
+                            fill={isSimWithAi ? "url(#aiSimGridPatternAmber)" : "var(--ds-warning)"}
                             fillOpacity={isSimWithAi ? 1 : 0.85}
-                            stroke={isSimWithAi ? "#D97706" : "none"}
+                            stroke={isSimWithAi ? "var(--ds-warning-text)" : "none"}
                             strokeDasharray={isSimWithAi ? "2 2" : "none"}
                             strokeWidth={isSimWithAi ? 1 : 0}
                           />
@@ -1680,8 +1680,8 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         return (
                           <Cell
                             key={`cell-pv-ai-${index}`}
-                            fill={isAiSim ? "url(#aiSimGridPatternEmerald)" : "#10B981"}
-                            stroke={isAiSim ? "#059669" : "none"}
+                            fill={isAiSim ? "url(#aiSimGridPatternEmerald)" : "var(--ds-primary)"}
+                            stroke={isAiSim ? "var(--ds-primary-hover)" : "none"}
                             strokeDasharray={isAiSim ? "2 2" : "none"}
                             strokeWidth={isAiSim ? 1 : 0}
                           />
@@ -1697,58 +1697,58 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
           </div>
 
               {/* Chart 3: 本月运行策略储能充放电统计 (日充放电对比 + 每日储能利用率折线) */}
-              <div className="bg-white p-6 rounded-2xl shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[#EAEDF2] flex flex-col">
+              <div className="bg-ds-surface p-6 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] flex flex-col">
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <div className="flex items-center gap-2">
-                    <Zap className="w-5 h-5 text-indigo-600" />
-                    <h3 className="text-lg font-bold text-[#1A2A3A]">
+                    <Zap className="w-5 h-5 text-ds-secondary-text" />
+                    <h3 className="text-lg font-bold text-[var(--ds-text-primary)]">
                       本月运行策略储能充放电统计 (策略对比)
                     </h3>
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-full border border-indigo-200">
+                    <span className="text-ds-caption font-extrabold px-2 py-0.5 bg-ds-secondary-soft text-ds-secondary-text rounded-full border border-[var(--ds-secondary-border)]">
                       充放深度与利用率
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2]">
+                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                   <div className="flex flex-wrap items-center gap-4">
                     {/* 充放电柱状图例 */}
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#FB923C]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[#FB923C]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         模拟策略放电 (基准)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#10B981]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         当日实际放电 (优化)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#3B82F6]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-info)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         模拟策略充电 (基准)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#059669]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary-hover)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         当日实际充电 (优化)
                       </span>
                     </div>
 
                     {/* 储能利用率折线图例 */}
-                    <div className="h-3 w-px bg-[#EAEDF2] hidden sm:block"></div>
+                    <div className="h-3 w-px bg-[var(--ds-bg-subtle)] hidden sm:block"></div>
                     <div className="flex items-center gap-1.5">
                       <div className="w-4 h-0.5 border-t-2 border-dashed border-[#A855F7]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         模拟储能利用率 (基准)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-4 h-1 rounded-full bg-[#4F46E5]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-4 h-1 rounded-full bg-[var(--ds-secondary)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         当日实际储能利用率 (优化)
                       </span>
                     </div>
@@ -1774,29 +1774,29 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       <CartesianGrid
                         strokeDasharray="3 3"
                         vertical={false}
-                        stroke="#EAEDF2"
+                        stroke="var(--ds-bg-subtle)"
                       />
-                      <ReferenceLine yAxisId="left" y={0} stroke="#EAEDF2" strokeWidth={1} />
+                      <ReferenceLine yAxisId="left" y={0} stroke="var(--ds-bg-subtle)" strokeWidth={1} />
                       <XAxis
                         dataKey="day"
                         scale="band"
-                        axisLine={{ stroke: "#EAEDF2" }}
+                        axisLine={{ stroke: "var(--ds-bg-subtle)" }}
                         tickLine={false}
                         tick={<DynamicXAxisTick />}
                         interval={0}
                       />
                       <YAxis
                         yAxisId="left"
-                        axisLine={{ stroke: "#EAEDF2" }}
+                        axisLine={{ stroke: "var(--ds-bg-subtle)" }}
                         tickLine={false}
-                        tick={{ fill: "#7F8C8D", fontSize: 10 }}
+                        tick={{ fill: "var(--ds-text-secondary)", fontSize: 10 }}
                         tickFormatter={(val) => `${Math.abs(val)}`}
                         domain={essYDomain}
                         label={{
                           value: "电量 (kWh)",
                           angle: -90,
                           position: "insideLeft",
-                          fill: "#7F8C8D",
+                          fill: "var(--ds-text-secondary)",
                           fontSize: 10,
                           offset: 15,
                         }}
@@ -1804,22 +1804,22 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       <YAxis
                         yAxisId="right"
                         orientation="right"
-                        axisLine={{ stroke: "#EAEDF2" }}
+                        axisLine={{ stroke: "var(--ds-bg-subtle)" }}
                         tickLine={false}
-                        tick={{ fill: "#4F46E5", fontSize: 10 }}
+                        tick={{ fill: "var(--ds-secondary)", fontSize: 10 }}
                         tickFormatter={(val) => `${val}%`}
                         domain={[0, 100]}
                         label={{
                           value: "储能利用率 (%)",
                           angle: 90,
                           position: "insideRight",
-                          fill: "#4F46E5",
+                          fill: "var(--ds-secondary)",
                           fontSize: 10,
                           offset: 15,
                         }}
                       />
                       <Tooltip
-                        cursor={{ fill: "#F4F6F9" }}
+                        cursor={{ fill: "var(--ds-bg-subtle)" }}
                         content={({ active, payload, label }) => {
                           if (!active || !payload || !payload.length) return null;
                           const data = payload[0].payload;
@@ -1834,89 +1834,89 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                           const strategyName = data.strategyName;
                           
                           return (
-                            <div className="bg-white p-3.5 rounded-xl border border-[#EAEDF2] shadow-xl min-w-[260px]">
-                              <div className="flex items-center justify-between font-bold text-[#1A2A3A] text-xs mb-2 pb-1.5 border-b border-[#EAEDF2]">
+                            <div className="bg-ds-surface p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 min-w-[260px]">
+                              <div className="flex items-center justify-between font-bold text-[var(--ds-text-primary)] text-xs mb-2 pb-1.5 border-b border-[var(--ds-bg-subtle)]">
                                 <span className="text-sm font-extrabold">{label} · 储能充放与利用率对比</span>
                                 {isSimulated && (
-                                  <span className="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] px-1.5 py-0.5 rounded font-bold flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+                                  <span className="bg-ds-secondary-soft text-ds-secondary-text border border-[var(--ds-secondary-border)] text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-bold flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-ds-secondary animate-pulse" />
                                     天盈AI策略模拟
                                   </span>
                                 )}
                               </div>
                               {/* 当天模拟策略名称 */}
-                              <div className="flex items-center justify-between text-xs text-[#2C3E50] bg-[#F8FAFC] p-2 rounded-lg border border-[#EAEDF2] mb-2">
-                                <span className="text-[11px] text-[#7F8C8D] font-medium">当天模拟策略:</span>
-                                <span className="font-bold text-[#1A2A3A] truncate max-w-[155px] text-right" title={strategyName}>
+                              <div className="flex items-center justify-between text-xs text-[var(--ds-text-primary)] bg-[var(--ds-bg-subtle)] p-2 rounded-ds-block border border-[var(--ds-bg-subtle)] mb-2">
+                                <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium">当天模拟策略:</span>
+                                <span className="font-bold text-[var(--ds-text-primary)] truncate max-w-[155px] text-right" title={strategyName}>
                                   {strategyName}
                                 </span>
                               </div>
                               <div className="space-y-2">
                                 {/* 储能利用率板块 */}
-                                <div className="p-2 bg-indigo-50/70 rounded-lg space-y-1 border border-indigo-100">
+                                <div className="p-2 bg-indigo-50/70 rounded-ds-block space-y-1 border border-indigo-100">
                                   <div className="flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5">
                                       <div className="w-2.5 h-0.5 border-t-2 border-dashed border-[#A855F7]" />
-                                      <span className="text-[#7F8C8D] font-medium">模拟储能利用率:</span>
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">模拟储能利用率:</span>
                                     </div>
-                                    <span className="font-bold text-[#2C3E50]">{data.simulatedUtilRate}%</span>
+                                    <span className="font-bold text-[var(--ds-text-primary)]">{data.simulatedUtilRate}%</span>
                                   </div>
                                   <div className="flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-1 rounded-full bg-[#4F46E5]" />
-                                      <span className="text-[#7F8C8D] font-medium">当日实际利用率:</span>
+                                      <div className="w-2.5 h-1 rounded-full bg-[var(--ds-secondary)]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">当日实际利用率:</span>
                                     </div>
-                                    <span className="font-bold text-[#4F46E5]">{data.aiUtilRate}%</span>
+                                    <span className="font-bold text-[var(--ds-secondary)]">{data.aiUtilRate}%</span>
                                   </div>
                                   <div className="flex items-center justify-between text-xs pt-1 border-t border-indigo-100">
-                                    <span className="text-indigo-900 font-bold text-[11px]">利用率提升差值:</span>
-                                    <span className="font-black text-[#4F46E5] text-[11px]">
+                                    <span className="text-indigo-900 font-bold text-ds-caption">利用率提升差值:</span>
+                                    <span className="font-black text-[var(--ds-secondary)] text-ds-caption">
                                       {data.diffUtilRate >= 0 ? `+${data.diffUtilRate}%` : `${data.diffUtilRate}%`}
                                     </span>
                                   </div>
                                 </div>
 
                                 {/* 放电电量对比 */}
-                                <div className="p-2 bg-[#F8FAFC] rounded-lg space-y-1 border border-[#EAEDF2]">
+                                <div className="p-2 bg-[var(--ds-bg-subtle)] rounded-ds-block space-y-1 border border-[var(--ds-bg-subtle)]">
                                   <div className="flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-2.5 rounded-xs bg-[#FB923C]" />
-                                      <span className="text-[#7F8C8D] font-medium">模拟策略放电:</span>
+                                      <div className="w-2.5 h-2.5 rounded-ds-tag bg-[#FB923C]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">模拟策略放电:</span>
                                     </div>
-                                    <span className="font-bold text-[#2C3E50]">{simDis.toLocaleString()} kWh</span>
+                                    <span className="font-bold text-[var(--ds-text-primary)]">{simDis.toLocaleString()} kWh</span>
                                   </div>
                                   <div className="flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-2.5 rounded-xs bg-[#10B981]" />
-                                      <span className="text-[#7F8C8D] font-medium">当日实际放电:</span>
+                                      <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-primary)]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">当日实际放电:</span>
                                     </div>
-                                    <span className="font-bold text-[#10B981]">{aiDis.toLocaleString()} kWh</span>
+                                    <span className="font-bold text-[var(--ds-primary-text)]">{aiDis.toLocaleString()} kWh</span>
                                   </div>
-                                  <div className="flex items-center justify-between text-xs pt-1 border-t border-[#EAEDF2]">
-                                    <span className="text-emerald-800 font-bold text-[11px]">放电提升差值:</span>
-                                    <span className="font-black text-[#10B981] text-[11px]">+{diffDis.toLocaleString()} kWh</span>
+                                  <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--ds-bg-subtle)]">
+                                    <span className="text-emerald-800 font-bold text-ds-caption">放电提升差值:</span>
+                                    <span className="font-black text-[var(--ds-primary-text)] text-ds-caption">+{diffDis.toLocaleString()} kWh</span>
                                   </div>
                                 </div>
 
                                 {/* 充电电量对比 */}
-                                <div className="p-2 bg-[#F8FAFC] rounded-lg space-y-1 border border-[#EAEDF2]">
+                                <div className="p-2 bg-[var(--ds-bg-subtle)] rounded-ds-block space-y-1 border border-[var(--ds-bg-subtle)]">
                                   <div className="flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-2.5 rounded-xs bg-[#3B82F6]" />
-                                      <span className="text-[#7F8C8D] font-medium">模拟策略充电:</span>
+                                      <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-info)]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">模拟策略充电:</span>
                                     </div>
-                                    <span className="font-bold text-[#2C3E50]">{simChg.toLocaleString()} kWh</span>
+                                    <span className="font-bold text-[var(--ds-text-primary)]">{simChg.toLocaleString()} kWh</span>
                                   </div>
                                   <div className="flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-2.5 rounded-xs bg-[#059669]" />
-                                      <span className="text-[#7F8C8D] font-medium">当日实际充电:</span>
+                                      <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-primary-hover)]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">当日实际充电:</span>
                                     </div>
-                                    <span className="font-bold text-[#059669]">{aiChg.toLocaleString()} kWh</span>
+                                    <span className="font-bold text-[var(--ds-primary-text)]">{aiChg.toLocaleString()} kWh</span>
                                   </div>
-                                  <div className="flex items-center justify-between text-xs pt-1 border-t border-[#EAEDF2]">
-                                    <span className="text-emerald-800 font-bold text-[11px]">充电调度提升差值:</span>
-                                    <span className="font-black text-[#059669] text-[11px]">+{diffChg.toLocaleString()} kWh</span>
+                                  <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--ds-bg-subtle)]">
+                                    <span className="text-emerald-800 font-bold text-ds-caption">充电调度提升差值:</span>
+                                    <span className="font-black text-[var(--ds-primary-text)] text-ds-caption">+{diffChg.toLocaleString()} kWh</span>
                                   </div>
                                 </div>
                               </div>
@@ -1961,9 +1961,9 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                           return (
                             <Cell
                               key={`cell-ess-chg-sim-${index}`}
-                              fill={isSimWithAi ? "url(#aiSimGridPatternBlue)" : "#3B82F6"}
+                              fill={isSimWithAi ? "url(#aiSimGridPatternBlue)" : "var(--ds-info)"}
                               fillOpacity={isSimWithAi ? 1 : 0.85}
-                              stroke={isSimWithAi ? "#2563EB" : "none"}
+                              stroke={isSimWithAi ? "var(--ds-info)" : "none"}
                               strokeDasharray={isSimWithAi ? "2 2" : "none"}
                               strokeWidth={isSimWithAi ? 1 : 0}
                             />
@@ -1985,8 +1985,8 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                           return (
                             <Cell
                               key={`cell-ess-dis-ai-${index}`}
-                              fill={isAiSim ? "url(#aiSimGridPatternEmerald)" : "#10B981"}
-                              stroke={isAiSim ? "#059669" : "none"}
+                              fill={isAiSim ? "url(#aiSimGridPatternEmerald)" : "var(--ds-primary)"}
+                              stroke={isAiSim ? "var(--ds-primary-hover)" : "none"}
                               strokeDasharray={isAiSim ? "2 2" : "none"}
                               strokeWidth={isAiSim ? 1 : 0}
                             />
@@ -2007,7 +2007,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                           return (
                             <Cell
                               key={`cell-ess-chg-ai-${index}`}
-                              fill={isAiSim ? "url(#aiSimGridPatternDarkEmerald)" : "#059669"}
+                              fill={isAiSim ? "url(#aiSimGridPatternDarkEmerald)" : "var(--ds-primary-hover)"}
                               stroke={isAiSim ? "#047857" : "none"}
                               strokeDasharray={isAiSim ? "2 2" : "none"}
                               strokeWidth={isAiSim ? 1 : 0}
@@ -2027,7 +2027,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         strokeWidth={1.8}
                         strokeDasharray="4 3"
                         dot={{ r: 2, fill: "#A855F7", strokeWidth: 1 }}
-                        activeDot={{ r: 4.5, stroke: "#ffffff", strokeWidth: 2 }}
+                        activeDot={{ r: 4.5, stroke: "var(--ds-bg-surface)", strokeWidth: 2 }}
                       />
 
                       {/* 当日实际储能利用率折线 (优化) - 直线折线图 */}
@@ -2036,10 +2036,10 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         type="linear"
                         dataKey="aiUtilRate"
                         name="当日实际储能利用率"
-                        stroke="#4F46E5"
+                        stroke="var(--ds-secondary)"
                         strokeWidth={2.5}
-                        dot={{ r: 2.5, fill: "#4F46E5", stroke: "#ffffff", strokeWidth: 1.5 }}
-                        activeDot={{ r: 5, stroke: "#ffffff", strokeWidth: 2 }}
+                        dot={{ r: 2.5, fill: "var(--ds-secondary)", stroke: "var(--ds-bg-surface)", strokeWidth: 1.5 }}
+                        activeDot={{ r: 5, stroke: "var(--ds-bg-surface)", strokeWidth: 2 }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
@@ -2047,65 +2047,65 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
               </div>
 
               {/* Chart 4: 本月每日储能充放电均价与度电套利统计 (日充电成本·放电价格·价差空间) */}
-              <div className="bg-white p-6 rounded-2xl shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[#EAEDF2] flex flex-col">
+              <div className="bg-ds-surface p-6 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] flex flex-col">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
                   <div className="flex items-center gap-2">
-                    <Coins className="w-5 h-5 text-amber-600" />
-                    <h3 className="text-lg font-bold text-[#1A2A3A]">
+                    <Coins className="w-5 h-5 text-ds-warning-text" />
+                    <h3 className="text-lg font-bold text-[var(--ds-text-primary)]">
                       每日储能充放电均价与套利统计
                     </h3>
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 bg-amber-50 text-amber-700 rounded-full border border-amber-200">
+                    <span className="text-ds-caption font-extrabold px-2 py-0.5 bg-ds-warning-soft text-ds-warning-text rounded-full border border-[var(--ds-warning-border)]">
                       度电电价与利差趋势
                     </span>
                   </div>
                   
                   {/* 右上角统计胶囊 */}
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <div className="flex items-center gap-1.5 bg-[#F8FAFC] border border-[#EAEDF2] text-[#2C3E50] px-2.5 py-1 rounded-full text-xs font-medium shadow-2xs">
-                      <div className="w-2 h-2 rounded-full bg-[#6366F1]" />
-                      <span className="text-[#7F8C8D]">全月充放均价差</span>
-                      <span className="font-extrabold text-[#1A2A3A]">{simulationSchedule ? "0.614" : "0.567"} 元/kWh</span>
+                    <div className="flex items-center gap-1.5 bg-[var(--ds-bg-subtle)] border border-[var(--ds-bg-subtle)] text-[var(--ds-text-primary)] px-2.5 py-1 rounded-full text-xs font-medium shadow-ds-1">
+                      <div className="w-2 h-2 rounded-full bg-[var(--ds-secondary)]" />
+                      <span className="text-[var(--ds-text-secondary)]">全月充放均价差</span>
+                      <span className="font-extrabold text-[var(--ds-text-primary)]">{simulationSchedule ? "0.614" : "0.567"} 元/kWh</span>
                     </div>
-                    <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-full text-xs font-medium shadow-2xs">
-                      <Sparkles className="w-3 h-3 text-amber-600" />
+                    <div className="flex items-center gap-1.5 bg-ds-warning-soft border border-[var(--ds-warning-border)] text-amber-800 px-2.5 py-1 rounded-full text-xs font-medium shadow-ds-1">
+                      <Sparkles className="w-3 h-3 text-ds-warning-text" />
                       <span>AI度电套利增益</span>
-                      <span className="font-extrabold text-amber-700">+{simulationSchedule ? "0.142" : "0.115"} 元/kWh</span>
+                      <span className="font-extrabold text-ds-warning-text">+{simulationSchedule ? "0.142" : "0.115"} 元/kWh</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[#F8FAFC] p-3 rounded-xl border border-[#EAEDF2]">
+                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                   <div className="flex flex-wrap items-center gap-4">
                     {/* 图例 */}
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#10B981]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         当日平均充电成本 (优化)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-4 h-0.5 border-t-2 border-dashed border-[#3B82F6]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-4 h-0.5 border-t-2 border-dashed border-[var(--ds-info-border)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         模拟充电成本 (基准)
                       </span>
                     </div>
-                    <div className="h-3 w-px bg-[#EAEDF2] hidden sm:block"></div>
+                    <div className="h-3 w-px bg-[var(--ds-bg-subtle)] hidden sm:block"></div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#F97316]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-chart-3)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         当日平均放电价格 (优化)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <div className="w-4 h-0.5 border-t-2 border-dashed border-[#A855F7]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         模拟放电价格 (基准)
                       </span>
                     </div>
-                    <div className="h-3 w-px bg-[#EAEDF2] hidden sm:block"></div>
+                    <div className="h-3 w-px bg-[var(--ds-bg-subtle)] hidden sm:block"></div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-xs bg-[#6366F1]"></div>
-                      <span className="text-[#2C3E50] font-bold text-xs">
+                      <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-secondary)]"></div>
+                      <span className="text-[var(--ds-text-primary)] font-bold text-xs">
                         充放价差·套利空间 (柱状)
                       </span>
                     </div>
@@ -2127,25 +2127,25 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                       onMouseLeave={() => setHoveredPriceIndex(null)}
                     >
                       <AiSimChartDefs />
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EAEDF2" />
-                      <XAxis dataKey="day" scale="band" axisLine={{ stroke: "#EAEDF2" }} tickLine={false} tick={<DynamicXAxisTick />} interval={0} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--ds-bg-subtle)" />
+                      <XAxis dataKey="day" scale="band" axisLine={{ stroke: "var(--ds-bg-subtle)" }} tickLine={false} tick={<DynamicXAxisTick />} interval={0} />
                       <YAxis
-                        axisLine={{ stroke: "#EAEDF2" }}
+                        axisLine={{ stroke: "var(--ds-bg-subtle)" }}
                         tickLine={false}
-                        tick={{ fill: "#7F8C8D", fontSize: 10 }}
+                        tick={{ fill: "var(--ds-text-secondary)", fontSize: 10 }}
                         tickFormatter={(val) => `¥${val.toFixed(2)}`}
                         domain={[0, 1.2]}
                         label={{
                           value: "电价 (元/kWh)",
                           angle: -90,
                           position: "insideLeft",
-                          fill: "#7F8C8D",
+                          fill: "var(--ds-text-secondary)",
                           fontSize: 10,
                           offset: 15,
                         }}
                       />
                       <Tooltip
-                        cursor={{ fill: "#F4F6F9" }}
+                        cursor={{ fill: "var(--ds-bg-subtle)" }}
                         content={({ active, payload, label }) => {
                           if (!active || !payload || !payload.length) return null;
                           const data = payload[0].payload;
@@ -2153,65 +2153,65 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                           const strategyName = data.strategyName;
 
                           return (
-                            <div className="bg-white p-3.5 rounded-xl border border-[#EAEDF2] shadow-xl min-w-[260px]">
-                              <div className="flex items-center justify-between font-bold text-[#1A2A3A] text-xs mb-2 pb-1.5 border-b border-[#EAEDF2]">
+                            <div className="bg-ds-surface p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 min-w-[260px]">
+                              <div className="flex items-center justify-between font-bold text-[var(--ds-text-primary)] text-xs mb-2 pb-1.5 border-b border-[var(--ds-bg-subtle)]">
                                 <span className="text-sm font-extrabold">{label} · 储能充放均价与套利</span>
                                 {isSimulated && (
-                                  <span className="bg-amber-50 text-amber-700 border border-amber-200 text-[9px] px-1.5 py-0.5 rounded font-bold flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                                  <span className="bg-ds-warning-soft text-ds-warning-text border border-[var(--ds-warning-border)] text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-bold flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-ds-warning animate-pulse" />
                                     天盈AI策略模拟
                                   </span>
                                 )}
                               </div>
                               
                               {/* 当天模拟策略名称 */}
-                              <div className="flex items-center justify-between text-xs text-[#2C3E50] bg-[#F8FAFC] p-2 rounded-lg border border-[#EAEDF2] mb-2">
-                                <span className="text-[11px] text-[#7F8C8D] font-medium">当天模拟策略:</span>
-                                <span className="font-bold text-[#1A2A3A] truncate max-w-[155px] text-right" title={strategyName}>
+                              <div className="flex items-center justify-between text-xs text-[var(--ds-text-primary)] bg-[var(--ds-bg-subtle)] p-2 rounded-ds-block border border-[var(--ds-bg-subtle)] mb-2">
+                                <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium">当天模拟策略:</span>
+                                <span className="font-bold text-[var(--ds-text-primary)] truncate max-w-[155px] text-right" title={strategyName}>
                                   {strategyName}
                                 </span>
                               </div>
 
                               <div className="space-y-2 text-xs">
                                 {/* 放电价格对比 */}
-                                <div className="p-2 bg-[#F8FAFC] rounded-lg space-y-1 border border-[#EAEDF2]">
+                                <div className="p-2 bg-[var(--ds-bg-subtle)] rounded-ds-block space-y-1 border border-[var(--ds-bg-subtle)]">
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-2.5 rounded-xs bg-[#F97316]" />
-                                      <span className="text-[#7F8C8D] font-medium">当日平均放电价格:</span>
+                                      <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-chart-3)]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">当日平均放电价格:</span>
                                     </div>
-                                    <span className="font-bold text-[#F97316]">¥{data.aiDischargePrice.toFixed(3)} /kWh</span>
+                                    <span className="font-bold text-[var(--ds-chart-3)]">¥{data.aiDischargePrice.toFixed(3)} /kWh</span>
                                   </div>
-                                  <div className="flex items-center justify-between text-[11px] text-[#7F8C8D]">
+                                  <div className="flex items-center justify-between text-ds-caption text-[var(--ds-text-secondary)]">
                                     <span>模拟基准放电均价:</span>
-                                    <span className="font-semibold text-[#2C3E50]">¥{data.simulatedDischargePrice.toFixed(3)} /kWh</span>
+                                    <span className="font-semibold text-[var(--ds-text-primary)]">¥{data.simulatedDischargePrice.toFixed(3)} /kWh</span>
                                   </div>
                                 </div>
 
                                 {/* 充电成本对比 */}
-                                <div className="p-2 bg-[#F8FAFC] rounded-lg space-y-1 border border-[#EAEDF2]">
+                                <div className="p-2 bg-[var(--ds-bg-subtle)] rounded-ds-block space-y-1 border border-[var(--ds-bg-subtle)]">
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-1.5">
-                                      <div className="w-2.5 h-2.5 rounded-xs bg-[#10B981]" />
-                                      <span className="text-[#7F8C8D] font-medium">当日平均充电成本:</span>
+                                      <div className="w-2.5 h-2.5 rounded-ds-tag bg-[var(--ds-primary)]" />
+                                      <span className="text-[var(--ds-text-secondary)] font-medium">当日平均充电成本:</span>
                                     </div>
-                                    <span className="font-bold text-[#10B981]">¥{data.aiChargePrice.toFixed(3)} /kWh</span>
+                                    <span className="font-bold text-[var(--ds-primary-text)]">¥{data.aiChargePrice.toFixed(3)} /kWh</span>
                                   </div>
-                                  <div className="flex items-center justify-between text-[11px] text-[#7F8C8D]">
+                                  <div className="flex items-center justify-between text-ds-caption text-[var(--ds-text-secondary)]">
                                     <span>模拟基准充电成本:</span>
-                                    <span className="font-semibold text-[#2C3E50]">¥{data.simulatedChargePrice.toFixed(3)} /kWh</span>
+                                    <span className="font-semibold text-[var(--ds-text-primary)]">¥{data.simulatedChargePrice.toFixed(3)} /kWh</span>
                                   </div>
                                 </div>
 
                                 {/* 套利价差汇总 */}
-                                <div className="p-2 bg-indigo-50/70 rounded-lg border border-indigo-100 space-y-1">
+                                <div className="p-2 bg-indigo-50/70 rounded-ds-block border border-indigo-100 space-y-1">
                                   <div className="flex items-center justify-between">
                                     <span className="text-indigo-950 font-bold">实际充放价差 (套利空间):</span>
-                                    <span className="font-black text-[#6366F1]">¥{data.actualSpread.toFixed(3)} /kWh</span>
+                                    <span className="font-black text-[var(--ds-secondary-text)]">¥{data.actualSpread.toFixed(3)} /kWh</span>
                                   </div>
-                                  <div className="flex items-center justify-between text-[11px]">
-                                    <span className="text-[#7F8C8D]">基准价差: ¥{data.simulatedSpread.toFixed(3)}</span>
-                                    <span className="text-[#6366F1] font-bold">
+                                  <div className="flex items-center justify-between text-ds-caption">
+                                    <span className="text-[var(--ds-text-secondary)]">基准价差: ¥{data.simulatedSpread.toFixed(3)}</span>
+                                    <span className="text-[var(--ds-secondary-text)] font-bold">
                                       {data.diffSpread > 0 ? `利差扩大 +¥${data.diffSpread.toFixed(3)} (+${data.diffSpreadPercent}%)` : `持平`}
                                     </span>
                                   </div>
@@ -2234,7 +2234,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                           return (
                             <Cell
                               key={`cell-ess-price-spread-${index}`}
-                              fill={isAiSim ? "url(#aiSimGridPatternIndigo)" : "#6366F1"}
+                              fill={isAiSim ? "url(#aiSimGridPatternIndigo)" : "var(--ds-secondary)"}
                               fillOpacity={0.8}
                             />
                           );
@@ -2251,7 +2251,7 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         strokeWidth={1.8}
                         strokeDasharray="4 3"
                         dot={false}
-                        activeDot={{ r: 4, stroke: "#ffffff", strokeWidth: 1.5 }}
+                        activeDot={{ r: 4, stroke: "var(--ds-bg-surface)", strokeWidth: 1.5 }}
                       />
 
                       {/* 当日实际放电价格 (实线) */}
@@ -2259,10 +2259,10 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         type="linear"
                         dataKey="aiDischargePrice"
                         name="当日放电价格"
-                        stroke="#F97316"
+                        stroke="var(--ds-chart-3)"
                         strokeWidth={2.5}
-                        dot={{ r: 2.5, fill: "#F97316", stroke: "#ffffff", strokeWidth: 1.5 }}
-                        activeDot={{ r: 5, stroke: "#ffffff", strokeWidth: 2 }}
+                        dot={{ r: 2.5, fill: "var(--ds-chart-3)", stroke: "var(--ds-bg-surface)", strokeWidth: 1.5 }}
+                        activeDot={{ r: 5, stroke: "var(--ds-bg-surface)", strokeWidth: 2 }}
                       />
 
                       {/* 模拟充电成本 (虚线) */}
@@ -2270,11 +2270,11 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         type="linear"
                         dataKey="simulatedChargePrice"
                         name="模拟充电成本"
-                        stroke="#3B82F6"
+                        stroke="var(--ds-info-border)"
                         strokeWidth={1.8}
                         strokeDasharray="4 3"
                         dot={false}
-                        activeDot={{ r: 4, stroke: "#ffffff", strokeWidth: 1.5 }}
+                        activeDot={{ r: 4, stroke: "var(--ds-bg-surface)", strokeWidth: 1.5 }}
                       />
 
                       {/* 当日实际充电成本 (实线) */}
@@ -2282,10 +2282,10 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
                         type="linear"
                         dataKey="aiChargePrice"
                         name="当日充电成本"
-                        stroke="#10B981"
+                        stroke="var(--ds-primary-border)"
                         strokeWidth={2.5}
-                        dot={{ r: 2.5, fill: "#10B981", stroke: "#ffffff", strokeWidth: 1.5 }}
-                        activeDot={{ r: 5, stroke: "#ffffff", strokeWidth: 2 }}
+                        dot={{ r: 2.5, fill: "var(--ds-primary)", stroke: "var(--ds-bg-surface)", strokeWidth: 1.5 }}
+                        activeDot={{ r: 5, stroke: "var(--ds-bg-surface)", strokeWidth: 2 }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>

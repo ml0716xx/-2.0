@@ -263,7 +263,7 @@ const App: React.FC = () => {
             {/* Left Toggle Button */}
             <button 
               onClick={() => setIsLeftPanelOpen(!isLeftPanelOpen)}
-              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[#f2f2f7] text-[#6e6e73] cursor-pointer transition-all duration-500 ease-in-out ${
+              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] cursor-pointer transition-all duration-500 ease-in-out ${
                 isLeftPanelOpen 
                   ? '-left-5 w-10 h-10 rounded-full' 
                   : 'left-0 w-6 h-24 rounded-r-xl border-l-0'
@@ -275,7 +275,7 @@ const App: React.FC = () => {
             {/* Right Toggle Button */}
             <button 
               onClick={() => setIsRightPanelOpen(!isRightPanelOpen)}
-              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[#f2f2f7] text-[#6e6e73] cursor-pointer transition-all duration-500 ease-in-out ${
+              className={`absolute top-1/2 -translate-y-1/2 z-40 flex items-center justify-center bg-white/90 border border-black/[0.08] shadow-[var(--apple-shadow-2)] hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] cursor-pointer transition-all duration-500 ease-in-out ${
                 isRightPanelOpen 
                   ? '-right-5 w-10 h-10 rounded-full' 
                   : 'right-0 w-6 h-24 rounded-l-xl border-r-0'
@@ -288,7 +288,7 @@ const App: React.FC = () => {
               className={`relative h-full flex flex-col transition-all duration-500 ease-in-out ${isLeftPanelOpen ? '' : 'pl-8'} ${isRightPanelOpen ? '' : 'pr-8'}`} 
             >
               {/* Header control bar for diagram switching */}
-              <div className="apple-glass flex items-center justify-between mb-2.5 px-3 py-2 rounded-2xl shadow-[var(--apple-shadow-1)]">
+              <div className="apple-glass flex items-center justify-between mb-2.5 px-3 py-2 rounded-ds-card shadow-[var(--apple-shadow-1)]">
                 <div className="apple-segmented">
                   <button
                     onClick={() => setOverviewDiagramType('flow')}
@@ -307,12 +307,12 @@ const App: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setIsSimReportOpen(true)}
-                    className="relative bg-white hover:bg-[#f2f2f7] px-4 py-[6px] rounded-[10px] text-xs font-semibold text-[#1d1d1f] transition-all border border-black/[0.08] flex items-center gap-1.5 cursor-pointer"
+                    className="relative bg-ds-surface hover:bg-[var(--ds-bg-subtle)] px-4 py-[6px] rounded-[10px] text-xs font-semibold text-[var(--ds-text-primary)] transition-all border border-black/[0.08] flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#1E9C7E]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--ds-primary-text)]" />
                     天盈AI策略运行体检报告
                     {lifecycle === 'presale' && (
-                      <span className="ml-0.5 px-1.5 py-0.5 rounded-md bg-[#E8F7F1] text-[#17705A] text-[10px] font-bold">
+                      <span className="ml-0.5 px-1.5 py-0.5 rounded-ds-control bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-bold">
                         NEW
                       </span>
                     )}
@@ -320,7 +320,7 @@ const App: React.FC = () => {
 
                   <button 
                     onClick={() => setCurrentPage('策略监控')}
-                    className="bg-[#e9f8f0] hover:bg-[#d9f2e5] px-4 py-[6px] rounded-[10px] text-xs font-semibold text-[#00b578] transition-all flex items-center gap-1 cursor-pointer"
+                    className="bg-[var(--ds-primary-soft)] hover:bg-[#d9f2e5] px-4 py-[6px] rounded-[10px] text-xs font-semibold text-[var(--ds-primary-text)] transition-all flex items-center gap-1 cursor-pointer"
                   >
                     点击查看策略监控 &rarr;
                   </button>
@@ -378,7 +378,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#f5f5f7]">
+    <div className="flex min-h-screen bg-[var(--ds-bg-canvas)]">
       {/* Left Sidebar */}
       <Sidebar
         onNavigate={setCurrentPage}
@@ -402,13 +402,13 @@ const App: React.FC = () => {
         {renderContent()}
 
         {/* Footer / Status Bar */}
-        <div className="apple-card flex items-center justify-between text-xs text-[#6e6e73] p-4 mt-2">
+        <div className="apple-card flex items-center justify-between text-xs text-[var(--ds-text-secondary)] p-4 mt-2">
           <div className="flex items-center gap-8">
-            <span className="flex items-center gap-2 border-l border-black/[0.08] pl-8"><Database className="w-4 h-4 text-[#00b578]" /> 云端同步周期: 15s</span>
+            <span className="flex items-center gap-2 border-l border-black/[0.08] pl-8"><Database className="w-4 h-4 text-[var(--ds-primary-text)]" /> 云端同步周期: 15s</span>
           </div>
           <div className="flex items-center gap-4">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#00b578] animate-pulse"></div>
-            <span className="font-semibold text-[#1d1d1f]">系统逻辑链路正常</span>
+            <div className="w-2.5 h-2.5 rounded-full bg-[var(--ds-primary)] animate-pulse"></div>
+            <span className="font-semibold text-[var(--ds-text-primary)]">系统逻辑链路正常</span>
           </div>
         </div>
       </main>

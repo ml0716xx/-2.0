@@ -1,5 +1,6 @@
 @import './design-system/tokens/variables.css';
 @import './design-system/styles/typography.css';
+@import './design-system/styles/overlays.css';
 
 @tailwind base;
 @tailwind components;
@@ -22,18 +23,19 @@
     'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
   --apple-mono: 'SF Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  --apple-bg: #f5f5f7;
-  --apple-surface: #ffffff;
-  --apple-fill: #f2f2f7;
-  --apple-fill-2: #ebebef;
-  --apple-label: #1d1d1f;
-  --apple-label-2: rgba(60, 60, 67, 0.6);
-  --apple-label-3: rgba(60, 60, 67, 0.32);
-  --apple-separator: rgba(60, 60, 67, 0.1);
+  /* 兼容层：旧 --apple-* 变量直接绑定 --ds-*，使未迁移的外壳也跟随 light/dark */
+  --apple-bg: var(--ds-bg-canvas);
+  --apple-surface: var(--ds-bg-surface);
+  --apple-fill: var(--ds-bg-subtle);
+  --apple-fill-2: var(--ds-bg-hover);
+  --apple-label: var(--ds-text-primary);
+  --apple-label-2: var(--ds-text-secondary);
+  --apple-label-3: var(--ds-text-tertiary);
+  --apple-separator: var(--ds-border-subtle);
 
-  --apple-accent: #00b578;
-  --apple-accent-soft: #e9f8f0;
-  --apple-accent-border: #b7ebcf;
+  --apple-accent: var(--ds-primary);
+  --apple-accent-soft: var(--ds-primary-soft);
+  --apple-accent-border: var(--ds-primary-border);
 
   --apple-radius-card: 16px;
   --apple-radius-block: 12px;
@@ -147,12 +149,12 @@
     background: #00a86c;
   }
 
-  /* 毛玻璃只给浮层 / 导航，不给正文卡片，避免整页糊 */
+  /* 毛玻璃只给浮层 / 导航，不给正文卡片，避免整页糊；跟随主题 */
   .apple-glass {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border: 0.5px solid rgba(255, 255, 255, 0.6);
+    background: color-mix(in srgb, var(--ds-bg-surface) 78%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border: 1px solid var(--ds-border-subtle);
   }
 }
 

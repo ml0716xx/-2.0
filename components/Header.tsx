@@ -99,24 +99,24 @@ const Header: React.FC<HeaderProps> = ({
   return (
     <header className="apple-card flex flex-col md:flex-row items-center justify-between px-6 py-4 gap-4">
       <div className="flex items-center gap-4">
-        <div className="w-10 h-10 rounded-[10px] bg-[#e9f8f0] flex items-center justify-center text-[#00b578]">
+        <div className="w-10 h-10 rounded-[10px] bg-[var(--ds-primary-soft)] flex items-center justify-center text-[var(--ds-primary-text)]">
           <Zap className="w-6 h-6 fill-current" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold text-[#1d1d1f] leading-none">微网站点运行概览</h1>
-          <p className="text-xs text-[#6e6e73] mt-1">智慧能源监控系统 · 实时在线</p>
+          <h1 className="text-xl font-semibold text-[var(--ds-text-primary)] leading-none">微网站点运行概览</h1>
+          <p className="text-xs text-[var(--ds-text-secondary)] mt-1">智慧能源监控系统 · 实时在线</p>
         </div>
       </div>
 
       <div className="flex items-center flex-wrap justify-center gap-4">
         {/* 站点切换下拉框 */}
         <div className="relative group">
-          <button className="flex items-center gap-2 apple-inset px-4 py-2 text-sm font-medium text-[#1d1d1f] hover:bg-[#ebebef]">
-            <MapPin className="w-4 h-4 text-[#00b578]" />
+          <button className="flex items-center gap-2 apple-inset px-4 py-2 text-sm font-medium text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-hover)]">
+            <MapPin className="w-4 h-4 text-[var(--ds-primary-text)]" />
             <span className="max-w-[150px] truncate">{currentSite}</span>
-            <ChevronDown className="w-4 h-4 text-[#8e8e93] group-hover:rotate-180 transition-transform" />
+            <ChevronDown className="w-4 h-4 text-[var(--ds-text-tertiary)] group-hover:rotate-180 transition-transform" />
           </button>
-          <div className="apple-glass absolute top-full right-0 mt-2 w-56 shadow-[var(--apple-shadow-3)] rounded-2xl p-2 hidden group-hover:block z-50">
+          <div className="apple-glass absolute top-full right-0 mt-2 w-56 shadow-[var(--apple-shadow-3)] rounded-ds-card p-2 hidden group-hover:block z-50">
             {GLOBAL_SITES.map((site) => (
               <button
                 key={site}
@@ -125,7 +125,7 @@ const Header: React.FC<HeaderProps> = ({
                   else setFallbackSite(site);
                 }}
                 className={`w-full text-left px-3 py-2 text-sm rounded-[10px] transition-colors ${
-                  site === currentSite ? 'bg-[#e9f8f0] text-[#00b578] font-semibold' : 'text-[#424245] hover:bg-[#e9f8f0] hover:text-[#00b578]'
+                  site === currentSite ? 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold' : 'text-[var(--ds-text-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary-text)]'
                 }`}
               >
                 {site}
@@ -147,26 +147,26 @@ const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setIsNotifyOpen(v => !v)}
               aria-label="消息通知"
-              className={`p-2 rounded-[10px] transition-colors text-[#424245] relative cursor-pointer ${
-                isNotifyOpen ? 'bg-[#f2f2f7]' : 'hover:bg-[#f2f2f7]'
+              className={`p-2 rounded-[10px] transition-colors text-[var(--ds-text-primary)] relative cursor-pointer ${
+                isNotifyOpen ? 'bg-[var(--ds-bg-subtle)]' : 'hover:bg-[var(--ds-bg-subtle)]'
               }`}
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center border-2 border-white">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-ds-danger text-white text-ds-caption font-bold flex items-center justify-center border-2 border-white">
                   {unreadCount}
                 </span>
               )}
             </button>
 
             {isNotifyOpen && (
-              <div className="apple-glass absolute top-full right-0 mt-2 w-[380px] shadow-[var(--apple-shadow-3)] rounded-2xl overflow-hidden z-[60]">
+              <div className="apple-glass absolute top-full right-0 mt-2 w-[380px] shadow-[var(--apple-shadow-3)] rounded-ds-card overflow-hidden z-[60]">
                 {/* 面板头 */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-black/[0.06] bg-[#f2f2f7]/50">
+                <div className="flex items-center justify-between px-4 py-3 border-b border-black/[0.06] bg-[var(--ds-bg-subtle)]/50">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-[#1d1d1f]">消息通知</span>
+                    <span className="text-sm font-semibold text-[var(--ds-text-primary)]">消息通知</span>
                     {unreadCount > 0 && (
-                      <span className="px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-500 text-[10px] font-bold">
+                      <span className="px-1.5 py-0.5 rounded-ds-control bg-ds-danger-soft text-ds-danger-text text-ds-caption font-bold">
                         {unreadCount} 条未读
                       </span>
                     )}
@@ -174,7 +174,7 @@ const Header: React.FC<HeaderProps> = ({
                   <button
                     onClick={() => setReadIds(items.map(n => n.id))}
                     disabled={unreadCount === 0}
-                    className="text-[11px] font-medium text-[#6e6e73] hover:text-[#00b578] disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer"
+                    className="text-ds-caption font-medium text-[var(--ds-text-secondary)] hover:text-[var(--ds-primary-text)] disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Check className="w-3 h-3" />
                     全部已读
@@ -191,10 +191,10 @@ const Header: React.FC<HeaderProps> = ({
                       <button
                         key={n.id}
                         onClick={() => handleItemClick(n)}
-                        className="w-full text-left px-4 py-3 border-b border-black/[0.05] last:border-b-0 hover:bg-[#f2f2f7] transition-colors flex items-start gap-3 cursor-pointer"
+                        className="w-full text-left px-4 py-3 border-b border-black/[0.05] last:border-b-0 hover:bg-[var(--ds-bg-subtle)] transition-colors flex items-start gap-3 cursor-pointer"
                       >
                         <div
-                          className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                          className="w-7 h-7 rounded-ds-block flex items-center justify-center shrink-0 mt-0.5"
                           style={{ background: meta.bg, color: meta.color }}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -203,24 +203,24 @@ const Header: React.FC<HeaderProps> = ({
                           <div className="flex items-center justify-between gap-2">
                             <span
                               className={`text-xs truncate ${
-                                unread ? 'font-semibold text-[#1d1d1f]' : 'font-medium text-[#6e6e73]'
+                                unread ? 'font-semibold text-[var(--ds-text-primary)]' : 'font-medium text-[var(--ds-text-secondary)]'
                               }`}
                             >
                               {n.title}
                             </span>
-                            <span className="text-[10px] text-[#8e8e93] shrink-0">
+                            <span className="text-ds-caption text-[var(--ds-text-tertiary)] shrink-0">
                               {notifyTimeLabel(n.at)}
                             </span>
                           </div>
-                          <p className="text-[10px] text-[#6e6e73] leading-relaxed mt-0.5">{n.body}</p>
+                          <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed mt-0.5">{n.body}</p>
                           <div className="flex items-center gap-1.5 mt-1.5">
                             <span
-                              className="text-[9px] font-bold px-1.5 py-0.5 rounded"
+                              className="text-ds-caption font-bold px-1.5 py-0.5 rounded-ds-tag"
                               style={{ background: meta.bg, color: meta.color }}
                             >
                               {meta.label}
                             </span>
-                            {unread && <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />}
+                            {unread && <span className="w-1.5 h-1.5 rounded-full bg-ds-danger" />}
                           </div>
                         </div>
                       </button>
@@ -228,21 +228,21 @@ const Header: React.FC<HeaderProps> = ({
                   })}
                   {items.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-8 opacity-40">
-                      <Bell className="w-7 h-7 text-[#8e8e93] mb-2" />
-                      <span className="text-xs text-[#6e6e73]">暂无新消息</span>
+                      <Bell className="w-7 h-7 text-[var(--ds-text-tertiary)] mb-2" />
+                      <span className="text-xs text-[var(--ds-text-secondary)]">暂无新消息</span>
                     </div>
                   )}
                 </div>
 
                 {/* 面板脚：把「消息」和「报警」两条线分开，避免被当成同一个东西 */}
-                <div className="px-4 py-2.5 border-t border-black/[0.06] bg-[#f2f2f7]/50 flex items-center justify-between">
-                  <span className="text-[10px] text-[#8e8e93]">消息保留 90 天</span>
+                <div className="px-4 py-2.5 border-t border-black/[0.06] bg-[var(--ds-bg-subtle)]/50 flex items-center justify-between">
+                  <span className="text-ds-caption text-[var(--ds-text-tertiary)]">消息保留 90 天</span>
                   <button
                     onClick={() => {
                       setIsNotifyOpen(false);
                       onNavigate?.('报警管理');
                     }}
-                    className="text-[10px] font-medium text-[#6e6e73] hover:text-[#00b578] transition-colors cursor-pointer"
+                    className="text-ds-caption font-medium text-[var(--ds-text-secondary)] hover:text-[var(--ds-primary-text)] transition-colors cursor-pointer"
                   >
                     查看设备报警 &rarr;
                   </button>
@@ -251,7 +251,7 @@ const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          <button className="p-2 rounded-[10px] hover:bg-[#f2f2f7] transition-colors text-[#424245]">
+          <button className="p-2 rounded-[10px] hover:bg-[var(--ds-bg-subtle)] transition-colors text-[var(--ds-text-primary)]">
             <Settings className="w-5 h-5" />
           </button>
         </div>

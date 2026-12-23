@@ -470,15 +470,15 @@ export const RevenueReportPage: React.FC = () => {
   }, [currentPage, pageSize]);
 
   return (
-    <div className="bg-white rounded border border-[#e8e8e8] shadow-sm">
+    <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-border-subtle)] shadow-ds-1">
       {/* Top Tabs - Exact design from Image 1: Plain text tabs, green active underline */}
-      <div className="flex items-center gap-8 px-6 pt-3 border-b border-[#e8e8e8]">
+      <div className="flex items-center gap-8 px-6 pt-3 border-b border-[var(--ds-border-subtle)]">
         <button
           onClick={() => handleTabChange('total')}
           className={`pb-2.5 text-sm font-medium transition-colors relative ${
             activeTab === 'total'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           总收益
@@ -487,8 +487,8 @@ export const RevenueReportPage: React.FC = () => {
           onClick={() => handleTabChange('pv')}
           className={`pb-2.5 text-sm font-medium transition-colors relative ${
             activeTab === 'pv'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           光伏收益
@@ -497,8 +497,8 @@ export const RevenueReportPage: React.FC = () => {
           onClick={() => handleTabChange('ess')}
           className={`pb-2.5 text-sm font-medium transition-colors relative ${
             activeTab === 'ess'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           储能收益
@@ -507,8 +507,8 @@ export const RevenueReportPage: React.FC = () => {
           onClick={() => handleTabChange('ev')}
           className={`pb-2.5 text-sm font-medium transition-colors relative ${
             activeTab === 'ev'
-              ? 'text-[#262626] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#00B578]'
-              : 'text-[#595959] hover:text-[#262626]'
+              ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+              : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
           }`}
         >
           充电站收益
@@ -520,14 +520,14 @@ export const RevenueReportPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-4 text-xs">
           {/* 统计指标 */}
           <div className="flex items-center gap-2">
-            <span className="text-[#595959] whitespace-nowrap">统计指标:</span>
+            <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计指标:</span>
             <select
               value={selectedMetric}
               onChange={(e) => {
                 setSelectedMetric(e.target.value);
                 setIsCriteriaModified(true);
               }}
-              className="bg-white border border-[#d9d9d9] rounded px-3 py-1.5 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] min-w-[140px]"
+              className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control px-3 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] min-w-[140px]"
             >
               <option value="全部">全部</option>
               <option value="光伏收益">光伏收益</option>
@@ -538,11 +538,11 @@ export const RevenueReportPage: React.FC = () => {
 
           {/* 时间单位 */}
           <div className="flex items-center gap-2">
-            <span className="text-[#595959] whitespace-nowrap">时间单位:</span>
+            <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">时间单位:</span>
             <select
               value={timeUnit}
               onChange={(e) => handleTimeUnitChange(e.target.value as any)}
-              className="bg-white border border-[#d9d9d9] rounded px-3 py-1.5 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] min-w-[80px]"
+              className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control px-3 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] min-w-[80px]"
             >
               <option value="小时">小时</option>
               <option value="日">日</option>
@@ -553,7 +553,7 @@ export const RevenueReportPage: React.FC = () => {
 
           {/* 统计周期 */}
           <div className="flex items-center gap-2">
-            <span className="text-[#595959] whitespace-nowrap">统计周期:</span>
+            <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计周期:</span>
             <div className="relative">
               <input
                 type="text"
@@ -562,15 +562,15 @@ export const RevenueReportPage: React.FC = () => {
                   setDateRange(e.target.value);
                   setIsCriteriaModified(true);
                 }}
-                className="bg-white border border-[#d9d9d9] rounded pl-3 pr-8 py-1.5 text-xs text-[#262626] focus:outline-none focus:border-[#00B578] w-52"
+                className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control pl-3 pr-8 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] w-52"
               />
-              <Calendar className="w-3.5 h-3.5 text-[#8c8c8c] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Calendar className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
           {/* Hint tag if modified */}
           {isCriteriaModified && (
-            <div className="text-[11px] bg-[#262626] text-white px-2 py-1 rounded shadow-sm">
+            <div className="text-ds-caption bg-[var(--ds-bg-elevated)] text-white px-2 py-1 rounded-ds-control shadow-ds-1">
               生成条件已变更，点击重新生成
             </div>
           )}
@@ -578,7 +578,7 @@ export const RevenueReportPage: React.FC = () => {
           {/* Action Buttons */}
           <button
             onClick={handleSearch}
-            className="bg-[#00B578] hover:bg-[#009b67] text-white text-xs px-4 py-1.5 rounded transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-hover)] text-white text-xs px-4 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Search className="w-3.5 h-3.5" />
             <span>查询</span>
@@ -586,9 +586,9 @@ export const RevenueReportPage: React.FC = () => {
 
           <button
             onClick={handleReset}
-            className="bg-white hover:bg-[#fafafa] text-[#595959] border border-[#d9d9d9] text-xs px-4 py-1.5 rounded transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-ds-surface hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] border border-[var(--ds-border-default)] text-xs px-4 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#8c8c8c]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
             <span>重置</span>
           </button>
         </div>
@@ -597,7 +597,7 @@ export const RevenueReportPage: React.FC = () => {
         <div>
           <button
             onClick={handleExport}
-            className="bg-white hover:bg-[#f6ffed] text-[#00B578] border border-[#00B578] text-xs px-3.5 py-1.5 rounded transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-ds-surface hover:bg-[#f6ffed] text-[var(--ds-primary-text)] border border-[var(--ds-primary-border)] text-xs px-3.5 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>导出</span>
@@ -606,70 +606,70 @@ export const RevenueReportPage: React.FC = () => {
       </div>
 
       {/* Main Table */}
-      <div className="overflow-x-auto border-t border-[#e8e8e8]">
+      <div className="overflow-x-auto border-t border-[var(--ds-border-subtle)]">
         {/* ===================== TAB 1: 总收益 ===================== */}
         {activeTab === 'total' && (
           <table className="w-full text-xs text-left border-collapse">
             <thead>
               {/* Row 1 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 border-r border-[#e8e8e8] w-36 text-center">时间</th>
-                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">光伏收益</th>
-                <th colSpan={3} className="py-2 px-2 text-center border-r border-[#e8e8e8]">储能收益</th>
-                <th colSpan={3} className="py-2 px-2 text-center border-r border-[#e8e8e8]">充电站收益</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] w-36 text-center">时间</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[var(--ds-border-subtle)]">光伏收益</th>
+                <th colSpan={3} className="py-2 px-2 text-center border-r border-[var(--ds-border-subtle)]">储能收益</th>
+                <th colSpan={3} className="py-2 px-2 text-center border-r border-[var(--ds-border-subtle)]">充电站收益</th>
                 <th rowSpan={2} className="py-2.5 px-2 text-right">总收益(元)</th>
               </tr>
               {/* Row 2 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 光伏收益 */}
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">上网电量(kWh)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">上网收益(元)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">自用电量(kWh)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">自用收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">上网电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">上网收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">自用电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">自用收益(元)</th>
                 {/* 储能收益 */}
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">放电量(kWh)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">充电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">放电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">收益(元)</th>
                 {/* 充电站收益 */}
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">放电量(kWh)</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">充电收益(元)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">充电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">放电量(kWh)</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">充电收益(元)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedTab1Rows.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvGridExportKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvGridExportRevenue, 2)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvSelfUseKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.pvSelfUseRevenue, 2)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.essChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.essDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.essRevenue, 2)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evChargeKwh !== null ? fmt(row.evChargeKwh, 1) : '--'}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evDischargeKwh !== null ? fmt(row.evDischargeKwh, 1) : '--'}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{row.evChargeRevenue !== null ? fmt(row.evChargeRevenue, 2) : '--'}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.pvGridExportKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.pvGridExportRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.pvSelfUseKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.pvSelfUseRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.essChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.essDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.essRevenue, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{row.evChargeKwh !== null ? fmt(row.evChargeKwh, 1) : '--'}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{row.evDischargeKwh !== null ? fmt(row.evDischargeKwh, 1) : '--'}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{row.evChargeRevenue !== null ? fmt(row.evChargeRevenue, 2) : '--'}</td>
                   <td className="py-2.5 px-2 text-right">{fmt(row.totalRevenue, 2)}</td>
                 </tr>
               ))}
 
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvGridExportKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvGridExportRevenue, 2)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvSelfUseKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.pvSelfUseRevenue, 2)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.essRevenue, 2)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab1.evChargeRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.pvGridExportKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.pvGridExportRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.pvSelfUseKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.pvSelfUseRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.essChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.essDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.essRevenue, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.evChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.evDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab1.evChargeRevenue, 2)}</td>
                 <td className="py-2.5 px-2 text-right">{fmt(totalSummaryTab1.totalRevenue, 2)}</td>
               </tr>
             </tbody>
@@ -681,93 +681,93 @@ export const RevenueReportPage: React.FC = () => {
           <table className="w-full text-xs text-left border-collapse min-w-[1500px]">
             <thead>
               {/* Row 1: 明细项目 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 border-r border-[#e8e8e8] w-36 text-center">时间</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">上网电量(kWh)</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">上网收益(元)</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">自用电量(kWh)</th>
-                <th colSpan={4} className="py-2 px-3 text-center border-r border-[#e8e8e8]">自用收益(元)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] w-36 text-center">时间</th>
+                <th colSpan={4} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">上网电量(kWh)</th>
+                <th colSpan={4} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">上网收益(元)</th>
+                <th colSpan={4} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">自用电量(kWh)</th>
+                <th colSpan={4} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">自用收益(元)</th>
                 <th rowSpan={2} className="py-2.5 px-3 text-right">光伏收益(元)</th>
               </tr>
               {/* Row 2: 尖峰平谷时段 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 上网电量(kWh) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
                 {/* 上网收益(元) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
                 {/* 自用电量(kWh) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
                 {/* 自用收益(元) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedTab2Rows.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 上网电量(kWh) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpExportKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakExportKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatExportKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleyExportKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpExportKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakExportKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatExportKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyExportKwh, 1)}</td>
                   {/* 上网收益(元) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpExportRev, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakExportRev, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatExportRev, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleyExportRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpExportRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakExportRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatExportRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyExportRev, 2)}</td>
                   {/* 自用电量(kWh) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpSelfKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakSelfKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatSelfKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleySelfKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpSelfKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakSelfKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatSelfKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleySelfKwh, 1)}</td>
                   {/* 自用收益(元) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpSelfRev, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakSelfRev, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatSelfRev, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleySelfRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpSelfRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakSelfRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatSelfRev, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleySelfRev, 2)}</td>
                   {/* 总计 */}
                   <td className="py-2.5 px-3 text-right">{fmt(row.totalPvRevenue, 2)}</td>
                 </tr>
               ))}
 
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 上网电量(kWh) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.sharpExportKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.peakExportKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.flatExportKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.valleyExportKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.sharpExportKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.peakExportKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.flatExportKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.valleyExportKwh, 1)}</td>
                 {/* 上网收益(元) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.sharpExportRev, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.peakExportRev, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.flatExportRev, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.valleyExportRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.sharpExportRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.peakExportRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.flatExportRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.valleyExportRev, 2)}</td>
                 {/* 自用电量(kWh) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.sharpSelfKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.peakSelfKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.flatSelfKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.valleySelfKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.sharpSelfKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.peakSelfKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.flatSelfKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.valleySelfKwh, 1)}</td>
                 {/* 自用收益(元) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.sharpSelfRev, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.peakSelfRev, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.flatSelfRev, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab2.valleySelfRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.sharpSelfRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.peakSelfRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.flatSelfRev, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab2.valleySelfRev, 2)}</td>
                 {/* 总计 */}
                 <td className="py-2.5 px-3 text-right">{fmt(totalSummaryTab2.totalPvRevenue, 2)}</td>
               </tr>
@@ -780,105 +780,105 @@ export const RevenueReportPage: React.FC = () => {
           <table className="w-full text-xs text-left border-collapse min-w-[1700px]">
             <thead>
               {/* Row 1: 明细项目 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 border-r border-[#e8e8e8] w-36 text-center">时间</th>
-                <th colSpan={5} className="py-2 px-3 text-center border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th colSpan={5} className="py-2 px-3 text-center border-r border-[#e8e8e8]">充电成本(元)</th>
-                <th colSpan={5} className="py-2 px-3 text-center border-r border-[#e8e8e8]">放电量(kWh)</th>
-                <th colSpan={5} className="py-2 px-3 text-center border-r border-[#e8e8e8]">放电收入(元)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] w-36 text-center">时间</th>
+                <th colSpan={5} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">充电量(kWh)</th>
+                <th colSpan={5} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">充电成本(元)</th>
+                <th colSpan={5} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">放电量(kWh)</th>
+                <th colSpan={5} className="py-2 px-3 text-center border-r border-[var(--ds-border-subtle)]">放电收入(元)</th>
                 <th rowSpan={2} className="py-2.5 px-3 text-right">储能收益(元)</th>
               </tr>
               {/* Row 2: 尖峰平谷深谷时段 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 充电量(kWh) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
                 {/* 充电成本(元) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
                 {/* 放电量(kWh) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
                 {/* 放电收入(元) */}
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">低谷</th>
-                <th className="py-2 px-2.5 text-right border-r border-[#e8e8e8]">深谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
+                <th className="py-2 px-2.5 text-right border-r border-[var(--ds-border-subtle)]">深谷</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedTab3Rows.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 充电量(kWh) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleyChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.deepValleyChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.deepValleyChargeKwh, 1)}</td>
                   {/* 充电成本(元) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpChargeCost, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakChargeCost, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatChargeCost, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleyChargeCost, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.deepValleyChargeCost, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpChargeCost, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakChargeCost, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatChargeCost, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyChargeCost, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.deepValleyChargeCost, 2)}</td>
                   {/* 放电量(kWh) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleyDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.deepValleyDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.deepValleyDischargeKwh, 1)}</td>
                   {/* 放电收入(元) */}
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.sharpDischargeIncome, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.peakDischargeIncome, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.flatDischargeIncome, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.valleyDischargeIncome, 2)}</td>
-                  <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(row.deepValleyDischargeIncome, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpDischargeIncome, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakDischargeIncome, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatDischargeIncome, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyDischargeIncome, 2)}</td>
+                  <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.deepValleyDischargeIncome, 2)}</td>
                   {/* 总计 */}
                   <td className="py-2.5 px-3 text-right">{fmt(row.totalEssRevenue, 2)}</td>
                 </tr>
               ))}
 
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 充电量(kWh) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.sharpChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.peakChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.flatChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.valleyChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.deepValleyChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.sharpChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.peakChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.flatChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.valleyChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.deepValleyChargeKwh, 1)}</td>
                 {/* 充电成本(元) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.sharpChargeCost, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.peakChargeCost, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.flatChargeCost, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.valleyChargeCost, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.deepValleyChargeCost, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.sharpChargeCost, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.peakChargeCost, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.flatChargeCost, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.valleyChargeCost, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.deepValleyChargeCost, 2)}</td>
                 {/* 放电量(kWh) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.sharpDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.peakDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.flatDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.valleyDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.deepValleyDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.sharpDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.peakDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.flatDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.valleyDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.deepValleyDischargeKwh, 1)}</td>
                 {/* 放电收入(元) */}
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.sharpDischargeIncome, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.peakDischargeIncome, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.flatDischargeIncome, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.valleyDischargeIncome, 2)}</td>
-                <td className="py-2.5 px-2.5 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab3.deepValleyDischargeIncome, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.sharpDischargeIncome, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.peakDischargeIncome, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.flatDischargeIncome, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.valleyDischargeIncome, 2)}</td>
+                <td className="py-2.5 px-2.5 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab3.deepValleyDischargeIncome, 2)}</td>
                 {/* 总计 */}
                 <td className="py-2.5 px-3 text-right">{fmt(totalSummaryTab3.totalEssRevenue, 2)}</td>
               </tr>
@@ -891,65 +891,65 @@ export const RevenueReportPage: React.FC = () => {
           <table className="w-full text-xs text-left border-collapse">
             <thead>
               {/* Row 1: 明细项目 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#262626] font-medium">
-                <th rowSpan={2} className="py-2.5 px-3 border-r border-[#e8e8e8] w-36 text-center">时间</th>
-                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">充电量(kWh)</th>
-                <th colSpan={4} className="py-2 px-2 text-center border-r border-[#e8e8e8]">放电量(kWh)</th>
-                <th rowSpan={2} className="py-2.5 px-2 text-right border-r border-[#e8e8e8]">售电收入(元)</th>
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
+                <th rowSpan={2} className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] w-36 text-center">时间</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[var(--ds-border-subtle)]">充电量(kWh)</th>
+                <th colSpan={4} className="py-2 px-2 text-center border-r border-[var(--ds-border-subtle)]">放电量(kWh)</th>
+                <th rowSpan={2} className="py-2.5 px-2 text-right border-r border-[var(--ds-border-subtle)]">售电收入(元)</th>
                 <th rowSpan={2} className="py-2.5 px-2 text-right">充电收益(元)</th>
               </tr>
               {/* Row 2: 尖峰平谷时段 */}
-              <tr className="bg-[#fafafa] border-b border-[#e8e8e8] text-[#595959] font-normal">
+              <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] font-normal">
                 {/* 充电量(kWh) */}
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
                 {/* 放电量(kWh) */}
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">尖峰</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">高峰</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">平段</th>
-                <th className="py-2 px-2 text-right border-r border-[#e8e8e8]">低谷</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">尖峰</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">高峰</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">平段</th>
+                <th className="py-2 px-2 text-right border-r border-[var(--ds-border-subtle)]">低谷</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e8e8] text-[#262626]">
+            <tbody className="divide-y divide-[#e8e8e8] text-[var(--ds-text-primary)]">
               {displayedTab4Rows.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#f5f7fa] transition-colors">
-                  <td className="py-2.5 px-3 border-r border-[#e8e8e8] text-center">{row.time}</td>
+                <tr key={idx} className="hover:bg-[var(--ds-bg-hover)] transition-colors">
+                  <td className="py-2.5 px-3 border-r border-[var(--ds-border-subtle)] text-center">{row.time}</td>
                   {/* 充电量(kWh) */}
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.sharpChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.peakChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.flatChargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.valleyChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatChargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyChargeKwh, 1)}</td>
                   {/* 放电量(kWh) */}
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.sharpDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.peakDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.flatDischargeKwh, 1)}</td>
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.valleyDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.sharpDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.peakDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.flatDischargeKwh, 1)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.valleyDischargeKwh, 1)}</td>
                   {/* 售电收入 & 收益 */}
-                  <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(row.salesIncome, 2)}</td>
+                  <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(row.salesIncome, 2)}</td>
                   <td className="py-2.5 px-2 text-right">{fmt(row.totalEvRevenue, 2)}</td>
                 </tr>
               ))}
 
               {/* Total Row */}
-              <tr className="bg-[#fafafa] font-normal border-t border-[#e8e8e8] text-[#262626]">
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-center flex items-center justify-center gap-1">
+              <tr className="bg-[var(--ds-bg-subtle)] font-normal border-t border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)]">
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-center flex items-center justify-center gap-1">
                   <span>合计</span>
-                  <Info className="w-3.5 h-3.5 text-[#8c8c8c]" />
+                  <Info className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
                 </td>
                 {/* 充电量(kWh) */}
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.sharpChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.peakChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.flatChargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.valleyChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.sharpChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.peakChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.flatChargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.valleyChargeKwh, 1)}</td>
                 {/* 放电量(kWh) */}
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.sharpDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.peakDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.flatDischargeKwh, 1)}</td>
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.valleyDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.sharpDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.peakDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.flatDischargeKwh, 1)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.valleyDischargeKwh, 1)}</td>
                 {/* 售电收入 & 收益 */}
-                <td className="py-2.5 px-2 border-r border-[#e8e8e8] text-right">{fmt(totalSummaryTab4.salesIncome, 2)}</td>
+                <td className="py-2.5 px-2 border-r border-[var(--ds-border-subtle)] text-right">{fmt(totalSummaryTab4.salesIncome, 2)}</td>
                 <td className="py-2.5 px-2 text-right">{fmt(totalSummaryTab4.totalEvRevenue, 2)}</td>
               </tr>
             </tbody>
@@ -958,7 +958,7 @@ export const RevenueReportPage: React.FC = () => {
       </div>
 
       {/* Pagination Bar - Exact replication of the screenshot at the bottom of the table */}
-      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#595959] border-t border-[#e8e8e8]">
+      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ds-text-secondary)] border-t border-[var(--ds-border-subtle)]">
         {/* Left Stats */}
         <div>
           共 {activeRecordsCount} 条记录 第{currentPage}/{Math.max(1, totalPages)}页
@@ -971,7 +971,7 @@ export const RevenueReportPage: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
               disabled={currentPage === 1}
-              className="w-7 h-7 flex items-center justify-center border border-[#d9d9d9] rounded hover:border-[#00B578] disabled:opacity-40 disabled:hover:border-[#d9d9d9] cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center border border-[var(--ds-border-default)] rounded-ds-control hover:border-[var(--ds-primary-border)] disabled:opacity-40 disabled:hover:border-[var(--ds-border-default)] cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -979,10 +979,10 @@ export const RevenueReportPage: React.FC = () => {
               <button
                 key={pageNum}
                 onClick={() => setCurrentPage(pageNum)}
-                className={`w-7 h-7 flex items-center justify-center rounded text-xs transition-colors cursor-pointer ${
+                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-xs transition-colors cursor-pointer ${
                   currentPage === pageNum
-                    ? 'border border-[#00B578] text-[#00B578] font-medium bg-white'
-                    : 'border border-[#d9d9d9] text-[#595959] hover:border-[#00B578] bg-white'
+                    ? 'border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-medium bg-ds-surface'
+                    : 'border border-[var(--ds-border-default)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-primary-border)] bg-ds-surface'
                 }`}
               >
                 {pageNum}
@@ -991,7 +991,7 @@ export const RevenueReportPage: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="w-7 h-7 flex items-center justify-center border border-[#d9d9d9] rounded hover:border-[#00B578] disabled:opacity-40 disabled:hover:border-[#d9d9d9] cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center border border-[var(--ds-border-default)] rounded-ds-control hover:border-[var(--ds-primary-border)] disabled:opacity-40 disabled:hover:border-[var(--ds-border-default)] cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -1004,7 +1004,7 @@ export const RevenueReportPage: React.FC = () => {
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="border border-[#d9d9d9] rounded px-2 py-1 bg-white text-xs text-[#262626] focus:outline-none focus:border-[#00B578]"
+            className="border border-[var(--ds-border-default)] rounded-ds-control px-2 py-1 bg-ds-surface text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)]"
           >
             <option value={10}>10 条/页</option>
             <option value={20}>20 条/页</option>
@@ -1026,7 +1026,7 @@ export const RevenueReportPage: React.FC = () => {
                   }
                 }
               }}
-              className="w-10 h-7 border border-[#d9d9d9] rounded text-center text-xs text-[#262626] focus:outline-none focus:border-[#00B578]"
+              className="w-10 h-7 border border-[var(--ds-border-default)] rounded-ds-control text-center text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)]"
             />
             <span>页</span>
           </div>
