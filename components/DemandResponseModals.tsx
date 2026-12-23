@@ -305,7 +305,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
   );
 };
 
-const Row: React.FC<{ label: string; value: React.ReactNode; title?: string }> = ({ label, value, title }) => (
+const Row: React.FC<{ label: React.ReactNode; value: React.ReactNode; title?: string }> = ({ label, value, title }) => (
   <div className="flex justify-between items-center gap-3 border-b border-[#f2f2f7] h-[28px] leading-5">
     <span className="text-[#8e8e93] shrink-0">{label}</span>
     <span className="min-w-0 text-right truncate" title={title}>
@@ -362,7 +362,7 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
           <Row label="实际响应负荷" value={<span className="font-mono font-bold text-[#00B578]">{plan.actualCapacity ? `${plan.actualCapacity} kW` : '--'}</span>} />
           <Row label="响应效率" value={<span className="font-mono font-bold text-indigo-600">{plan.efficiency ? `${plan.efficiency.toFixed(1)}%` : '--'}</span>} />
           <Row label="参考补贴结余" value={<span className="font-mono font-bold text-amber-700">{plan.profit ? `￥${plan.profit.toFixed(2)}` : '--'}</span>} />
-          <Row label="实际收益" value={<span className="font-mono font-bold text-[#00B578]">{plan.actualProfit !== undefined ? `￥${plan.actualProfit.toFixed(2)}` : '--'}</span>} />
+          <Row label={<span title="响应结束后由 VPP 返回的结算收益" className="cursor-help">实际收益</span>} value={<span className="font-mono font-bold text-[#00B578]">{plan.actualProfit !== undefined ? `￥${plan.actualProfit.toFixed(2)}` : '--'}</span>} />
           <Row label="电表户号" value={<span className="font-mono">{plan.meterNo || '手动暂无绑定'}</span>} />
         </div>
       </div>

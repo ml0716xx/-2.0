@@ -410,6 +410,30 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
     triggerToast('虚拟电厂回调响应确认成功！已根据您的报量报价完成原策略时段分割与VPP策略编排！');
   };
 
+  /* ---------- VPP 邀约：响应结束后 VPP 结算返回 ---------- */
+
+  const handleVppSettlement = (vpp: VppInvitation) => {
+    // 实际收益以响应结束后 VPP 返回的结算值为准，不由本地按容量/效率推算
+    const settlement = vpp.settlementRevenue ?? Number((vpp.refRevenue * 0.96).toFixed(2));
+    setDrPlans((prev) =>
+      prev.map((p) =>
+        p.vppInvitationId === vpp.id
+          ? {
+              ...p,
+              status: '已完成',
+              actualProfit: settlement,
+              actualCapacity: vpp.actualCapacity ?? p.actualCapacity,
+              efficiency: vpp.efficiency ?? p.efficiency,
+            }
+          : p
+      )
+    );
+    setVppInvitations((prev) =>
+      prev.map((item) => (item.id === vpp.id ? { ...item, status: VppStatus.COMPLETED, settlementRevenue: settlement } : item))
+    );
+    triggerToast(`响应已结束，VPP 返回实际结算收益 ￥${settlement.toFixed(2)}，已回填至需求响应计划`, 'success');
+  };
+
   /* ---------- 重置 ---------- */
 
   const handleResetFilters = () => {
@@ -520,7 +544,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                     <th className={TH + ' text-right'}>响应最大负荷 (kW)</th>
                     <th className={TH + ' text-right'}>响应效率 (%)</th>
                     <th className={TH + ' text-right'}>参考收益 (元)</th>
-                    <th className={TH + ' text-right'}>实际收益 (元)</th>
+                    <th className={TH + ' text-right'} title="响应结束后由 VPP 返回的结算收益">实际收益 (元)</th>
                     <th className={TH + ' text-center'}>操作</th>
                   </tr>
                 </thead>
@@ -696,6 +720,18 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                               >
                                 <CallbackIcon />
                                 模拟回调成功
+                              </button>
+                            ) : vpp.status === VppStatus.AGREED || vpp.status === VppStatus.EXECUTING ? (
+                              <button
+                                onClick={() => handleVppSettlement(vpp)}
+                                disabled={!selectedSite.meterNo}
+                                title="模拟响应结束后 VPP 下发结算收益，回填计划的实际收益"
+                                className={
+                                  'px-2.5 py-1.5 text-[11px] font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm transition-colors flex items-center gap-1 mx-auto' +
+                                  (selectedSite.meterNo ? '' : ' opacity-50 cursor-not-allowed hover:bg-amber-600')
+                                }
+                              >
+                                结算返回
                               </button>
                             ) : (
                               <span className="font-mono text-[11px] text-[#8e8e93]">-- 已确认 --</span>
