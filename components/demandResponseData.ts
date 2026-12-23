@@ -95,7 +95,10 @@ export interface DrPlan {
   avgLoad?: number;
   maxLoad?: number;
   efficiency?: number;
+  /** 参考收益（元），创建/邀约时按目标容量估算 */
   profit?: number;
+  /** 实际收益（元），完成后按实际响应效果结算；未出结果时为 undefined */
+  actualProfit?: number;
   vppInvitationId?: string;
   meterNo?: string;
 }
@@ -252,6 +255,7 @@ export const INITIAL_DR_PLANS: DrPlan[] = [
     maxLoad: 270,
     efficiency: 105,
     profit: 134.4,
+    actualProfit: 141.12,
     status: '已完成',
     vppInvitationId: 'VPP-2026-002',
     meterNo: '9510048231',

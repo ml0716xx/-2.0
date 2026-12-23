@@ -520,13 +520,14 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                     <th className={TH + ' text-right'}>响应最大负荷 (kW)</th>
                     <th className={TH + ' text-right'}>响应效率 (%)</th>
                     <th className={TH + ' text-right'}>参考收益 (元)</th>
+                    <th className={TH + ' text-right'}>实际收益 (元)</th>
                     <th className={TH + ' text-center'}>操作</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredPlans.length === 0 ? (
                     <tr>
-                      <td colSpan={14} className="py-12 text-center text-xs text-[#8e8e93]">
+                      <td colSpan={15} className="py-12 text-center text-xs text-[#8e8e93]">
                         没有匹配的需求响应计划
                       </td>
                     </tr>
@@ -555,6 +556,7 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                           <td className={TD_NUM + ' text-[#595959]'}>{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</td>
                           <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</td>
                           <td className={TD_NUM + ' font-bold text-amber-700'}>{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</td>
+                          <td className={TD_NUM + ' font-bold text-[#00B578]'}>{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</td>
                           <td className={TD + ' text-center'}>
                             <div className="flex items-center justify-center gap-2">
                               <button onClick={() => setPlanDetail(plan)} className={BTN_LINK}>

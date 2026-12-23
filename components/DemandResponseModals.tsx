@@ -10,7 +10,7 @@
 
 import React, { useMemo } from 'react';
 import { AlertTriangle, Info, FileText, Clock, CheckCircle2, RefreshCw } from 'lucide-react';
-import { DrPlan, DrPlanType, VppInvitation, PLAN_TYPE_CLS } from './demandResponseData';
+import { DrPlan, DrPlanType, VppInvitation, PLAN_STATUS_CLS, PLAN_TYPE_CLS } from './demandResponseData';
 import {
   DrModal,
   BTN_PRIMARY,
@@ -335,12 +335,13 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
         </button>
       }
     >
-      {/* 上：两张信息卡并排，行数相同（各 5 行），行高统一，分隔线逐行对齐；窄屏自动回到上下排 */}
+      {/* 上：两张信息卡并排，行数相同（各 6 行），行高统一，分隔线逐行对齐；窄屏自动回到上下排 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
         <div className="rounded-xl bg-[#fafafa] border border-[#e8e8e8] px-3.5 pt-2.5 pb-1">
           <h4 className="text-xs font-bold text-[#1d1d1f] border-b border-[#e8e8e8] pb-1.5 leading-5">计划明细规格</h4>
           <Row label="计划名称" title={plan.name} value={<span className="font-bold">{plan.name}</span>} />
           <Row label="计划形式" value={<Tag cls={PLAN_TYPE_CLS[plan.type]}>{plan.type}</Tag>} />
+          <Row label="计划状态" value={<Tag cls={PLAN_STATUS_CLS[plan.status]}>{plan.status}</Tag>} />
           <Row label="响应日期" value={<span className="font-mono">{plan.responseDate}</span>} />
           <div className="flex justify-between items-center gap-3 border-b border-[#f2f2f7] h-[28px] leading-5" title={periods.join('、')}>
             <span className="text-[#8e8e93] shrink-0">响应时段</span>
@@ -361,6 +362,7 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
           <Row label="实际响应负荷" value={<span className="font-mono font-bold text-[#00B578]">{plan.actualCapacity ? `${plan.actualCapacity} kW` : '--'}</span>} />
           <Row label="响应效率" value={<span className="font-mono font-bold text-indigo-600">{plan.efficiency ? `${plan.efficiency.toFixed(1)}%` : '--'}</span>} />
           <Row label="参考补贴结余" value={<span className="font-mono font-bold text-amber-700">{plan.profit ? `￥${plan.profit.toFixed(2)}` : '--'}</span>} />
+          <Row label="实际收益" value={<span className="font-mono font-bold text-[#00B578]">{plan.actualProfit !== undefined ? `￥${plan.actualProfit.toFixed(2)}` : '--'}</span>} />
           <Row label="电表户号" value={<span className="font-mono">{plan.meterNo || '手动暂无绑定'}</span>} />
         </div>
       </div>
