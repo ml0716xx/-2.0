@@ -1,3 +1,4 @@
+import { Button, LinkButton } from '../design-system/components';
 /* ==========================================================================
    系统监控 · 充电桩监控
    --------------------------------------------------------------------------
@@ -132,13 +133,13 @@ const StatusPill: React.FC<{ state: GunState }> = ({ state }) => {
 };
 
 const HistoryButton: React.FC<{ onClick: () => void; title: string }> = ({ onClick, title }) => (
-  <button
+  <LinkButton
     onClick={onClick}
     title={title}
-    className="p-1 rounded-ds-control text-ds-primary-text hover:text-ds-primary-text hover:bg-ds-primary-soft transition-colors"
+    
   >
     <HistoryIcon size={15} />
-  </button>
+  </LinkButton>
 );
 
 /** 页面级 tab：下划线式，和其他监控页一致 */
@@ -219,13 +220,13 @@ const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title,
               onChange={(e) => e.target.value && setDate(e.target.value)}
               className="h-7 px-2 rounded-ds-control border border-ds-border bg-ds-surface text-ds-secondary font-mono text-ds-text-primary outline-none focus:border-emerald-400"
             />
-            <button
+            <Button
               onClick={onClose}
-              className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
+              variant="ghost" size="sm"
               title="关闭"
             >
               <XIcon />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -852,25 +853,25 @@ const PileSelect: React.FC<{
       </button>
       {open && (
         <div className="absolute z-30 mt-1 top-full left-0 w-[200px] max-h-[240px] overflow-auto rounded-ds-block border border-slate-100 bg-ds-surface shadow-ds-2 py-1">
-          <button
+          <Button
             onClick={() => {
               onChange([]);
               setOpen(false);
             }}
-            className="w-full text-left px-3 py-1.5 text-ds-secondary text-ds-text-secondary hover:bg-ds-subtle flex items-center gap-2"
+            variant="ghost" size="sm" className="w-full text-left flex items-center gap-2"
           >
             <span className={`w-3 h-3 rounded-[3px] border ${all ? 'bg-ds-primary border-emerald-500 flex items-center justify-center' : 'border-ds-border-2'}`}>
               {all && <CheckIcon />}
             </span>
             全部
-          </button>
+          </Button>
           {options.map((o) => {
             const on = value.includes(o.id);
             return (
-              <button
+              <Button
                 key={o.id}
                 onClick={() => onChange(on ? value.filter((v) => v !== o.id) : [...value, o.id])}
-                className="w-full text-left px-3 py-1.5 text-ds-secondary text-ds-text-primary hover:bg-ds-subtle flex items-center gap-2"
+                variant="ghost" size="sm" className="w-full text-left flex items-center gap-2"
               >
                 <span
                   className={`w-3 h-3 rounded-[3px] border flex items-center justify-center ${
@@ -880,7 +881,7 @@ const PileSelect: React.FC<{
                   {on && <CheckIcon />}
                 </span>
                 {o.name}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -1024,21 +1025,21 @@ const AnalysisPanel: React.FC = () => {
           {spanError && <span className="ml-2 text-ds-secondary text-ds-warning-text">{spanError}</span>}
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <button
+          <Button
             onClick={apply}
-            className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-ds-secondary font-bold flex items-center gap-1 disabled:opacity-40"
+            variant="ghost" size="sm" className="flex items-center gap-1"
             disabled={!!spanError}
           >
             <Search size={12} />
             查询
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={reset}
-            className="h-7 px-3 rounded-ds-control border border-ds-border text-ds-text-secondary hover:bg-ds-subtle text-ds-secondary font-bold flex items-center gap-1"
+            variant="tertiary" size="sm" className="flex items-center gap-1"
           >
             <RotateCcw size={11} />
             重置
-          </button>
+          </Button>
         </div>
       </CardShell>
 
@@ -1144,23 +1145,23 @@ const AnalysisPanel: React.FC = () => {
             共 <b className="text-ds-text-primary font-mono">{sortedStats.length}</b> 行
           </span>
           <div className="flex items-center gap-1">
-            <button
+            <Button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="h-6 px-2 rounded-ds-tag border border-ds-border disabled:opacity-40 hover:bg-ds-subtle"
+              variant="tertiary" size="sm"
             >
               上一页
-            </button>
+            </Button>
             <span className="px-2 font-mono">
               {page} / {totalPages}
             </span>
-            <button
+            <Button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="h-6 px-2 rounded-ds-tag border border-ds-border disabled:opacity-40 hover:bg-ds-subtle"
+              variant="tertiary" size="sm"
             >
               下一页
-            </button>
+            </Button>
           </div>
         </div>
       </CardShell>

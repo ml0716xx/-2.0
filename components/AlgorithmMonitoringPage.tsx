@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState, useMemo, useEffect } from "react";
 import { 
   BarChart3, 
@@ -1987,12 +1988,12 @@ const AlgorithmMonitoringPage: React.FC = () => {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <button 
+              <Button 
                 onClick={() => window.print()}
-                className="flex items-center gap-2 px-3 py-1.5 border border-ds-border rounded-ds-block text-ds-caption font-bold text-ds-text-secondary hover:bg-ds-subtle transition-colors"
+                variant="tertiary" size="sm" className="flex items-center gap-2"
               >
                 <Workflow className="w-3 h-3" /> 导出详情报告
-              </button>
+              </Button>
             </div>
           </div>
           

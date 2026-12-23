@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState, useRef } from 'react';
 import {
   Layers,
@@ -870,13 +871,13 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           style={{ paddingLeft: `${Math.max(depth * 14 + 6, 6)}px` }}
         >
           {hasChildren ? (
-            <button 
+            <Button 
               type="button"
               onClick={(e) => toggleTreeNode(node.id, e)}
-              className="p-0.5 rounded-ds-tag text-ds-text-tertiary hover:text-ds-text-primary transition-transform"
+              variant="ghost" size="sm"
             >
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? '' : '-rotate-90'}`} />
-            </button>
+            </Button>
           ) : (
             <span className="w-3.5 h-3.5 flex items-center justify-center">
               <span className={`w-1.5 h-1.5 rounded-full ${statusStyle.dot}`} />
@@ -939,25 +940,25 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           {/* Active Topology Tab Badge */}
           <div className="flex items-center gap-1.5 px-3 py-1.5 bg-ds-primary text-white rounded-ds-block text-xs font-bold shadow-ds-1">
             <span>拓扑管理</span>
-            <button 
+            <Button 
               type="button" 
               onClick={() => { if (onNavigate) onNavigate('监控概览'); }}
-              className="hover:bg-ds-primary-hover rounded-ds-tag p-0.5"
+              variant="ghost" size="sm"
               title="关闭当前页"
             >
               <X className="w-3 h-3" />
-            </button>
+            </Button>
           </div>
         </div>
 
         {/* Right Station Selector & Header Actions */}
         <div className="flex items-center gap-3">
           <div className="relative group">
-            <button className="flex items-center gap-2 bg-ds-subtle border border-ds-border px-3.5 py-1.5 rounded-ds-card text-xs font-semibold text-ds-text-primary hover:bg-ds-subtle transition-all">
+            <Button variant="tertiary" size="sm" className="flex items-center gap-2">
               <Building2 className="w-3.5 h-3.5 text-ds-primary-text" />
               <span>{currentProject}</span>
               <ChevronDown className="w-3.5 h-3.5 text-ds-text-tertiary" />
-            </button>
+            </Button>
             <div className="absolute top-full right-0 mt-1.5 w-56 bg-ds-surface border border-ds-border shadow-ds-2 rounded-ds-card p-1.5 hidden group-hover:block z-50">
               {['烟台蓬莱泓洋铜业', '常州新北光储园区', '苏州工业园智慧微网', '宜兴环保科技创新港'].map((proj) => (
                 <button
@@ -973,15 +974,15 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
             </div>
           </div>
 
-          <button 
+          <Button 
             type="button"
             onClick={handleResetZoom}
-            className="p-1.5 rounded-ds-block border border-ds-border hover:bg-ds-subtle text-ds-text-secondary transition-colors" 
+            variant="tertiary" size="sm" 
             title="刷新拓扑"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-          </button>
-          <button 
+          </Button>
+          <Button 
             type="button"
             onClick={() => {
               if (!document.fullscreenElement) {
@@ -990,11 +991,11 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 document.exitFullscreen?.();
               }
             }}
-            className="p-1.5 rounded-ds-block border border-ds-border hover:bg-ds-subtle text-ds-text-secondary transition-colors" 
+            variant="tertiary" size="sm" 
             title="全屏模式"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -1035,14 +1036,14 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               </select>
             </div>
 
-            <button
+            <Button
               type="button"
               onClick={handleOpenSwitchModal}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-ds-card text-xs font-bold bg-ds-secondary hover:bg-ds-secondary text-white shadow-ds-1 transition-all active:scale-95 cursor-pointer"
+              variant="secondary" size="sm" className="flex items-center gap-1.5"
             >
               <ArrowLeftRight className="w-3.5 h-3.5" />
               <span>切换</span>
-            </button>
+            </Button>
           </div>
 
           <div className="h-4 w-[1px] bg-ds-border-2 hidden sm:block" />
@@ -1090,7 +1091,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                   <span className="text-xs font-bold text-ds-text-primary">站点拓扑设备树</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button
+                  <Button
                     onClick={() => {
                       const allIds: Record<string, boolean> = {};
                       const collect = (n: TopologyNode) => {
@@ -1100,19 +1101,19 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                       collect(activeScheme.rootBus);
                       setExpandedTreeNodes(allIds);
                     }}
-                    className="text-ds-caption text-ds-text-tertiary hover:text-ds-text-primary px-1.5 py-0.5 rounded-ds-tag"
+                    variant="ghost" size="sm"
                     title="全部展开"
                   >
                     展开
-                  </button>
+                  </Button>
                   <span className="text-slate-200">|</span>
-                  <button
+                  <Button
                     onClick={() => setExpandedTreeNodes({})}
-                    className="text-ds-caption text-ds-text-tertiary hover:text-ds-text-primary px-1.5 py-0.5 rounded-ds-tag"
+                    variant="ghost" size="sm"
                     title="全部折叠"
                   >
                     折叠
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -1233,30 +1234,30 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
               {/* Zoom Buttons */}
               <div className="flex items-center bg-ds-subtle border border-ds-border rounded-ds-card p-0.5">
-                <button
+                <Button
                   onClick={handleZoomOut}
-                  className="p-1.5 hover:bg-ds-surface text-ds-text-secondary rounded-ds-block transition-colors"
+                  variant="ghost" size="sm"
                   title="缩小"
                 >
                   <Minus className="w-3.5 h-3.5" />
-                </button>
+                </Button>
                 <span className="px-2 text-xs font-mono font-bold text-ds-text-primary select-none">
                   {Math.round(zoomLevel * 100)}%
                 </span>
-                <button
+                <Button
                   onClick={handleZoomIn}
-                  className="p-1.5 hover:bg-ds-surface text-ds-text-secondary rounded-ds-block transition-colors"
+                  variant="ghost" size="sm"
                   title="放大"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={handleResetZoom}
-                  className="p-1.5 hover:bg-ds-surface text-ds-text-secondary rounded-ds-block border-l border-ds-border transition-colors"
+                  variant="tertiary" size="sm"
                   title="复位 100%"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -1550,12 +1551,12 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                   <p className="text-ds-caption text-ds-text-tertiary font-mono">{selectedNode.deviceId}</p>
                 </div>
               </div>
-              <button 
+              <Button 
                 onClick={() => setSelectedNode(null)}
-                className="p-1 rounded-ds-block text-ds-text-tertiary hover:text-ds-text-primary hover:bg-ds-subtle"
+                variant="ghost" size="sm"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
 
             {/* Node Status Badge */}
@@ -1596,24 +1597,24 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               {/* Fast Operations */}
               <h4 className="text-xs font-bold text-ds-text-primary pt-2">快捷运维操作</h4>
               <div className="grid grid-cols-2 gap-2">
-                <button
+                <Button
                   type="button"
                   onClick={() => alert(`已向 ${selectedNode.name} 下发遥信遥测自检指令`)}
-                  className="px-3 py-2 bg-ds-subtle hover:bg-ds-border-2 text-ds-text-primary rounded-ds-card text-xs font-semibold transition-colors flex items-center justify-center gap-1"
+                  variant="ghost" size="sm" className="flex items-center justify-center gap-1"
                 >
                   <Activity className="w-3.5 h-3.5 text-ds-primary-text" />
                   <span>设备诊断</span>
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
                   onClick={() => {
                     if (onNavigate) onNavigate('组态监控');
                   }}
-                  className="px-3 py-2 bg-ds-secondary-soft hover:bg-ds-secondary-soft text-ds-secondary-text rounded-ds-card text-xs font-semibold transition-colors flex items-center justify-center gap-1"
+                  variant="secondary" size="sm" className="flex items-center justify-center gap-1"
                 >
                   <Sliders className="w-3.5 h-3.5" />
                   <span>组态联跳</span>
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -1644,7 +1645,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                   拓扑切换确认
                 </h3>
               </div>
-              <button
+              <Button
                 type="button"
                 onClick={() => {
                   if (!isSwitchingLoading) {
@@ -1653,10 +1654,10 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                     setConfirmPassword('');
                   }
                 }}
-                className="text-ds-text-tertiary hover:text-ds-text-secondary p-1 rounded-ds-block hover:bg-ds-subtle transition-colors"
+                variant="ghost" size="sm"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
 
             {/* Modal Body */}
@@ -1715,7 +1716,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
             {/* Modal Footer Actions */}
             <div className="px-5 py-3 bg-ds-subtle border-t border-slate-100 flex items-center justify-end gap-2">
-              <button
+              <Button
                 type="button"
                 disabled={isSwitchingLoading}
                 onClick={() => {
@@ -1723,15 +1724,15 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                   setPasswordError('');
                   setConfirmPassword('');
                 }}
-                className="px-3.5 py-1.5 rounded-ds-card text-xs font-semibold text-ds-text-secondary bg-ds-surface hover:bg-ds-subtle border border-ds-border transition-colors disabled:opacity-50"
+                variant="tertiary" size="sm"
               >
                 取消
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 disabled={isSwitchingLoading}
                 onClick={handleConfirmSwitchScheme}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-ds-card text-xs font-bold text-white bg-ds-secondary hover:bg-ds-secondary shadow-ds-1 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                variant="secondary" size="sm" className="flex items-center gap-1.5"
               >
                 {isSwitchingLoading ? (
                   <>
@@ -1744,7 +1745,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                     <span>确认切换</span>
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         </div>

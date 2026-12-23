@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from 'react';
 import { SlidersHorizontal, X, Check, Lock, ShieldCheck } from 'lucide-react';
 import type { Lifecycle } from './BusinessReportPage';
@@ -60,10 +61,10 @@ const LifecyclePreviewPanel: React.FC<{
   return (
     <>
       {/* 入口挂在 Header 右侧，跟着页面走；一眼能看到当前处于哪一态 */}
-      <button
+      <Button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 h-9 px-2.5 rounded-ds-card border border-ds-border bg-ds-subtle text-ds-caption font-bold text-ds-text-secondary hover:text-ds-text-primary hover:border-ds-border-2 hover:bg-ds-subtle transition-colors"
+        variant="tertiary" size="sm" className="flex items-center gap-1.5"
         title="演示用：切换客户生命周期，查看不同状态下的页面"
       >
         <SlidersHorizontal size={12} className="text-ds-text-tertiary" />
@@ -72,7 +73,7 @@ const LifecyclePreviewPanel: React.FC<{
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: current.color }} />
           {current.label}
         </span>
-      </button>
+      </Button>
 
       {open && (
         <div className="ds-overlay ">
@@ -92,13 +93,13 @@ const LifecyclePreviewPanel: React.FC<{
                   手动切换客户生命周期，核对两种状态下的页面形态
                 </p>
               </div>
-              <button
+              <Button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-ds-block text-[var(--ds-text-tertiary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)] transition-colors shrink-0"
+                variant="ghost" size="sm" className="shrink-0"
               >
                 <X size={16} />
-              </button>
+              </Button>
             </div>
 
             <div className="px-4 py-3.5 space-y-2">

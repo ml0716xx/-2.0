@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useMemo, useState } from 'react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, AreaChart, Area } from 'recharts';
 import { Sun, BatteryCharging, PlugZap, Leaf, TreePine, Flame, MapPin, Plus, Minus, TrendingUp } from 'lucide-react';
@@ -130,9 +131,9 @@ const MapCard: React.FC = () => (
       </div>
     </div>
     <div className="absolute right-2.5 bottom-3 flex flex-col rounded-ds-control border border-ds-border bg-ds-surface shadow-ds-1 overflow-hidden">
-      <button className="w-7 h-7 flex items-center justify-center text-ds-text-secondary hover:bg-ds-subtle"><Plus size={14} /></button>
+      <Button variant="ghost" size="sm" className="w-7 flex items-center justify-center"><Plus size={14} /></Button>
       <div className="h-px bg-ds-border-2" />
-      <button className="w-7 h-7 flex items-center justify-center text-ds-text-secondary hover:bg-ds-subtle"><Minus size={14} /></button>
+      <Button variant="ghost" size="sm" className="w-7 flex items-center justify-center"><Minus size={14} /></Button>
     </div>
     <div className="absolute left-2.5 bottom-2 text-ds-caption text-ds-text-tertiary">高德地图 · GS(2025)5996号</div>
   </Card>

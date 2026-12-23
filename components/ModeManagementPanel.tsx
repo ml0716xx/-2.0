@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, AlertTriangle } from 'lucide-react';
 
@@ -234,12 +235,12 @@ const ModeManagementPanel: React.FC = () => {
       {/* 切换按钮（选中非当前模式时出现） */}
       {isSwitchPending && phase === 'idle' && (
         <div className="sticky bottom-4 flex justify-end pr-2 mt-auto">
-          <button
+          <Button
             onClick={() => setPhase('confirm')}
-            className="bg-ds-primary hover:bg-ds-primary-hover text-white text-xs font-black px-5 py-2.5 rounded-ds-block shadow-ds-2 transition-all"
+            variant="ghost" size="sm"
           >
             切换至{targetMeta.name}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -269,21 +270,21 @@ const ModeManagementPanel: React.FC = () => {
               </div>
             )}
             <div className="flex justify-end gap-2 pt-1">
-              <button
+              <Button
                 onClick={() => setPhase('idle')}
-                className="px-4 py-2 text-xs font-medium text-ds-text-secondary hover:bg-ds-subtle rounded-ds-block border border-ds-border transition-colors cursor-pointer"
+                variant="tertiary" size="sm"
               >
                 取消
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => {
                   setStepStates(targetMeta.steps.map(() => 'idle'));
                   setPhase('running');
                 }}
-                className="px-5 py-2 text-xs font-bold bg-ds-primary hover:bg-ds-primary-hover text-white rounded-ds-block shadow-ds-1 transition-all cursor-pointer"
+                variant="ghost" size="sm"
               >
                 确认切换
-              </button>
+              </Button>
             </div>
           </div>
         </div>

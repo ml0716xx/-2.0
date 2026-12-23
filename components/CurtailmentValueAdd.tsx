@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    限电止损（增值特性）· 展示组件
    --------------------------------------------------------------------------
@@ -350,22 +351,22 @@ export default function CurtailmentValueAdd() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button
                     onClick={() => {
                       setShowExportToast(true);
                       setTimeout(() => setShowExportToast(false), 3000);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--ds-bg-subtle)] hover:bg-[#F1F5F9] text-[var(--ds-text-primary)] border border-[var(--ds-bg-subtle)] rounded-ds-card text-xs font-bold transition-colors cursor-pointer"
+                    variant="tertiary" size="sm" className="flex items-center gap-1.5"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5 text-ds-primary-text" />
                     <span>导出数据 (Excel)</span>
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => setIsCurtailModalOpen(false)}
-                    className="p-1.5 text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-ds-subtle rounded-ds-block transition-colors cursor-pointer"
+                    variant="ghost" size="sm"
                   >
                     <X className="w-5 h-5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -583,12 +584,12 @@ export default function CurtailmentValueAdd() {
                 <span className="text-xs text-[var(--ds-text-secondary)]">
                   策略：在负电价与限电指令下，AI 自动将光伏余电导向储能充能，避免逆功率罚款与负电价上网损失。
                 </span>
-                <button
+                <Button
                   onClick={() => setIsCurtailModalOpen(false)}
-                  className="px-4 py-2 bg-[var(--ds-bg-elevated)] hover:bg-[var(--ds-bg-elevated)] text-white rounded-ds-card text-xs font-bold transition-colors cursor-pointer"
+                  variant="ghost" size="sm"
                 >
                   关闭
-                </button>
+                </Button>
               </div>
 
             </div>

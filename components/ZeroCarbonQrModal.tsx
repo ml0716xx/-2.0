@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React from 'react';
 import { X, QrCode, CheckCircle2 } from 'lucide-react';
 
@@ -96,13 +97,13 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
         </div>
 
         <div className="px-5 py-3 border-t border-[var(--ds-bg-subtle)] flex justify-end">
-          <button
+          <Button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-ds-block text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] text-white transition-colors"
+            variant="primary" size="sm"
           >
             知道了
-          </button>
+          </Button>
         </div>
       </div>
     </div>

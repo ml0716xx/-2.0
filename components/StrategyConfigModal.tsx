@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from "react";
 import { 
   X, Plus, Trash2, Settings, Zap, Shield, HelpCircle, Clock, 
@@ -235,14 +236,14 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                     <h4 className="text-sm font-extrabold text-ds-text-primary">2. 手动配置时段明细</h4>
                     <p className="text-ds-caption text-ds-text-tertiary">配置储能系统各时段的运行参数与策略类型</p>
                   </div>
-                  <button 
+                  <Button 
                     type="button"
                     onClick={addPeriod}
-                    className="flex items-center gap-1 text-ds-caption text-ds-secondary-text font-bold hover:text-ds-secondary-text transition-colors bg-ds-secondary-soft px-2.5 py-1 rounded-ds-control border border-indigo-100"
+                    variant="tertiary" size="sm" className="flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     新增时段
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="space-y-4 pt-1">
@@ -252,13 +253,13 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                         <span className="text-xs font-bold text-ds-text-primary">运行计划时段 {index + 1}</span>
                         <div className="flex items-center gap-2">
                           {customPeriods.length > 1 && (
-                            <button 
+                            <Button 
                               type="button"
                               onClick={() => removePeriod(period.id)}
-                              className="p-1 hover:bg-red-50 text-ds-disabled hover:text-red-500 rounded-ds-tag transition-all"
+                              variant="ghost" size="sm"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            </Button>
                           )}
                           <ChevronDown className="w-3.5 h-3.5 text-ds-text-tertiary" />
                         </div>
@@ -505,20 +506,20 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
             <span>算法模拟回测将完全参考本站历史真实负荷及充放参数。</span>
           </div>
           <div className="flex gap-2.5">
-            <button 
+            <Button 
               type="button"
               onClick={onClose}
-              className="px-5 py-2 border border-ds-border text-ds-text-secondary text-xs font-bold rounded-ds-block hover:bg-ds-subtle transition-colors"
+              variant="tertiary" size="sm"
             >
               取消
-            </button>
-            <button 
+            </Button>
+            <Button 
               type="button"
               onClick={handleSaveAndExecute}
-              className="px-6 py-2 bg-ds-secondary text-white text-xs font-extrabold rounded-ds-block hover:bg-ds-secondary transition-colors shadow-ds-2 shadow-ds-1-150 transform active:scale-97 flex items-center gap-1"
+              variant="secondary" size="sm" className="flex items-center gap-1"
             >
               保存并重新算模拟 <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

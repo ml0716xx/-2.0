@@ -1,3 +1,4 @@
+import { Button, LinkButton } from '../design-system/components';
 /* ==========================================================================
    策略运行 · 策略排期 —— 批量操作面板（右栏）
    --------------------------------------------------------------------------
@@ -289,14 +290,14 @@ export default function BatchOperationPanel({
           <h3 className="text-base font-black text-ds-text-primary">批量操作</h3>
           <p className="text-ds-caption text-ds-text-tertiary mt-0.5">选时间段，批量铺排期</p>
         </div>
-        <button
+        <Button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 shrink-0 rounded-ds-block flex items-center justify-center text-ds-text-tertiary hover:bg-ds-subtle hover:text-ds-text-secondary transition-colors"
+          variant="ghost" size="sm" className="w-7 shrink-0 flex items-center justify-center"
           title="退出批量"
         >
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-5" style={{ scrollbarWidth: 'none' }}>
@@ -307,13 +308,13 @@ export default function BatchOperationPanel({
               <span className="text-ds-danger-text mr-0.5">*</span>目标时间
             </p>
             {start && (
-              <button
+              <Button
                 type="button"
                 onClick={onClearSelection}
-                className="text-ds-caption font-bold text-ds-text-tertiary hover:text-ds-text-secondary"
+                variant="ghost" size="sm"
               >
                 清除
-              </button>
+              </Button>
             )}
           </div>
 
@@ -362,17 +363,17 @@ export default function BatchOperationPanel({
                   <p className="text-ds-body font-bold text-ds-text-primary">
                     <span className="text-ds-danger-text mr-0.5">*</span>要操作的策略
                   </p>
-                  <button
+                  <LinkButton
                     type="button"
                     onClick={() => {
                       const all = strategyRows.filter(r => r.hits.length > 0).map(r => r.id);
                       setPicked(picked.length === all.length ? [] : all);
                       setError('');
                     }}
-                    className="text-ds-caption font-bold text-ds-primary-text hover:text-ds-primary-text"
+                    
                   >
                     {picked.length === strategyRows.filter(r => r.hits.length > 0).length ? '取消全选' : '全选'}
-                  </button>
+                  </LinkButton>
                 </div>
 
                 <div className="space-y-1.5">
@@ -628,13 +629,13 @@ export default function BatchOperationPanel({
       <div className="shrink-0 px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
         <span className="text-ds-caption text-ds-danger-text flex-1 min-w-0 truncate">{error}</span>
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <Button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-ds-control text-ds-body font-bold text-ds-text-secondary border border-ds-border hover:bg-ds-subtle transition-colors"
+            variant="tertiary" size="lg"
           >
             取消
-          </button>
+          </Button>
           <button
             type="button"
             onClick={submit}
@@ -803,23 +804,23 @@ function MonthGrid({
     <div className="w-full">
       <div className="flex items-center justify-between mb-1.5 px-1">
         <div className="flex items-center gap-1 text-ds-text-tertiary">
-          <button type="button" onClick={onPrevYear} className="p-0.5 hover:text-ds-text-secondary">
+          <Button type="button" onClick={onPrevYear} variant="ghost" size="sm">
             <ChevronsLeft className="w-3.5 h-3.5" />
-          </button>
-          <button type="button" onClick={onPrev} className="p-0.5 hover:text-ds-text-secondary">
+          </Button>
+          <Button type="button" onClick={onPrev} variant="ghost" size="sm">
             <ChevronLeft className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
         <span className="text-ds-body font-bold text-ds-text-primary">
           {year}年 {pad(month + 1)}月
         </span>
         <div className="flex items-center gap-1 text-ds-text-tertiary">
-          <button type="button" onClick={onNext} className="p-0.5 hover:text-ds-text-secondary">
+          <Button type="button" onClick={onNext} variant="ghost" size="sm">
             <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-          <button type="button" onClick={onNextYear} className="p-0.5 hover:text-ds-text-secondary">
+          </Button>
+          <Button type="button" onClick={onNextYear} variant="ghost" size="sm">
             <ChevronsRight className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
 

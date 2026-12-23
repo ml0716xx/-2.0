@@ -1,3 +1,4 @@
+import { Button, LinkButton } from '../design-system/components';
 import React from 'react';
 import { Plus, Sparkles, Edit, Copy, Trash2, Layers } from 'lucide-react';
 
@@ -47,12 +48,12 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
           </div>
         </div>
 
-        <button
+        <Button
           onClick={onCreate}
-          className="shrink-0 flex items-center gap-1.5 px-4 py-2 bg-ds-primary text-white rounded-ds-card font-black text-xs hover:bg-ds-primary-hover transition-all shadow-ds-2 shadow-ds-1-100"
+          variant="ghost" size="sm" className="shrink-0 flex items-center gap-1.5"
         >
           <Plus className="w-3.5 h-3.5" /> 新增智控版策略
-        </button>
+        </Button>
       </div>
 
       <p className="text-xs text-ds-text-tertiary font-medium leading-relaxed mb-4">
@@ -101,26 +102,26 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center justify-end gap-0.5" onClick={(e) => e.stopPropagation()}>
-                      <button
+                      <LinkButton
                         onClick={() => onOpen(s.id)}
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-ds-block text-ds-caption font-black text-ds-primary-text hover:bg-ds-primary-soft transition-all whitespace-nowrap"
+                        className="flex items-center gap-1 whitespace-nowrap"
                       >
                         <Edit className="w-3.5 h-3.5" /> 配置
-                      </button>
-                      <button
+                      </LinkButton>
+                      <Button
                         onClick={() => onCopy(s.id)}
                         title="复制这条策略"
-                        className="p-1.5 text-ds-disabled hover:text-ds-info-text hover:bg-ds-info-soft rounded-ds-block transition-all"
+                        variant="ghost" size="sm"
                       >
                         <Copy className="w-3.5 h-3.5" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => onDelete(s.id)}
                         title="删除这条策略"
-                        className="p-1.5 text-ds-disabled hover:text-ds-danger-text hover:bg-ds-danger-soft rounded-ds-block transition-all"
+                        variant="ghost" size="sm"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      </Button>
                     </div>
                   </td>
                 </tr>

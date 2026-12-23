@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
@@ -899,12 +900,12 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                 className="bg-transparent text-sm font-medium outline-none text-ds-text-primary w-32 cursor-pointer"
               />
             </div>
-            <button
+            <Button
               onClick={() => onNavigate?.("策略运行报告")}
-              className="flex items-center gap-2 px-4 py-2 bg-ds-info text-white rounded-ds-block hover:bg-blue-700 transition-colors text-sm font-bold shadow-ds-1"
+              variant="ghost" size="lg" className="flex items-center gap-2"
             >
               查看运行报告
-            </button>
+            </Button>
           </div>
         </div>
         <div className="relative">
@@ -1066,7 +1067,7 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                 AI调度效果
               </button>
 
-              <button
+              <Button
                 onClick={() => {
                   setVisibleSeries({
                     load: false,
@@ -1082,10 +1083,10 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                     forecastFeedInPrice: true,
                   });
                 }}
-                className="px-2.5 py-1 rounded-ds-tag border border-ds-border text-ds-text-secondary hover:bg-ds-subtle transition-colors text-ds-caption font-bold shadow-ds-1 ml-1"
+                variant="tertiary" size="sm" className="ml-1"
               >
                 重置
-              </button>
+              </Button>
             </div>
           </div>
 

@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from "react";
 import {
   ArrowLeft, Plus, Trash2, Check, AlertCircle,
@@ -487,13 +488,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
       {/* Top Header Bar */}
       <div className="bg-ds-surface border-b border-ds-border px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-ds-1">
         <div className="flex items-center gap-3">
-          <button
+          <Button
             onClick={onBack}
-            className="flex items-center gap-1 text-ds-text-secondary hover:text-ds-text-primary text-xs font-medium cursor-pointer transition-colors"
+            variant="ghost" size="sm" className="flex items-center gap-1"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回</span>
-          </button>
+          </Button>
           <div className="h-4 w-px bg-ds-border-2" />
           <div className="flex items-baseline gap-2">
             <h1 className="text-sm font-black text-ds-text-primary tracking-tight">
@@ -611,17 +612,17 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                             title="有未保存的修改"
                           />
                         )}
-                        <button
+                        <Button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
                             removeItem(item.id);
                           }}
-                          className="opacity-0 group-hover:opacity-100 text-ds-disabled hover:text-ds-danger-text hover:bg-ds-danger-soft p-1 rounded-ds-control transition-all shrink-0 cursor-pointer"
+                          variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 shrink-0"
                           title="删除该策略"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
 
@@ -662,13 +663,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-ds-text-primary">公共参数</h3>
-                  <button
+                  <Button
                     onClick={resetSimParams}
-                    className="flex items-center gap-1 text-ds-caption font-bold text-ds-text-secondary hover:bg-ds-subtle border border-ds-border px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
+                    variant="tertiary" size="sm" className="flex items-center gap-1"
                   >
                     <RotateCcw className="w-3 h-3" />
                     恢复默认
-                  </button>
+                  </Button>
                 </div>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {([
@@ -806,18 +807,18 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                       })}
                     </div>
                     <div className="flex items-center gap-3 pt-0.5">
-                      <button
+                      <Button
                         onClick={() => {
                           const all = Array.from({ length: DAYS_IN_MONTH }, (_, i) => i + 1);
                           const taken = all.filter((x) => !!occupiedMap[x]).length;
                           updateItem(selected.id, { customDates: all });
                           if (taken > 0) showToast(`已选中全部 ${all.length} 天，其中 ${taken} 天当前由其它策略应用，保存时将替换`);
                         }}
-                        className="text-ds-caption font-bold text-ds-primary-text bg-ds-primary-soft hover:bg-ds-primary-soft border border-[var(--ds-primary-border)] px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
+                        variant="secondary" size="sm"
                       >
                         全部
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => {
                           const wkds = Array.from({ length: DAYS_IN_MONTH }, (_, i) => i + 1).filter(
                             (x) => !isNonWorkdayOf(x)
@@ -826,11 +827,11 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           updateItem(selected.id, { customDates: wkds });
                           if (taken > 0) showToast(`已选中 ${wkds.length} 天，其中 ${taken} 天当前由其它策略应用，保存时将替换`);
                         }}
-                        className="text-ds-caption font-bold text-ds-info-text bg-ds-info-soft hover:bg-blue-100 border border-[var(--ds-info-border)] px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
+                        variant="tertiary" size="sm"
                       >
                         一键选工作日
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => {
                           const wends = Array.from({ length: DAYS_IN_MONTH }, (_, i) => i + 1).filter(
                             (x) => isNonWorkdayOf(x)
@@ -839,16 +840,16 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                           updateItem(selected.id, { customDates: wends });
                           if (taken > 0) showToast(`已选中 ${wends.length} 天，其中 ${taken} 天当前由其它策略应用，保存时将替换`);
                         }}
-                        className="text-ds-caption font-bold text-ds-warning-text bg-ds-warning-soft hover:bg-ds-warning-soft border border-[var(--ds-warning-border)] px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
+                        variant="tertiary" size="sm"
                       >
                         一键选非工作日
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => updateItem(selected.id, { customDates: [] })}
-                        className="text-ds-caption font-bold text-ds-text-secondary hover:text-ds-danger-text px-2 py-1 rounded-ds-control transition-colors cursor-pointer"
+                        variant="ghost" size="sm"
                       >
                         清空
-                      </button>
+                      </Button>
                     </div>
                     {/* 异常日说明：只提示，不阻止选择 */}
                     {abnormalSet.size > 0 && (() => {
@@ -991,13 +992,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     </p>
                   </div>
                   {isManualMode && (
-                    <button
+                    <Button
                       onClick={addManualPeriod}
-                      className="flex items-center gap-1 text-xs font-bold text-[var(--ds-primary-text)] hover:text-ds-primary-text bg-ds-primary-soft px-3 py-1.5 rounded-ds-block border border-[var(--ds-primary-border)] transition-colors cursor-pointer"
+                      variant="secondary" size="sm" className="flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       新增计划时段
-                    </button>
+                    </Button>
                   )}
                 </div>
 
@@ -1036,18 +1037,18 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                               <span className="font-medium text-ds-text-primary font-mono">{period.dischargeReserve}</span>
                             </div>
                             {isManualMode && (
-                              <button
+                              <Button
                                 onClick={() => {
                                   if (!selected) return;
                                   updateItem(selected.id, {
                                     manualPeriods: selected.manualPeriods.filter((p) => p.id !== period.id),
                                   });
                                 }}
-                                className="text-ds-text-tertiary hover:text-ds-danger-text transition-colors p-1 cursor-pointer"
+                                variant="ghost" size="sm"
                                 title="删除该时段"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                              </Button>
                             )}
                           </div>
                         </div>
@@ -1186,19 +1187,19 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     </span>
                     {dirty && (
                       <div className="flex items-center gap-2">
-                        <button
+                        <Button
                           onClick={() => revertItem(selected.id)}
-                          className="px-4 py-1.5 text-xs font-medium text-ds-text-secondary hover:bg-ds-subtle rounded-ds-block transition-colors cursor-pointer border border-ds-border"
+                          variant="tertiary" size="sm"
                         >
                           取消
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           onClick={() => saveItem(selected.id)}
-                          className="px-5 py-1.5 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block transition-all cursor-pointer shadow-ds-1 flex items-center gap-1.5"
+                          variant="primary" size="sm" className="flex items-center gap-1.5"
                         >
                           <Check className="w-3.5 h-3.5" />
                           保存
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </div>
@@ -1227,22 +1228,22 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
             </div>
             <p className="text-xs text-ds-text-secondary leading-relaxed">{confirmBox.message}</p>
             <div className="flex justify-end gap-2 pt-1">
-              <button
+              <Button
                 onClick={() => setConfirmBox(null)}
-                className="px-4 py-2 text-xs font-medium text-ds-text-secondary hover:bg-ds-subtle rounded-ds-block border border-ds-border transition-colors cursor-pointer"
+                variant="tertiary" size="sm"
               >
                 取消
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => {
                   const fn = confirmBox.onConfirm;
                   setConfirmBox(null);
                   fn();
                 }}
-                className="px-5 py-2 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block shadow-ds-1 transition-all cursor-pointer"
+                variant="primary" size="sm"
               >
                 确认替换
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -1261,13 +1262,13 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
               {dirtyCount} 条策略未保存，开始模拟时将自动保存
             </span>
           )}
-          <button
+          <Button
             onClick={handleSave}
-            className="px-6 py-2 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block transition-all cursor-pointer shadow-ds-1 shadow-ds-1-100 flex items-center gap-1.5"
+            variant="primary" size="sm" className="flex items-center gap-1.5"
           >
             <Play className="w-4 h-4" />
             开始模拟
-          </button>
+          </Button>
         </div>
       </div>
     </div>

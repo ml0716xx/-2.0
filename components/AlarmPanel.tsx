@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 
 import React from 'react';
 import { AlertCircle, ChevronRight, AlertTriangle, CheckCircle2 } from 'lucide-react';
@@ -15,9 +16,9 @@ const AlarmPanel: React.FC<AlarmPanelProps> = ({ alarms }) => {
           <AlertCircle className="w-4 h-4 text-ds-text-tertiary" />
           系统消息
         </h2>
-        <button className="text-ds-caption text-ds-text-tertiary hover:text-ds-info-text transition-colors flex items-center">
+        <Button variant="ghost" size="sm" className="flex items-center">
           查看全部 <ChevronRight className="w-3 h-3" />
-        </button>
+        </Button>
       </div>
 
       <div className="space-y-2">

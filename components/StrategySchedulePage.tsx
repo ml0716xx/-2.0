@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from 'react';
 import { Calendar as CalendarIcon, ChevronDown, Plus, Check } from 'lucide-react';
 
@@ -120,9 +121,9 @@ const StrategySchedulePage: React.FC = () => {
           <ChevronDown className="w-4 h-4 text-ds-text-tertiary" />
         </div>
         <div className="flex items-center gap-3">
-          <button className="bg-ds-border-2 hover:bg-ds-border-2 text-ds-text-primary px-4 py-2 rounded-ds-block text-sm font-bold transition-colors">
+          <Button variant="ghost" size="lg">
             批量操作
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -218,9 +219,9 @@ const StrategySchedulePage: React.FC = () => {
                    selectedStrategyId === 3 ? '备用策略' : '系统维护'}
                 </span>
               </div>
-              <button className="w-8 h-8 flex items-center justify-center text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle rounded-ds-control ml-2 transition-colors">
+              <Button variant="ghost" className="w-8 flex items-center justify-center ml-2">
                 <Plus className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-8">

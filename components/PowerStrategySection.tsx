@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Settings, Clock, AlertCircle, TrendingUp, TrendingDown } from 'lucide-react';
@@ -92,9 +93,9 @@ const PowerStrategySection: React.FC = () => {
               </button>
             ))}
           </div>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-ds-border rounded-ds-block text-xs font-bold text-ds-text-secondary hover:bg-ds-subtle hover:border-ds-border-2 transition-all">
+          <Button variant="tertiary" size="sm" className="flex items-center gap-1.5">
             <Settings className="w-3.5 h-3.5" /> 策略配置
-          </button>
+          </Button>
         </div>
       </div>
 

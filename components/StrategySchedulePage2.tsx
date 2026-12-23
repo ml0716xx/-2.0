@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useCallback, useState } from "react";
 import { 
   Calendar, ChevronDown, Clock, Plus, X, 
@@ -881,18 +882,18 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <button
+                    <Button
                       onClick={clearSelection}
-                      className="px-2.5 py-1 rounded-ds-control text-ds-secondary font-bold text-ds-text-secondary border border-ds-border hover:bg-ds-subtle"
+                      variant="tertiary" size="sm"
                     >
                       重选
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={exitBatch}
-                      className="px-2.5 py-1 rounded-ds-control text-ds-secondary font-bold text-ds-text-secondary hover:bg-ds-subtle"
+                      variant="ghost" size="sm"
                     >
                       退出
-                    </button>
+                    </Button>
                   </div>
                 </>
               ) : (
@@ -900,12 +901,12 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                   <span className="text-ds-secondary text-ds-text-secondary">
                     批量模式：在日历上点起始日，再点结束日
                   </span>
-                  <button
+                  <Button
                     onClick={exitBatch}
-                    className="px-2.5 py-1 rounded-ds-control text-ds-secondary font-bold text-ds-text-secondary border border-ds-border hover:bg-ds-subtle shrink-0"
+                    variant="tertiary" size="sm" className="shrink-0"
                   >
                     退出
-                  </button>
+                  </Button>
                 </>
               )}
             </div>
@@ -969,9 +970,9 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                 天盈AI专业版
               </button>
               <div className="ml-auto pb-3 flex items-center">
-                <button className="w-6 h-6 border border-ds-border rounded-ds-tag flex items-center justify-center text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle transition-colors">
+                <Button variant="tertiary" size="sm" className="w-6 flex items-center justify-center">
                   <Plus className="w-3.5 h-3.5 font-bold" />
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -1363,12 +1364,12 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
           <Check className="w-4 h-4 text-ds-primary-text shrink-0" />
           <span className="truncate">{batchToast}</span>
           {lastBatch && (
-            <button
+            <Button
               onClick={undoBatch}
-              className="shrink-0 px-2.5 py-1 rounded-ds-block bg-white/15 hover:bg-white/25 text-ds-secondary font-bold transition-colors"
+              variant="ghost" size="sm" className="shrink-0"
             >
               撤销
-            </button>
+            </Button>
           )}
         </div>
       )}

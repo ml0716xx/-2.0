@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    监控中心 · 系统监控 · 三相不平衡监控
    --------------------------------------------------------------------------
@@ -173,13 +174,13 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-block px-1 py-0.5">
-          <button onClick={() => shiftDate(-1)} className="p-1 text-ds-text-tertiary hover:text-ds-text-secondary">
+          <Button onClick={() => shiftDate(-1)} variant="ghost" size="sm">
             <ChevronLeft className="w-3.5 h-3.5" />
-          </button>
+          </Button>
           <span className="text-xs font-bold text-ds-text-primary px-1.5 font-mono">{date}</span>
-          <button onClick={() => shiftDate(1)} className="p-1 text-ds-text-tertiary hover:text-ds-text-secondary">
+          <Button onClick={() => shiftDate(1)} variant="ghost" size="sm">
             <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
 

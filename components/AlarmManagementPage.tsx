@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React from 'react';
 import { AlertTriangle, Info, ShieldAlert, Clock, Filter, Search } from 'lucide-react';
 import { REVERSE_DEGRADE_EVENT } from './reverseFlowSettings';
@@ -16,9 +17,9 @@ const AlarmManagementPage: React.FC = () => {
               className="pl-9 pr-4 py-2 bg-ds-surface border border-ds-border rounded-ds-card text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-64"
             />
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-ds-surface border border-ds-border rounded-ds-card text-sm font-semibold text-ds-text-secondary hover:bg-ds-subtle">
+          <Button variant="tertiary" size="lg" className="flex items-center gap-2">
             <Filter className="w-4 h-4" /> 筛选
-          </button>
+          </Button>
         </div>
       </div>
 

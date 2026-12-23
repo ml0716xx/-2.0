@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from "react";
 import {
   TrendingUp,
@@ -803,19 +804,19 @@ const StrategyReportPage: React.FC<StrategyReportPageProps> = ({
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <button
+            <Button
               onClick={onOpenSimReport}
-              className="px-3.5 py-2 rounded-ds-control text-ds-secondary font-bold text-[var(--ds-text-primary)] border border-[var(--ds-bg-subtle)] hover:bg-[#F7F9FB] transition-colors"
+              variant="tertiary" size="sm"
             >
               查看体检报告
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={onActivate}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-ds-control text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] text-white transition-colors"
+              variant="primary" size="sm" className="flex items-center gap-1.5"
             >
               <QrCode className="w-3.5 h-3.5" />
               扫码开通
-            </button>
+            </Button>
           </div>
         </div>
       )}

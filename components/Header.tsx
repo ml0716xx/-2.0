@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 
 import React, { useState, useEffect, useRef } from 'react';
 import {
@@ -171,14 +172,14 @@ const Header: React.FC<HeaderProps> = ({
                       </span>
                     )}
                   </div>
-                  <button
+                  <Button
                     onClick={() => setReadIds(items.map(n => n.id))}
                     disabled={unreadCount === 0}
-                    className="text-ds-caption font-medium text-[var(--ds-text-secondary)] hover:text-[var(--ds-primary-text)] disabled:opacity-40 transition-colors flex items-center gap-1 cursor-pointer"
+                    variant="ghost" size="sm" className="flex items-center gap-1"
                   >
                     <Check className="w-3 h-3" />
                     全部已读
-                  </button>
+                  </Button>
                 </div>
 
                 {/* 消息列表 */}
@@ -237,15 +238,15 @@ const Header: React.FC<HeaderProps> = ({
                 {/* 面板脚：把「消息」和「报警」两条线分开，避免被当成同一个东西 */}
                 <div className="px-4 py-2.5 border-t border-black/[0.06] bg-[var(--ds-bg-subtle)]/50 flex items-center justify-between">
                   <span className="text-ds-caption text-[var(--ds-text-tertiary)]">消息保留 90 天</span>
-                  <button
+                  <Button
                     onClick={() => {
                       setIsNotifyOpen(false);
                       onNavigate?.('报警管理');
                     }}
-                    className="text-ds-caption font-medium text-[var(--ds-text-secondary)] hover:text-[var(--ds-primary-text)] transition-colors cursor-pointer"
+                    variant="ghost" size="sm"
                   >
                     查看设备报警 &rarr;
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

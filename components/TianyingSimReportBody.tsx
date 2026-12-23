@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    《天盈 AI 站点策略&收益体检报告》· 正文（可复用）
    --------------------------------------------------------------------------
@@ -647,25 +648,25 @@ export default function TianyingSimReportBody({
 
             <div className="flex items-center gap-2.5 shrink-0">
               {onOpenSimReport && (
-                <button
+                <Button
                   type="button"
                   onClick={onOpenSimReport}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold text-[var(--ds-primary-text)] border border-[var(--ds-primary-border)] bg-white/70 hover:bg-ds-surface transition-colors"
+                  variant="secondary" size="sm" className="flex items-center gap-1.5"
                 >
                   <Sparkles size={14} />
                   查看体检报告
-                </button>
+                </Button>
               )}
               {onActivate && (
-                <button
+                <Button
                   type="button"
                   onClick={onActivate}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] text-white transition-colors shadow-ds-1"
+                  variant="primary" size="sm" className="flex items-center gap-1.5"
                 >
                   <QrCode size={14} />
                   扫码开通
                   <ArrowRight size={13} />
-                </button>
+                </Button>
               )}
             </div>
           </div>

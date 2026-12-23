@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    需求响应 · 主页面
    --------------------------------------------------------------------------
@@ -689,12 +690,12 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                                 >
                                   参与
                                 </button>
-                                <button
+                                <Button
                                   onClick={() => openVppAction(vpp)}
-                                  className="px-2.5 py-1.5 text-ds-caption text-[var(--ds-text-secondary)] bg-ds-surface hover:bg-ds-danger-soft hover:text-ds-danger-text border border-[var(--ds-border-default)] rounded-ds-block transition-colors"
+                                  variant="tertiary" size="sm" className="hover:!bg-ds-danger-soft hover:!text-ds-danger-text"
                                 >
                                   拒绝
-                                </button>
+                                </Button>
                               </div>
                             ) : vpp.status === VppStatus.CONFIRMING ? (
                               <button

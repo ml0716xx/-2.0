@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    监控中心 · 设备监控
    --------------------------------------------------------------------------
@@ -226,12 +227,12 @@ const PowerModal: React.FC<{
       >
         <div className="px-5 py-3 border-b border-slate-50 flex items-center justify-between">
           <span className="text-title font-black text-ds-text-primary">{title}</span>
-          <button
+          <Button
             onClick={onClose}
-            className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
+            variant="ghost" size="sm"
           >
             <X size={14} />
-          </button>
+          </Button>
         </div>
 
         <div className="px-5 py-4 space-y-3.5">
@@ -259,18 +260,18 @@ const PowerModal: React.FC<{
         </div>
 
         <div className="px-5 py-3 border-t border-slate-50 flex items-center justify-end gap-2">
-          <button
+          <Button
             onClick={onClose}
-            className="h-7 px-3 rounded-ds-control border border-ds-border text-label font-bold text-ds-text-secondary hover:bg-ds-subtle"
+            variant="tertiary" size="sm"
           >
             取消
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={submit}
-            className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-label font-bold"
+            variant="ghost" size="sm"
           >
             确认下发
-          </button>
+          </Button>
         </div>
       </div>
     </div>
@@ -321,27 +322,27 @@ const GunControl: React.FC<{
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <button
+        <Button
           onClick={() => setSheet('charge')}
-          className="h-7 px-3 rounded-ds-control text-label font-bold flex items-center gap-1 border border-[var(--ds-primary-border)] text-ds-primary-text hover:bg-ds-primary-soft transition-colors"
+          variant="secondary" size="sm" className="flex items-center gap-1"
         >
           <BatteryCharging size={12} />
           开始充电
-        </button>
-        <button
+        </Button>
+        <Button
           onClick={() => setSheet('discharge')}
-          className="h-7 px-3 rounded-ds-control text-label font-bold flex items-center gap-1 border border-sky-200 text-sky-700 hover:bg-sky-50 transition-colors"
+          variant="tertiary" size="sm" className="flex items-center gap-1 text-sky-700"
         >
           <PlugZap size={12} />
           开始放电
-        </button>
-        <button
+        </Button>
+        <Button
           onClick={stop}
-          className="h-7 px-3 rounded-ds-control text-label font-bold flex items-center gap-1 border border-[var(--ds-danger-border)] text-ds-danger-text hover:bg-ds-danger-soft transition-colors"
+          variant="tertiary" size="sm" className="hover:!bg-ds-danger-soft hover:!text-ds-danger-text flex items-center gap-1"
         >
           <CircleStop size={12} />
           停止
-        </button>
+        </Button>
       </div>
 
       {sheet && (
@@ -553,12 +554,12 @@ const DeviceDataPanel: React.FC = () => {
             ))}
           </div>
           {device.kind !== 'charger' && device.kind !== 'gun' && (
-            <button
-              className="p-1.5 rounded-ds-block text-ds-disabled hover:text-ds-text-secondary hover:bg-ds-subtle transition-colors shrink-0"
+            <Button
+              variant="ghost" size="sm" className="shrink-0"
               title="编辑设备信息"
             >
               <Pencil size={14} />
-            </button>
+            </Button>
           )}
         </div>
 
@@ -606,12 +607,12 @@ const DeviceDataPanel: React.FC = () => {
             </div>
 
             <div className={`flex items-center gap-1 pb-1.5 ${innerTab === 'control' ? 'invisible' : ''}`}>
-              <button
+              <Button
                 onClick={() => shiftDate(-1)}
-                className="p-1 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
+                variant="ghost" size="sm"
               >
                 <ChevronRight size={14} className="rotate-180" />
-              </button>
+              </Button>
               <div className="flex items-center gap-1.5 px-2 h-7 rounded-ds-control border border-ds-border bg-ds-surface min-w-[142px]">
                 <CalendarRange size={12} className="text-ds-text-tertiary shrink-0" />
                 <input
@@ -621,12 +622,12 @@ const DeviceDataPanel: React.FC = () => {
                   className="text-body font-bold font-mono text-ds-text-primary bg-transparent outline-none w-full min-w-0"
                 />
               </div>
-              <button
+              <Button
                 onClick={() => shiftDate(1)}
-                className="p-1 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
+                variant="ghost" size="sm"
               >
                 <ChevronRight size={14} />
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -944,20 +945,20 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <Button
             onClick={() => flash(`已从网关重新读取 DO 口数量：${count} 路`)}
-            className="h-7 px-2.5 rounded-ds-control border border-ds-border text-label font-bold text-ds-text-secondary hover:bg-ds-subtle flex items-center gap-1"
+            variant="tertiary" size="sm" className="flex items-center gap-1"
           >
             <RefreshCw size={11} />
             重新读取
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={openNew}
-            className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-label font-bold flex items-center gap-1"
+            variant="ghost" size="sm" className="flex items-center gap-1"
           >
             <Plus size={12} />
             新建控制
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -967,13 +968,13 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
           <span className="text-label text-ds-disabled">
             选一个没用到的 DO 口，配上高/低电平各要做什么
           </span>
-          <button
+          <Button
             onClick={openNew}
-            className="mt-1.5 h-7 px-3 rounded-ds-control border border-[var(--ds-primary-border)] text-ds-primary-text text-label font-bold hover:bg-ds-primary-soft flex items-center gap-1"
+            variant="secondary" size="sm" className="mt-1.5 flex items-center gap-1"
           >
             <Plus size={12} />
             新建控制
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="shrink-0 overflow-auto rounded-ds-card border border-slate-100">
@@ -1065,20 +1066,20 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
 
                     <td className="px-4 py-2.5">
                       <div className="flex items-center justify-end gap-1">
-                        <button
+                        <Button
                           onClick={() => openEdit(c)}
-                          className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
+                          variant="ghost" size="sm"
                           title="编辑这条控制"
                         >
                           <Pencil size={13} />
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           onClick={() => remove(c)}
-                          className="p-1.5 rounded-ds-control text-ds-disabled hover:text-ds-danger-text hover:bg-ds-danger-soft"
+                          variant="ghost" size="sm"
                           title="删除这条控制，DO 口回收"
                         >
                           <Trash2 size={13} />
-                        </button>
+                        </Button>
                       </div>
                     </td>
                   </tr>
@@ -1118,12 +1119,12 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
               <span className="text-title font-black text-ds-text-primary">
                 {editing ? '编辑控制' : '新建控制'}
               </span>
-              <button
+              <Button
                 onClick={closeSheet}
-                className="p-1.5 rounded-ds-control text-ds-text-tertiary hover:text-ds-text-secondary hover:bg-ds-subtle"
+                variant="ghost" size="sm"
               >
                 <X size={14} />
-              </button>
+              </Button>
             </div>
 
             <div className="px-5 py-4 space-y-3.5">
@@ -1186,18 +1187,18 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
             </div>
 
             <div className="px-5 py-3 border-t border-slate-50 flex items-center justify-end gap-2">
-              <button
+              <Button
                 onClick={closeSheet}
-                className="h-7 px-3 rounded-ds-control border border-ds-border text-label font-bold text-ds-text-secondary hover:bg-ds-subtle"
+                variant="tertiary" size="sm"
               >
                 取消
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={submit}
-                className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-label font-bold"
+                variant="ghost" size="sm"
               >
                 保存
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -1650,7 +1651,7 @@ const ComparePanel: React.FC = () => {
                 有改动未生成
               </span>
             )}
-            <button
+            <Button
               onClick={() => {
                 const all = new Set<string>(expanded);
                 const walk = (nodes: DeviceNode[]) =>
@@ -1662,24 +1663,24 @@ const ComparePanel: React.FC = () => {
                 setExpanded(all);
                 flash('展开全部设备，在左侧勾选要对比的测点');
               }}
-              className="h-7 px-2.5 rounded-ds-control border border-ds-border text-body font-bold text-ds-text-secondary hover:bg-ds-subtle"
+              variant="tertiary" size="sm" className="text-body"
             >
               编辑已选
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={reset}
-              className="h-7 px-2.5 rounded-ds-control border border-ds-border text-body font-bold text-ds-text-secondary hover:bg-ds-subtle flex items-center gap-1"
+              variant="tertiary" size="sm" className="text-body flex items-center gap-1"
             >
               <RotateCcw size={11} />
               重置
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={applyChart}
-              className="h-7 px-3 rounded-ds-control bg-ds-primary hover:bg-ds-primary-hover text-white text-body font-bold flex items-center gap-1 transition-colors"
+              variant="ghost" size="sm" className="text-body flex items-center gap-1"
             >
               <Sparkles size={11} />
               生成图表
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -1848,13 +1849,13 @@ const ComparePanel: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-1">
-                  <button
+                  <Button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="h-6 px-2 rounded-ds-tag border border-ds-border text-label text-ds-text-secondary disabled:opacity-40 hover:bg-ds-subtle"
+                    variant="tertiary" size="sm"
                   >
                     上一页
-                  </button>
+                  </Button>
                   {pageButtons.map((b, i) =>
                     b === '...' ? (
                       <span key={`e${i}`} className="px-1 text-label text-ds-disabled">
@@ -1874,13 +1875,13 @@ const ComparePanel: React.FC = () => {
                       </button>
                     ),
                   )}
-                  <button
+                  <Button
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="h-6 px-2 rounded-ds-tag border border-ds-border text-label text-ds-text-secondary disabled:opacity-40 hover:bg-ds-subtle"
+                    variant="tertiary" size="sm"
                   >
                     下一页
-                  </button>
+                  </Button>
                   <span className="ml-1 flex items-center gap-1 text-label text-ds-text-tertiary">
                     跳至
                     <input

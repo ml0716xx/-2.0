@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 
 import React, { useState } from 'react';
 import { 
@@ -134,13 +135,13 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
         <div className="w-9 h-9 bg-[var(--ds-bg-elevated)] rounded-[10px] flex items-center justify-center text-[var(--ds-primary-text)] shrink-0 mb-1">
           <Settings className="w-5 h-5" />
         </div>
-        <button
+        <Button
           onClick={() => onToggleCompact?.(false)}
           title="展开菜单"
-          className="w-8 h-8 rounded-ds-block text-[var(--ds-text-tertiary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)] flex items-center justify-center"
+          variant="ghost" className="w-8 flex items-center justify-center"
         >
           <ChevronDown className="w-4 h-4 -rotate-90" />
-        </button>
+        </Button>
         <div className="w-8 h-px bg-black/[0.06] my-1" />
         <nav className="flex flex-col items-center gap-1 flex-1 overflow-y-auto scrollbar-none">
           {menuItems.map((item) => {
@@ -171,13 +172,13 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
         </div>
         <span className="text-lg font-semibold text-[var(--ds-text-primary)] tracking-tight">智能微网</span>
         {onToggleCompact && (
-          <button
+          <Button
             onClick={() => onToggleCompact(true)}
             title="收起为图标栏"
-            className="ml-auto w-7 h-7 rounded-ds-control text-[var(--ds-text-tertiary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)] flex items-center justify-center"
+            variant="ghost" size="sm" className="ml-auto w-7 flex items-center justify-center"
           >
             <ChevronDown className="w-4 h-4 rotate-90" />
-          </button>
+          </Button>
         )}
       </div>
 

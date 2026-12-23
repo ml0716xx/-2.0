@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from "react";
 import { 
   ArrowLeft, Plus, Trash2, Check, AlertCircle, 
@@ -767,13 +768,13 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
       {/* Top Header Bar */}
       <div className="bg-ds-surface border-b border-ds-border px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-ds-1">
         <div className="flex items-center gap-3">
-          <button
+          <Button
             onClick={onBack}
-            className="flex items-center gap-1 text-ds-text-secondary hover:text-ds-text-primary text-xs font-medium cursor-pointer transition-colors"
+            variant="ghost" size="sm" className="flex items-center gap-1"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回</span>
-          </button>
+          </Button>
           <div className="h-4 w-px bg-ds-border-2" />
           <div className="flex items-baseline gap-2">
             <h1 className="text-sm font-black text-ds-text-primary tracking-tight">
@@ -851,18 +852,18 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                     </div>
 
                     {/* Reset Button for this specific weather template */}
-                    <button
+                    <Button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleResetStrategy(item.key);
                       }}
-                      className="opacity-80 group-hover:opacity-100 hover:bg-slate-200/80 text-ds-text-secondary hover:text-ds-danger-text p-1 rounded-ds-tag transition-colors shrink-0 text-ds-caption flex items-center gap-0.5"
+                      variant="ghost" size="sm" className="opacity-80 group-hover:opacity-100 shrink-0 flex items-center gap-0.5"
                       title={`重置${item.label}模版为无策略`}
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span className="hidden sm:inline text-ds-caption">重置</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
               );
@@ -890,15 +891,15 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
 
             {/* Quick Reset Button on Right Header */}
             <div className="flex items-center gap-2">
-              <button
+              <Button
                 type="button"
                 onClick={() => handleResetStrategy(activeWeatherTab)}
-                className="flex items-center gap-1.5 text-xs font-bold text-ds-text-secondary hover:text-ds-danger-text bg-ds-subtle hover:bg-ds-danger-soft border border-ds-border hover:border-[var(--ds-danger-border)] px-3 py-1.5 rounded-ds-block transition-colors cursor-pointer"
+                variant="tertiary" size="sm" className="hover:!bg-ds-danger-soft hover:!text-ds-danger-text flex items-center gap-1.5"
                 title="重置当前天气策略为无策略"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-ds-text-secondary hover:text-ds-danger-text" />
                 <span>重置为无策略</span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -988,14 +989,14 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                 <label className="text-xs font-medium text-ds-text-secondary block">
                   选择已创建的策略模版
                 </label>
-                <button
+                <Button
                   type="button"
                   onClick={() => handleResetStrategy(activeWeatherTab)}
-                  className="text-ds-caption text-ds-text-secondary hover:text-ds-danger-text font-medium flex items-center gap-1 cursor-pointer transition-colors"
+                  variant="ghost" size="sm" className="flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>重置此天气模版为无策略</span>
-                </button>
+                </Button>
               </div>
               <div className="relative">
                 <select
@@ -1037,7 +1038,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
             </div>
 
             {currentActiveSelectionType === "manual" ? (
-              <button
+              <Button
                 onClick={() => {
                   const newPeriod: StrategyPeriodItem = {
                     id: `mp_${Date.now()}`,
@@ -1060,20 +1061,20 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                   setManualPeriods([...manualPeriods, newPeriod]);
                   showToast("已新增一个计划时段");
                 }}
-                className="flex items-center gap-1 text-xs font-bold text-[var(--ds-primary-text)] hover:text-ds-primary-text bg-ds-primary-soft px-3 py-1.5 rounded-ds-block border border-[var(--ds-primary-border)] transition-colors cursor-pointer"
+                variant="secondary" size="sm" className="flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 新增计划时段
-              </button>
+              </Button>
             ) : (
-              <button
+              <Button
                 type="button"
                 onClick={() => handleResetStrategy(activeWeatherTab)}
-                className="flex items-center gap-1 text-xs font-bold text-ds-text-secondary hover:text-ds-danger-text bg-ds-subtle hover:bg-ds-danger-soft px-3 py-1.5 rounded-ds-block border border-ds-border transition-colors cursor-pointer"
+                variant="tertiary" size="sm" className="hover:!bg-ds-danger-soft hover:!text-ds-danger-text flex items-center gap-1"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 重置策略模版
-              </button>
+              </Button>
             )}
           </div>
 
@@ -1090,7 +1091,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                 </p>
               </div>
               <div className="pt-2 flex items-center justify-center gap-3">
-                <button
+                <Button
                   type="button"
                   onClick={() => {
                     const defaultTemplateMap: Record<string, string> = {
@@ -1107,10 +1108,10 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                     }));
                     showToast("已恢复默认基准排期模版");
                   }}
-                  className="px-3.5 py-1.5 text-xs font-bold bg-ds-surface text-ds-primary-text border border-[var(--ds-primary-border)] hover:bg-ds-primary-soft rounded-ds-block transition-colors cursor-pointer shadow-ds-1"
+                  variant="secondary" size="sm"
                 >
                   恢复默认基准模版
-                </button>
+                </Button>
               </div>
             </div>
           ) : (
@@ -1141,15 +1142,15 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                       </div>
 
                       {currentActiveSelectionType === "manual" && (
-                        <button
+                        <Button
                           onClick={() => {
                             setManualPeriods(manualPeriods.filter(p => p.id !== period.id));
                           }}
-                          className="text-ds-text-tertiary hover:text-ds-danger-text transition-colors p-1"
+                          variant="ghost" size="sm"
                           title="删除该时段"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -1289,19 +1290,19 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
 
         {/* Right Action Buttons */}
         <div className="flex items-center gap-3">
-          <button
+          <Button
             onClick={onBack}
-            className="px-5 py-2 text-xs font-medium text-ds-text-primary hover:bg-ds-subtle rounded-ds-block transition-colors cursor-pointer border border-ds-border"
+            variant="tertiary" size="sm"
           >
             取消
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handleSaveAndExecuteSimulation}
-            className="px-6 py-2 text-xs font-bold bg-[var(--ds-primary)] hover:bg-[#00965b] text-white rounded-ds-block transition-all cursor-pointer shadow-ds-1 shadow-ds-1-100 flex items-center gap-1.5"
+            variant="primary" size="sm" className="flex items-center gap-1.5"
           >
             <Check className="w-4 h-4" />
             保存并重新模拟
-          </button>
+          </Button>
         </div>
       </div>
     </div>

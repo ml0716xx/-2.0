@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState, useMemo } from 'react';
 import { Search, RotateCcw, Download, Calendar, Info, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -576,32 +577,32 @@ export const RevenueReportPage: React.FC = () => {
           )}
 
           {/* Action Buttons */}
-          <button
+          <Button
             onClick={handleSearch}
-            className="bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-hover)] text-white text-xs px-4 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
+            variant="primary" size="sm" className="flex items-center gap-1"
           >
             <Search className="w-3.5 h-3.5" />
             <span>查询</span>
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={handleReset}
-            className="bg-ds-surface hover:bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] border border-[var(--ds-border-default)] text-xs px-4 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
+            variant="tertiary" size="sm" className="flex items-center gap-1"
           >
             <RotateCcw className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)]" />
             <span>重置</span>
-          </button>
+          </Button>
         </div>
 
         {/* Right Export Button */}
         <div>
-          <button
+          <Button
             onClick={handleExport}
-            className="bg-ds-surface hover:bg-[#f6ffed] text-[var(--ds-primary-text)] border border-[var(--ds-primary-border)] text-xs px-3.5 py-1.5 rounded-ds-control transition-colors flex items-center gap-1 cursor-pointer"
+            variant="secondary" size="sm" className="flex items-center gap-1"
           >
             <Download className="w-3.5 h-3.5" />
             <span>导出</span>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -968,13 +969,13 @@ export const RevenueReportPage: React.FC = () => {
         <div className="flex items-center gap-3">
           {/* Page buttons */}
           <div className="flex items-center gap-1">
-            <button
+            <Button
               onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
               disabled={currentPage === 1}
-              className="w-7 h-7 flex items-center justify-center border border-[var(--ds-border-default)] rounded-ds-control hover:border-[var(--ds-primary-border)] disabled:opacity-40 disabled:hover:border-[var(--ds-border-default)] cursor-pointer"
+              variant="secondary" size="sm" className="w-7 flex items-center justify-center disabled:hover:border-[var(--ds-border-default)]"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
+            </Button>
             {Array.from({ length: Math.max(1, totalPages) }, (_, i) => i + 1).map((pageNum) => (
               <button
                 key={pageNum}
@@ -988,13 +989,13 @@ export const RevenueReportPage: React.FC = () => {
                 {pageNum}
               </button>
             ))}
-            <button
+            <Button
               onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="w-7 h-7 flex items-center justify-center border border-[var(--ds-border-default)] rounded-ds-control hover:border-[var(--ds-primary-border)] disabled:opacity-40 disabled:hover:border-[var(--ds-border-default)] cursor-pointer"
+              variant="secondary" size="sm" className="w-7 flex items-center justify-center disabled:hover:border-[var(--ds-border-default)]"
             >
               <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            </Button>
           </div>
 
           {/* Page size select */}

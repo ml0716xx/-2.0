@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState } from 'react';
 import {
   Sun, Cloud, CloudSun, CloudRain, CloudSnow, CloudLightning, Wind,
@@ -223,18 +224,18 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
                     placeholder="请输入新策略名称"
                     className="flex-1 min-w-0 bg-ds-surface border border-[var(--ds-primary-border)] rounded-ds-card px-4 py-2.5 text-sm font-bold text-ds-text-primary outline-none focus:ring-2 ring-emerald-100"
                   />
-                  <button
+                  <Button
                     onClick={submitCreate}
-                    className="shrink-0 px-4 py-2.5 rounded-ds-card bg-ds-primary hover:bg-ds-primary-hover text-white text-ds-secondary font-black transition-colors"
+                    variant="ghost" size="sm" className="shrink-0"
                   >
                     新建并绑定
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => setCreating(false)}
-                    className="shrink-0 px-3.5 py-2.5 rounded-ds-card border border-ds-border bg-ds-surface text-ds-text-secondary text-ds-secondary font-bold hover:bg-ds-subtle transition-colors"
+                    variant="tertiary" size="sm" className="shrink-0"
                   >
                     取消
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
@@ -256,13 +257,13 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-text-tertiary pointer-events-none" />
                   </div>
-                  <button
+                  <Button
                     onClick={() => setCreating(true)}
-                    className="shrink-0 flex items-center gap-1 px-3.5 py-2.5 rounded-ds-card border border-emerald-100 bg-ds-primary-soft text-ds-primary-text text-ds-secondary font-black hover:bg-ds-primary-soft transition-colors"
+                    variant="secondary" size="sm" className="shrink-0 flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     新建
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>

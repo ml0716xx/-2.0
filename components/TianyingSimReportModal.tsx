@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    《天盈 AI 站点策略&收益体检报告》· 网页端弹窗
    --------------------------------------------------------------------------
@@ -158,15 +159,15 @@ export default function TianyingSimReportModal({
               >
                 稍后再说
               </button>
-              <button
+              <Button
                 type="button"
                 onClick={handleActivate}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-ds-block text-ds-body font-bold text-white shadow-ds-1 transition-all bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] hover:shadow-ds-2"
+                variant="primary" size="lg" className="flex items-center gap-2 hover:shadow-ds-2"
               >
                 <QrCode size={15} />
                 扫码开通 AI 智能调度
                 <ArrowRight size={14} />
-              </button>
+              </Button>
             </div>
           </div>
 

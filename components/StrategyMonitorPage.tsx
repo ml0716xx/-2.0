@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useMemo, useState } from 'react';
 import {
   ComposedChart,
@@ -370,13 +371,13 @@ const StrategyMonitorPage: React.FC = () => {
             </div>
           )}
           <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-block px-1 py-0.5">
-            <button className="p-1 text-ds-text-tertiary hover:text-ds-text-secondary">
+            <Button variant="ghost" size="sm">
               <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
+            </Button>
             <span className="text-xs font-bold text-ds-text-primary px-1.5">{date}</span>
-            <button className="p-1 text-ds-text-tertiary hover:text-ds-text-secondary">
+            <Button variant="ghost" size="sm">
               <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

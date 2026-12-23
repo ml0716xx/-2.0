@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Info, Save, AlertCircle } from 'lucide-react';
 import { DEMAND_SYNC_EVENT, readDemandConfig, subscribeDemandConfig } from './demandSettings';
@@ -541,19 +542,19 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
 
       {/* 底部操作按钮 */}
       <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-6">
-        <button
+        <Button
           onClick={handleCancel}
-          className="px-6 py-2 bg-ds-surface border border-ds-border text-ds-text-secondary rounded-ds-card font-bold text-sm hover:bg-ds-subtle transition-all shadow-ds-1 cursor-pointer"
+          variant="tertiary" size="lg"
         >
           取消
-        </button>
-        <button
+        </Button>
+        <Button
           onClick={handleSave}
-          className="px-6 py-2 bg-ds-primary-hover hover:bg-emerald-700 text-white rounded-ds-card font-bold text-sm transition-all shadow-ds-2 shadow-ds-1-100 flex items-center gap-2 cursor-pointer"
+          variant="ghost" size="lg" className="flex items-center gap-2"
         >
           <Save className="w-4 h-4" />
           保存
-        </button>
+        </Button>
       </div>
 
       {/* 吐司弹窗 */}

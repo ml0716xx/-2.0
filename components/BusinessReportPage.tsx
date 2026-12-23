@@ -1,3 +1,4 @@
+import { Button } from '../design-system/components';
 /* ==========================================================================
    智能报告 · 经营分析报告
    --------------------------------------------------------------------------
@@ -418,22 +419,22 @@ function AiHeroPresale({
               </li>
             ))}
           </ul>
-          <button
+          <Button
             type="button"
             onClick={onActivate}
-            className="mt-3.5 w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold bg-[var(--ds-primary)] hover:bg-[var(--ds-primary-text)] transition-colors"
+            variant="primary" size="sm" className="mt-3.5 w-full flex items-center justify-center gap-1.5"
           >
             <QrCode size={14} />
             扫码免费开通
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={onOpenSimReport}
-            className="mt-2 w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-ds-block text-ds-caption font-bold text-white/80 border border-white/20 hover:bg-white/10 transition-colors"
+            variant="tertiary" size="sm" className="mt-2 w-full flex items-center justify-center gap-1.5"
           >
             查看体检报告
             <ArrowRight size={12} />
-          </button>
+          </Button>
         </div>
       </div>
     </div>
@@ -831,13 +832,13 @@ export default function BusinessReportPage({
 
         <div className="flex items-center gap-2">
           {/* 页头不再放开通按钮：正文末尾的引导条已有「扫码免费开通」，两处重复 */}
-          <button
+          <Button
             type="button"
-            className="flex items-center gap-1.5 px-4 py-1.5 text-sm font-bold rounded-ds-control border border-[var(--ds-bg-subtle)] text-[var(--ds-text-primary)] hover:bg-[#F7F9FB] transition-colors"
+            variant="tertiary" size="lg" className="flex items-center gap-1.5"
           >
             <Download className="w-4 h-4" />
             导出报告
-          </button>
+          </Button>
         </div>
       </div>
 
