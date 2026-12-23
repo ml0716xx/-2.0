@@ -18,6 +18,8 @@ export interface DSInputProps extends React.InputHTMLAttributes<HTMLInputElement
   onClear?: () => void;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
+  /** 外层容器类名，默认 w-full；用于覆盖宽度等布局约束 */
+  wrapperClassName?: string;
 }
 
 /** Input · 6 态：default / hover / active / focus / disabled / loading；另支持 invalid 与 clearable */
@@ -30,12 +32,13 @@ export const Input: React.FC<DSInputProps> = ({
   prefix,
   suffix,
   className,
+  wrapperClassName,
   disabled,
   ...rest
 }) => {
   const isDisabled = disabled || loading;
   return (
-    <div className={cx('relative inline-flex items-center w-full', isDisabled && 'opacity-45')}>
+    <div className={cx('relative inline-flex items-center w-full', wrapperClassName, isDisabled && 'opacity-45')}>
       {prefix && <span className="absolute left-2.5 text-ds-text-3 pointer-events-none flex items-center">{prefix}</span>}
       <input
         disabled={isDisabled}
@@ -68,6 +71,7 @@ export interface DSSelectProps extends React.SelectHTMLAttributes<HTMLSelectElem
   size?: DSControlSize;
   invalid?: boolean;
   options?: Array<{ label: string; value: string; disabled?: boolean }>;
+  wrapperClassName?: string;
 }
 
 /** Select · 统一高度、圆角、焦点环与禁用态 */
@@ -76,10 +80,11 @@ export const Select: React.FC<DSSelectProps> = ({
   invalid = false,
   options,
   className,
+  wrapperClassName,
   children,
   ...rest
 }) => (
-  <div className="relative inline-flex items-center w-full">
+  <div className={cx('relative inline-flex items-center w-full', wrapperClassName)}>
     <select
       className={cx(
         DS_CONTROL,

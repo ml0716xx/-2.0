@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 import React, { useState, useRef } from 'react';
 import {
   Layers,
@@ -1023,17 +1023,17 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-ds-text-primary whitespace-nowrap">拓扑方案:</span>
             <div className="relative">
-              <select
+              <Select
                 value={dropdownSchemeId}
                 onChange={(e) => setDropdownSchemeId(e.target.value)}
-                className="text-xs font-semibold bg-ds-subtle hover:bg-ds-subtle border border-ds-border rounded-ds-card px-3 py-1.5 pr-8 text-ds-text-primary focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer"
+                size="sm" className="!pr-8"
               >
                 {TOPOLOGY_SCHEMES.map((scheme) => (
                   <option key={scheme.id} value={scheme.id}>
                     {scheme.name} {scheme.id === selectedSchemeId ? ' (当前运行)' : ''}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <Button
@@ -1120,12 +1120,12 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               {/* Search input */}
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-ds-text-tertiary absolute left-2.5 top-1/2 -translate-y-1/2" />
-                <input
+                <Input
                   type="text"
                   placeholder="搜索拓扑内设备..."
                   value={treeSearchTerm}
                   onChange={(e) => setTreeSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-ds-subtle border border-ds-border rounded-ds-card text-xs text-ds-text-primary placeholder:text-ds-text-tertiary focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:bg-ds-surface transition-all"
+                  size="sm" wrapperClassName="w-full" className="!pl-8"
                 />
                 {treeSearchTerm && (
                   <button 

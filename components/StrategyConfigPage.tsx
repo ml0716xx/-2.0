@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { 
@@ -946,21 +946,21 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                         {isEditing ? (
                           <div className="flex items-center gap-3">
                             <div className="relative flex-1">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={block.startTime} 
                                 onChange={(e) => updateBlockValue(block.id, 'startTime', e.target.value)}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold focus:ring-2 ring-emerald-100 outline-none pr-10 font-mono" 
+                                size="lg" wrapperClassName="w-full" className="!pr-10" 
                               />
                               <Clock className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-disabled" />
                             </div>
                             <span className="text-ds-disabled font-bold">~</span>
                             <div className="relative flex-1">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={block.endTime} 
                                 onChange={(e) => updateBlockValue(block.id, 'endTime', e.target.value)}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold focus:ring-2 ring-emerald-100 outline-none pr-10 font-mono" 
+                                size="lg" wrapperClassName="w-full" className="!pr-10" 
                               />
                               <Clock className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-disabled" />
                             </div>
@@ -970,7 +970,7 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                       <div className="col-span-12 xl:col-span-6 space-y-4">
                         <label className="text-ds-caption font-black text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2">全局逆流限额阈值</label>
                         <div className="relative">
-                          <input disabled={!isEditing} type="number" placeholder="请输入数值" value={block.threshold} onChange={(e) => updateBlockValue(block.id, 'threshold', e.target.value)} className="w-full bg-ds-surface border border-ds-border disabled:bg-transparent disabled:border-transparent rounded-ds-card px-4 py-3 text-sm font-bold focus:ring-2 ring-emerald-100 outline-none pr-12" />
+                          <Input disabled={!isEditing} type="number" placeholder="请输入数值" value={block.threshold} onChange={(e) => updateBlockValue(block.id, 'threshold', e.target.value)} size="lg" wrapperClassName="w-full" />
                           <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ds-text-tertiary font-bold uppercase">kW</span>
                         </div>
                       </div>
@@ -983,14 +983,14 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                             储能放电预留容量
                             {isEditing && <div className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></div>}
                           </div>
-                          {isEditing ? <div className="flex items-center gap-2"><input type="number" value={block.reserveDischarge} onChange={(e) => updateBlockValue(block.id, 'reserveDischarge', e.target.value)} className="w-24 bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs font-black focus:ring-2 ring-emerald-100 outline-none" /><span className="text-xs text-ds-text-tertiary font-bold">%</span></div> : <div className="text-sm font-black text-ds-primary-text">{block.reserveDischarge}%</div>}
+                          {isEditing ? <div className="flex items-center gap-2"><Input type="number" value={block.reserveDischarge} onChange={(e) => updateBlockValue(block.id, 'reserveDischarge', e.target.value)} size="sm" wrapperClassName="w-24" /><span className="text-xs text-ds-text-tertiary font-bold">%</span></div> : <div className="text-sm font-black text-ds-primary-text">{block.reserveDischarge}%</div>}
                         </div>
                         <div className="space-y-1 text-right">
                           <div className="text-ds-caption font-black text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2 justify-end">
                             {isEditing && <div className="w-1.5 h-1.5 rounded-full bg-ds-warning animate-pulse"></div>}
                             储能充电预留容量
                           </div>
-                          {isEditing ? <div className="flex items-center gap-2 justify-end"><input type="number" value={block.reserveCharge} onChange={(e) => updateBlockValue(block.id, 'reserveCharge', e.target.value)} className="w-24 bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs font-black focus:ring-2 ring-emerald-100 outline-none" /><span className="text-xs text-ds-text-tertiary font-bold">%</span></div> : <div className="text-sm font-black text-ds-warning-text">{block.reserveCharge}%</div>}
+                          {isEditing ? <div className="flex items-center gap-2 justify-end"><Input type="number" value={block.reserveCharge} onChange={(e) => updateBlockValue(block.id, 'reserveCharge', e.target.value)} size="sm" wrapperClassName="w-24" /><span className="text-xs text-ds-text-tertiary font-bold">%</span></div> : <div className="text-sm font-black text-ds-warning-text">{block.reserveCharge}%</div>}
                         </div>
                       </div>
                       <div className="relative pt-6 pb-2 select-none" ref={socContainerRef}>
@@ -1035,9 +1035,9 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                         <label className="text-ds-caption font-black text-ds-text-tertiary uppercase tracking-widest flex items-center gap-2"><span className="text-ds-danger-text">*</span> 主算法调度策略</label>
                         {isEditing ? (
                           <div className="relative">
-                            <select value={block.strategyType} onChange={(e) => updateBlockValue(block.id, 'strategyType', e.target.value)} className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold focus:ring-2 ring-emerald-100 outline-none appearance-none transition-all shadow-ds-1">
+                            <Select value={block.strategyType} onChange={(e) => updateBlockValue(block.id, 'strategyType', e.target.value)} size="lg" wrapperClassName="w-full">
                               {strategyTypes.map(t => <option key={t} value={t}>{t}</option>)}
-                            </select>
+                            </Select>
                             <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-text-tertiary pointer-events-none" />
                           </div>
                         ) : <div className="inline-flex px-4 py-2 rounded-ds-card text-xs font-black bg-ds-primary-soft text-ds-primary-text border border-emerald-100 shadow-ds-1">{block.strategyType}</div>}
@@ -1056,14 +1056,14 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                                  <div>
                                    <label className="block text-xs font-bold text-ds-text-secondary uppercase tracking-widest mb-2">允许充电偏移量</label>
                                    <div className="relative">
-                                      <input 
+                                      <Input 
                                         type="number" 
                                         value={block.chargeOffset || ''} 
                                         onChange={(e) => updateBlockValue(block.id, 'chargeOffset', e.target.value)} 
                                         onFocus={() => isEditing && setFocusedThresholdBlockId(block.id)}
                                         onBlur={() => setFocusedThresholdBlockId(null)}
                                         disabled={!isEditing}
-                                        className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold focus:ring-2 ring-emerald-100 outline-none transition-all shadow-ds-1 disabled:bg-ds-subtle disabled:text-ds-text-secondary" 
+                                        size="lg" wrapperClassName="w-full" 
                                       />
                                       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ds-text-tertiary font-bold">kW</span>
                                    </div>
@@ -1074,14 +1074,14 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                                  <div>
                                    <label className="block text-xs font-bold text-ds-text-secondary uppercase tracking-widest mb-2">允许放电偏移量</label>
                                    <div className="relative">
-                                      <input 
+                                      <Input 
                                         type="number" 
                                         value={block.dischargeOffset || ''} 
                                         onChange={(e) => updateBlockValue(block.id, 'dischargeOffset', e.target.value)} 
                                         onFocus={() => isEditing && setFocusedThresholdBlockId(block.id)}
                                         onBlur={() => setFocusedThresholdBlockId(null)}
                                         disabled={!isEditing}
-                                        className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold focus:ring-2 ring-emerald-100 outline-none transition-all shadow-ds-1 disabled:bg-ds-subtle disabled:text-ds-text-secondary" 
+                                        size="lg" wrapperClassName="w-full" 
                                       />
                                       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ds-text-tertiary font-bold">kW</span>
                                    </div>

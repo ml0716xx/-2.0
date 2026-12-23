@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Select } from '../design-system/components';
 import React, { useMemo, useState } from 'react';
 import {
   ComposedChart,
@@ -356,17 +356,17 @@ const StrategyMonitorPage: React.FC = () => {
         <div className="flex items-center gap-2">
           {viewTab === 'single' && (
             <div className="relative">
-              <select
+              <Select
                 value={strategy}
                 onChange={(e) => setStrategy(e.target.value)}
-                className="appearance-none bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-7 py-1.5 text-xs font-bold text-ds-text-primary outline-none cursor-pointer hover:border-ds-border-2"
+                size="sm" className="!pr-7"
               >
                 {Object.keys(STRATEGY_PLANS).map((k) => (
                   <option key={k} value={k}>
                     {k}
                   </option>
                 ))}
-              </select>
+              </Select>
               <ChevronRight className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
             </div>
           )}
@@ -388,17 +388,17 @@ const StrategyMonitorPage: React.FC = () => {
           <div className="flex items-center gap-3 mb-4 flex-wrap">
             <span className="text-xs font-bold text-ds-text-secondary">监控范围</span>
             <div className="relative">
-              <select
+              <Select
                 value={scope}
                 onChange={(e) => setScope(e.target.value)}
-                className="appearance-none bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-7 py-1.5 text-xs font-bold text-ds-text-primary outline-none cursor-pointer hover:border-ds-border-2 min-w-[92px]"
+                size="sm" wrapperClassName="min-w-[92px]" className="!pr-7"
               >
                 {['全站', '光伏区域', '储能区域', '充电桩'].map((s) => (
                   <option key={s} value={s}>
                     {s}
                   </option>
                 ))}
-              </select>
+              </Select>
               <ChevronRight className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
             </div>
             <span className="text-ds-caption text-ds-text-tertiary font-medium">

@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 import React, { useState } from "react";
 import {
   ArrowLeft, Plus, Trash2, Check, AlertCircle,
@@ -935,19 +935,19 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                     <div className="lg:col-span-2">
                       <label className="text-ds-caption font-medium text-ds-text-secondary block mb-1.5">选择策略模版</label>
                       <div className="relative">
-                        <select
+                        <Select
                           value={selected.templateId}
                           onChange={(e) => {
                             const tplId = e.target.value;
                             const tpl = PRESET_TEMPLATES.find((t) => t.id === tplId) || null;
                             updateItem(selected.id, { templateId: tplId, name: tpl ? tpl.name : selected.name });
                           }}
-                          className="w-full appearance-none bg-ds-surface border border-ds-border hover:border-ds-border-2 text-ds-text-primary text-xs font-medium rounded-ds-block px-3 py-2.5 pr-8 outline-none cursor-pointer transition-colors shadow-ds-1"
+                          size="lg" wrapperClassName="w-full" className="!pr-8"
                         >
                           {PRESET_TEMPLATES.filter((t) => t.id !== "tpl_none").map((tpl) => (
                             <option key={tpl.id} value={tpl.id}>{tpl.name}</option>
                           ))}
-                        </select>
+                        </Select>
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-ds-text-tertiary">
                           <ChevronDown className="w-4 h-4" />
                         </div>
@@ -958,11 +958,11 @@ const StrategyRunConfigPage: React.FC<StrategyRunConfigPageProps> = ({
                       {/* 手动自定义：需要命名 */}
                       <div>
                         <label className="text-ds-caption font-medium text-ds-text-secondary block mb-1.5">策略名称</label>
-                        <input
+                        <Input
                           value={selected.name}
                           onChange={(e) => updateItem(selected.id, { name: e.target.value })}
                           placeholder="请输入策略名称"
-                          className="w-full bg-ds-surface border border-ds-border hover:border-ds-border-2 text-ds-text-primary text-xs font-medium rounded-ds-block px-3 py-2.5 outline-none transition-colors shadow-ds-1 focus:border-emerald-400"
+                          size="lg" wrapperClassName="w-full"
                         />
                       </div>
                       <div className="flex items-end pb-1">

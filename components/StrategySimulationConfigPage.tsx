@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Select } from '../design-system/components';
 import React, { useState } from "react";
 import { 
   ArrowLeft, Plus, Trash2, Check, AlertCircle, 
@@ -999,7 +999,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                 </Button>
               </div>
               <div className="relative">
-                <select
+                <Select
                   value={currentActiveTemplateId}
                   onChange={(e) => {
                     const newId = e.target.value;
@@ -1008,14 +1008,14 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                       [activeWeatherTab]: { ...prev[activeWeatherTab], templateId: newId }
                     }));
                   }}
-                  className="w-full appearance-none bg-ds-surface border border-ds-border hover:border-ds-border-2 text-ds-text-primary text-xs font-medium rounded-ds-block px-3 py-2.5 pr-8 outline-none cursor-pointer transition-colors shadow-ds-1"
+                  size="lg" wrapperClassName="w-full" className="!pr-8"
                 >
                   {PRESET_TEMPLATES.map(tpl => (
                     <option key={tpl.id} value={tpl.id}>
                       {tpl.name}
                     </option>
                   ))}
-                </select>
+                </Select>
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-ds-text-tertiary">
                   <ChevronDown className="w-4 h-4" />
                 </div>

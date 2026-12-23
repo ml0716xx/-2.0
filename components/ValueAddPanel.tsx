@@ -1,3 +1,4 @@
+import { Input } from '../design-system/components';
 /* ==========================================================================
    策略配置 · 增值服务
    --------------------------------------------------------------------------
@@ -131,13 +132,13 @@ const ValueAddPanel: React.FC = () => {
             <div className="mt-3 flex items-center gap-3">
               <span className="text-ds-caption font-bold text-ds-text-secondary w-[72px] shrink-0">经济性阈值</span>
               <div className="relative w-[160px]">
-                <input
+                <Input
                   type="number"
                   inputMode="decimal"
                   value={ecoThreshold}
                   placeholder="---"
                   onChange={(e) => changeThreshold(e.target.value)}
-                  className="w-full bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-14 py-1.5 text-sm font-bold text-ds-text-primary outline-none font-mono placeholder:text-ds-disabled placeholder:font-normal focus:ring-2 ring-emerald-100"
+                  size="lg" wrapperClassName="w-full" className="!pr-14"
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-bold">
                   元/kWh
@@ -188,7 +189,7 @@ const ValueAddPanel: React.FC = () => {
                 <div className="shrink-0">
                   <div className="text-ds-caption font-bold text-ds-text-secondary mb-1.5">治理前阈值</div>
                   <div className="relative w-[124px]">
-                    <input
+                    <Input
                       type="number"
                       inputMode="decimal"
                       value={draft}
@@ -196,7 +197,7 @@ const ValueAddPanel: React.FC = () => {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') saveBaseline();
                       }}
-                      className="w-full bg-ds-surface border border-ds-border rounded-ds-block pl-3 pr-10 py-1.5 text-sm font-bold text-ds-text-primary outline-none font-mono focus:ring-2 ring-emerald-100"
+                      size="lg" wrapperClassName="w-full" className="!pr-10"
                     />
                     <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-bold">
                       kW

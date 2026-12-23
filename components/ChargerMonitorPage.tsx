@@ -1,4 +1,4 @@
-import { Button, LinkButton } from '../design-system/components';
+import { Button, DatePicker, LinkButton, Select } from '../design-system/components';
 /* ==========================================================================
    系统监控 · 充电桩监控
    --------------------------------------------------------------------------
@@ -213,12 +213,12 @@ const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title,
           <span className="text-ds-h3 font-black text-ds-text-primary">历史数据</span>
           <div className="flex items-center gap-3">
             <span className="text-ds-secondary text-ds-text-tertiary">{title}</span>
-            <input
+            <DatePicker
               type="date"
               value={date}
               max={today}
               onChange={(e) => e.target.value && setDate(e.target.value)}
-              className="h-7 px-2 rounded-ds-control border border-ds-border bg-ds-surface text-ds-secondary font-mono text-ds-text-primary outline-none focus:border-emerald-400"
+              size="sm" className="!h-7"
             />
             <Button
               onClick={onClose}
@@ -1007,20 +1007,20 @@ const AnalysisPanel: React.FC = () => {
         <PileSelect label="充电枪" value={gunIds} onChange={setGunIds} options={guns} />
         <div className="flex items-center">
           <span className="text-ds-secondary text-ds-text-secondary mr-2">统计周期</span>
-          <input
+          <DatePicker
             type="date"
             value={from}
             max={yesterday}
             onChange={(e) => setFrom(e.target.value)}
-            className="h-7 px-2 rounded-ds-control border border-ds-border text-ds-secondary font-mono text-ds-text-primary outline-none focus:border-emerald-400"
+            size="sm" className="!h-7"
           />
           <span className="mx-1.5 text-ds-disabled text-ds-secondary">~</span>
-          <input
+          <DatePicker
             type="date"
             value={to}
             max={yesterday}
             onChange={(e) => setTo(e.target.value)}
-            className="h-7 px-2 rounded-ds-control border border-ds-border text-ds-secondary font-mono text-ds-text-primary outline-none focus:border-emerald-400"
+            size="sm" className="!h-7"
           />
           {spanError && <span className="ml-2 text-ds-secondary text-ds-warning-text">{spanError}</span>}
         </div>
@@ -1087,15 +1087,15 @@ const AnalysisPanel: React.FC = () => {
           <span className="text-ds-body font-bold text-ds-text-primary">充放电数据统计</span>
           <div className="flex items-center gap-2">
             <span className="text-ds-secondary text-ds-text-secondary">时间颗粒度</span>
-            <select
+            <Select
               value={gran}
               onChange={(e) => setGran(Number(e.target.value) as Granularity)}
-              className="h-7 px-2 rounded-ds-control border border-ds-border bg-ds-surface text-ds-secondary text-ds-text-primary outline-none focus:border-emerald-400"
+              size="sm" className="!h-7"
             >
               <option value={15}>15分钟</option>
               <option value={30}>30分钟</option>
               <option value={60}>60分钟</option>
-            </select>
+            </Select>
           </div>
         </div>
 

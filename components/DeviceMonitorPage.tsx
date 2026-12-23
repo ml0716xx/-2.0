@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 /* ==========================================================================
    监控中心 · 设备监控
    --------------------------------------------------------------------------
@@ -241,7 +241,7 @@ const PowerModal: React.FC<{
               {mode === 'charge' ? '充电' : '放电'}功率（kW）
               <span className="ml-1.5 font-normal text-ds-disabled">选填</span>
             </label>
-            <input
+            <Input
               autoFocus
               value={val}
               onChange={(e) => {
@@ -250,7 +250,7 @@ const PowerModal: React.FC<{
               }}
               onKeyDown={(e) => e.key === 'Enter' && submit()}
               placeholder={`默认按额定功率 ${ratedKw} kW 执行`}
-              className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
+              size="sm" wrapperClassName="w-full" className="!h-8"
             />
             {err && <div className="mt-1.5 text-label font-bold text-ds-warning-text">{err}</div>}
           </div>
@@ -1130,11 +1130,11 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
             <div className="px-5 py-4 space-y-3.5">
               <div>
                 <label className="block text-label font-bold text-ds-text-secondary mb-1">控制名称</label>
-                <input
+                <Input
                   value={draft.name}
                   onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
                   placeholder="如：1 号补光灯"
-                  className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
+                  size="sm" wrapperClassName="w-full" className="!h-8"
                 />
               </div>
 
@@ -1145,36 +1145,36 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                     只剩 {freePorts.length} 个没用到的口
                   </span>
                 </label>
-                <select
+                <Select
                   value={draft.port}
                   onChange={(e) => setDraft((d) => ({ ...d, port: e.target.value }))}
-                  className="h-8 w-full px-2 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400 bg-ds-surface"
+                  size="sm" wrapperClassName="w-full" className="!h-8"
                 >
                   {freePorts.map((p) => (
                     <option key={p} value={p}>
                       {p}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-label font-bold text-ds-text-secondary mb-1">高电平动作</label>
-                  <input
+                  <Input
                     value={draft.high}
                     onChange={(e) => setDraft((d) => ({ ...d, high: e.target.value }))}
                     placeholder="如：开灯"
-                    className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
+                    size="sm" wrapperClassName="w-full" className="!h-8"
                   />
                 </div>
                 <div>
                   <label className="block text-label font-bold text-ds-text-secondary mb-1">低电平动作</label>
-                  <input
+                  <Input
                     value={draft.low}
                     onChange={(e) => setDraft((d) => ({ ...d, low: e.target.value }))}
                     placeholder="如：关灯"
-                    className="h-8 w-full px-2.5 rounded-ds-control border border-ds-border text-body text-ds-text-primary outline-none focus:border-emerald-400"
+                    size="sm" wrapperClassName="w-full" className="!h-8"
                   />
                 </div>
               </div>
@@ -1301,11 +1301,11 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
         <div className="text-title font-black text-ds-text-primary mb-2">设备列表</div>
         <div className="relative">
           <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-ds-disabled" />
-          <input
+          <Input
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜索设备名称或 SN"
-            className="w-full h-7 pl-7 pr-2 rounded-ds-control border border-ds-border bg-ds-surface text-body text-ds-text-primary placeholder:text-ds-disabled outline-none focus:border-emerald-400"
+            size="sm" wrapperClassName="w-full" className="!h-7 !pl-7"
           />
         </div>
       </div>
@@ -1563,23 +1563,23 @@ const ComparePanel: React.FC = () => {
           <div className="text-title font-black text-ds-text-primary mb-2">站点设备</div>
           <div className="rounded-ds-card border border-ds-border bg-ds-subtle p-2 space-y-1.5">
             <div className="text-label font-bold text-ds-text-tertiary">快速选择站点</div>
-            <select
+            <Select
               value={zone}
               onChange={(e) => setZone(e.target.value)}
-              className="w-full h-7 px-1.5 rounded-ds-control border border-ds-border bg-ds-surface text-body text-ds-text-primary outline-none focus:border-emerald-400"
+              size="sm" wrapperClassName="w-full" className="!h-7"
             >
               {Object.keys(ZONE_DEVICES).map((z) => (
                 <option key={z} value={z}>
                   {z}
                 </option>
               ))}
-            </select>
-            <select
+            </Select>
+            <Select
               value=""
               onChange={(e) => {
                 if (e.target.value) applyQuickPick(e.target.value);
               }}
-              className="w-full h-7 px-1.5 rounded-ds-control border border-ds-border bg-ds-surface text-body text-ds-text-secondary outline-none focus:border-emerald-400"
+              size="sm" wrapperClassName="w-full" className="!h-7"
             >
               <option value="">快速选择测点（多设备）</option>
               {QUICK_PICKS.map((q) => (
@@ -1587,7 +1587,7 @@ const ComparePanel: React.FC = () => {
                   {q.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
 
@@ -1606,18 +1606,18 @@ const ComparePanel: React.FC = () => {
           <div className="flex-[2] min-w-[392px]">
             <div className="text-label font-bold text-ds-text-tertiary mb-1">统计周期</div>
             <div className="flex items-center gap-1.5">
-              <input
+              <Input
                 type="datetime-local"
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
-                className="h-7 w-[176px] shrink-0 px-1.5 rounded-ds-control border border-ds-border text-label font-mono text-ds-text-primary outline-none focus:border-emerald-400"
+                size="sm" wrapperClassName="w-[176px] shrink-0" className="!h-7"
               />
               <span className="text-ds-disabled text-body">~</span>
-              <input
+              <Input
                 type="datetime-local"
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
-                className="h-7 w-[176px] shrink-0 px-1.5 rounded-ds-control border border-ds-border text-label font-mono text-ds-text-primary outline-none focus:border-emerald-400"
+                size="sm" wrapperClassName="w-[176px] shrink-0" className="!h-7"
               />
             </div>
           </div>
@@ -1832,20 +1832,20 @@ const ComparePanel: React.FC = () => {
                     共 <b className="text-ds-text-secondary font-mono">{TOTAL_COMPARE_ROWS}</b> 条记录 /{' '}
                     <b className="text-ds-text-secondary font-mono">{totalPages}</b> 页
                   </span>
-                  <select
+                  <Select
                     value={pageSize}
                     onChange={(e) => {
                       setPageSize(Number(e.target.value));
                       setPage(1);
                     }}
-                    className="h-6 px-1 rounded-ds-tag border border-ds-border text-label text-ds-text-secondary outline-none"
+                    size="sm" className="!h-6"
                   >
                     {[10, 20, 50].map((n) => (
                       <option key={n} value={n}>
                         {n} 条/页
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
 
                 <div className="flex items-center gap-1">
@@ -1884,7 +1884,7 @@ const ComparePanel: React.FC = () => {
                   </Button>
                   <span className="ml-1 flex items-center gap-1 text-label text-ds-text-tertiary">
                     跳至
-                    <input
+                    <Input
                       value={jump}
                       onChange={(e) => setJump(e.target.value.replace(/\D/g, ''))}
                       onKeyDown={(e) => {
@@ -1893,7 +1893,7 @@ const ComparePanel: React.FC = () => {
                           setJump('');
                         }
                       }}
-                      className="w-9 h-6 px-1 rounded-ds-tag border border-ds-border text-center font-mono text-ds-text-secondary outline-none focus:border-emerald-400"
+                      size="sm" wrapperClassName="w-9" className="!h-6 !text-center"
                     />
                     页
                   </span>

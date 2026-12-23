@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 import React, { useState, useMemo } from 'react';
 import { Search, RotateCcw, Download, Calendar, Info, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -522,48 +522,48 @@ export const RevenueReportPage: React.FC = () => {
           {/* 统计指标 */}
           <div className="flex items-center gap-2">
             <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计指标:</span>
-            <select
+            <Select
               value={selectedMetric}
               onChange={(e) => {
                 setSelectedMetric(e.target.value);
                 setIsCriteriaModified(true);
               }}
-              className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control px-3 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] min-w-[140px]"
+              size="sm" wrapperClassName="min-w-[140px]"
             >
               <option value="全部">全部</option>
               <option value="光伏收益">光伏收益</option>
               <option value="储能收益">储能收益</option>
               <option value="充电站收益">充电站收益</option>
-            </select>
+            </Select>
           </div>
 
           {/* 时间单位 */}
           <div className="flex items-center gap-2">
             <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">时间单位:</span>
-            <select
+            <Select
               value={timeUnit}
               onChange={(e) => handleTimeUnitChange(e.target.value as any)}
-              className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control px-3 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] min-w-[80px]"
+              size="sm" wrapperClassName="min-w-[80px]"
             >
               <option value="小时">小时</option>
               <option value="日">日</option>
               <option value="月">月</option>
               <option value="年">年</option>
-            </select>
+            </Select>
           </div>
 
           {/* 统计周期 */}
           <div className="flex items-center gap-2">
             <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计周期:</span>
             <div className="relative">
-              <input
+              <Input
                 type="text"
                 value={dateRange}
                 onChange={(e) => {
                   setDateRange(e.target.value);
                   setIsCriteriaModified(true);
                 }}
-                className="bg-ds-surface border border-[var(--ds-border-default)] rounded-ds-control pl-3 pr-8 py-1.5 text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)] w-52"
+                size="sm" wrapperClassName="w-52" className="!pr-8"
               />
               <Calendar className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -999,23 +999,23 @@ export const RevenueReportPage: React.FC = () => {
           </div>
 
           {/* Page size select */}
-          <select
+          <Select
             value={pageSize}
             onChange={(e) => {
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="border border-[var(--ds-border-default)] rounded-ds-control px-2 py-1 bg-ds-surface text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)]"
+            size="sm"
           >
             <option value={10}>10 条/页</option>
             <option value={20}>20 条/页</option>
             <option value={50}>50 条/页</option>
-          </select>
+          </Select>
 
           {/* Jump to page */}
           <div className="flex items-center gap-1.5">
             <span>跳至</span>
-            <input
+            <Input
               type="text"
               value={jumpPageInput}
               onChange={(e) => setJumpPageInput(e.target.value)}
@@ -1027,7 +1027,7 @@ export const RevenueReportPage: React.FC = () => {
                   }
                 }
               }}
-              className="w-10 h-7 border border-[var(--ds-border-default)] rounded-ds-control text-center text-xs text-[var(--ds-text-primary)] focus:outline-none focus:border-[var(--ds-primary-border)]"
+              size="sm" wrapperClassName="w-10" className="!h-7 !text-center"
             />
             <span>页</span>
           </div>

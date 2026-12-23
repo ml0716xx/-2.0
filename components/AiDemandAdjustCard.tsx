@@ -1,3 +1,4 @@
+import { Input } from '../design-system/components';
 /* ==========================================================================
    天盈AI专业版详情 · AI 需量调整
    --------------------------------------------------------------------------
@@ -103,11 +104,11 @@ const AiDemandAdjustCard: React.FC = () => {
               </span>
             </label>
             <div className="relative">
-              <input
+              <Input
                 type="number"
                 value={base}
                 onChange={e => changeBase(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-2.5 text-sm font-bold text-ds-text-primary outline-none pr-12 font-mono focus:ring-2 ring-indigo-100 transition-all"
+                size="lg" wrapperClassName="w-full"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">
                 kW
@@ -126,11 +127,11 @@ const AiDemandAdjustCard: React.FC = () => {
               </span>
             </label>
             <div className="relative">
-              <input
+              <Input
                 type="number"
                 value={overcap}
                 onChange={e => changeOvercap(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-2.5 text-sm font-bold text-ds-text-primary outline-none pr-12 font-mono focus:ring-2 ring-indigo-100 transition-all"
+                size="lg" wrapperClassName="w-full"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">
                 kW

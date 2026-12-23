@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 import React, { useState } from 'react';
 import {
   Sun, Cloud, CloudSun, CloudRain, CloudSnow, CloudLightning, Wind,
@@ -213,7 +213,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
               <label className="block text-ds-caption font-black text-ds-text-tertiary uppercase tracking-widest">策略组合</label>
               {creating ? (
                 <div className="flex items-center gap-2">
-                  <input
+                  <Input
                     autoFocus
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
@@ -222,7 +222,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
                       if (e.key === 'Escape') setCreating(false);
                     }}
                     placeholder="请输入新策略名称"
-                    className="flex-1 min-w-0 bg-ds-surface border border-[var(--ds-primary-border)] rounded-ds-card px-4 py-2.5 text-sm font-bold text-ds-text-primary outline-none focus:ring-2 ring-emerald-100"
+                    size="lg" wrapperClassName="flex-1 min-w-0"
                   />
                   <Button
                     onClick={submitCreate}
@@ -240,13 +240,13 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="relative flex-1 min-w-0">
-                    <select
+                    <Select
                       disabled={binding.mode !== 'template'}
                       value={binding.templateId ?? ''}
                       onChange={(e) =>
                         onBind(selected.key, { mode: 'template', templateId: e.target.value || null })
                       }
-                      className="w-full appearance-none bg-ds-surface border border-ds-border rounded-ds-card px-4 py-2.5 text-sm font-bold text-ds-text-primary outline-none focus:ring-2 ring-emerald-100 cursor-pointer disabled:bg-ds-subtle disabled:text-ds-disabled disabled:cursor-not-allowed"
+                      size="lg" wrapperClassName="w-full"
                     >
                       <option value="">{binding.mode === 'template' ? '请选择自定义策略' : '未配置策略'}</option>
                       {customTemplates.map((t) => (
@@ -254,7 +254,7 @@ const LightIntelligencePanel: React.FC<LightIntelligencePanelProps> = ({
                           {t.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-text-tertiary pointer-events-none" />
                   </div>
                   <Button

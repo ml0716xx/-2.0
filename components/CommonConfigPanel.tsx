@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Info, Save, AlertCircle } from 'lucide-react';
 import { DEMAND_SYNC_EVENT, readDemandConfig, subscribeDemandConfig } from './demandSettings';
@@ -152,14 +152,14 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
             <span className="text-ds-danger-text font-bold">*</span>电价分类
           </label>
           <div className="relative">
-            <select
+            <Select
               value={tariff1}
               onChange={(e) => setTariff1(e.target.value)}
-              className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none appearance-none transition-all shadow-ds-1"
+              size="lg" wrapperClassName="w-full"
             >
               <option value="单一制">单一制</option>
               <option value="两部制">两部制</option>
-            </select>
+            </Select>
             <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-text-tertiary pointer-events-none" />
           </div>
         </div>
@@ -170,14 +170,14 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
               <span className="text-ds-danger-text font-bold">*</span>计费方式 (两部制)
             </label>
             <div className="relative">
-              <select
+              <Select
                 value={tariff2}
                 onChange={(e) => setTariff2(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none appearance-none transition-all shadow-ds-1"
+                size="lg" wrapperClassName="w-full"
               >
                 <option value="按容分计费">按容分计费</option>
                 <option value="按需计费">按需计费</option>
-              </select>
+              </Select>
               <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ds-text-tertiary pointer-events-none" />
             </div>
           </div>
@@ -258,7 +258,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
                 )}
               </span>
               <div className="relative">
-                <input
+                <Input
                   type="number"
                   value={demandMode === 'ai' ? initialDemandLimit : demandLimit}
                   onChange={(e) => {
@@ -268,7 +268,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
                       setDemandLimit(e.target.value);
                     }
                   }}
-                  className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-12 font-mono"
+                  size="lg" wrapperClassName="w-full"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">kW</span>
               </div>
@@ -302,7 +302,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
                 )}
               </span>
               <div className="relative">
-                <input
+                <Input
                   type="number"
                   value={demandMode === 'ai' ? baselineOvercapacity : overcapacityLimit}
                   onChange={(e) => {
@@ -312,7 +312,7 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
                       setOvercapacityLimit(e.target.value);
                     }
                   }}
-                  className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-12 font-mono"
+                  size="lg" wrapperClassName="w-full"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">kW</span>
               </div>
@@ -356,11 +356,11 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
           <div className="space-y-2">
             <span className="text-xs font-bold text-ds-text-secondary">变压器额定容量</span>
             <div className="relative">
-              <input
+              <Input
                 type="number"
                 value={transformerCapacity}
                 onChange={(e) => setTransformerCapacity(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-14 font-mono"
+                size="lg" wrapperClassName="w-full" className="!pr-14"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">kVA</span>
             </div>
@@ -374,11 +374,11 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
           <div className="space-y-2">
             <span className="text-xs font-bold text-ds-text-secondary">变压器最大有功输出</span>
             <div className="relative">
-              <input
+              <Input
                 type="number"
                 value={transformerOvercap}
                 onChange={(e) => setTransformerOvercap(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-14 font-mono"
+                size="lg" wrapperClassName="w-full" className="!pr-14"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">kW</span>
             </div>
@@ -442,11 +442,11 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
                 {reverseMode === 'phase' ? '单相逆流阈值' : '逆流阈值'}
               </span>
               <div className="relative">
-                <input
+                <Input
                   type="number"
                   value={reverseLimit}
                   onChange={(e) => setReverseLimit(e.target.value)}
-                  className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-12 font-mono"
+                  size="lg" wrapperClassName="w-full"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ds-text-tertiary font-bold font-mono">kW</span>
               </div>
@@ -506,11 +506,11 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
           <div className="space-y-2">
             <span className="text-xs font-bold text-ds-text-secondary">储能公共SOC充电阈值</span>
             <div className="relative">
-              <input
+              <Input
                 type="number"
                 value={socChargeLimit}
                 onChange={(e) => setSocChargeLimit(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-12 font-mono"
+                size="lg" wrapperClassName="w-full"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ds-text-tertiary font-bold font-mono">%</span>
             </div>
@@ -524,11 +524,11 @@ const CommonConfigPanel: React.FC<CommonConfigPanelProps> = () => {
           <div className="space-y-2">
             <span className="text-xs font-bold text-ds-text-secondary">储能公共SOC放电阈值</span>
             <div className="relative">
-              <input
+              <Input
                 type="number"
                 value={socDischargeLimit}
                 onChange={(e) => setSocDischargeLimit(e.target.value)}
-                className="w-full bg-ds-surface border border-ds-border rounded-ds-card px-4 py-3 text-sm font-bold text-ds-text-primary focus:ring-2 ring-emerald-100 outline-none pr-12 font-mono"
+                size="lg" wrapperClassName="w-full"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ds-text-tertiary font-bold font-mono">%</span>
             </div>

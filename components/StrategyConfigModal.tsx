@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, Input, Select } from '../design-system/components';
 import React, { useState } from "react";
 import { 
   X, Plus, Trash2, Settings, Zap, Shield, HelpCircle, Clock, 
@@ -210,15 +210,15 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                 <div className="space-y-3 pt-1 animate-in fade-in slide-in-from-top-1 duration-200">
                   <label className="text-ds-caption font-bold text-ds-text-secondary block">选择已创建的策略模板</label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={selectedBaselineStrategy}
                       onChange={(e) => setSelectedBaselineStrategy(e.target.value)}
-                      className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-2.5 text-xs font-bold text-ds-text-primary focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 appearance-none pr-10 cursor-pointer shadow-ds-1"
+                      size="lg" wrapperClassName="w-full" className="!pr-10"
                     >
                       {existingNonAiStrategies.map(s => (
                         <option key={s.id} value={s.id}>{s.name}</option>
                       ))}
-                    </select>
+                    </Select>
                     <ChevronDown className="w-4 h-4 text-ds-text-tertiary absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
@@ -271,27 +271,27 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                           <label className="text-xs font-bold text-ds-text-secondary min-w-[70px]">适用时段</label>
                           <div className="flex items-center gap-2 flex-1">
                             <div className="flex-1 relative">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={period.startTime}
                                 onChange={(e) => {
                                   const newVal = e.target.value;
                                   setCustomPeriods(prev => prev.map(p => p.id === period.id ? { ...p, startTime: newVal } : p));
                                 }}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs text-ds-text-primary font-mono focus:outline-none focus:border-indigo-500" 
+                                size="sm" wrapperClassName="w-full" 
                               />
                               <Clock className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2.5 top-1/2 -translate-y-1/2" />
                             </div>
                             <span className="text-ds-disabled text-xs">~</span>
                             <div className="flex-1 relative">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={period.endTime}
                                 onChange={(e) => {
                                   const newVal = e.target.value;
                                   setCustomPeriods(prev => prev.map(p => p.id === period.id ? { ...p, endTime: newVal } : p));
                                 }}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs text-ds-text-primary font-mono focus:outline-none focus:border-indigo-500" 
+                                size="sm" wrapperClassName="w-full" 
                               />
                               <Clock className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2.5 top-1/2 -translate-y-1/2" />
                             </div>
@@ -304,7 +304,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                           <div>
                             <label className="text-ds-caption font-bold text-ds-text-secondary block mb-1">充电预留</label>
                             <div className="relative">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={period.chargeReserve}
                                 placeholder="充电容量"
@@ -312,7 +312,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                                   const newVal = e.target.value;
                                   setCustomPeriods(prev => prev.map(p => p.id === period.id ? { ...p, chargeReserve: newVal } : p));
                                 }}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs text-ds-text-primary focus:outline-none focus:border-indigo-300" 
+                                size="sm" wrapperClassName="w-full" 
                               />
                               <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                                 <span className="text-ds-caption font-mono text-ds-text-tertiary">%</span>
@@ -325,7 +325,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                           <div>
                             <label className="text-ds-caption font-bold text-ds-text-secondary block mb-1">放电预留</label>
                             <div className="relative">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={period.dischargeReserve}
                                 placeholder="放电深度"
@@ -333,7 +333,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                                   const newVal = e.target.value;
                                   setCustomPeriods(prev => prev.map(p => p.id === period.id ? { ...p, dischargeReserve: newVal } : p));
                                 }}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs text-ds-text-primary focus:outline-none focus:border-indigo-300" 
+                                size="sm" wrapperClassName="w-full" 
                               />
                               <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                                 <span className="text-ds-caption font-mono text-ds-text-tertiary">%</span>
@@ -346,7 +346,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                           <div>
                             <label className="text-ds-caption font-bold text-ds-text-secondary block mb-1">可逆流阈值</label>
                             <div className="relative">
-                              <input 
+                              <Input 
                                 type="text" 
                                 value={period.reverseFlowThreshold}
                                 placeholder="阈值"
@@ -354,7 +354,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                                   const newVal = e.target.value;
                                   setCustomPeriods(prev => prev.map(p => p.id === period.id ? { ...p, reverseFlowThreshold: newVal } : p));
                                 }}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs text-ds-text-primary focus:outline-none focus:border-indigo-300" 
+                                size="sm" wrapperClassName="w-full" 
                               />
                               <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ds-caption font-mono text-ds-text-tertiary">kW</span>
                             </div>
@@ -366,7 +366,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                           <label className="text-xs font-bold text-ds-text-secondary min-w-[70px]">策略类型</label>
                           <div className="flex-1 flex gap-2 items-center">
                             <div className="flex-1 relative">
-                              <input 
+                              <Input 
                                 type="text"
                                 list="strategy-options"
                                 value={period.strategies?.[0]?.type || ""}
@@ -375,7 +375,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                                   const newVal = e.target.value;
                                   setCustomPeriods(prev => prev.map(p => p.id === period.id ? { ...p, strategies: [{ id: "s1", type: newVal }] } : p));
                                 }}
-                                className="w-full bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs text-ds-text-primary focus:outline-none focus:border-indigo-300 pr-8" 
+                                size="sm" wrapperClassName="w-full" className="!pr-8" 
                               />
                               <ChevronDown className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                             </div>
