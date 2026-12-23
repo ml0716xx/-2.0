@@ -47,8 +47,8 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
 
           <div className="flex items-center gap-2">
             <QrCode size={16} className="text-[#7BE0C0]" />
-            <h3 className="text-ds-h2 font-bold tracking-tight">{copy.title}</h3>
-            <span className="px-1.5 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-bold">
+            <h3 className="text-ds-h2 font-semibold tracking-tight">{copy.title}</h3>
+            <span className="px-1.5 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-semibold">
               {copy.tag}
             </span>
           </div>
@@ -67,7 +67,7 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
                 className="w-[165px] h-[165px] block"
               />
             </div>
-            <div className="mt-3 text-ds-body font-bold text-[var(--ds-text-primary)]">
+            <div className="mt-3 text-ds-body font-semibold text-[var(--ds-text-primary)]">
               微信扫码添加「零碳云管家」
             </div>
             <p className="mt-1 text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed text-center">
@@ -82,10 +82,10 @@ const ZeroCarbonQrModal: React.FC<{ open: boolean; onClose: () => void }> = ({
                 key={s}
                 className="rounded-ds-block border border-[var(--ds-bg-subtle)] bg-[#F9FBFC] px-2 py-2 text-center"
               >
-                <div className="mx-auto mb-1 w-5 h-5 rounded-full bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-black flex items-center justify-center">
+                <div className="mx-auto mb-1 w-5 h-5 rounded-ds-pill bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-semibold flex items-center justify-center">
                   {i + 1}
                 </div>
-                <div className="text-ds-caption text-[var(--ds-text-secondary)] font-bold leading-tight">{s}</div>
+                <div className="text-ds-caption text-[var(--ds-text-secondary)] font-semibold leading-tight">{s}</div>
               </div>
             ))}
           </div>

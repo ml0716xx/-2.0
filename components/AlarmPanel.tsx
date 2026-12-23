@@ -12,7 +12,7 @@ const AlarmPanel: React.FC<AlarmPanelProps> = ({ alarms }) => {
   return (
     <div className="apple-card p-4 flex flex-col flex-1 border border-slate-100">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-medium text-ds-text-secondary flex items-center gap-1.5">
+        <h2 className="text-ds-h3 font-medium text-ds-text-secondary flex items-center gap-1.5">
           <AlertCircle className="w-4 h-4 text-ds-text-tertiary" />
           系统消息
         </h2>
@@ -31,7 +31,7 @@ const AlarmPanel: React.FC<AlarmPanelProps> = ({ alarms }) => {
               }
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-0.5">
-                  <span className="text-xs font-medium text-ds-text-primary truncate">{alarm.source}</span>
+                  <span className="text-ds-secondary font-medium text-ds-text-primary truncate">{alarm.source}</span>
                   <span className="text-ds-caption text-ds-text-tertiary shrink-0">{alarm.timestamp}</span>
                 </div>
                 <div className="text-ds-caption text-ds-text-secondary truncate">{alarm.message}</div>
@@ -42,7 +42,7 @@ const AlarmPanel: React.FC<AlarmPanelProps> = ({ alarms }) => {
         {alarms.length === 0 && (
           <div className="flex flex-col items-center justify-center py-6 opacity-40">
             <CheckCircle2 className="w-8 h-8 text-ds-text-tertiary mb-2" />
-            <span className="text-xs text-ds-text-secondary">当前无告警信息</span>
+            <span className="text-ds-secondary text-ds-text-secondary">当前无告警信息</span>
           </div>
         )}
       </div>

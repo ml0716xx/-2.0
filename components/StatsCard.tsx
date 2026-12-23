@@ -85,7 +85,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
   return (
     <div className="apple-card p-5 flex flex-col flex-1">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-base font-semibold text-[var(--ds-text-primary)] flex items-center gap-2">
+        <h2 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] flex items-center gap-2">
           充放电量统计 <ChevronRight className="w-4 h-4 text-[var(--ds-text-tertiary)]" />
         </h2>
         <div className="apple-segmented">
@@ -112,19 +112,19 @@ const StatsCard: React.FC<StatsCardProps> = ({
                   {getIcon("grid-combined")}
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-[var(--ds-text-primary)]">
+                  <div className="text-ds-h3 font-semibold text-[var(--ds-text-primary)]">
                     {getLabel("grid-combined")}
                   </div>
                   <div className="text-ds-caption text-[var(--ds-text-tertiary)]">电网双向能流</div>
                 </div>
               </div>
               <div className="text-right">
-                <div className="flex items-center justify-end gap-3 text-sm">
+                <div className="flex items-center justify-end gap-3 text-ds-h3">
                   <div className="flex flex-col items-end">
                     <span className="text-ds-caption text-[var(--ds-text-tertiary)] font-normal leading-none mb-1">
                       上网
                     </span>
-                    <div className="text-base font-semibold text-[var(--ds-text-primary)] leading-none">
+                    <div className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] leading-none">
                       {activeTab === "today"
                         ? gridIn?.todayValue
                         : activeTab === "yesterday"
@@ -140,7 +140,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
                     <span className="text-ds-caption text-[var(--ds-text-tertiary)] font-normal leading-none mb-1">
                       下网
                     </span>
-                    <div className="text-base font-semibold text-[var(--ds-text-primary)] leading-none">
+                    <div className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] leading-none">
                       {activeTab === "today"
                         ? gridOut?.todayValue
                         : activeTab === "yesterday"
@@ -155,17 +155,17 @@ const StatsCard: React.FC<StatsCardProps> = ({
               </div>
             </div>
             <div className="mt-2 flex flex-col gap-1.5">
-              <div className="flex justify-between text-ds-caption text-[var(--ds-text-secondary)] px-0.5 font-bold mb-1">
+              <div className="flex justify-between text-ds-caption text-[var(--ds-text-secondary)] px-0.5 font-semibold mb-1">
                 <span className="flex items-center gap-1">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--ds-primary)]"></div>{" "}
+                  <div className="w-1.5 h-1.5 rounded-ds-pill bg-[var(--ds-primary)]"></div>{" "}
                   上网比重
                 </span>
                 <span className="flex items-center gap-1">
                   下网比重{" "}
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
+                  <div className="w-1.5 h-1.5 rounded-ds-pill bg-slate-400"></div>
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-[var(--ds-bg-subtle)] rounded-full overflow-hidden flex">
+              <div className="h-1.5 w-full bg-[var(--ds-bg-subtle)] rounded-ds-pill overflow-hidden flex">
                 <div
                   className="bg-[var(--ds-primary)] h-full"
                   style={{
@@ -193,7 +193,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
                   {getIcon(stat.type)}
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-[var(--ds-text-primary)]">
+                  <div className="text-ds-h3 font-semibold text-[var(--ds-text-primary)]">
                     {getLabel(stat.type)}
                   </div>
                   <div className="text-ds-caption text-[var(--ds-text-tertiary)]">
@@ -207,12 +207,12 @@ const StatsCard: React.FC<StatsCardProps> = ({
               </div>
               <div className="text-right">
                 {stat.type === "storage" && stat.subValue ? (
-                  <div className="flex items-center justify-end gap-3 text-sm">
+                  <div className="flex items-center justify-end gap-3 text-ds-h3">
                     <div className="flex flex-col items-end">
                       <span className="text-ds-caption text-[var(--ds-text-tertiary)] font-normal leading-none mb-1">
                         充电
                       </span>
-                      <div className="text-base font-semibold text-[var(--ds-text-primary)] leading-none">
+                      <div className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] leading-none">
                         {stat.subValue.charge}{" "}
                         <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)]">
                           {stat.unit}
@@ -224,7 +224,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
                       <span className="text-ds-caption text-[var(--ds-text-tertiary)] font-normal leading-none mb-1">
                         放电
                       </span>
-                      <div className="text-base font-semibold text-[var(--ds-text-primary)] leading-none">
+                      <div className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] leading-none">
                         {stat.subValue.discharge}{" "}
                         <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)]">
                           {stat.unit}
@@ -233,9 +233,9 @@ const StatsCard: React.FC<StatsCardProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="text-lg font-bold text-[var(--ds-text-primary)]">
+                  <div className="text-ds-h1 font-semibold text-[var(--ds-text-primary)]">
                     {getValueByTab(stat)}{" "}
-                    <span className="text-xs font-normal text-[var(--ds-text-tertiary)]">
+                    <span className="text-ds-secondary font-normal text-[var(--ds-text-tertiary)]">
                       {stat.unit}
                     </span>
                   </div>
@@ -245,17 +245,17 @@ const StatsCard: React.FC<StatsCardProps> = ({
 
             {stat.type === "storage" && stat.subValue && (
               <div className="mt-2 flex flex-col gap-1.5">
-                <div className="flex justify-between text-ds-caption text-[var(--ds-text-secondary)] px-0.5 font-bold mb-1">
+                <div className="flex justify-between text-ds-caption text-[var(--ds-text-secondary)] px-0.5 font-semibold mb-1">
                   <span className="flex items-center gap-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>{" "}
+                    <div className="w-1.5 h-1.5 rounded-ds-pill bg-blue-400"></div>{" "}
                     充电比重
                   </span>
                   <span className="flex items-center gap-1">
                     放电比重{" "}
-                    <div className="w-1.5 h-1.5 rounded-full bg-ds-info"></div>
+                    <div className="w-1.5 h-1.5 rounded-ds-pill bg-ds-info"></div>
                   </span>
                 </div>
-                <div className="h-1.5 w-full bg-[var(--ds-bg-subtle)] rounded-full overflow-hidden flex">
+                <div className="h-1.5 w-full bg-[var(--ds-bg-subtle)] rounded-ds-pill overflow-hidden flex">
                   <div
                     className="bg-blue-400 h-full"
                     style={{

@@ -120,7 +120,7 @@ function CaseDayCurveChart({
       {/* 图表标题：右侧常驻关键收益增量，曲线与数字同屏可见 */}
       <div className="px-5 py-3 border-b border-[var(--ds-bg-subtle)] bg-[#FBFCFD] flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h4 className="text-ds-body font-bold text-[var(--ds-text-primary)]">
+          <h4 className="text-ds-body font-semibold text-[var(--ds-text-primary)]">
             {T.chartTitle}
           </h4>
         </div>
@@ -129,7 +129,7 @@ function CaseDayCurveChart({
             <div key={m.label} className={i > 0 ? 'pl-4 border-l border-[var(--ds-bg-subtle)]' : undefined}>
               <div className="text-ds-caption text-[var(--ds-text-tertiary)]">{m.label}</div>
               <div
-                className={`text-base leading-tight font-black font-mono mt-0.5 ${
+                className={`text-ds-h2 leading-tight font-semibold font-mono mt-0.5 ${
                   m.diff > 0 ? 'text-[#E5484D]' : 'text-[var(--ds-primary-text)]'
                 }`}
               >
@@ -239,7 +239,7 @@ function CaseDayCurveChart({
                   ];
                   return (
                     <div className="bg-ds-surface p-3 border border-[var(--ds-bg-subtle)] shadow-ds-2 rounded-ds-block text-ds-caption">
-                      <div className="font-bold text-[var(--ds-text-primary)] flex items-center gap-1.5 mb-1.5">
+                      <div className="font-semibold text-[var(--ds-text-primary)] flex items-center gap-1.5 mb-1.5">
                         {label}
                         <span className="flex items-center gap-1 font-normal text-[var(--ds-text-tertiary)]">
                           <span className="w-2 h-2 rounded-ds-tag" style={{ background: tier.color }} />
@@ -250,7 +250,7 @@ function CaseDayCurveChart({
                         {rows.map((r) => (
                           <div key={r.label} className="flex items-center justify-between gap-2 whitespace-nowrap">
                             <span className="text-[var(--ds-text-secondary)]">{r.label}</span>
-                            <span className="font-mono font-bold" style={{ color: r.color ?? 'var(--ds-text-primary)' }}>
+                            <span className="font-mono font-semibold" style={{ color: r.color ?? 'var(--ds-text-primary)' }}>
                               {r.value}
                               {r.tag && (
                                 <span className="ml-1 text-ds-caption font-normal text-[var(--ds-text-tertiary)]">{r.tag}</span>
@@ -340,15 +340,15 @@ function CaseDayCurveChart({
       <div className="px-5 py-3 border-t border-[var(--ds-bg-subtle)] bg-[#FBFCFD] flex items-center gap-x-6 gap-y-1.5 flex-wrap text-ds-caption text-[var(--ds-text-secondary)]">
         <span>
           {T.footLabels.charge} {T.footLabels.real}{' '}
-          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{fmt(kwh('real', 'charge'), 1)}</span> /{' '}
+          <span className="font-mono font-semibold text-[var(--ds-text-primary)]">{fmt(kwh('real', 'charge'), 1)}</span> /{' '}
           {T.footLabels.sim}
-          <span className="font-mono font-bold text-[var(--ds-text-primary)]"> {fmt(kwh('sim', 'charge'), 1)}</span> kWh
+          <span className="font-mono font-semibold text-[var(--ds-text-primary)]"> {fmt(kwh('sim', 'charge'), 1)}</span> kWh
         </span>
         <span>
           {T.footLabels.discharge} {T.footLabels.real}{' '}
-          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{fmt(kwh('real', 'discharge'), 1)}</span> /{' '}
+          <span className="font-mono font-semibold text-[var(--ds-text-primary)]">{fmt(kwh('real', 'discharge'), 1)}</span> /{' '}
           {T.footLabels.sim}
-          <span className="font-mono font-bold text-[var(--ds-text-primary)]"> {fmt(kwh('sim', 'discharge'), 1)}</span> kWh
+          <span className="font-mono font-semibold text-[var(--ds-text-primary)]"> {fmt(kwh('sim', 'discharge'), 1)}</span> kWh
         </span>
         <span className="text-[var(--ds-text-tertiary)]">{T.socNote}</span>
       </div>
@@ -371,10 +371,10 @@ function Section({
   return (
     <section className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] overflow-hidden">
       <div className="px-5 py-3 border-b border-[var(--ds-bg-subtle)] flex items-center gap-2.5 bg-[#FBFCFD]">
-        <span className="w-5 h-5 rounded-ds-control bg-[var(--ds-primary)] text-white text-ds-caption font-bold flex items-center justify-center shrink-0">
+        <span className="w-5 h-5 rounded-ds-control bg-[var(--ds-primary)] text-white text-ds-caption font-semibold flex items-center justify-center shrink-0">
           {no}
         </span>
-        <h3 className="text-sm font-bold text-[var(--ds-text-primary)]">{title}</h3>
+        <h3 className="text-ds-h3 font-semibold text-[var(--ds-text-primary)]">{title}</h3>
         {hint && <span className="text-ds-caption text-[var(--ds-text-tertiary)]">{hint}</span>}
       </div>
       <div className="p-5">{children}</div>
@@ -416,7 +416,7 @@ export default function TianyingSimReportBody({
               key={d.date}
               type="button"
               onClick={() => setCaseIdx(i)}
-              className={`px-3 py-1.5 rounded-ds-block text-ds-caption font-bold border transition-colors ${
+              className={`px-3 py-1.5 rounded-ds-block text-ds-caption font-semibold border transition-colors ${
                 i === caseIdx
                   ? 'bg-[var(--ds-primary)] text-white border-[var(--ds-primary-border)]'
                   : 'bg-ds-surface text-[var(--ds-text-secondary)] border-[var(--ds-bg-subtle)] hover:border-[var(--ds-primary-border)]/40'
@@ -442,10 +442,10 @@ export default function TianyingSimReportBody({
           <table className="w-full">
             <thead>
               <tr className="bg-[#FBFCFD]">
-                <th className="text-left px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">指标</th>
-                <th className="text-right px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">实际运行</th>
-                <th className="text-right px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
-                <th className="text-right px-3 py-2 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">绝对差</th>
+                <th className="text-left px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">指标</th>
+                <th className="text-right px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">实际运行</th>
+                <th className="text-right px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
+                <th className="text-right px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">绝对差</th>
               </tr>
             </thead>
             <tbody>
@@ -457,11 +457,11 @@ export default function TianyingSimReportBody({
                     <td className="px-3 py-2 text-right text-ds-secondary font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
                       {fmt(r.real, 0)}
                     </td>
-                    <td className="px-3 py-2 text-right text-ds-secondary font-mono font-bold text-[var(--ds-text-primary)] whitespace-nowrap">
+                    <td className="px-3 py-2 text-right text-ds-secondary font-mono font-semibold text-[var(--ds-text-primary)] whitespace-nowrap">
                       {fmt(r.sim, 0)}
                     </td>
                     <td
-                      className={`px-3 py-2 text-right text-ds-secondary font-mono font-bold whitespace-nowrap ${
+                      className={`px-3 py-2 text-right text-ds-secondary font-mono font-semibold whitespace-nowrap ${
                         diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)]'
                       }`}
                     >
@@ -480,7 +480,7 @@ export default function TianyingSimReportBody({
         {/* 一句话先把钱说清楚，柱图负责给证据；储能/光伏的分项解释在下方「增量来源」，这里不重复 */}
         <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] px-4 pt-3 pb-2 mb-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <span className="text-ds-secondary font-bold text-[var(--ds-text-secondary)]">
+            <span className="text-ds-secondary font-semibold text-[var(--ds-text-secondary)]">
               钱从哪来：同样的设备、同样的电价，只换排法，一个月多赚{' '}
               <span className="font-mono text-[#E5484D]">{fmt(TY_SIM_DELTA.net, 0)}</span> 元
             </span>
@@ -532,15 +532,15 @@ export default function TianyingSimReportBody({
             明细账留给第 3 段，避免同一组数字在一个屏幕里出现两遍 */}
         <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] overflow-hidden">
           <div className="px-4 py-2.5 bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)] flex items-baseline gap-2 flex-wrap">
-            <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">增量来源</span>
+            <span className="text-ds-caption font-semibold text-[var(--ds-text-secondary)]">增量来源</span>
             <span className="text-ds-caption text-[var(--ds-text-tertiary)]">单位：元 / 月，全月口径</span>
           </div>
           <div className="px-4 py-3 flex flex-wrap items-center gap-x-8 gap-y-2">
             {TY_SIM_WHY.map(w => (
               <div key={w.title} className="flex items-baseline gap-1.5">
-                <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">{w.title}</span>
+                <span className="text-ds-caption font-semibold text-[var(--ds-text-secondary)]">{w.title}</span>
                 <span
-                  className={`text-ds-body font-mono font-bold ${
+                  className={`text-ds-body font-mono font-semibold ${
                     w.tone === 'up' ? 'text-[#E5484D]' : 'text-[var(--ds-primary-text)]'
                   }`}
                 >
@@ -549,8 +549,8 @@ export default function TianyingSimReportBody({
               </div>
             ))}
             <div className="flex items-baseline gap-1.5 pl-6 border-l border-[var(--ds-bg-subtle)]">
-              <span className="text-ds-caption font-bold text-[var(--ds-text-primary)]">合计</span>
-              <span className="text-ds-body font-mono font-bold text-[#E5484D]">
+              <span className="text-ds-caption font-semibold text-[var(--ds-text-primary)]">合计</span>
+              <span className="text-ds-body font-mono font-semibold text-[#E5484D]">
                 {fmtSigned(TY_SIM_DELTA.net, 0)}
               </span>
             </div>
@@ -569,16 +569,16 @@ export default function TianyingSimReportBody({
             return (
               <div key={g} className="flex flex-col overflow-hidden rounded-ds-block border border-[var(--ds-bg-subtle)]">
                 <div className="flex items-center gap-1.5 px-3 py-2 bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)]">
-                  <span className="w-1 h-3 rounded-full bg-[var(--ds-primary)] shrink-0" />
-                  <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)]">{g}</span>
+                  <span className="w-1 h-3 rounded-ds-pill bg-[var(--ds-primary)] shrink-0" />
+                  <span className="text-ds-caption font-semibold text-[var(--ds-text-secondary)]">{g}</span>
                 </div>
                 <table className="w-full">
                   <thead>
                     <tr className="bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)]">
-                      <th className="text-left px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">指标</th>
-                      <th className="text-right px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">实际运行</th>
-                      <th className="text-right px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
-                      <th className="text-right px-3 py-1.5 text-ds-caption font-bold text-[var(--ds-text-tertiary)]">绝对差</th>
+                      <th className="text-left px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">指标</th>
+                      <th className="text-right px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">实际运行</th>
+                      <th className="text-right px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
+                      <th className="text-right px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">绝对差</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -589,7 +589,7 @@ export default function TianyingSimReportBody({
                         <tr key={r.item} className={`border-t border-[var(--ds-bg-subtle)] ${isTotal ? 'bg-[#F4FBF8]' : ''}`}>
                           <td
                             className={`px-3 py-1.5 text-ds-caption whitespace-nowrap ${
-                              isTotal ? 'font-bold text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-primary)]'
+                              isTotal ? 'font-semibold text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-primary)]'
                             }`}
                           >
                             {r.item}
@@ -598,11 +598,11 @@ export default function TianyingSimReportBody({
                           <td className="px-3 py-1.5 text-right text-ds-caption font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
                             {fmt(r.real, r.dec)}
                           </td>
-                          <td className="px-3 py-1.5 text-right text-ds-caption font-mono font-bold text-[var(--ds-text-primary)] whitespace-nowrap">
+                          <td className="px-3 py-1.5 text-right text-ds-caption font-mono font-semibold text-[var(--ds-text-primary)] whitespace-nowrap">
                             {fmt(r.sim, r.dec)}
                           </td>
                           <td
-                            className={`px-3 py-1.5 text-right text-ds-caption font-mono font-bold whitespace-nowrap ${
+                            className={`px-3 py-1.5 text-right text-ds-caption font-mono font-semibold whitespace-nowrap ${
                               diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)]'
                             }`}
                           >
@@ -628,7 +628,7 @@ export default function TianyingSimReportBody({
             <div className="flex items-start gap-3 min-w-0">
               <Rocket size={16} className="text-[var(--ds-primary-text)] mt-0.5 shrink-0" />
               <div className="min-w-0">
-                <div className="text-ds-body font-bold text-[var(--ds-text-primary)]">
+                <div className="text-ds-body font-semibold text-[var(--ds-text-primary)]">
                   以上为售前测算结果：同样的设备，一个月能多创收 {fmt(TY_SIM_DELTA.net, 0)} 元
                 </div>
                 <p className="text-ds-caption text-[var(--ds-text-secondary)] mt-1 leading-relaxed">

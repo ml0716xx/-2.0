@@ -476,7 +476,7 @@ export const RevenueReportPage: React.FC = () => {
       <div className="flex items-center gap-8 px-6 pt-3 border-b border-[var(--ds-border-subtle)]">
         <button
           onClick={() => handleTabChange('total')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative ${
             activeTab === 'total'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -486,7 +486,7 @@ export const RevenueReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('pv')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative ${
             activeTab === 'pv'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -496,7 +496,7 @@ export const RevenueReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('ess')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative ${
             activeTab === 'ess'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -506,7 +506,7 @@ export const RevenueReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('ev')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative ${
             activeTab === 'ev'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -518,7 +518,7 @@ export const RevenueReportPage: React.FC = () => {
 
       {/* Filter Toolbar - Clean standard enterprise styling */}
       <div className="p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-4 text-ds-secondary">
           {/* 统计指标 */}
           <div className="flex items-center gap-2">
             <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计指标:</span>
@@ -610,7 +610,7 @@ export const RevenueReportPage: React.FC = () => {
       <div className="overflow-x-auto border-t border-[var(--ds-border-subtle)]">
         {/* ===================== TAB 1: 总收益 ===================== */}
         {activeTab === 'total' && (
-          <table className="w-full text-xs text-left border-collapse">
+          <table className="w-full text-ds-secondary text-left border-collapse">
             <thead>
               {/* Row 1 */}
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
@@ -679,7 +679,7 @@ export const RevenueReportPage: React.FC = () => {
 
         {/* ===================== TAB 2: 光伏收益 ===================== */}
         {activeTab === 'pv' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1500px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1500px]">
             <thead>
               {/* Row 1: 明细项目 */}
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
@@ -778,7 +778,7 @@ export const RevenueReportPage: React.FC = () => {
 
         {/* ===================== TAB 3: 储能收益 ===================== */}
         {activeTab === 'ess' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1700px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1700px]">
             <thead>
               {/* Row 1: 明细项目 */}
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
@@ -889,7 +889,7 @@ export const RevenueReportPage: React.FC = () => {
 
         {/* ===================== TAB 4: 充电站收益 ===================== */}
         {activeTab === 'ev' && (
-          <table className="w-full text-xs text-left border-collapse">
+          <table className="w-full text-ds-secondary text-left border-collapse">
             <thead>
               {/* Row 1: 明细项目 */}
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
@@ -959,7 +959,7 @@ export const RevenueReportPage: React.FC = () => {
       </div>
 
       {/* Pagination Bar - Exact replication of the screenshot at the bottom of the table */}
-      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ds-text-secondary)] border-t border-[var(--ds-border-subtle)]">
+      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-ds-secondary text-[var(--ds-text-secondary)] border-t border-[var(--ds-border-subtle)]">
         {/* Left Stats */}
         <div>
           共 {activeRecordsCount} 条记录 第{currentPage}/{Math.max(1, totalPages)}页
@@ -980,7 +980,7 @@ export const RevenueReportPage: React.FC = () => {
               <button
                 key={pageNum}
                 onClick={() => setCurrentPage(pageNum)}
-                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-xs transition-colors cursor-pointer ${
+                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-ds-secondary transition-colors cursor-pointer ${
                   currentPage === pageNum
                     ? 'border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-medium bg-ds-surface'
                     : 'border border-[var(--ds-border-default)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-primary-border)] bg-ds-surface'

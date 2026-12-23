@@ -38,7 +38,7 @@ const MetricItem: React.FC<{ icon: React.ReactNode; value: string; unit: string;
       {icon}
     </span>
     <div className="min-w-0">
-      <div className="font-mono text-ds-h2 font-bold text-ds-text-primary leading-[20px] whitespace-nowrap">
+      <div className="font-mono text-ds-h2 font-semibold text-ds-text-primary leading-[20px] whitespace-nowrap">
         {value}
         <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">{unit}</span>
       </div>
@@ -196,7 +196,7 @@ const SiteOverviewPage: React.FC = () => {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <div className="font-mono font-black text-ds-text-primary leading-none tracking-tight" style={{ fontSize: total >= 1000 ? 17 : 20 }}>
+              <div className="font-mono font-semibold text-ds-text-primary leading-none tracking-tight" style={{ fontSize: total >= 1000 ? 17 : 20 }}>
                 {num(total)}
               </div>
               <div className="text-ds-caption text-ds-text-secondary mt-1">总收益（{unit}）</div>
@@ -236,7 +236,7 @@ const SiteOverviewPage: React.FC = () => {
             {SOCIAL.map((s) => (
               <div key={s.label} className="relative overflow-hidden rounded-ds-block px-3.5 py-2.5 flex-1 flex flex-col justify-center" style={{ background: s.bg }}>
                 <div className="text-ds-secondary leading-4" style={{ color: s.fg }}>{s.label}</div>
-                <div className="mt-1 font-mono text-ds-h1 font-bold leading-5" style={{ color: s.fg }}>
+                <div className="mt-1 font-mono text-ds-h1 font-semibold leading-5" style={{ color: s.fg }}>
                   {s.value}
                   <span className="text-ds-caption font-normal ml-0.5">{s.unit}</span>
                 </div>

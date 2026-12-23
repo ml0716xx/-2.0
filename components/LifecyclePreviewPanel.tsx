@@ -70,7 +70,7 @@ const LifecyclePreviewPanel: React.FC<{
         <SlidersHorizontal size={12} className="text-ds-text-tertiary" />
         状态预览
         <span className="flex items-center gap-1 pl-1.5 ml-0.5 border-l border-ds-border">
-          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: current.color }} />
+          <span className="w-1.5 h-1.5 rounded-ds-pill" style={{ backgroundColor: current.color }} />
           {current.label}
         </span>
       </Button>
@@ -84,8 +84,8 @@ const LifecyclePreviewPanel: React.FC<{
               <div>
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal size={15} className="text-[var(--ds-primary-text)]" />
-                  <h3 className="text-ds-h2 font-bold text-[var(--ds-text-primary)]">状态预览</h3>
-                  <span className="px-1.5 py-0.5 rounded-ds-control bg-[var(--ds-bg-subtle)] border border-[#E3E8EE] text-ds-caption font-bold text-[var(--ds-text-tertiary)]">
+                  <h3 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)]">状态预览</h3>
+                  <span className="px-1.5 py-0.5 rounded-ds-control bg-[var(--ds-bg-subtle)] border border-[#E3E8EE] text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">
                     演示用
                   </span>
                 </div>
@@ -125,14 +125,14 @@ const LifecyclePreviewPanel: React.FC<{
                         <Icon className="w-3.5 h-3.5" style={{ color: s.color }} />
                       </span>
                       <span
-                        className="text-ds-body font-bold"
+                        className="text-ds-body font-semibold"
                         style={{ color: active ? 'var(--ds-primary-text)' : 'var(--ds-text-primary)' }}
                       >
                         {s.label}
                       </span>
                       <span className="text-ds-caption text-[var(--ds-text-tertiary)]">{s.short}</span>
                       {active && (
-                        <span className="ml-auto flex items-center gap-1 text-ds-caption font-bold text-[var(--ds-primary-text)]">
+                        <span className="ml-auto flex items-center gap-1 text-ds-caption font-semibold text-[var(--ds-primary-text)]">
                           <Check size={12} />
                           当前
                         </span>

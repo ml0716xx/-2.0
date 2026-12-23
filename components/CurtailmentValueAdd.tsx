@@ -90,11 +90,11 @@ export default function CurtailmentValueAdd() {
       <div className="space-y-4">
         {/* 增值特性头：营销位，突出本月金额与解锁感 */}
         <div className="relative overflow-hidden rounded-ds-card bg-gradient-to-br from-[#2A2118] via-[#3D2E1B] to-[#7A4F17] text-white px-5 py-4">
-          <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-[#F5C77E]/12 blur-2xl" />
+          <div className="absolute -right-10 -top-10 w-44 h-44 rounded-ds-pill bg-[#F5C77E]/12 blur-2xl" />
           <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2 py-0.5 rounded-ds-control bg-[#F5C77E]/20 border border-[#F5C77E]/40 text-[#FFE0A3] text-ds-caption font-bold flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-ds-control bg-[#F5C77E]/20 border border-[#F5C77E]/40 text-[#FFE0A3] text-ds-caption font-semibold flex items-center gap-1">
                   <Sparkles size={11} />
                   增值特性
                 </span>
@@ -102,15 +102,15 @@ export default function CurtailmentValueAdd() {
                   微电网负电价 / 限电调控场景
                 </span>
               </div>
-              <div className="mt-2 text-ds-h2 font-bold">本月为您减少限电损失</div>
+              <div className="mt-2 text-ds-h2 font-semibold">本月为您减少限电损失</div>
               <div className="mt-1.5 flex items-baseline gap-2.5 flex-wrap">
-                <span className="text-ds-display font-black font-mono leading-none tracking-tight">
+                <span className="text-ds-display font-semibold font-mono leading-none tracking-tight">
                   +¥{curtailmentTotalSaved.toLocaleString()}
                 </span>
-                <span className="px-2 py-0.5 rounded-ds-control bg-[#F5C77E]/20 text-[#FFE0A3] text-ds-caption font-bold font-mono">
+                <span className="px-2 py-0.5 rounded-ds-control bg-[#F5C77E]/20 text-[#FFE0A3] text-ds-caption font-semibold font-mono">
                   止损电量 {curtailmentTotalEnergy.toFixed(1)} kWh
                 </span>
-                <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 text-[#9DECD3] text-ds-caption font-bold font-mono">
+                <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 text-[#9DECD3] text-ds-caption font-semibold font-mono">
                   日均减亏 ¥{(curtailmentTotalSaved / 31).toFixed(2)}
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default function CurtailmentValueAdd() {
               </div>
             </div>
             <div className="shrink-0 rounded-ds-card bg-white/8 border border-white/15 px-4 py-3 w-full lg:w-[210px]">
-              <div className="flex items-center gap-1.5 text-ds-caption text-[#FFE0A3] font-bold">
+              <div className="flex items-center gap-1.5 text-ds-caption text-[#FFE0A3] font-semibold">
                 <ShieldCheck size={12} />
                 当前增值特性
               </div>
@@ -144,23 +144,23 @@ export default function CurtailmentValueAdd() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-[var(--ds-warning-text)]" />
-          <span className="text-xs font-bold text-[var(--ds-text-primary)]">每日光伏限电止损评估</span>
-          <span className="text-ds-caption text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] font-bold px-2 py-0.5 rounded-full">
+          <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)]">每日光伏限电止损评估</span>
+          <span className="text-ds-caption text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] font-semibold px-2 py-0.5 rounded-ds-pill">
             微电网负电价 / 限电调控减亏
           </span>
         </div>
         
         {/* 右上角统计胶囊 (与每日储能充放电均价和套利统计风格一致) */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="flex items-center gap-1.5 bg-[var(--ds-bg-subtle)] border border-[var(--ds-bg-subtle)] text-[var(--ds-text-primary)] px-2.5 py-1 rounded-full text-xs font-medium shadow-ds-1">
-            <div className="w-2 h-2 rounded-full bg-[var(--ds-warning-text)]" />
+        <div className="flex flex-wrap items-center gap-2 text-ds-secondary">
+          <div className="flex items-center gap-1.5 bg-[var(--ds-bg-subtle)] border border-[var(--ds-bg-subtle)] text-[var(--ds-text-primary)] px-2.5 py-1 rounded-ds-pill text-ds-secondary font-medium shadow-ds-1">
+            <div className="w-2 h-2 rounded-ds-pill bg-[var(--ds-warning-text)]" />
             <span className="text-[var(--ds-text-secondary)]">全月限电电量</span>
-            <span className="font-extrabold text-[var(--ds-text-primary)]">{curtailmentTotalEnergy.toFixed(1)} kWh</span>
+            <span className="font-semibold text-[var(--ds-text-primary)]">{curtailmentTotalEnergy.toFixed(1)} kWh</span>
           </div>
-          <div className="flex items-center gap-1.5 bg-ds-primary-soft border border-[var(--ds-primary-border)] text-emerald-800 px-2.5 py-1 rounded-full text-xs font-medium shadow-ds-1">
+          <div className="flex items-center gap-1.5 bg-ds-primary-soft border border-[var(--ds-primary-border)] text-emerald-800 px-2.5 py-1 rounded-ds-pill text-ds-secondary font-medium shadow-ds-1">
             <Sparkles className="w-3 h-3 text-ds-primary-text" />
             <span>全月累计止损</span>
-            <span className="font-extrabold text-ds-primary-text">
+            <span className="font-semibold text-ds-primary-text">
               +¥{curtailmentTotalSaved.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
@@ -168,20 +168,20 @@ export default function CurtailmentValueAdd() {
       </div>
 
       {/* 图例与说明 */}
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm mb-4 bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)]">
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-ds-h3 mb-4 bg-[var(--ds-bg-subtle)] p-3 rounded-ds-card border border-[var(--ds-bg-subtle)]">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-1.5">
             <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-primary)]"></div>
-            <span className="text-[var(--ds-text-primary)] font-bold text-xs">每日限电止损金额 (元)</span>
+            <span className="text-[var(--ds-text-primary)] font-semibold text-ds-secondary">每日限电止损金额 (元)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-3 h-3 rounded-ds-tag bg-[var(--ds-danger)]"></div>
-            <span className="text-[var(--ds-text-primary)] font-bold text-xs">限电考核调整 (负值)</span>
+            <span className="text-[var(--ds-text-primary)] font-semibold text-ds-secondary">限电考核调整 (负值)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-1 bg-[var(--ds-warning)] rounded-full"></div>
-            <div className="w-2 h-2 rounded-full bg-[var(--ds-warning)]"></div>
-            <span className="text-[var(--ds-text-primary)] font-bold text-xs">限电电量 (kWh)</span>
+            <div className="w-3 h-1 bg-[var(--ds-warning)] rounded-ds-pill"></div>
+            <div className="w-2 h-2 rounded-ds-pill bg-[var(--ds-warning)]"></div>
+            <span className="text-[var(--ds-text-primary)] font-semibold text-ds-secondary">限电电量 (kWh)</span>
           </div>
         </div>
       </div>
@@ -233,10 +233,10 @@ export default function CurtailmentValueAdd() {
 
                 return (
                   <div className="bg-ds-surface p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 min-w-[240px]">
-                    <div className="flex items-center justify-between font-bold text-[var(--ds-text-primary)] text-xs mb-2 pb-1 border-b border-[var(--ds-bg-subtle)]">
-                      <span className="text-sm font-extrabold">{label} · 光伏限电评估</span>
+                    <div className="flex items-center justify-between font-semibold text-[var(--ds-text-primary)] text-ds-secondary mb-2 pb-1 border-b border-[var(--ds-bg-subtle)]">
+                      <span className="text-ds-h3 font-semibold">{label} · 光伏限电评估</span>
                       {isCurtailDay ? (
-                        <span className={`text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-bold ${loss >= 0 ? "bg-ds-primary-soft text-ds-primary-text border border-[var(--ds-primary-border)]" : "bg-red-50 text-red-700 border border-red-200"}`}>
+                        <span className={`text-ds-caption px-1.5 py-0.5 rounded-ds-tag font-semibold ${loss >= 0 ? "bg-ds-primary-soft text-ds-primary-text border border-[var(--ds-primary-border)]" : "bg-red-50 text-red-700 border border-red-200"}`}>
                           {loss >= 0 ? "限电消纳减亏" : "考核调整"}
                         </span>
                       ) : (
@@ -246,16 +246,16 @@ export default function CurtailmentValueAdd() {
                       )}
                     </div>
 
-                    <div className="space-y-1.5 text-xs">
+                    <div className="space-y-1.5 text-ds-secondary">
                       <div className="flex items-center justify-between">
                         <span className="text-[var(--ds-text-secondary)]">限电止损金额:</span>
-                        <span className={`font-mono font-bold ${loss > 0 ? "text-[var(--ds-primary-text)]" : loss < 0 ? "text-[var(--ds-danger-text)]" : "text-[var(--ds-text-secondary)]"}`}>
+                        <span className={`font-mono font-semibold ${loss > 0 ? "text-[var(--ds-primary-text)]" : loss < 0 ? "text-[var(--ds-danger-text)]" : "text-[var(--ds-text-secondary)]"}`}>
                           {loss > 0 ? `+¥${loss.toFixed(2)}` : loss < 0 ? `-¥${Math.abs(loss).toFixed(2)}` : "¥0.00"}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-[var(--ds-text-secondary)]">限电电量:</span>
-                        <span className="font-mono font-bold text-[var(--ds-warning-text)]">{energy.toFixed(1)} kWh</span>
+                        <span className="font-mono font-semibold text-[var(--ds-warning-text)]">{energy.toFixed(1)} kWh</span>
                       </div>
                       <div className="flex items-center justify-between text-ds-caption text-[var(--ds-text-secondary)] bg-[var(--ds-bg-subtle)] p-1.5 rounded-ds-tag">
                         <span>分时电价状态:</span>
@@ -263,7 +263,7 @@ export default function CurtailmentValueAdd() {
                       </div>
 
                       {isCurtailDay && (
-                        <div className="pt-2 border-t border-[var(--ds-bg-subtle)] flex items-center justify-center text-ds-caption text-[var(--ds-warning-text)] font-bold">
+                        <div className="pt-2 border-t border-[var(--ds-bg-subtle)] flex items-center justify-center text-ds-caption text-[var(--ds-warning-text)] font-semibold">
                           🔍 点击查看 96 点穿透分析曲线
                         </div>
                       )}
@@ -337,14 +337,14 @@ export default function CurtailmentValueAdd() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-base font-extrabold text-[var(--ds-text-primary)]">
+                      <h3 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)]">
                         {selectedCurtailDay} · 96点微电网光伏限电与止损穿透分析
                       </h3>
-                      <span className="text-ds-caption bg-ds-primary-soft text-emerald-800 border border-[var(--ds-primary-border)] font-bold px-2 py-0.5 rounded-full">
+                      <span className="text-ds-caption bg-ds-primary-soft text-emerald-800 border border-[var(--ds-primary-border)] font-semibold px-2 py-0.5 rounded-ds-pill">
                         15分钟级分辨率
                       </span>
                     </div>
-                    <p className="text-xs text-[var(--ds-text-secondary)] mt-0.5">
+                    <p className="text-ds-secondary text-[var(--ds-text-secondary)] mt-0.5">
                       河北用户侧微电网 · 结合分时电价与光伏出力智能调控策略
                     </p>
                   </div>
@@ -377,25 +377,25 @@ export default function CurtailmentValueAdd() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="bg-[var(--ds-bg-subtle)] p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                     <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium block">理论光伏发电量</span>
-                    <span className="text-base font-black text-[var(--ds-text-primary)] font-sans mt-0.5 block">
-                      {totalTheo.toFixed(1)} <span className="text-xs font-normal text-[var(--ds-text-secondary)]">kWh</span>
+                    <span className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] font-sans mt-0.5 block">
+                      {totalTheo.toFixed(1)} <span className="text-ds-secondary font-normal text-[var(--ds-text-secondary)]">kWh</span>
                     </span>
                   </div>
                   <div className="bg-[var(--ds-bg-subtle)] p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                     <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium block">实际消纳发电量</span>
-                    <span className="text-base font-black text-[var(--ds-primary-text)] font-sans mt-0.5 block">
-                      {totalAct.toFixed(1)} <span className="text-xs font-normal text-[var(--ds-text-secondary)]">kWh</span>
+                    <span className="text-ds-h2 font-semibold text-[var(--ds-primary-text)] font-sans mt-0.5 block">
+                      {totalAct.toFixed(1)} <span className="text-ds-secondary font-normal text-[var(--ds-text-secondary)]">kWh</span>
                     </span>
                   </div>
                   <div className="bg-[var(--ds-bg-subtle)] p-3.5 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                     <span className="text-ds-caption text-[var(--ds-text-secondary)] font-medium block">限电削减/入储量</span>
-                    <span className="text-base font-black text-[var(--ds-warning-text)] font-sans mt-0.5 block">
-                      {totalCurt.toFixed(1)} <span className="text-xs font-normal text-[var(--ds-text-secondary)]">kWh</span>
+                    <span className="text-ds-h2 font-semibold text-[var(--ds-warning-text)] font-sans mt-0.5 block">
+                      {totalCurt.toFixed(1)} <span className="text-ds-secondary font-normal text-[var(--ds-text-secondary)]">kWh</span>
                     </span>
                   </div>
                   <div className="bg-emerald-50/60 p-3.5 rounded-ds-card border border-[var(--ds-primary-border)]">
-                    <span className="text-ds-caption text-emerald-800 font-bold block">当日实现限电止损</span>
-                    <span className="text-base font-black text-[var(--ds-primary-text)] font-sans mt-0.5 block">
+                    <span className="text-ds-caption text-emerald-800 font-semibold block">当日实现限电止损</span>
+                    <span className="text-ds-h2 font-semibold text-[var(--ds-primary-text)] font-sans mt-0.5 block">
                       {dayItem.lossSaved > 0 ? `+¥${dayItem.lossSaved.toFixed(2)}` : dayItem.lossSaved < 0 ? `-¥${Math.abs(dayItem.lossSaved).toFixed(2)}` : "¥0.00"}
                     </span>
                   </div>
@@ -405,15 +405,15 @@ export default function CurtailmentValueAdd() {
                 <div className="bg-[var(--ds-bg-subtle)] p-4 rounded-ds-card border border-[var(--ds-bg-subtle)]">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-[var(--ds-text-primary)]">00:00 ~ 24:00 逐 15 分钟出力与电价穿透曲线</span>
+                      <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)]">00:00 ~ 24:00 逐 15 分钟出力与电价穿透曲线</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-3 text-ds-secondary">
                       <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-1 bg-[var(--ds-warning)] rounded-full" />
+                        <div className="w-3 h-1 bg-[var(--ds-warning)] rounded-ds-pill" />
                         <span className="text-[var(--ds-text-secondary)]">理论出力 (kWh)</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-1 bg-[var(--ds-primary)] rounded-full" />
+                        <div className="w-3 h-1 bg-[var(--ds-primary)] rounded-ds-pill" />
                         <span className="text-[var(--ds-text-secondary)]">实际出力 (kWh)</span>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -421,7 +421,7 @@ export default function CurtailmentValueAdd() {
                         <span className="text-[var(--ds-text-secondary)]">限电/入储削峰</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-1 bg-[var(--ds-info)] rounded-full" />
+                        <div className="w-3 h-1 bg-[var(--ds-info)] rounded-ds-pill" />
                         <span className="text-[var(--ds-text-secondary)]">实时电价 (元/kWh)</span>
                       </div>
                     </div>
@@ -464,26 +464,26 @@ export default function CurtailmentValueAdd() {
                             if (!active || !payload || !payload.length) return null;
                             const data = payload[0].payload;
                             return (
-                              <div className="bg-ds-surface p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 text-xs space-y-1 min-w-[200px]">
-                                <div className="font-extrabold text-[var(--ds-text-primary)] pb-1 border-b border-[var(--ds-bg-subtle)] flex items-center justify-between">
+                              <div className="bg-ds-surface p-3 rounded-ds-card border border-[var(--ds-bg-subtle)] shadow-ds-2 text-ds-secondary space-y-1 min-w-[200px]">
+                                <div className="font-semibold text-[var(--ds-text-primary)] pb-1 border-b border-[var(--ds-bg-subtle)] flex items-center justify-between">
                                   <span>{label}</span>
                                   <span className="text-ds-primary-text font-mono">止损: +¥{data.lossSaved}</span>
                                 </div>
                                 <div className="flex justify-between text-[var(--ds-text-secondary)]">
                                   <span>理论光伏:</span>
-                                  <span className="font-bold text-[var(--ds-warning-text)] font-mono">{data.theoreticalGen} kWh</span>
+                                  <span className="font-semibold text-[var(--ds-warning-text)] font-mono">{data.theoreticalGen} kWh</span>
                                 </div>
                                 <div className="flex justify-between text-[var(--ds-text-secondary)]">
                                   <span>实际消纳:</span>
-                                  <span className="font-bold text-[var(--ds-primary-text)] font-mono">{data.actualGen} kWh</span>
+                                  <span className="font-semibold text-[var(--ds-primary-text)] font-mono">{data.actualGen} kWh</span>
                                 </div>
                                 <div className="flex justify-between text-[var(--ds-text-secondary)]">
                                   <span>限电削减/入储:</span>
-                                  <span className="font-bold text-[var(--ds-warning-text)] font-mono">{data.curtailedGen} kWh</span>
+                                  <span className="font-semibold text-[var(--ds-warning-text)] font-mono">{data.curtailedGen} kWh</span>
                                 </div>
                                 <div className="flex justify-between text-[var(--ds-text-secondary)] pt-1 border-t border-[var(--ds-bg-subtle)]">
                                   <span>实时分时电价:</span>
-                                  <span className={`font-bold font-mono ${data.tariff < 0 ? "text-red-600 font-black" : "text-[var(--ds-info-text)]"}`}>
+                                  <span className={`font-semibold font-mono ${data.tariff < 0 ? "text-red-600 font-semibold" : "text-[var(--ds-info-text)]"}`}>
                                     {data.tariff < 0 ? `-¥${Math.abs(data.tariff)} (负电价)` : `¥${data.tariff}`}
                                   </span>
                                 </div>
@@ -542,12 +542,12 @@ export default function CurtailmentValueAdd() {
                 {/* 典型限电时段出力数据表片段 (11:00 ~ 14:00) */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[var(--ds-text-primary)]">重点限电时段明细 (11:00 ~ 14:00 负电价光伏入储)</span>
+                    <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)]">重点限电时段明细 (11:00 ~ 14:00 负电价光伏入储)</span>
                     <span className="text-ds-caption text-[var(--ds-text-secondary)]">采样间隔: 15分钟</span>
                   </div>
                   <div className="overflow-x-auto rounded-ds-card border border-[var(--ds-bg-subtle)]">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] font-bold border-b border-[var(--ds-bg-subtle)]">
+                    <table className="w-full text-left text-ds-secondary">
+                      <thead className="bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] font-semibold border-b border-[var(--ds-bg-subtle)]">
                         <tr>
                           <th className="py-2 px-3">时间</th>
                           <th className="py-2 px-3">理论出力 (kWh)</th>
@@ -560,14 +560,14 @@ export default function CurtailmentValueAdd() {
                       <tbody className="divide-y divide-[#EAEDF2]">
                         {points96.slice(44, 57).map((p, idx) => (
                           <tr key={`point-${idx}`} className="hover:bg-[var(--ds-bg-subtle)]">
-                            <td className="py-1.5 px-3 font-bold text-[var(--ds-text-primary)]">{p.time}</td>
+                            <td className="py-1.5 px-3 font-semibold text-[var(--ds-text-primary)]">{p.time}</td>
                             <td className="py-1.5 px-3 font-mono text-[var(--ds-text-secondary)]">{p.theoreticalGen}</td>
-                            <td className="py-1.5 px-3 font-mono font-bold text-[var(--ds-primary-text)]">{p.actualGen}</td>
-                            <td className="py-1.5 px-3 font-mono font-bold text-[var(--ds-warning-text)]">{p.curtailedGen}</td>
-                            <td className={`py-1.5 px-3 font-mono font-bold ${p.tariff < 0 ? "text-red-600" : "text-[var(--ds-text-primary)]"}`}>
+                            <td className="py-1.5 px-3 font-mono font-semibold text-[var(--ds-primary-text)]">{p.actualGen}</td>
+                            <td className="py-1.5 px-3 font-mono font-semibold text-[var(--ds-warning-text)]">{p.curtailedGen}</td>
+                            <td className={`py-1.5 px-3 font-mono font-semibold ${p.tariff < 0 ? "text-red-600" : "text-[var(--ds-text-primary)]"}`}>
                               {p.tariff < 0 ? `-¥${Math.abs(p.tariff)}` : `¥${p.tariff}`}
                             </td>
-                            <td className="py-1.5 px-3 font-mono font-bold text-[var(--ds-primary-text)] text-right">
+                            <td className="py-1.5 px-3 font-mono font-semibold text-[var(--ds-primary-text)] text-right">
                               +¥{p.lossSaved}
                             </td>
                           </tr>
@@ -581,7 +581,7 @@ export default function CurtailmentValueAdd() {
 
               {/* Modal Footer */}
               <div className="p-4 border-t border-[var(--ds-bg-subtle)] flex items-center justify-between bg-[var(--ds-bg-subtle)]">
-                <span className="text-xs text-[var(--ds-text-secondary)]">
+                <span className="text-ds-secondary text-[var(--ds-text-secondary)]">
                   策略：在负电价与限电指令下，AI 自动将光伏余电导向储能充能，避免逆功率罚款与负电价上网损失。
                 </span>
                 <Button
@@ -602,7 +602,7 @@ export default function CurtailmentValueAdd() {
         <div className="fixed bottom-6 right-6 z-50 bg-[var(--ds-bg-elevated)] text-white px-4 py-3 rounded-ds-card shadow-ds-2 border border-slate-700 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
           <CheckCircle2 className="w-5 h-5 text-ds-primary-text" />
           <div>
-            <div className="text-xs font-bold">{selectedCurtailDay} 96点穿透数据已成功生成</div>
+            <div className="text-ds-secondary font-semibold">{selectedCurtailDay} 96点穿透数据已成功生成</div>
             <div className="text-ds-caption text-ds-disabled">正在下载 Excel 格式报表文件...</div>
           </div>
         </div>

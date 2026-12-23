@@ -857,7 +857,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
     if (!filterNode(node, treeSearchTerm)) return null;
 
     return (
-      <div key={node.id} className="select-none text-xs">
+      <div key={node.id} className="select-none text-ds-secondary">
         <div 
           onClick={() => {
             setSelectedNode(node);
@@ -880,7 +880,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
             </Button>
           ) : (
             <span className="w-3.5 h-3.5 flex items-center justify-center">
-              <span className={`w-1.5 h-1.5 rounded-full ${statusStyle.dot}`} />
+              <span className={`w-1.5 h-1.5 rounded-ds-pill ${statusStyle.dot}`} />
             </span>
           )}
 
@@ -927,9 +927,9 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 setActiveTab(tab);
                 if (tab === '单站总览' && onNavigate) onNavigate('监控概览');
               }}
-              className={`px-3 py-1.5 rounded-ds-block text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-ds-block text-ds-secondary font-medium transition-all ${
                 activeTab === tab
-                  ? 'bg-ds-subtle text-ds-text-primary font-bold'
+                  ? 'bg-ds-subtle text-ds-text-primary font-semibold'
                   : 'text-ds-text-secondary hover:text-ds-text-primary hover:bg-ds-subtle'
               }`}
             >
@@ -938,7 +938,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           ))}
 
           {/* Active Topology Tab Badge */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-ds-primary text-white rounded-ds-block text-xs font-bold shadow-ds-1">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-ds-primary text-white rounded-ds-block text-ds-secondary font-semibold shadow-ds-1">
             <span>拓扑管理</span>
             <Button 
               type="button" 
@@ -964,8 +964,8 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 <button
                   key={proj}
                   onClick={() => setCurrentProject(proj)}
-                  className={`w-full text-left px-3 py-1.5 text-xs rounded-ds-block transition-colors ${
-                    currentProject === proj ? 'bg-ds-primary-soft text-ds-primary-text font-bold' : 'text-ds-text-secondary hover:bg-ds-subtle'
+                  className={`w-full text-left px-3 py-1.5 text-ds-secondary rounded-ds-block transition-colors ${
+                    currentProject === proj ? 'bg-ds-primary-soft text-ds-primary-text font-semibold' : 'text-ds-text-secondary hover:bg-ds-subtle'
                   }`}
                 >
                   {proj}
@@ -1001,7 +1001,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
       {/* Success Notification Banner */}
       {switchSuccessTip && (
-        <div className="bg-ds-primary-soft border border-[var(--ds-primary-border)] text-emerald-800 px-4 py-2.5 rounded-ds-card flex items-center justify-between text-xs font-semibold shadow-ds-1 animate-in fade-in slide-in-from-top-2">
+        <div className="bg-ds-primary-soft border border-[var(--ds-primary-border)] text-emerald-800 px-4 py-2.5 rounded-ds-card flex items-center justify-between text-ds-secondary font-semibold shadow-ds-1 animate-in fade-in slide-in-from-top-2">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-ds-primary-text shrink-0" />
             <span>{switchSuccessTip}</span>
@@ -1021,7 +1021,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
         {/* Left: Dropdown Selection + Switch Button */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-ds-text-primary whitespace-nowrap">拓扑方案:</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-primary whitespace-nowrap">拓扑方案:</span>
             <div className="relative">
               <Select
                 value={dropdownSchemeId}
@@ -1049,16 +1049,16 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           <div className="h-4 w-[1px] bg-ds-border-2 hidden sm:block" />
 
           {/* Current Running State Tag */}
-          <div className="flex items-center gap-1.5 text-xs">
+          <div className="flex items-center gap-1.5 text-ds-secondary">
             <span className="text-ds-text-tertiary text-ds-caption">当前运行:</span>
-            <span className="px-2 py-0.5 rounded-ds-control bg-ds-primary-soft text-ds-primary-text border border-emerald-200/60 font-bold text-xs">
+            <span className="px-2 py-0.5 rounded-ds-control bg-ds-primary-soft text-ds-primary-text border border-emerald-200/60 font-semibold text-ds-secondary">
               {activeScheme.name}
             </span>
           </div>
         </div>
 
         {/* Right: Key System Specs */}
-        <div className="flex flex-wrap items-center gap-3 text-xs text-ds-text-secondary border-t md:border-t-0 pt-2 md:pt-0">
+        <div className="flex flex-wrap items-center gap-3 text-ds-secondary text-ds-text-secondary border-t md:border-t-0 pt-2 md:pt-0">
           <div className="flex items-center gap-1 bg-ds-subtle px-2.5 py-1 rounded-ds-block border border-slate-100 text-ds-caption">
             <span className="text-ds-text-tertiary">电压:</span>
             <span className="font-semibold text-ds-text-primary font-mono">{activeScheme.voltageLevel}</span>
@@ -1088,7 +1088,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                 <div className="flex items-center gap-2">
                   <Workflow className="w-4 h-4 text-ds-primary-text" />
-                  <span className="text-xs font-bold text-ds-text-primary">站点拓扑设备树</span>
+                  <span className="text-ds-secondary font-semibold text-ds-text-primary">站点拓扑设备树</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Button
@@ -1146,12 +1146,12 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               <div className="bg-ds-subtle border border-slate-100 rounded-ds-card p-2.5 text-ds-caption text-ds-text-secondary space-y-1">
                 <div className="flex justify-between items-center">
                   <span>拓扑节点总数:</span>
-                  <span className="font-bold text-ds-text-primary font-mono">{activeScheme.totalCount + 3} 个</span>
+                  <span className="font-semibold text-ds-text-primary font-mono">{activeScheme.totalCount + 3} 个</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span>设备通讯状态:</span>
-                  <span className="font-bold text-ds-primary-text flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse" /> 100% 在线
+                  <span className="font-semibold text-ds-primary-text flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse" /> 100% 在线
                   </span>
                 </div>
               </div>
@@ -1178,7 +1178,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               <div className="flex items-center bg-ds-subtle p-1 rounded-ds-card">
                 <button
                   onClick={() => setLayoutMode('vertical')}
-                  className={`px-3 py-1 rounded-ds-block text-xs font-bold transition-all ${
+                  className={`px-3 py-1 rounded-ds-block text-ds-secondary font-semibold transition-all ${
                     layoutMode === 'vertical'
                       ? 'bg-ds-surface text-ds-text-primary shadow-ds-1'
                       : 'text-ds-text-secondary hover:text-ds-text-primary'
@@ -1188,7 +1188,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 </button>
                 <button
                   onClick={() => setLayoutMode('horizontal')}
-                  className={`px-3 py-1 rounded-ds-block text-xs font-bold transition-all ${
+                  className={`px-3 py-1 rounded-ds-block text-ds-secondary font-semibold transition-all ${
                     layoutMode === 'horizontal'
                       ? 'bg-ds-surface text-ds-text-primary shadow-ds-1'
                       : 'text-ds-text-secondary hover:text-ds-text-primary'
@@ -1199,18 +1199,18 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               </div>
 
               {/* Status Legend (运行状态: 正常 / 故障 / 离线) */}
-              <div className="flex items-center gap-3 text-xs text-ds-text-secondary">
+              <div className="flex items-center gap-3 text-ds-secondary text-ds-text-secondary">
                 <span className="font-medium text-ds-text-secondary">运行状态：</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-ds-primary" />
+                  <span className="w-2 h-2 rounded-ds-pill bg-ds-primary" />
                   <span>正常</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-ds-danger" />
+                  <span className="w-2 h-2 rounded-ds-pill bg-ds-danger" />
                   <span>故障</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-400" />
+                  <span className="w-2 h-2 rounded-ds-pill bg-slate-400" />
                   <span>离线</span>
                 </div>
               </div>
@@ -1221,7 +1221,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               {/* Flow Animation Toggle */}
               <button
                 onClick={() => setShowPowerFlowAnim(!showPowerFlowAnim)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-ds-block text-xs font-medium border transition-colors ${
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-ds-block text-ds-secondary font-medium border transition-colors ${
                   showPowerFlowAnim 
                     ? 'bg-ds-primary-soft border-[var(--ds-primary-border)] text-ds-primary-text' 
                     : 'bg-ds-subtle border-ds-border text-ds-text-secondary'
@@ -1241,7 +1241,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </Button>
-                <span className="px-2 text-xs font-mono font-bold text-ds-text-primary select-none">
+                <span className="px-2 text-ds-secondary font-mono font-semibold text-ds-text-primary select-none">
                   {Math.round(zoomLevel * 100)}%
                 </span>
                 <Button
@@ -1297,9 +1297,9 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                     <Building2 className="w-6 h-6" />
                   </div>
                   <div className="space-y-1 text-left flex-1 min-w-0">
-                    <div className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+                    <div className="text-ds-h3 font-semibold text-ds-text-primary flex items-center gap-2">
                       <span>{activeScheme.rootBus.name}</span>
-                      <span className="w-2 h-2 rounded-full bg-ds-primary" />
+                      <span className="w-2 h-2 rounded-ds-pill bg-ds-primary" />
                     </div>
                     <div className="text-ds-caption text-ds-text-secondary flex items-center gap-1">
                       <span className="text-ds-text-tertiary">站点编号 :</span>
@@ -1315,7 +1315,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 {/* Connection Line 1 -> Transformer */}
                 <div className="w-0.5 h-8 bg-ds-border-2 relative flex items-center justify-center">
                   {showPowerFlowAnim && (
-                    <span className="absolute w-1.5 h-1.5 rounded-full bg-ds-primary animate-ping" />
+                    <span className="absolute w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-ping" />
                   )}
                 </div>
 
@@ -1339,8 +1339,8 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                           </div>
                           <div className="text-left space-y-0.5">
                             <div className="flex items-center gap-2">
-                              <span className="w-2 h-2 rounded-full bg-ds-primary" />
-                              <span className="text-xs font-bold text-ds-text-primary">变压器</span>
+                              <span className="w-2 h-2 rounded-ds-pill bg-ds-primary" />
+                              <span className="text-ds-secondary font-semibold text-ds-text-primary">变压器</span>
                             </div>
                             <div className="text-ds-caption text-ds-text-secondary flex items-center gap-1">
                               <span className="text-ds-text-tertiary">设备ID :</span>
@@ -1355,9 +1355,9 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
                         {/* Right: Meter Section */}
                         <div className="px-5 py-3.5 flex items-center gap-2 bg-ds-subtle">
-                          <span className="w-2 h-2 rounded-full bg-ds-primary" />
+                          <span className="w-2 h-2 rounded-ds-pill bg-ds-primary" />
                           <div className="text-left">
-                            <span className="text-xs font-bold text-ds-text-primary">电表</span>
+                            <span className="text-ds-secondary font-semibold text-ds-text-primary">电表</span>
                             <p className="text-ds-caption text-ds-text-tertiary font-mono">计量正常</p>
                           </div>
                         </div>
@@ -1366,7 +1366,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                       {/* Connection Line 2 -> Node Bus */}
                       <div className="w-0.5 h-8 bg-ds-border-2 relative flex items-center justify-center">
                         {showPowerFlowAnim && (
-                          <span className="absolute w-1.5 h-1.5 rounded-full bg-ds-primary animate-ping" />
+                          <span className="absolute w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-ping" />
                         )}
                       </div>
 
@@ -1387,9 +1387,9 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                                 <Workflow className="w-5 h-5" />
                               </div>
                               <div className="text-left space-y-0.5">
-                                <div className="text-xs font-bold text-ds-text-primary flex items-center gap-1.5">
+                                <div className="text-ds-secondary font-semibold text-ds-text-primary flex items-center gap-1.5">
                                   <span>{busNode.name}</span>
-                                  <span className="w-1.5 h-1.5 rounded-full bg-ds-primary" />
+                                  <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary" />
                                 </div>
                                 <div className="text-ds-caption text-ds-text-secondary flex items-center gap-1">
                                   <span className="text-ds-text-tertiary">节点名称 :</span>
@@ -1435,8 +1435,8 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
                                           <div className="text-left space-y-0.5 flex-1 min-w-0">
                                             <div className="flex items-center gap-1.5">
-                                              <span className="w-2 h-2 rounded-full bg-ds-primary shrink-0" />
-                                              <span className="text-xs font-bold text-ds-text-primary truncate">
+                                              <span className="w-2 h-2 rounded-ds-pill bg-ds-primary shrink-0" />
+                                              <span className="text-ds-secondary font-semibold text-ds-text-primary truncate">
                                                 {dev.deviceType === 'storage' ? '储能' : dev.deviceType === 'pv_inverter' ? '逆变器' : dev.deviceType === 'charging' ? '储能' : dev.name}
                                               </span>
                                             </div>
@@ -1449,7 +1449,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                                               <span className="font-semibold text-ds-text-primary truncate">{dev.name}</span>
                                             </div>
                                             {dev.currentPower !== undefined && (
-                                              <div className="text-ds-caption font-mono font-bold text-ds-primary-text pt-0.5">
+                                              <div className="text-ds-caption font-mono font-semibold text-ds-primary-text pt-0.5">
                                                 实时: {dev.currentPower} kW
                                               </div>
                                             )}
@@ -1493,8 +1493,8 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
                                                       <div className="text-left space-y-0.5 flex-1 min-w-0">
                                                         <div className="flex items-center gap-1">
-                                                          <span className="w-1.5 h-1.5 rounded-full bg-ds-primary shrink-0" />
-                                                          <span className="text-ds-caption font-bold text-ds-text-primary truncate">
+                                                          <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary shrink-0" />
+                                                          <span className="text-ds-caption font-semibold text-ds-text-primary truncate">
                                                             {subChild.name}
                                                           </span>
                                                         </div>
@@ -1532,7 +1532,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
             {/* Bottom Right Floating Helper Pill */}
             <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-xs border border-ds-border rounded-ds-card px-3 py-1.5 shadow-ds-1 text-ds-caption text-ds-text-secondary flex items-center gap-2 pointer-events-none">
-              <span className="w-2 h-2 rounded-full bg-ds-primary animate-pulse" />
+              <span className="w-2 h-2 rounded-ds-pill bg-ds-primary animate-pulse" />
               <span>双击/拖拽平移画布，滚轮缩放，点击节点查看详情</span>
             </div>
           </div>
@@ -1543,11 +1543,11 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
           <div className="absolute top-0 right-0 bottom-0 w-80 bg-ds-surface rounded-ds-card border-l border-ds-border shadow-ds-2 p-5 z-40 flex flex-col space-y-4 animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-ds-primary-soft rounded-ds-card flex items-center justify-center text-ds-primary-text font-bold">
+                <div className="w-8 h-8 bg-ds-primary-soft rounded-ds-card flex items-center justify-center text-ds-primary-text font-semibold">
                   <Info className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-ds-text-primary">{selectedNode.name}</h3>
+                  <h3 className="text-ds-h3 font-semibold text-ds-text-primary">{selectedNode.name}</h3>
                   <p className="text-ds-caption text-ds-text-tertiary font-mono">{selectedNode.deviceId}</p>
                 </div>
               </div>
@@ -1561,19 +1561,19 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
 
             {/* Node Status Badge */}
             <div className="flex items-center justify-between bg-ds-subtle p-3 rounded-ds-card">
-              <span className="text-xs text-ds-text-secondary font-medium">设备运行状态</span>
-              <span className={`px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 ${
+              <span className="text-ds-secondary text-ds-text-secondary font-medium">设备运行状态</span>
+              <span className={`px-2 py-0.5 rounded-ds-pill text-ds-secondary font-semibold flex items-center gap-1 ${
                 selectedNode.status === 'normal' ? 'bg-ds-primary-soft text-ds-primary-text' : 'bg-ds-danger-soft text-ds-danger-text'
               }`}>
-                <span className={`w-1.5 h-1.5 rounded-full ${selectedNode.status === 'normal' ? 'bg-ds-primary' : 'bg-ds-danger'}`} />
+                <span className={`w-1.5 h-1.5 rounded-ds-pill ${selectedNode.status === 'normal' ? 'bg-ds-primary' : 'bg-ds-danger'}`} />
                 {getStatusText(selectedNode.status)}
               </span>
             </div>
 
             {/* Node Specifications / Telemetry */}
             <div className="space-y-2 flex-1 overflow-y-auto">
-              <h4 className="text-xs font-bold text-ds-text-primary">实时参数与指标</h4>
-              <div className="space-y-1.5 bg-ds-subtle p-3 rounded-ds-card border border-slate-100 text-xs">
+              <h4 className="text-ds-secondary font-semibold text-ds-text-primary">实时参数与指标</h4>
+              <div className="space-y-1.5 bg-ds-subtle p-3 rounded-ds-card border border-slate-100 text-ds-secondary">
                 {selectedNode.extraMetrics ? (
                   selectedNode.extraMetrics.map((m, idx) => (
                     <div key={idx} className="flex items-center justify-between py-1 border-b border-slate-100/80 last:border-0">
@@ -1587,7 +1587,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                   <div className="text-ds-text-tertiary text-center py-2">暂无额外遥测指标</div>
                 )}
                 {selectedNode.currentPower !== undefined && (
-                  <div className="flex items-center justify-between py-1 border-t border-ds-border font-bold text-ds-primary-text">
+                  <div className="flex items-center justify-between py-1 border-t border-ds-border font-semibold text-ds-primary-text">
                     <span>当前工作功率</span>
                     <span className="font-mono">{selectedNode.currentPower} kW</span>
                   </div>
@@ -1595,7 +1595,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
               </div>
 
               {/* Fast Operations */}
-              <h4 className="text-xs font-bold text-ds-text-primary pt-2">快捷运维操作</h4>
+              <h4 className="text-ds-secondary font-semibold text-ds-text-primary pt-2">快捷运维操作</h4>
               <div className="grid grid-cols-2 gap-2">
                 <Button
                   type="button"
@@ -1641,7 +1641,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                 <div className="w-7 h-7 rounded-ds-block bg-ds-secondary-soft border border-indigo-100 flex items-center justify-center text-ds-secondary-text">
                   <Lock className="w-3.5 h-3.5" />
                 </div>
-                <h3 className="text-xs font-bold text-ds-text-primary">
+                <h3 className="text-ds-secondary font-semibold text-ds-text-primary">
                   拓扑切换确认
                 </h3>
               </div>
@@ -1663,16 +1663,16 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
             {/* Modal Body */}
             <div className="p-5 space-y-4 text-ds-text-primary">
               {/* Target Scheme Notice */}
-              <div className="bg-ds-subtle border border-ds-border rounded-ds-card p-3 text-xs flex items-center justify-between">
+              <div className="bg-ds-subtle border border-ds-border rounded-ds-card p-3 text-ds-secondary flex items-center justify-between">
                 <span className="text-ds-text-secondary">切换目标:</span>
-                <span className="font-bold text-ds-secondary-text">
+                <span className="font-semibold text-ds-secondary-text">
                   {TOPOLOGY_SCHEMES.find(s => s.id === dropdownSchemeId)?.name}
                 </span>
               </div>
 
               {/* Password Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-ds-text-primary block">
+                <label className="text-ds-secondary font-semibold text-ds-text-primary block">
                   操作密码
                 </label>
                 <div className="relative">
@@ -1691,7 +1691,7 @@ export const TopologyManagementPage: React.FC<TopologyManagementPageProps> = ({ 
                     }}
                     autoFocus
                     placeholder="请输入操作密码 (默认: admin)"
-                    className={`w-full pl-9 pr-9 py-2 bg-ds-surface border rounded-ds-card text-xs font-mono transition-all focus:outline-none ${
+                    className={`w-full pl-9 pr-9 py-2 bg-ds-surface border rounded-ds-card text-ds-secondary font-mono transition-all focus:outline-none ${
                       passwordError
                         ? 'border-rose-500 ring-2 ring-rose-500/10'
                         : 'border-ds-border focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10'

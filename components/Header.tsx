@@ -100,19 +100,19 @@ const Header: React.FC<HeaderProps> = ({
   return (
     <header className="apple-card flex flex-col md:flex-row items-center justify-between px-6 py-4 gap-4">
       <div className="flex items-center gap-4">
-        <div className="w-10 h-10 rounded-[10px] bg-[var(--ds-primary-soft)] flex items-center justify-center text-[var(--ds-primary-text)]">
+        <div className="w-10 h-10 rounded-ds-card bg-[var(--ds-primary-soft)] flex items-center justify-center text-[var(--ds-primary-text)]">
           <Zap className="w-6 h-6 fill-current" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold text-[var(--ds-text-primary)] leading-none">微网站点运行概览</h1>
-          <p className="text-xs text-[var(--ds-text-secondary)] mt-1">智慧能源监控系统 · 实时在线</p>
+          <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)] leading-none">微网站点运行概览</h1>
+          <p className="text-ds-secondary text-[var(--ds-text-secondary)] mt-1">智慧能源监控系统 · 实时在线</p>
         </div>
       </div>
 
       <div className="flex items-center flex-wrap justify-center gap-4">
         {/* 站点切换下拉框 */}
         <div className="relative group">
-          <button className="flex items-center gap-2 apple-inset px-4 py-2 text-sm font-medium text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-hover)]">
+          <button className="flex items-center gap-2 apple-inset px-4 py-2 text-ds-h3 font-medium text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-hover)]">
             <MapPin className="w-4 h-4 text-[var(--ds-primary-text)]" />
             <span className="max-w-[150px] truncate">{currentSite}</span>
             <ChevronDown className="w-4 h-4 text-[var(--ds-text-tertiary)] group-hover:rotate-180 transition-transform" />
@@ -125,7 +125,7 @@ const Header: React.FC<HeaderProps> = ({
                   if (onSiteChange) onSiteChange(site);
                   else setFallbackSite(site);
                 }}
-                className={`w-full text-left px-3 py-2 text-sm rounded-[10px] transition-colors ${
+                className={`w-full text-left px-3 py-2 text-ds-h3 rounded-ds-card transition-colors ${
                   site === currentSite ? 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold' : 'text-[var(--ds-text-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary-text)]'
                 }`}
               >
@@ -148,13 +148,13 @@ const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setIsNotifyOpen(v => !v)}
               aria-label="消息通知"
-              className={`p-2 rounded-[10px] transition-colors text-[var(--ds-text-primary)] relative cursor-pointer ${
+              className={`p-2 rounded-ds-card transition-colors text-[var(--ds-text-primary)] relative cursor-pointer ${
                 isNotifyOpen ? 'bg-[var(--ds-bg-subtle)]' : 'hover:bg-[var(--ds-bg-subtle)]'
               }`}
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-ds-danger text-white text-ds-caption font-bold flex items-center justify-center border-2 border-white">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-ds-pill bg-ds-danger text-white text-ds-caption font-semibold flex items-center justify-center border-2 border-white">
                   {unreadCount}
                 </span>
               )}
@@ -165,9 +165,9 @@ const Header: React.FC<HeaderProps> = ({
                 {/* 面板头 */}
                 <div className="flex items-center justify-between px-4 py-3 border-b border-black/[0.06] bg-[var(--ds-bg-subtle)]/50">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-[var(--ds-text-primary)]">消息通知</span>
+                    <span className="text-ds-h3 font-semibold text-[var(--ds-text-primary)]">消息通知</span>
                     {unreadCount > 0 && (
-                      <span className="px-1.5 py-0.5 rounded-ds-control bg-ds-danger-soft text-ds-danger-text text-ds-caption font-bold">
+                      <span className="px-1.5 py-0.5 rounded-ds-control bg-ds-danger-soft text-ds-danger-text text-ds-caption font-semibold">
                         {unreadCount} 条未读
                       </span>
                     )}
@@ -203,7 +203,7 @@ const Header: React.FC<HeaderProps> = ({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
                             <span
-                              className={`text-xs truncate ${
+                              className={`text-ds-secondary truncate ${
                                 unread ? 'font-semibold text-[var(--ds-text-primary)]' : 'font-medium text-[var(--ds-text-secondary)]'
                               }`}
                             >
@@ -216,12 +216,12 @@ const Header: React.FC<HeaderProps> = ({
                           <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed mt-0.5">{n.body}</p>
                           <div className="flex items-center gap-1.5 mt-1.5">
                             <span
-                              className="text-ds-caption font-bold px-1.5 py-0.5 rounded-ds-tag"
+                              className="text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-tag"
                               style={{ background: meta.bg, color: meta.color }}
                             >
                               {meta.label}
                             </span>
-                            {unread && <span className="w-1.5 h-1.5 rounded-full bg-ds-danger" />}
+                            {unread && <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-danger" />}
                           </div>
                         </div>
                       </button>
@@ -230,7 +230,7 @@ const Header: React.FC<HeaderProps> = ({
                   {items.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-8 opacity-40">
                       <Bell className="w-7 h-7 text-[var(--ds-text-tertiary)] mb-2" />
-                      <span className="text-xs text-[var(--ds-text-secondary)]">暂无新消息</span>
+                      <span className="text-ds-secondary text-[var(--ds-text-secondary)]">暂无新消息</span>
                     </div>
                   )}
                 </div>
@@ -252,7 +252,7 @@ const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          <button className="p-2 rounded-[10px] hover:bg-[var(--ds-bg-subtle)] transition-colors text-[var(--ds-text-primary)]">
+          <button className="p-2 rounded-ds-card hover:bg-[var(--ds-bg-subtle)] transition-colors text-[var(--ds-text-primary)]">
             <Settings className="w-5 h-5" />
           </button>
         </div>

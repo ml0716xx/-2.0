@@ -118,13 +118,13 @@ const PageTabs: React.FC<{
       <button
         key={t.key}
         onClick={() => onChange(t.key)}
-        className={`relative pb-2.5 text-title transition-colors ${
-          value === t.key ? 'font-black text-ds-text-primary' : 'font-bold text-ds-text-tertiary hover:text-ds-text-secondary'
+        className={`relative pb-2.5 text-ds-h3 transition-colors ${
+          value === t.key ? 'font-semibold text-ds-text-primary' : 'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary'
         }`}
       >
         {t.label}
         {value === t.key && (
-          <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-ds-primary" />
+          <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill bg-ds-primary" />
         )}
       </button>
     ))}
@@ -145,13 +145,13 @@ const CheckBox: React.FC<{ checked: boolean; onChange: () => void; label: React.
     } ${checked ? 'text-ds-text-primary' : 'text-ds-text-secondary hover:text-ds-text-primary'}`}
   >
     <span
-      className={`w-[13px] h-[13px] rounded-[3px] border flex items-center justify-center shrink-0 transition-colors ${
+      className={`w-[13px] h-[13px] rounded-ds-tag border flex items-center justify-center shrink-0 transition-colors ${
         checked ? 'bg-ds-primary border-emerald-500' : 'border-ds-border-2 bg-ds-surface'
       }`}
     >
       {checked && <Check size={9} className="text-white" strokeWidth={3.5} />}
     </span>
-    <span className={`min-w-0 flex-1 truncate text-sub ${checked ? 'font-bold' : ''}`}>{label}</span>
+    <span className={`min-w-0 flex-1 truncate text-ds-body ${checked ? 'font-semibold' : ''}`}>{label}</span>
   </button>
 );
 
@@ -172,8 +172,8 @@ const DeviceThumb: React.FC<{ kind: DeviceKind; size?: 'sm' | 'lg' }> = ({ kind,
 
 /** 图例小条 */
 const LegendChip: React.FC<{ color: string; label: string }> = ({ color, label }) => (
-  <span className="flex items-center gap-1.5 text-body font-bold text-ds-text-secondary">
-    <span className="w-4 h-0.5 rounded-full" style={{ background: color }} />
+  <span className="flex items-center gap-1.5 text-ds-body font-semibold text-ds-text-secondary">
+    <span className="w-4 h-0.5 rounded-ds-pill" style={{ background: color }} />
     {label}
   </span>
 );
@@ -181,8 +181,8 @@ const LegendChip: React.FC<{ color: string; label: string }> = ({ color, label }
 const EmptyState: React.FC<{ icon: React.ReactNode; title: string; hint?: string }> = ({ icon, title, hint }) => (
   <div className="h-full min-h-[220px] flex flex-col items-center justify-center gap-2 text-ds-disabled">
     {icon}
-    <div className="text-sub font-bold text-ds-text-tertiary">{title}</div>
-    {hint && <div className="text-body text-ds-text-tertiary">{hint}</div>}
+    <div className="text-ds-body font-semibold text-ds-text-tertiary">{title}</div>
+    {hint && <div className="text-ds-body text-ds-text-tertiary">{hint}</div>}
   </div>
 );
 
@@ -226,7 +226,7 @@ const PowerModal: React.FC<{
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-3 border-b border-slate-50 flex items-center justify-between">
-          <span className="text-title font-black text-ds-text-primary">{title}</span>
+          <span className="text-ds-h3 font-semibold text-ds-text-primary">{title}</span>
           <Button
             onClick={onClose}
             variant="ghost" size="sm"
@@ -237,7 +237,7 @@ const PowerModal: React.FC<{
 
         <div className="px-5 py-4 space-y-3.5">
           <div>
-            <label className="block text-label font-bold text-ds-text-secondary mb-1">
+            <label className="block text-ds-label font-semibold text-ds-text-secondary mb-1">
               {mode === 'charge' ? '充电' : '放电'}功率（kW）
               <span className="ml-1.5 font-normal text-ds-disabled">选填</span>
             </label>
@@ -252,9 +252,9 @@ const PowerModal: React.FC<{
               placeholder={`默认按额定功率 ${ratedKw} kW 执行`}
               size="sm" wrapperClassName="w-full" className="!h-8"
             />
-            {err && <div className="mt-1.5 text-label font-bold text-ds-warning-text">{err}</div>}
+            {err && <div className="mt-1.5 text-ds-label font-semibold text-ds-warning-text">{err}</div>}
           </div>
-          <div className="text-label text-ds-disabled">
+          <div className="text-ds-label text-ds-disabled">
             不填则按额定功率全功率{mode === 'charge' ? '充电' : '放电'}；下发后可在工作状态里看实时功率
           </div>
         </div>
@@ -310,12 +310,12 @@ const GunControl: React.FC<{
   return (
     <div className="shrink-0 mx-4 mt-3 rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="text-sub font-black text-ds-text-primary shrink-0">充放电控制</span>
-        <span className={`px-1.5 py-[1px] rounded-ds-tag text-label font-bold border ${meta.cls}`}>
+        <span className="text-ds-body font-semibold text-ds-text-primary shrink-0">充放电控制</span>
+        <span className={`px-1.5 py-[1px] rounded-ds-tag text-ds-label font-semibold border ${meta.cls}`}>
           {meta.text}
         </span>
         {workState !== 'idle' && (
-          <span className="text-label text-ds-text-tertiary truncate">
+          <span className="text-ds-label text-ds-text-tertiary truncate">
             按下发功率 {lastPower ?? ratedKw} kW 运行（原型示意，数值不动）
           </span>
         )}
@@ -364,19 +364,19 @@ const ChartTooltip = ({ active, payload, label, points }: any) => {
   if (!list.length) return null;
   return (
     <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3 py-2 min-w-[160px]">
-      <div className="text-body font-mono font-bold text-ds-text-secondary mb-1.5">{label}</div>
+      <div className="text-ds-body font-mono font-semibold text-ds-text-secondary mb-1.5">{label}</div>
       <div className="space-y-1">
         {list.map((p: any) => {
           const meta = points.find((x: DevicePoint) => x.key === p.dataKey);
           return (
-            <div key={p.dataKey} className="flex items-center justify-between gap-4 text-body">
-              <span className="flex items-center gap-1.5 font-bold text-ds-text-secondary">
-                <span className="w-2 h-2 rounded-full" style={{ background: p.color }} />
+            <div key={p.dataKey} className="flex items-center justify-between gap-4 text-ds-body">
+              <span className="flex items-center gap-1.5 font-semibold text-ds-text-secondary">
+                <span className="w-2 h-2 rounded-ds-pill" style={{ background: p.color }} />
                 {meta?.label ?? p.dataKey}
               </span>
-              <span className="font-mono font-bold text-ds-text-primary">
+              <span className="font-mono font-semibold text-ds-text-primary">
                 {typeof p.value === 'number' ? p.value.toFixed(meta?.decimals ?? 1) : p.value}
-                <span className="text-label font-normal text-ds-text-tertiary ml-0.5">
+                <span className="text-ds-label font-normal text-ds-text-tertiary ml-0.5">
                   {meta ? pointUnit(meta) : ''}
                 </span>
               </span>
@@ -400,11 +400,11 @@ const DeviceMonitorPage: React.FC = () => {
       {/* 标题 */}
       <div className="flex items-end justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-base font-black text-ds-text-primary tracking-tight">设备监控</h2>
-          <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-600 text-label font-bold border border-sky-100">
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">设备监控</h2>
+          <span className="px-2 py-0.5 rounded-ds-pill bg-sky-50 text-sky-600 text-ds-label font-semibold border border-sky-100">
             站点 #0241
           </span>
-          <span className="text-body text-ds-text-tertiary font-medium">
+          <span className="text-ds-body text-ds-text-tertiary font-medium">
             按设备查测点，或跨设备把测点摆在一起比
           </span>
         </div>
@@ -506,7 +506,7 @@ const DeviceDataPanel: React.FC = () => {
         {/* 充电桩操作提示：挂在设备卡片上方，跟其他页的 flash 一致 */}
         {chargerHint && (
           <div
-            className={`shrink-0 px-3 py-1.5 rounded-ds-block text-body font-bold ${
+            className={`shrink-0 px-3 py-1.5 rounded-ds-block text-ds-body font-semibold ${
               chargerHint.tone === 'warn'
                 ? 'bg-amber-500/90 text-white'
                 : 'bg-slate-900/90 text-white'
@@ -521,9 +521,9 @@ const DeviceDataPanel: React.FC = () => {
           <DeviceThumb kind={device.kind} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-heading font-black text-ds-text-primary">{device.name}</span>
+              <span className="text-ds-h1 font-semibold text-ds-text-primary">{device.name}</span>
               <span
-                className={`px-1.5 py-[1px] rounded-ds-tag text-label font-bold border ${
+                className={`px-1.5 py-[1px] rounded-ds-tag text-ds-label font-semibold border ${
                   device.online
                     ? 'bg-ds-primary-soft text-ds-primary-text border-emerald-100'
                     : 'bg-ds-subtle text-ds-text-secondary border-ds-border'
@@ -531,13 +531,13 @@ const DeviceDataPanel: React.FC = () => {
               >
                 {device.online ? '在线' : '离线'}
               </span>
-              <span className="px-1.5 py-[1px] rounded-ds-tag text-label font-bold bg-ds-warning-soft text-ds-warning-text border border-amber-100 flex items-center gap-0.5">
+              <span className="px-1.5 py-[1px] rounded-ds-tag text-ds-label font-semibold bg-ds-warning-soft text-ds-warning-text border border-amber-100 flex items-center gap-0.5">
                 <AlertTriangle size={9} />
                 正常 ({device.alarms})
               </span>
             </div>
-            <div className="mt-1.5 text-body text-ds-text-tertiary font-mono truncate" title={`SN：${device.sn}`}>SN：{device.sn}</div>
-            <div className="mt-1 text-body text-ds-text-tertiary">
+            <div className="mt-1.5 text-ds-body text-ds-text-tertiary font-mono truncate" title={`SN：${device.sn}`}>SN：{device.sn}</div>
+            <div className="mt-1 text-ds-body text-ds-text-tertiary">
               共 {device.points.length} 个测点
               {device.children?.length ? ` · 下挂 ${device.children.length} 台设备` : ''}
             </div>
@@ -548,8 +548,8 @@ const DeviceDataPanel: React.FC = () => {
               { label: '最近上报', value: `${date} 14:26:08` },
             ].map((it) => (
               <div key={it.label}>
-                <div className="text-label font-bold text-ds-text-tertiary mb-0.5">{it.label}</div>
-                <div className="text-body font-bold text-ds-text-primary font-mono">{it.value}</div>
+                <div className="text-ds-label font-semibold text-ds-text-tertiary mb-0.5">{it.label}</div>
+                <div className="text-ds-body font-semibold text-ds-text-primary font-mono">{it.value}</div>
               </div>
             ))}
           </div>
@@ -565,7 +565,7 @@ const DeviceDataPanel: React.FC = () => {
 
         {/* 充电桩本身不放控制条，只提示去枪上操作；每把枪各有一套充放电控制 */}
         {device.kind === 'charger' && (
-          <div className="shrink-0 mx-4 mt-3 rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-2.5 flex items-center gap-2 text-label text-ds-text-secondary">
+          <div className="shrink-0 mx-4 mt-3 rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-2.5 flex items-center gap-2 text-ds-label text-ds-text-secondary">
             <BatteryCharging size={12} className="text-ds-primary-text" />
             充放电控制已下沉到充电枪，在左侧设备树展开本桩，选择具体充电枪操作
           </div>
@@ -594,13 +594,13 @@ const DeviceDataPanel: React.FC = () => {
                 <button
                   key={t.key}
                   onClick={() => setInnerTab(t.key)}
-                  className={`relative pb-2.5 text-sub transition-colors ${
-                    innerTab === t.key ? 'font-black text-ds-text-primary' : 'font-bold text-ds-text-tertiary hover:text-ds-text-secondary'
+                  className={`relative pb-2.5 text-ds-body transition-colors ${
+                    innerTab === t.key ? 'font-semibold text-ds-text-primary' : 'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary'
                   }`}
                 >
                   {t.label}
                   {innerTab === t.key && (
-                    <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-ds-primary" />
+                    <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill bg-ds-primary" />
                   )}
                 </button>
               ))}
@@ -619,7 +619,7 @@ const DeviceDataPanel: React.FC = () => {
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="text-body font-bold font-mono text-ds-text-primary bg-transparent outline-none w-full min-w-0"
+                  className="text-ds-body font-semibold font-mono text-ds-text-primary bg-transparent outline-none w-full min-w-0"
                 />
               </div>
               <Button
@@ -634,11 +634,11 @@ const DeviceDataPanel: React.FC = () => {
           {innerTab === 'history' ? (
             <div className="flex-1 min-h-0 p-4 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-body font-bold text-ds-text-tertiary">
+                <span className="text-ds-body font-semibold text-ds-text-tertiary">
                   设备测点
                   <span className="ml-1.5 font-normal text-ds-disabled">勾选后画到同一张图，可多选</span>
                 </span>
-                <span className="text-body text-ds-text-tertiary">
+                <span className="text-ds-body text-ds-text-tertiary">
                   已选 <b className="text-ds-primary-text">{activePoints.length}</b> / {chartPoints.length}
                 </span>
               </div>
@@ -655,8 +655,8 @@ const DeviceDataPanel: React.FC = () => {
                       label={
                         <span className="flex items-center gap-1.5">
                           <span className="truncate">{p.label}</span>
-                          {p.unit !== '-' && <span className="text-label text-ds-text-tertiary">{p.unit}</span>}
-                          {p.noData && <span className="text-caption text-ds-disabled">无数据</span>}
+                          {p.unit !== '-' && <span className="text-ds-label text-ds-text-tertiary">{p.unit}</span>}
+                          {p.noData && <span className="text-ds-caption text-ds-disabled">无数据</span>}
                         </span>
                       }
                     />
@@ -709,7 +709,7 @@ const DeviceDataPanel: React.FC = () => {
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="text-label text-ds-disabled mt-1">
+                  <div className="text-ds-label text-ds-disabled mt-1">
                     采样间隔 15 分钟 · 共 {DAY_BUCKETS} 个点 · {date} 00:00 ~ 23:59
                   </div>
                 </>
@@ -719,7 +719,7 @@ const DeviceDataPanel: React.FC = () => {
             </div>
           ) : innerTab === 'latest' ? (
             <div className="flex-1 min-h-0 p-4 overflow-y-auto">
-              <div className="text-body font-bold text-ds-text-tertiary mb-2">
+              <div className="text-ds-body font-semibold text-ds-text-tertiary mb-2">
                 设备测点 · 最新值
                 <span className="ml-1.5 font-normal text-ds-disabled">采集时间 {date} 10:49:30</span>
               </div>
@@ -729,16 +729,16 @@ const DeviceDataPanel: React.FC = () => {
                     key={p.key}
                     className="flex items-center justify-between gap-3 py-2 border-b border-slate-50"
                   >
-                    <span className="text-body text-ds-text-secondary truncate">{p.label}</span>
+                    <span className="text-ds-body text-ds-text-secondary truncate">{p.label}</span>
                     <span className="flex items-baseline gap-1 shrink-0">
                       <span
-                        className={`font-mono text-sub font-bold ${
+                        className={`font-mono text-ds-body font-semibold ${
                           liveText(p) === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
                         }`}
                       >
                         {liveText(p)}
                       </span>
-                      {pointUnit(p) && <span className="text-label text-ds-text-tertiary">{pointUnit(p)}</span>}
+                      {pointUnit(p) && <span className="text-ds-label text-ds-text-tertiary">{pointUnit(p)}</span>}
                     </span>
                   </div>
                 ))}
@@ -924,16 +924,16 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       <div className="shrink-0 flex items-start justify-between gap-4 mb-3 flex-wrap">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-title font-black text-ds-text-primary">DO 口配置</span>
-            <span className="px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100 text-label font-bold text-ds-text-secondary">
+            <span className="text-ds-h3 font-semibold text-ds-text-primary">DO 口配置</span>
+            <span className="px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100 text-ds-label font-semibold text-ds-text-secondary">
               已用 {controls.length} / {count} 路
             </span>
           </div>
           {/* 提示信息原地替换副标题，不额外占位，避免出现时把表格顶下去 */}
-          <div className="mt-1 text-label truncate">
+          <div className="mt-1 text-ds-label truncate">
             {hint ? (
               <span
-                className={`font-bold ${hint.tone === 'warn' ? 'text-ds-warning-text' : 'text-ds-primary-text'}`}
+                className={`font-semibold ${hint.tone === 'warn' ? 'text-ds-warning-text' : 'text-ds-primary-text'}`}
               >
                 {hint.text}
               </span>
@@ -964,8 +964,8 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
 
       {sorted.length === 0 ? (
         <div className="flex-1 min-h-[180px] rounded-ds-card border border-dashed border-ds-border bg-ds-subtle flex flex-col items-center justify-center gap-1.5">
-          <span className="text-sub font-bold text-ds-text-tertiary">还没有设备控制</span>
-          <span className="text-label text-ds-disabled">
+          <span className="text-ds-body font-semibold text-ds-text-tertiary">还没有设备控制</span>
+          <span className="text-ds-label text-ds-disabled">
             选一个没用到的 DO 口，配上高/低电平各要做什么
           </span>
           <Button
@@ -978,18 +978,18 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
         </div>
       ) : (
         <div className="shrink-0 overflow-auto rounded-ds-card border border-slate-100">
-          <table className="w-full text-body">
+          <table className="w-full text-ds-body">
             <thead>
               <tr className="bg-ds-subtle">
-                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary">控制名称</th>
-                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary whitespace-nowrap w-[120px]">
+                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary">控制名称</th>
+                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary whitespace-nowrap w-[120px]">
                   绑定 DO 口
                 </th>
-                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary whitespace-nowrap w-[170px]">
+                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary whitespace-nowrap w-[170px]">
                   当前状态
                 </th>
-                <th className="text-left px-4 py-2 font-bold text-ds-text-secondary">执行动作</th>
-                <th className="text-right px-4 py-2 font-bold text-ds-text-secondary whitespace-nowrap w-[96px]">
+                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary">执行动作</th>
+                <th className="text-right px-4 py-2 font-semibold text-ds-text-secondary whitespace-nowrap w-[96px]">
                   操作
                 </th>
               </tr>
@@ -1003,14 +1003,14 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                     <td className="px-4 py-2.5">
                       <span
                         title={c.name}
-                        className="block max-w-[190px] truncate font-bold text-ds-text-primary"
+                        className="block max-w-[190px] truncate font-semibold text-ds-text-primary"
                       >
                         {c.name}
                       </span>
                     </td>
 
                     <td className="px-4 py-2.5">
-                      <span className="font-mono font-bold text-ds-text-secondary px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100">
+                      <span className="font-mono font-semibold text-ds-text-secondary px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100">
                         {c.port}
                       </span>
                     </td>
@@ -1018,13 +1018,13 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                     <td className="px-4 py-2.5">
                       <span className="flex items-center gap-1.5 min-w-0">
                         <span
-                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${
                             isHigh ? 'bg-ds-primary' : 'bg-ds-border-2'
                           }`}
                         />
                         <span
                           title={current}
-                          className={`font-bold truncate max-w-[130px] ${
+                          className={`font-semibold truncate max-w-[130px] ${
                             isHigh ? 'text-ds-primary-text' : 'text-ds-text-secondary'
                           }`}
                         >
@@ -1032,7 +1032,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                         </span>
                         {/* 名字就是「高电平/低电平」时不用再补一遍电平，改名了才需要 */}
                         {current !== (isHigh ? '高电平' : '低电平') && (
-                          <span className="text-label text-ds-disabled shrink-0">
+                          <span className="text-ds-label text-ds-disabled shrink-0">
                             （{isHigh ? '高' : '低'}）
                           </span>
                         )}
@@ -1043,7 +1043,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => applyLevel(c, 'high')}
-                          className={`h-7 px-3 rounded-ds-control border text-label font-bold transition-colors ${
+                          className={`h-7 px-3 rounded-ds-control border text-ds-label font-semibold transition-colors ${
                             isHigh
                               ? 'bg-ds-primary border-emerald-500 text-white'
                               : 'border-[var(--ds-primary-border)] text-ds-primary-text hover:bg-ds-primary-soft'
@@ -1053,7 +1053,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                         </button>
                         <button
                           onClick={() => applyLevel(c, 'low')}
-                          className={`h-7 px-3 rounded-ds-control border text-label font-bold transition-colors ${
+                          className={`h-7 px-3 rounded-ds-control border text-ds-label font-semibold transition-colors ${
                             !isHigh
                               ? 'bg-slate-700 border-slate-700 text-white'
                               : 'border-ds-border text-ds-text-secondary hover:bg-ds-subtle'
@@ -1093,14 +1093,14 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
       {/* 空态时不再叠一个预留框，两个虚线框摞一起太像占位符 */}
       {sorted.length > 0 && (
         <>
-          <div className="shrink-0 text-label text-ds-disabled mt-2">
+          <div className="shrink-0 text-ds-label text-ds-disabled mt-2">
             点动作按钮即下发控制指令（原型只切换状态，不下发到真实设备）· 配置存在本机，刷新后仍在
           </div>
 
           {/* 预留位：后续的网关其他配置（如 DI 口、上电状态、联动）放这块，先留空 */}
           <div className="flex-1 min-h-[96px] mt-3 rounded-ds-card border border-dashed border-ds-border bg-ds-subtle flex flex-col items-center justify-center gap-1">
-            <span className="text-label font-bold text-ds-disabled">预留区域</span>
-            <span className="text-label text-slate-300/70">后续网关的其他配置放这里</span>
+            <span className="text-ds-label font-semibold text-ds-disabled">预留区域</span>
+            <span className="text-ds-label text-slate-300/70">后续网关的其他配置放这里</span>
           </div>
         </>
       )}
@@ -1116,7 +1116,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 py-3 border-b border-slate-50 flex items-center justify-between">
-              <span className="text-title font-black text-ds-text-primary">
+              <span className="text-ds-h3 font-semibold text-ds-text-primary">
                 {editing ? '编辑控制' : '新建控制'}
               </span>
               <Button
@@ -1129,7 +1129,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
 
             <div className="px-5 py-4 space-y-3.5">
               <div>
-                <label className="block text-label font-bold text-ds-text-secondary mb-1">控制名称</label>
+                <label className="block text-ds-label font-semibold text-ds-text-secondary mb-1">控制名称</label>
                 <Input
                   value={draft.name}
                   onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
@@ -1139,7 +1139,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
               </div>
 
               <div>
-                <label className="block text-label font-bold text-ds-text-secondary mb-1">
+                <label className="block text-ds-label font-semibold text-ds-text-secondary mb-1">
                   绑定 DO 口
                   <span className="ml-1.5 font-normal text-ds-disabled">
                     只剩 {freePorts.length} 个没用到的口
@@ -1160,7 +1160,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-label font-bold text-ds-text-secondary mb-1">高电平动作</label>
+                  <label className="block text-ds-label font-semibold text-ds-text-secondary mb-1">高电平动作</label>
                   <Input
                     value={draft.high}
                     onChange={(e) => setDraft((d) => ({ ...d, high: e.target.value }))}
@@ -1169,7 +1169,7 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                   />
                 </div>
                 <div>
-                  <label className="block text-label font-bold text-ds-text-secondary mb-1">低电平动作</label>
+                  <label className="block text-ds-label font-semibold text-ds-text-secondary mb-1">低电平动作</label>
                   <Input
                     value={draft.low}
                     onChange={(e) => setDraft((d) => ({ ...d, low: e.target.value }))}
@@ -1179,11 +1179,11 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                 </div>
               </div>
 
-              <div className="text-label text-ds-disabled">
+              <div className="text-ds-label text-ds-disabled">
                 动作名按现场说法填，比如「开启 / 关闭」「切入 / 切出」，列表里显示的就是这两个名字
               </div>
 
-              {err && <div className="text-label font-bold text-ds-warning-text">{err}</div>}
+              {err && <div className="text-ds-label font-semibold text-ds-warning-text">{err}</div>}
             </div>
 
             <div className="px-5 py-3 border-t border-slate-50 flex items-center justify-end gap-2">
@@ -1281,11 +1281,11 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
           </span>
           <span
             title={node.name}
-            className={`flex-1 min-w-0 text-left text-body truncate ${active ? 'font-bold' : ''}`}
+            className={`flex-1 min-w-0 text-left text-ds-body truncate ${active ? 'font-semibold' : ''}`}
           >
             {node.name}
           </span>
-          <span className="shrink-0 text-label font-mono text-ds-disabled">{node.points.length}</span>
+          <span className="shrink-0 text-ds-label font-mono text-ds-disabled">{node.points.length}</span>
         </button>
 
         {hasKids && open && (
@@ -1298,7 +1298,7 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
   return (
     <aside className="w-[286px] shrink-0 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
       <div className="shrink-0 px-3 pt-3 pb-2">
-        <div className="text-title font-black text-ds-text-primary mb-2">设备列表</div>
+        <div className="text-ds-h3 font-semibold text-ds-text-primary mb-2">设备列表</div>
         <div className="relative">
           <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-ds-disabled" />
           <Input
@@ -1313,7 +1313,7 @@ const DeviceTreePanel: React.FC<{ activeId: string; onSelect: (id: string) => vo
         {visible.length ? (
           visible.map((n) => renderNode(n, 0))
         ) : (
-          <div className="py-10 text-center text-body text-ds-disabled">没有匹配的设备</div>
+          <div className="py-10 text-center text-ds-body text-ds-disabled">没有匹配的设备</div>
         )}
       </div>
     </aside>
@@ -1522,13 +1522,13 @@ const ComparePanel: React.FC = () => {
           <span className="shrink-0" style={{ color: tone.text }}>
             {KIND_ICON_SM[node.kind]}
           </span>
-          <span className="flex-1 min-w-0 text-left text-sub truncate">{node.name}</span>
+          <span className="flex-1 min-w-0 text-left text-ds-body truncate">{node.name}</span>
           {pickedHere > 0 && (
-            <span className="shrink-0 px-1 rounded-ds-tag bg-ds-primary-soft text-ds-primary-text text-caption font-bold">
+            <span className="shrink-0 px-1 rounded-ds-tag bg-ds-primary-soft text-ds-primary-text text-ds-caption font-semibold">
               {pickedHere}
             </span>
           )}
-          <span className="shrink-0 text-label font-mono text-ds-disabled">{own.length}</span>
+          <span className="shrink-0 text-ds-label font-mono text-ds-disabled">{own.length}</span>
         </button>
 
         {open && (
@@ -1542,7 +1542,7 @@ const ComparePanel: React.FC = () => {
                   label={
                     <span className="flex items-center gap-1">
                       {p.label}
-                      {p.unit !== '-' && <span className="text-label text-ds-disabled">{p.unit}</span>}
+                      {p.unit !== '-' && <span className="text-ds-label text-ds-disabled">{p.unit}</span>}
                     </span>
                   }
                 />
@@ -1560,9 +1560,9 @@ const ComparePanel: React.FC = () => {
       {/* 左：站点设备 / 测点 */}
       <aside className="w-[286px] shrink-0 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
         <div className="shrink-0 px-3 pt-3">
-          <div className="text-title font-black text-ds-text-primary mb-2">站点设备</div>
+          <div className="text-ds-h3 font-semibold text-ds-text-primary mb-2">站点设备</div>
           <div className="rounded-ds-card border border-ds-border bg-ds-subtle p-2 space-y-1.5">
-            <div className="text-label font-bold text-ds-text-tertiary">快速选择站点</div>
+            <div className="text-ds-label font-semibold text-ds-text-tertiary">快速选择站点</div>
             <Select
               value={zone}
               onChange={(e) => setZone(e.target.value)}
@@ -1595,7 +1595,7 @@ const ComparePanel: React.FC = () => {
           {visibleTree.map((n) => renderCompareNode(n, 0))}
         </div>
 
-        <div className="px-3 py-2 border-t border-slate-100 text-label text-ds-text-tertiary">
+        <div className="px-3 py-2 border-t border-slate-100 text-ds-label text-ds-text-tertiary">
           已选 <b className="text-ds-primary-text font-mono">{picked.length}</b> / {MAX_COMPARE_POINTS} 个测点
         </div>
       </aside>
@@ -1604,7 +1604,7 @@ const ComparePanel: React.FC = () => {
       <div className="flex-1 min-w-0 min-h-0 flex flex-col gap-3">
         <div className="shrink-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 px-4 py-3 flex items-stretch gap-x-4 gap-y-3 flex-wrap">
           <div className="flex-[2] min-w-[392px]">
-            <div className="text-label font-bold text-ds-text-tertiary mb-1">统计周期</div>
+            <div className="text-ds-label font-semibold text-ds-text-tertiary mb-1">统计周期</div>
             <div className="flex items-center gap-1.5">
               <Input
                 type="datetime-local"
@@ -1612,7 +1612,7 @@ const ComparePanel: React.FC = () => {
                 onChange={(e) => setFrom(e.target.value)}
                 size="sm" wrapperClassName="w-[176px] shrink-0" className="!h-7"
               />
-              <span className="text-ds-disabled text-body">~</span>
+              <span className="text-ds-disabled text-ds-body">~</span>
               <Input
                 type="datetime-local"
                 value={to}
@@ -1625,29 +1625,29 @@ const ComparePanel: React.FC = () => {
           <div className="w-px bg-ds-subtle hidden min-[1600px]:block" />
 
           <div className="w-[104px] shrink-0">
-            <div className="text-label font-bold text-ds-text-tertiary mb-1">已选设备</div>
+            <div className="text-ds-label font-semibold text-ds-text-tertiary mb-1">已选设备</div>
             <div className="h-7 flex items-baseline gap-1">
-              <span className="font-mono text-ds-h1 font-black leading-none text-ds-text-primary">{deviceCount}</span>
-              <span className="text-label text-ds-text-tertiary">台</span>
+              <span className="font-mono text-ds-h1 font-semibold leading-none text-ds-text-primary">{deviceCount}</span>
+              <span className="text-ds-label text-ds-text-tertiary">台</span>
             </div>
           </div>
 
           <div className="w-px bg-ds-subtle hidden min-[1600px]:block" />
 
           <div className="w-[104px] shrink-0">
-            <div className="text-label font-bold text-ds-text-tertiary mb-1">已选测点</div>
+            <div className="text-ds-label font-semibold text-ds-text-tertiary mb-1">已选测点</div>
             <div className="h-7 flex items-baseline gap-1">
-              <span className="font-mono text-ds-h1 font-black leading-none text-ds-primary-text">
+              <span className="font-mono text-ds-h1 font-semibold leading-none text-ds-primary-text">
                 {picked.length}
               </span>
-              <span className="text-label text-ds-text-tertiary">/ {MAX_COMPARE_POINTS}</span>
+              <span className="text-ds-label text-ds-text-tertiary">/ {MAX_COMPARE_POINTS}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2 self-end shrink-0 ml-auto">
             {dirty && (
-              <span className="flex items-center gap-1 text-label font-bold text-amber-500">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              <span className="flex items-center gap-1 text-ds-label font-semibold text-amber-500">
+                <span className="w-1.5 h-1.5 rounded-ds-pill bg-amber-400" />
                 有改动未生成
               </span>
             )}
@@ -1663,20 +1663,20 @@ const ComparePanel: React.FC = () => {
                 setExpanded(all);
                 flash('展开全部设备，在左侧勾选要对比的测点');
               }}
-              variant="tertiary" size="sm" className="text-body"
+              variant="tertiary" size="sm" className="text-ds-body"
             >
               编辑已选
             </Button>
             <Button
               onClick={reset}
-              variant="tertiary" size="sm" className="text-body flex items-center gap-1"
+              variant="tertiary" size="sm" className="text-ds-body flex items-center gap-1"
             >
               <RotateCcw size={11} />
               重置
             </Button>
             <Button
               onClick={applyChart}
-              variant="ghost" size="sm" className="text-body flex items-center gap-1"
+              variant="ghost" size="sm" className="text-ds-body flex items-center gap-1"
             >
               <Sparkles size={11} />
               生成图表
@@ -1685,12 +1685,12 @@ const ComparePanel: React.FC = () => {
         </div>
 
         {hint && (
-          <div className="px-3 py-1.5 rounded-ds-block bg-slate-900/90 text-white text-body font-bold">{hint}</div>
+          <div className="px-3 py-1.5 rounded-ds-block bg-slate-900/90 text-white text-ds-body font-semibold">{hint}</div>
         )}
 
         <div className="flex-1 min-h-0 bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 flex flex-col">
           <div className="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-slate-100">
-            <span className="text-sub font-black text-ds-text-primary">测点对比结果</span>
+            <span className="text-ds-body font-semibold text-ds-text-primary">测点对比结果</span>
             <div className="flex items-center gap-1 bg-ds-subtle p-0.5 rounded-ds-block">
               {[
                 { key: 'list' as const, label: '列表', icon: <List size={11} /> },
@@ -1699,7 +1699,7 @@ const ComparePanel: React.FC = () => {
                 <button
                   key={v.key}
                   onClick={() => setView(v.key)}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-control text-body font-bold transition-colors ${
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-ds-control text-ds-body font-semibold transition-colors ${
                     view === v.key ? 'bg-ds-surface text-ds-text-primary shadow-ds-1' : 'text-ds-text-secondary hover:text-ds-text-primary'
                   }`}
                 >
@@ -1731,7 +1731,7 @@ const ComparePanel: React.FC = () => {
               </div>
               {/* 一条轴放不下两种量纲：单位和量级差得远时，明说一句，免得被当成数据错了 */}
               {new Set(appliedPoints.map((p) => pointUnit(p.point))).size > 1 && (
-                <div className="text-label text-amber-500 font-bold -mt-1 mb-1">
+                <div className="text-ds-label text-amber-500 font-semibold -mt-1 mb-1">
                   所选测点单位不同，共用一根纵轴；量纲差太大时建议分批对比
                 </div>
               )}
@@ -1768,7 +1768,7 @@ const ComparePanel: React.FC = () => {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <div className="text-label text-ds-disabled mt-1">
+              <div className="text-ds-label text-ds-disabled mt-1">
                 原始采样 15 秒 · 图上按 10 分钟聚合 · 共 {COMPARE_BUCKETS} 个点
               </div>
             </div>
@@ -1776,22 +1776,22 @@ const ComparePanel: React.FC = () => {
             <>
               <div className="flex-1 min-h-0 overflow-auto">
                 {/* auto 布局：列少时各列自动摊平铺满，列多时靠 minWidth 触发横向滚动 */}
-                <table className="w-full text-body">
+                <table className="w-full text-ds-body">
                   <thead>
                     <tr className="bg-ds-subtle">
-                      <th className="sticky left-0 bg-ds-subtle text-left px-3 py-2 font-bold text-ds-text-secondary whitespace-nowrap">
+                      <th className="sticky left-0 bg-ds-subtle text-left px-3 py-2 font-semibold text-ds-text-secondary whitespace-nowrap">
                         日期时间
                       </th>
                       {appliedPoints.map((p) => (
                         <th
                           key={p.key}
-                          className="text-left px-3 py-2 font-bold text-ds-text-secondary whitespace-nowrap"
+                          className="text-left px-3 py-2 font-semibold text-ds-text-secondary whitespace-nowrap"
                         >
-                          <div className="text-label text-ds-text-tertiary font-normal">{p.deviceName}</div>
+                          <div className="text-ds-label text-ds-text-tertiary font-normal">{p.deviceName}</div>
                           <div>
                             {p.point.label}
                             {pointUnit(p.point) && (
-                              <span className="text-label text-ds-text-tertiary font-normal ml-1">
+                              <span className="text-ds-label text-ds-text-tertiary font-normal ml-1">
                                 ({pointUnit(p.point)})
                               </span>
                             )}
@@ -1827,7 +1827,7 @@ const ComparePanel: React.FC = () => {
 
               {/* 分页 */}
               <div className="shrink-0 flex items-center justify-between gap-3 px-3 py-2.5 border-t border-slate-100 flex-wrap">
-                <div className="flex items-center gap-2 text-label text-ds-text-tertiary">
+                <div className="flex items-center gap-2 text-ds-label text-ds-text-tertiary">
                   <span>
                     共 <b className="text-ds-text-secondary font-mono">{TOTAL_COMPARE_ROWS}</b> 条记录 /{' '}
                     <b className="text-ds-text-secondary font-mono">{totalPages}</b> 页
@@ -1858,14 +1858,14 @@ const ComparePanel: React.FC = () => {
                   </Button>
                   {pageButtons.map((b, i) =>
                     b === '...' ? (
-                      <span key={`e${i}`} className="px-1 text-label text-ds-disabled">
+                      <span key={`e${i}`} className="px-1 text-ds-label text-ds-disabled">
                         …
                       </span>
                     ) : (
                       <button
                         key={b}
                         onClick={() => setPage(b)}
-                        className={`h-6 min-w-6 px-1.5 rounded-ds-tag text-label font-bold ${
+                        className={`h-6 min-w-6 px-1.5 rounded-ds-tag text-ds-label font-semibold ${
                           b === currentPage
                             ? 'bg-ds-primary text-white'
                             : 'border border-ds-border text-ds-text-secondary hover:bg-ds-subtle'
@@ -1882,7 +1882,7 @@ const ComparePanel: React.FC = () => {
                   >
                     下一页
                   </Button>
-                  <span className="ml-1 flex items-center gap-1 text-label text-ds-text-tertiary">
+                  <span className="ml-1 flex items-center gap-1 text-ds-label text-ds-text-tertiary">
                     跳至
                     <Input
                       value={jump}

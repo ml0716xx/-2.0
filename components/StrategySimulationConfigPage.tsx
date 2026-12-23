@@ -759,7 +759,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
     <div className="flex flex-col min-h-screen bg-[#F7F9FC] text-ds-text-primary">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed bottom-16 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-ds-card shadow-ds-2 flex items-center gap-3 text-xs font-bold border border-slate-700 animate-in fade-in slide-in-from-bottom-5">
+        <div className="fixed bottom-16 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-ds-card shadow-ds-2 flex items-center gap-3 text-ds-secondary font-semibold border border-slate-700 animate-in fade-in slide-in-from-bottom-5">
           <CheckCircle2 className="w-4 h-4 text-ds-primary-text" />
           <span>{toastMessage}</span>
         </div>
@@ -777,10 +777,10 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
           </Button>
           <div className="h-4 w-px bg-ds-border-2" />
           <div className="flex items-baseline gap-2">
-            <h1 className="text-sm font-black text-ds-text-primary tracking-tight">
+            <h1 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">
               策略模拟配置与下发
             </h1>
-            <span className="text-xs text-ds-text-tertiary">
+            <span className="text-ds-secondary text-ds-text-tertiary">
               选择对比基准基础策略，用于计算收益提升对比
             </span>
           </div>
@@ -794,8 +794,8 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
         <div className="bg-ds-surface p-4 rounded-ds-card border border-ds-border shadow-ds-1 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h3 className="text-xs font-bold text-ds-text-primary flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-ds-primary animate-pulse" />
+              <h3 className="text-ds-secondary font-semibold text-ds-text-primary flex items-center gap-2">
+                <span className="w-2 h-2 rounded-ds-pill bg-ds-primary animate-pulse" />
                 天气类型策略配置导航
               </h3>
               <p className="text-ds-caption text-ds-text-tertiary mt-0.5">
@@ -832,9 +832,9 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
                         <item.icon className={`w-4 h-4 ${item.color}`} />
-                        <span className="text-xs font-bold text-ds-text-primary">{item.label}</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-primary">{item.label}</span>
                       </div>
-                      <span className={`text-ds-caption font-extrabold px-1.5 py-0.5 rounded-full ${item.badgeColor}`}>
+                      <span className={`text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-pill ${item.badgeColor}`}>
                         {count} 天
                       </span>
                     </div>
@@ -875,16 +875,16 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
         <div className="bg-ds-surface p-5 rounded-ds-card border border-ds-border shadow-ds-1 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+              <h2 className="text-ds-h3 font-semibold text-ds-text-primary flex items-center gap-2">
                 <span className="font-mono text-ds-text-primary">1.</span>
                 配置/选择基础策略（对比基准）
                 {weatherStrategyMap[activeWeatherTab].type === "template" && weatherStrategyMap[activeWeatherTab].templateId === "tpl_none" && (
-                  <span className="text-xs font-bold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-2 py-0.5 rounded-ds-control">
+                  <span className="text-ds-secondary font-semibold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-2 py-0.5 rounded-ds-control">
                     状态：无策略（未配置）
                   </span>
                 )}
               </h2>
-              <p className="text-xs text-ds-text-tertiary mt-0.5">
+              <p className="text-ds-secondary text-ds-text-tertiary mt-0.5">
                 选择作为计算收益提升基准的传统固定物理策略，或重置为无策略
               </p>
             </div>
@@ -928,11 +928,11 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
               </div>
               <div className="flex-1">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-ds-text-primary">
+                  <h3 className="text-ds-secondary font-semibold text-ds-text-primary">
                     选择已创建的自定义策略模版
                   </h3>
                   {currentActiveSelectionType === "template" && (
-                    <span className="w-4 h-4 rounded-full bg-[var(--ds-primary)] text-white flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-ds-pill bg-[var(--ds-primary)] text-white flex items-center justify-center">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
                   )}
@@ -966,11 +966,11 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
               </div>
               <div className="flex-1">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-ds-text-primary">
+                  <h3 className="text-ds-secondary font-semibold text-ds-text-primary">
                     在本页面手动配置
                   </h3>
                   {currentActiveSelectionType === "manual" && (
-                    <span className="w-4 h-4 rounded-full bg-[var(--ds-primary)] text-white flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-ds-pill bg-[var(--ds-primary)] text-white flex items-center justify-center">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
                   )}
@@ -986,7 +986,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
           {currentActiveSelectionType === "template" && (
             <div className="space-y-1.5 pt-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-ds-text-secondary block">
+                <label className="text-ds-secondary font-medium text-ds-text-secondary block">
                   选择已创建的策略模版
                 </label>
                 <Button
@@ -1028,11 +1028,11 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
         <div className="bg-ds-surface p-5 rounded-ds-card border border-ds-border shadow-ds-1 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold text-ds-text-primary flex items-center gap-2">
+              <h2 className="text-ds-h3 font-semibold text-ds-text-primary flex items-center gap-2">
                 <span className="font-mono text-ds-text-primary">2.</span>
                 基础策略时段配置详情 ({currentActiveSelectionType === "manual" ? "可编辑" : "只读"})
               </h2>
-              <p className="text-xs text-ds-text-tertiary mt-0.5">
+              <p className="text-ds-secondary text-ds-text-tertiary mt-0.5">
                 当前所选自定义策略的运行时间及充放参数详情
               </p>
             </div>
@@ -1081,11 +1081,11 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
           {/* Periods List rendering matching the screenshot or empty state if reset to None */}
           {displayedPeriods.length === 0 ? (
             <div className="p-8 rounded-ds-card border border-dashed border-ds-border bg-ds-subtle text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-full bg-ds-subtle flex items-center justify-center text-ds-text-tertiary">
+              <div className="w-12 h-12 mx-auto rounded-ds-pill bg-ds-subtle flex items-center justify-center text-ds-text-tertiary">
                 <RotateCcw className="w-6 h-6 stroke-[1.5]" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-xs font-bold text-ds-text-primary">当前天气已重置为「无策略（未配置）」</h4>
+                <h4 className="text-ds-secondary font-semibold text-ds-text-primary">当前天气已重置为「无策略（未配置）」</h4>
                 <p className="text-ds-caption text-ds-text-tertiary max-w-md mx-auto">
                   该天气类型下的日期将不执行任何固定充放电基准策略，储能和光伏在基准对比中按自然自发自用状态计算。
                 </p>
@@ -1122,12 +1122,12 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                   className="rounded-ds-card border border-ds-border overflow-hidden bg-ds-surface"
                 >
                   {/* Period Top Bar: 计划时段X | 适用时段 | 充电预留容量 | 放电预留容量 */}
-                  <div className="bg-[var(--ds-bg-subtle)] px-4 py-2.5 border-b border-ds-border flex flex-wrap items-center justify-between gap-3 text-xs text-ds-text-secondary">
-                    <div className="font-bold text-ds-text-primary flex items-center gap-2">
+                  <div className="bg-[var(--ds-bg-subtle)] px-4 py-2.5 border-b border-ds-border flex flex-wrap items-center justify-between gap-3 text-ds-secondary text-ds-text-secondary">
+                    <div className="font-semibold text-ds-text-primary flex items-center gap-2">
                       <span>{period.title}</span>
                     </div>
 
-                    <div className="flex items-center gap-6 text-xs">
+                    <div className="flex items-center gap-6 text-ds-secondary">
                       <div>
                         <span className="text-ds-text-tertiary mr-2">适用时段</span>
                         <span className="font-medium text-ds-text-primary font-mono">{period.timeRange}</span>
@@ -1160,8 +1160,8 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                     {period.subStrategies?.map((sub, sIdx) => (
                       <div key={sub.id || sIdx} className="space-y-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-ds-text-secondary font-medium">策略{sIdx + 1}</span>
-                          <span className={`text-ds-caption font-bold px-2 py-0.5 rounded-ds-tag border ${sub.badgeColor}`}>
+                          <span className="text-ds-secondary text-ds-text-secondary font-medium">策略{sIdx + 1}</span>
+                          <span className={`text-ds-caption font-semibold px-2 py-0.5 rounded-ds-tag border ${sub.badgeColor}`}>
                             {sub.name}
                           </span>
                         </div>
@@ -1169,7 +1169,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                         {/* If Arbitrage with TimeRange, Mode, Power (kW) Table */}
                         {sub.type === "arbitrage" ? (
                           <div className="border border-slate-100 rounded-ds-block overflow-hidden">
-                            <table className="w-full text-left text-xs">
+                            <table className="w-full text-left text-ds-secondary">
                               <thead className="bg-[var(--ds-bg-subtle)] text-ds-text-tertiary font-normal border-b border-slate-100">
                                 <tr>
                                   <th className="px-4 py-2 font-normal">适用时段</th>
@@ -1188,26 +1188,26 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                           </div>
                         ) : sub.type === "demand" ? (
                           /* Demand Control Parameters */
-                          <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-block border border-slate-100 flex flex-wrap items-center gap-8 text-xs text-ds-text-secondary">
+                          <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-block border border-slate-100 flex flex-wrap items-center gap-8 text-ds-secondary text-ds-text-secondary">
                             <div>
                               <span className="text-ds-text-tertiary mr-2">允许充电偏移量</span>
-                              <span className="font-bold text-ds-text-primary font-mono">{sub.chargeOffset || "120 kW"}</span>
+                              <span className="font-semibold text-ds-text-primary font-mono">{sub.chargeOffset || "120 kW"}</span>
                             </div>
                             <div>
                               <span className="text-ds-text-tertiary mr-2">储能允许充电阈值</span>
-                              <span className="font-bold text-ds-text-primary font-mono">{sub.chargeThreshold || "425 kW"}</span>
+                              <span className="font-semibold text-ds-text-primary font-mono">{sub.chargeThreshold || "425 kW"}</span>
                             </div>
                           </div>
                         ) : (
                           /* Consumption / Full Consumption Parameters */
-                          <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-block border border-slate-100 flex flex-wrap items-center gap-8 text-xs text-ds-text-secondary">
+                          <div className="bg-[var(--ds-bg-subtle)] p-3 rounded-ds-block border border-slate-100 flex flex-wrap items-center gap-8 text-ds-secondary text-ds-text-secondary">
                             <div>
                               <span className="text-ds-text-tertiary mr-2">允许放电偏移量</span>
-                              <span className="font-bold text-ds-text-primary font-mono">{sub.dischargeOffset || "50 kW"}</span>
+                              <span className="font-semibold text-ds-text-primary font-mono">{sub.dischargeOffset || "50 kW"}</span>
                             </div>
                             <div>
                               <span className="text-ds-text-tertiary mr-2">储能允许放电阈值</span>
-                              <span className="font-bold text-ds-text-primary font-mono">{sub.dischargeThreshold || "495 kW"}</span>
+                              <span className="font-semibold text-ds-text-primary font-mono">{sub.dischargeThreshold || "495 kW"}</span>
                             </div>
                           </div>
                         )}
@@ -1223,46 +1223,46 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
         {/* SECTION 3: 配置预览 (24-hour Gantt Bar Preview) */}
         <div className="bg-ds-surface p-5 rounded-ds-card border border-ds-border shadow-ds-1 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-ds-text-primary">
+            <h2 className="text-ds-h3 font-semibold text-ds-text-primary">
               配置预览
             </h2>
-            <span className="text-xs text-ds-text-tertiary">24小时策略时段全景分布</span>
+            <span className="text-ds-secondary text-ds-text-tertiary">24小时策略时段全景分布</span>
           </div>
 
           {/* Gantt Bar Strip */}
           <div className="pt-2">
             {displayedPeriods.length === 0 ? (
               <div className="w-full border border-dashed border-ds-border rounded-ds-block p-3 bg-[var(--ds-bg-subtle)] flex items-center justify-center min-h-[44px]">
-                <span className="text-xs text-ds-text-tertiary font-medium">⚪ 当前为无策略状态，24小时无基准充放排程约束</span>
+                <span className="text-ds-secondary text-ds-text-tertiary font-medium">⚪ 当前为无策略状态，24小时无基准充放排程约束</span>
               </div>
             ) : (
               <div className="w-full border border-ds-border rounded-ds-block p-1.5 bg-[var(--ds-bg-subtle)] flex items-center min-h-[44px] overflow-x-auto gap-2">
                 {/* Period 1: 00:00~01:00 */}
                 <div className="flex items-center gap-1 px-2.5 py-1 bg-ds-surface border border-ds-border rounded-ds-control shrink-0 shadow-ds-1">
-                  <span className="text-ds-caption font-bold text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)] px-1 py-0.2 rounded-ds-tag">峰</span>
-                  <span className="text-ds-caption font-bold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1 py-0.2 rounded-ds-tag">需</span>
+                  <span className="text-ds-caption font-semibold text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)] px-1 py-0.2 rounded-ds-tag">峰</span>
+                  <span className="text-ds-caption font-semibold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1 py-0.2 rounded-ds-tag">需</span>
                 </div>
 
                 {/* Period 2: 01:00~06:00 */}
                 <div className="flex items-center gap-1.5 px-3 py-1 bg-ds-surface border border-ds-border rounded-ds-control shrink-0 shadow-ds-1">
-                  <span className="text-ds-caption font-bold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] px-1.5 py-0.2 rounded-ds-tag">全额消纳</span>
-                  <span className="text-ds-caption font-bold text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)] px-1.5 py-0.2 rounded-ds-tag">峰谷套利</span>
-                  <span className="text-ds-caption font-bold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1.5 py-0.2 rounded-ds-tag">需量控制</span>
+                  <span className="text-ds-caption font-semibold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] px-1.5 py-0.2 rounded-ds-tag">全额消纳</span>
+                  <span className="text-ds-caption font-semibold text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)] px-1.5 py-0.2 rounded-ds-tag">峰谷套利</span>
+                  <span className="text-ds-caption font-semibold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1.5 py-0.2 rounded-ds-tag">需量控制</span>
                 </div>
 
                 {/* Middle daytime fill */}
                 <div className="flex items-center gap-1.5 px-3 py-1 bg-ds-surface border border-ds-border rounded-ds-control shrink-0 shadow-ds-1">
-                  <span className="text-ds-caption font-bold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] px-1.5 py-0.2 rounded-ds-tag">全额消纳</span>
-                  <span className="text-ds-caption font-bold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1.5 py-0.2 rounded-ds-tag">需量控制</span>
+                  <span className="text-ds-caption font-semibold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] px-1.5 py-0.2 rounded-ds-tag">全额消纳</span>
+                  <span className="text-ds-caption font-semibold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1.5 py-0.2 rounded-ds-tag">需量控制</span>
                 </div>
 
                 <div className="flex-1 min-w-[20px]" />
 
                 {/* Period 4: 18:00~22:00 */}
                 <div className="flex items-center gap-1.5 px-3 py-1 bg-ds-surface border border-ds-border rounded-ds-control shrink-0 shadow-ds-1">
-                  <span className="text-ds-caption font-bold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] px-1.5 py-0.2 rounded-ds-tag">全额消纳</span>
-                  <span className="text-ds-caption font-bold text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)] px-1.5 py-0.2 rounded-ds-tag">峰谷套利</span>
-                  <span className="text-ds-caption font-bold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1.5 py-0.2 rounded-ds-tag">需量控制</span>
+                  <span className="text-ds-caption font-semibold text-ds-primary-text bg-ds-primary-soft border border-[var(--ds-primary-border)] px-1.5 py-0.2 rounded-ds-tag">全额消纳</span>
+                  <span className="text-ds-caption font-semibold text-ds-info-text bg-ds-info-soft border border-[var(--ds-info-border)] px-1.5 py-0.2 rounded-ds-tag">峰谷套利</span>
+                  <span className="text-ds-caption font-semibold text-ds-warning-text bg-ds-warning-soft border border-[var(--ds-warning-border)] px-1.5 py-0.2 rounded-ds-tag">需量控制</span>
                 </div>
               </div>
             )}
@@ -1283,7 +1283,7 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
       {/* Fixed Bottom Action Bar strictly matching the design */}
       <div className="fixed bottom-0 left-0 right-0 bg-ds-surface border-t border-ds-border px-6 py-3 z-40 flex items-center justify-between shadow-ds-2">
         {/* Left Note */}
-        <div className="flex items-center gap-2 text-xs text-ds-danger-text font-medium">
+        <div className="flex items-center gap-2 text-ds-secondary text-ds-danger-text font-medium">
           <AlertCircle className="w-4 h-4 text-ds-danger-text shrink-0" />
           <span>算法模拟回测将完全参考本站历史真实负荷及充放参数。</span>
         </div>

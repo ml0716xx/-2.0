@@ -32,7 +32,7 @@ const RevenueCard: React.FC<RevenueCardProps> = ({ revenue, activeTab, onTabChan
   return (
     <div className="apple-card p-5 flex flex-col flex-1">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-base font-semibold text-[var(--ds-text-primary)] flex items-center gap-2">
+        <h2 className="text-ds-h2 font-semibold text-[var(--ds-text-primary)] flex items-center gap-2">
           收益概览 <ChevronRight className="w-4 h-4 text-[var(--ds-text-tertiary)]" />
         </h2>
         {/* Tab 切换器 */}
@@ -57,7 +57,7 @@ const RevenueCard: React.FC<RevenueCardProps> = ({ revenue, activeTab, onTabChan
           <span className="text-3xl font-semibold text-[var(--ds-text-primary)] font-mono transition-all">
             ¥{getDisplayRevenue().toLocaleString()}
           </span>
-          <span className="text-xs text-[var(--ds-text-tertiary)] font-medium">收益额</span>
+          <span className="text-ds-secondary text-[var(--ds-text-tertiary)] font-medium">收益额</span>
         </div>
       </div>
 
@@ -70,9 +70,9 @@ const RevenueCard: React.FC<RevenueCardProps> = ({ revenue, activeTab, onTabChan
           <div key={idx} className="flex items-center justify-between bg-[var(--ds-bg-subtle)]/60 p-3 rounded-ds-card hover:bg-[var(--ds-bg-subtle)] transition-colors cursor-pointer border border-transparent hover:border-black/[0.1]">
             <div className="flex items-center gap-3">
               <span className={item.color}>{item.icon}</span>
-              <span className="text-xs font-bold text-[var(--ds-text-secondary)]">{item.label}</span>
+              <span className="text-ds-secondary font-semibold text-[var(--ds-text-secondary)]">{item.label}</span>
             </div>
-            <span className="text-sm font-semibold text-[var(--ds-text-primary)] font-mono">¥{item.value}</span>
+            <span className="text-ds-h3 font-semibold text-[var(--ds-text-primary)] font-mono">¥{item.value}</span>
           </div>
         ))}
       </div>

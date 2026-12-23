@@ -25,7 +25,7 @@ const SOCIAL = [
 const MiniStat: React.FC<{ label: string; value: string; unit: string; delta?: string; up?: boolean }> = ({ label, value, unit, delta, up = true }) => (
   <Card className="px-2.5 py-2.5 min-w-0">
     <div className="text-ds-caption text-ds-text-secondary leading-4 whitespace-nowrap">{label}</div>
-    <div className="mt-1 font-mono text-ds-h2 font-bold text-ds-text-primary leading-5 whitespace-nowrap">
+    <div className="mt-1 font-mono text-ds-h2 font-semibold text-ds-text-primary leading-5 whitespace-nowrap">
       {value}
       <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">{unit}</span>
     </div>
@@ -42,7 +42,7 @@ const MiniStat: React.FC<{ label: string; value: string; unit: string; delta?: s
 const Cell: React.FC<{ label: string; value: string; unit: string; icon?: React.ReactNode }> = ({ label, value, unit, icon }) => (
   <div className="relative bg-[#F7F8FA] rounded-ds-block px-2.5 py-2 min-w-0">
     <div className="text-ds-caption text-ds-text-secondary leading-4 pr-4 whitespace-nowrap">{label}</div>
-    <div className="mt-1.5 font-mono text-ds-body font-bold text-ds-text-primary leading-5 whitespace-nowrap">
+    <div className="mt-1.5 font-mono text-ds-body font-semibold text-ds-text-primary leading-5 whitespace-nowrap">
       {value}
       <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">{unit}</span>
     </div>
@@ -57,7 +57,7 @@ const OverviewCard: React.FC<{
   rows: { label: string; icon: React.ReactNode; today: string; total: string }[];
 }> = ({ title, accent, icon, cells, rows }) => (
   <div className="flex flex-col gap-1.5">
-    <div className="text-ds-body font-bold text-ds-text-primary px-0.5">{title}</div>
+    <div className="text-ds-body font-semibold text-ds-text-primary px-0.5">{title}</div>
     <div className="grid grid-cols-2 gap-2">
       {cells.map((c) => <Cell key={c.label} label={c.label} value={c.value} unit={c.unit} icon={icon} />)}
     </div>
@@ -97,7 +97,7 @@ const GreenBar: React.FC = () => {
     <div className="rounded-ds-block overflow-hidden flex" style={{ background: 'linear-gradient(90deg,var(--ds-primary) 0%,var(--ds-primary-hover) 50%,var(--ds-primary) 100%)' }}>
       {items.map((it, i) => (
         <div key={it.l} className={`flex-1 text-center text-white py-3 ${i > 0 ? 'border-l border-white/25' : ''}`}>
-          <div className="font-mono text-ds-display font-black leading-none">{it.v}</div>
+          <div className="font-mono text-ds-display font-semibold leading-none">{it.v}</div>
           <div className="text-ds-caption opacity-90 mt-1.5">{it.l}</div>
         </div>
       ))}
@@ -126,7 +126,7 @@ const MapCard: React.FC = () => (
         <rect x="24" y="120" width="120" height="62" rx="6" fill="#E4EAE5" />
       </svg>
       <div className="absolute left-[58%] top-1/2 -translate-x-1/2 -translate-y-full flex flex-col items-center">
-        <div className="px-2 py-0.5 rounded-ds-tag bg-white/95 border border-[var(--ds-primary-border)] shadow-ds-1 text-ds-caption text-ds-primary-text font-bold whitespace-nowrap mb-1">孚瑞克森 1# 站</div>
+        <div className="px-2 py-0.5 rounded-ds-tag bg-white/95 border border-[var(--ds-primary-border)] shadow-ds-1 text-ds-caption text-ds-primary-text font-semibold whitespace-nowrap mb-1">孚瑞克森 1# 站</div>
         <MapPin size={24} className="text-ds-primary-text drop-shadow-ds-1" fill="var(--ds-primary)" stroke="white" strokeWidth={2} />
       </div>
     </div>
@@ -297,7 +297,7 @@ const SiteDetailPage: React.FC = () => {
             {SOCIAL.map((s) => (
               <div key={s.label} className="relative overflow-hidden rounded-ds-block px-3 py-2" style={{ background: s.bg }}>
                 <div className="text-ds-caption leading-4" style={{ color: s.fg }}>{s.label}</div>
-                <div className="mt-0.5 font-mono text-ds-h2 font-bold leading-5" style={{ color: s.fg }}>
+                <div className="mt-0.5 font-mono text-ds-h2 font-semibold leading-5" style={{ color: s.fg }}>
                   {s.value}<span className="text-ds-caption font-normal ml-0.5">{s.unit}</span>
                 </div>
                 <div className="absolute right-1 bottom-0 opacity-30" style={{ color: s.fg }}>{s.icon}</div>

@@ -216,13 +216,13 @@ const LegendGroup: React.FC<{
     {title && <span className="text-ds-caption text-ds-text-tertiary font-medium">{title}</span>}
     <div className="flex items-center gap-3.5">
       {items.map((it) => (
-        <span key={it.label} className="flex items-center gap-1.5 text-ds-caption font-bold text-ds-text-secondary">
+        <span key={it.label} className="flex items-center gap-1.5 text-ds-caption font-semibold text-ds-text-secondary">
           {it.type === 'dash' ? (
             <span className="w-4 h-0" style={{ borderTop: `1.5px dashed ${it.color}` }} />
           ) : it.type === 'dashdot' ? (
             <span className="w-4 h-0" style={{ borderTop: `1.5px dotted ${it.color}` }} />
           ) : (
-            <span className="w-2 h-2 rounded-full" style={{ background: it.color }} />
+            <span className="w-2 h-2 rounded-ds-pill" style={{ background: it.color }} />
           )}
           {it.label}
         </span>
@@ -253,17 +253,17 @@ const ChartTooltip: React.FC<any> = ({ active, payload, label, mode, strategy })
         ];
   return (
     <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3.5 py-2.5">
-      <div className="text-ds-caption font-mono font-bold text-ds-text-secondary mb-1.5">
+      <div className="text-ds-caption font-mono font-semibold text-ds-text-secondary mb-1.5">
         {slotTime(Number(label))} · {p.tier === 'peak' ? '峰段' : p.tier === 'flat' ? '平段' : '谷段'}
       </div>
       <div className="space-y-1">
         {rows.map((r) => (
           <div key={r.label} className="flex items-center gap-4 justify-between">
-            <span className="flex items-center gap-1.5 text-ds-caption font-bold text-ds-text-secondary">
-              <span className="w-2 h-2 rounded-full" style={{ background: r.color }} />
+            <span className="flex items-center gap-1.5 text-ds-caption font-semibold text-ds-text-secondary">
+              <span className="w-2 h-2 rounded-ds-pill" style={{ background: r.color }} />
               {r.label}
             </span>
-            <span className="text-ds-caption font-mono font-bold text-ds-text-primary">{r.value}</span>
+            <span className="text-ds-caption font-mono font-semibold text-ds-text-primary">{r.value}</span>
           </div>
         ))}
       </div>
@@ -280,7 +280,7 @@ const DimensionStrip: React.FC = () => {
   ];
   return (
     <div className="flex items-center gap-3 mt-1">
-      <span className="text-ds-caption font-bold text-ds-text-tertiary shrink-0">控制维度</span>
+      <span className="text-ds-caption font-semibold text-ds-text-tertiary shrink-0">控制维度</span>
       <div className="relative flex-1 h-9 bg-ds-subtle border border-slate-100 rounded-ds-block">
         {blocks.map((b) => (
           <div
@@ -291,7 +291,7 @@ const DimensionStrip: React.FC = () => {
             {b.dims.map((d) => (
               <span
                 key={d}
-                className="px-2 py-0.5 rounded-ds-tag text-ds-caption font-bold border bg-ds-surface text-ds-text-secondary border-ds-border"
+                className="px-2 py-0.5 rounded-ds-tag text-ds-caption font-semibold border bg-ds-surface text-ds-text-secondary border-ds-border"
               >
                 {d}
               </span>
@@ -306,9 +306,9 @@ const DimensionStrip: React.FC = () => {
 
 /** 曲线下方的时间色带（线上为绿色渐变轨道） */
 const BottomTrack: React.FC = () => (
-  <div className="mt-1 h-1.5 rounded-full bg-gradient-to-r from-emerald-100 via-emerald-300 to-emerald-100 relative">
-    <span className="absolute -top-[3px] left-0 w-2 h-2 rounded-full bg-emerald-400/70" />
-    <span className="absolute -top-[3px] right-0 w-2 h-2 rounded-full bg-emerald-400/70" />
+  <div className="mt-1 h-1.5 rounded-ds-pill bg-gradient-to-r from-emerald-100 via-emerald-300 to-emerald-100 relative">
+    <span className="absolute -top-[3px] left-0 w-2 h-2 rounded-ds-pill bg-emerald-400/70" />
+    <span className="absolute -top-[3px] right-0 w-2 h-2 rounded-ds-pill bg-emerald-400/70" />
   </div>
 );
 
@@ -338,13 +338,13 @@ const StrategyMonitorPage: React.FC = () => {
             <button
               key={key}
               onClick={() => setViewTab(key)}
-              className={`relative px-1 pb-1.5 text-sm font-bold transition-colors ${
+              className={`relative px-1 pb-1.5 text-ds-h3 font-semibold transition-colors ${
                 viewTab === key ? 'text-ds-primary-text' : 'text-ds-text-secondary hover:text-ds-text-primary'
               }`}
             >
               {label}
               <span
-                className={`absolute left-0 right-0 -bottom-px h-0.5 rounded-full transition-all ${
+                className={`absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill transition-all ${
                   viewTab === key ? 'bg-ds-primary' : 'bg-transparent'
                 }`}
               />
@@ -374,7 +374,7 @@ const StrategyMonitorPage: React.FC = () => {
             <Button variant="ghost" size="sm">
               <ChevronLeft className="w-3.5 h-3.5" />
             </Button>
-            <span className="text-xs font-bold text-ds-text-primary px-1.5">{date}</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-primary px-1.5">{date}</span>
             <Button variant="ghost" size="sm">
               <ChevronRight className="w-3.5 h-3.5" />
             </Button>
@@ -386,7 +386,7 @@ const StrategyMonitorPage: React.FC = () => {
         {/* 监控范围 / 数据更新时间（全周期视角） */}
         {viewTab === 'full' && (
           <div className="flex items-center gap-3 mb-4 flex-wrap">
-            <span className="text-xs font-bold text-ds-text-secondary">监控范围</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-secondary">监控范围</span>
             <div className="relative">
               <Select
                 value={scope}
@@ -409,7 +409,7 @@ const StrategyMonitorPage: React.FC = () => {
 
         {viewTab === 'single' && (
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs font-bold text-ds-text-secondary">运行数据</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-secondary">运行数据</span>
             <span className="text-ds-caption text-ds-text-tertiary font-medium">
               {strategy} · {STRATEGY_PLANS[strategy].note}
             </span>

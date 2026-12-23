@@ -7,7 +7,7 @@ const AlarmManagementPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-ds-text-primary">报警管理</h2>
+        <h2 className="text-ds-display font-semibold text-ds-text-primary">报警管理</h2>
         <div className="flex gap-3">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ds-text-tertiary" />
@@ -26,7 +26,7 @@ const AlarmManagementPage: React.FC = () => {
       <div className="apple-card border border-slate-100 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-ds-subtle border-b border-slate-100 text-sm text-ds-text-secondary">
+            <tr className="bg-ds-subtle border-b border-slate-100 text-ds-h3 text-ds-text-secondary">
               <th className="py-4 px-6 font-medium">级别</th>
               <th className="py-4 px-6 font-medium">报警源</th>
               <th className="py-4 px-6 font-medium">报警内容</th>
@@ -35,18 +35,18 @@ const AlarmManagementPage: React.FC = () => {
               <th className="py-4 px-6 font-medium text-right">操作</th>
             </tr>
           </thead>
-          <tbody className="text-sm">
+          <tbody className="text-ds-h3">
             <tr className="border-b border-slate-50 hover:bg-ds-subtle transition-colors">
               <td className="py-4 px-6">
                 <div className="flex items-center gap-2 text-ds-danger-text bg-ds-danger-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <ShieldAlert className="w-4 h-4" />
-                  <span className="font-semibold text-xs">严重</span>
+                  <span className="font-semibold text-ds-secondary">严重</span>
                 </div>
               </td>
               <td className="py-4 px-6 font-medium text-ds-text-primary">储能变流器 #1</td>
               <td className="py-4 px-6 text-ds-text-secondary">直流侧过压保护触发</td>
               <td className="py-4 px-6 text-ds-text-secondary flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 14:25:33</td>
-              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-ds-danger inline-block mr-2"></span>未处理</td>
+              <td className="py-4 px-6"><span className="w-2 h-2 rounded-ds-pill bg-ds-danger inline-block mr-2"></span>未处理</td>
               <td className="py-4 px-6 text-right">
                 <button className="text-ds-primary-text hover:text-ds-primary-text font-medium">处理</button>
               </td>
@@ -55,13 +55,13 @@ const AlarmManagementPage: React.FC = () => {
               <td className="py-4 px-6">
                 <div className="flex items-center gap-2 text-amber-500 bg-ds-warning-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <AlertTriangle className="w-4 h-4" />
-                  <span className="font-semibold text-xs">警告</span>
+                  <span className="font-semibold text-ds-secondary">警告</span>
                 </div>
               </td>
               <td className="py-4 px-6 font-medium text-ds-text-primary">光伏逆变器 #1</td>
               <td className="py-4 px-6 text-ds-text-secondary">温度预警 65°C</td>
               <td className="py-4 px-6 text-ds-text-secondary flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 14:23:10</td>
-              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-ds-danger inline-block mr-2"></span>未处理</td>
+              <td className="py-4 px-6"><span className="w-2 h-2 rounded-ds-pill bg-ds-danger inline-block mr-2"></span>未处理</td>
               <td className="py-4 px-6 text-right">
                 <button className="text-ds-primary-text hover:text-ds-primary-text font-medium">处理</button>
               </td>
@@ -70,13 +70,13 @@ const AlarmManagementPage: React.FC = () => {
               <td className="py-4 px-6">
                 <div className="flex items-center gap-2 text-ds-info-text bg-ds-info-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <Info className="w-4 h-4" />
-                  <span className="font-semibold text-xs">提示</span>
+                  <span className="font-semibold text-ds-secondary">提示</span>
                 </div>
               </td>
               <td className="py-4 px-6 font-medium text-ds-text-primary">储能电池组 #2</td>
               <td className="py-4 px-6 text-ds-text-secondary">SOC不平衡 3%</td>
               <td className="py-4 px-6 text-ds-text-secondary flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 13:45:00</td>
-              <td className="py-4 px-6"><span className="w-2 h-2 rounded-full bg-ds-border-2 inline-block mr-2"></span>已确认</td>
+              <td className="py-4 px-6"><span className="w-2 h-2 rounded-ds-pill bg-ds-border-2 inline-block mr-2"></span>已确认</td>
               <td className="py-4 px-6 text-right">
                 <button className="text-ds-text-tertiary hover:text-ds-text-secondary font-medium">详情</button>
               </td>
@@ -87,7 +87,7 @@ const AlarmManagementPage: React.FC = () => {
               <td className="py-4 px-6">
                 <div className="flex items-center gap-2 text-amber-500 bg-ds-warning-soft w-fit px-2.5 py-1 rounded-ds-block">
                   <AlertTriangle className="w-4 h-4" />
-                  <span className="font-semibold text-xs">警告</span>
+                  <span className="font-semibold text-ds-secondary">警告</span>
                 </div>
               </td>
               <td className="py-4 px-6 font-medium text-ds-text-primary">
@@ -111,7 +111,7 @@ const AlarmManagementPage: React.FC = () => {
               </td>
               <td className="py-4 px-6">
                 <div className="flex items-center gap-2 text-ds-primary-text">
-                  <span className="w-2 h-2 rounded-full bg-ds-primary inline-block"></span>已恢复
+                  <span className="w-2 h-2 rounded-ds-pill bg-ds-primary inline-block"></span>已恢复
                 </div>
                 <div className="text-ds-caption text-ds-text-tertiary mt-0.5 pl-4">
                   {REVERSE_DEGRADE_EVENT.recoveredAt.slice(11, 16)}

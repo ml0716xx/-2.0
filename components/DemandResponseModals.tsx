@@ -126,13 +126,13 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               {i > 0 && <div className={`w-24 h-0.5 mx-3 rounded-ds-tag ${form.step >= s.n ? 'bg-[var(--ds-primary)]' : 'bg-[var(--ds-bg-subtle)]'}`} />}
               <div className="flex items-center gap-2">
                 <span
-                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                  className={`w-6 h-6 rounded-ds-pill flex items-center justify-center text-ds-secondary font-semibold ${
                     active ? 'bg-[var(--ds-primary)] text-white' : 'bg-[var(--ds-bg-subtle)] text-[var(--ds-text-tertiary)]'
                   }`}
                 >
                   {s.n}
                 </span>
-                <span className={`text-xs font-bold ${active ? 'text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-tertiary)]'}`}>{s.label}</span>
+                <span className={`text-ds-secondary font-semibold ${active ? 'text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-tertiary)]'}`}>{s.label}</span>
               </div>
             </React.Fragment>
           );
@@ -140,7 +140,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
       </div>
 
       {!siteHasMeter && (
-        <div className="mb-4 px-3 py-2.5 rounded-ds-block bg-ds-warning-soft border border-[var(--ds-warning-border)] text-xs text-amber-800 flex items-center gap-2">
+        <div className="mb-4 px-3 py-2.5 rounded-ds-block bg-ds-warning-soft border border-[var(--ds-warning-border)] text-ds-secondary text-amber-800 flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 text-amber-500" />
           当前站点未维护电表户号，手动计划可创建但不会绑定户号；VPP 调度必须先在「站点管理」配置户号。
         </div>
@@ -149,7 +149,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
       {form.step === 1 ? (
         <div className="space-y-3">
           {form.error && (
-            <div className="px-3 py-2.5 rounded-ds-block bg-ds-danger-soft border border-[var(--ds-danger-border)] text-xs text-ds-danger-text flex items-center gap-2">
+            <div className="px-3 py-2.5 rounded-ds-block bg-ds-danger-soft border border-[var(--ds-danger-border)] text-ds-secondary text-ds-danger-text flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{form.error}</span>
             </div>
@@ -208,21 +208,21 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               </div>
 
               <div className="flex items-center gap-2 bg-ds-surface rounded-ds-block border border-[var(--ds-border-subtle)] p-2">
-                <span className="text-xs text-[var(--ds-text-tertiary)] shrink-0">开始</span>
+                <span className="text-ds-secondary text-[var(--ds-text-tertiary)] shrink-0">开始</span>
                 <input
                   type="time"
                   value={form.startTime}
                   onChange={(e) => patchTime({ startTime: e.target.value })}
                   className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
                 />
-                <span className="text-xs text-[var(--ds-text-tertiary)] shrink-0">至</span>
+                <span className="text-ds-secondary text-[var(--ds-text-tertiary)] shrink-0">至</span>
                 <input
                   type="time"
                   value={form.endTime}
                   onChange={(e) => patchTime({ endTime: e.target.value })}
                   className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
                 />
-                <span className="ml-auto text-ds-caption text-[var(--ds-primary-text)] font-mono font-bold shrink-0">
+                <span className="ml-auto text-ds-caption text-[var(--ds-primary-text)] font-mono font-semibold shrink-0">
                   {form.startTime && form.endTime && form.startTime < form.endTime
                     ? `共 ${(((Number(form.endTime.slice(0, 2)) * 60 + Number(form.endTime.slice(3))) - (Number(form.startTime.slice(0, 2)) * 60 + Number(form.startTime.slice(3)))) / 60).toFixed(2)} h`
                     : '结束需晚于开始'}
@@ -239,7 +239,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
                 value={form.capacity}
                 onChange={(e) => patch({ capacity: e.target.value })}
                 placeholder="请输入目标响应容量"
-                className={INPUT + ' font-mono font-bold'}
+                className={INPUT + ' font-mono font-semibold'}
               />
             </div>
 
@@ -264,8 +264,8 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
           <div className="rounded-ds-card bg-ds-warning-soft border border-[var(--ds-warning-border)] p-4 flex gap-3 text-amber-900">
             <Info className="w-5 h-5 text-ds-warning-text shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-xs font-bold">EMS 策略发布安全性约束与核发声明</h4>
-              <p className="text-xs text-[var(--ds-text-secondary)] mt-1.5 leading-relaxed">
+              <h4 className="text-ds-secondary font-semibold">EMS 策略发布安全性约束与核发声明</h4>
+              <p className="text-ds-secondary text-[var(--ds-text-secondary)] mt-1.5 leading-relaxed">
                 自主新增削峰需求响应策略在执行期间将以「最高级别」发布至站点储能系统，在 {form.responseDate} 的{' '}
                 {form.periods.join('、')} 时段内对负荷做出物理压制，请确保该期间储能设备拥有充足的放电 SOC，并在负荷平移前仔细比对物理极限。
               </p>
@@ -274,25 +274,25 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
 
           {/* 编制明细预览 */}
           <div className="rounded-ds-card border border-[var(--ds-border-subtle)] overflow-hidden">
-            <div className="px-4 py-3 bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-xs font-bold text-[var(--ds-text-primary)]">编制明细预览</div>
-            <div className="p-4 grid grid-cols-2 gap-x-6 text-xs">
-              <Row label="计划名称" value={<span className="font-bold">{form.name}</span>} />
+            <div className="px-4 py-3 bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-ds-secondary font-semibold text-[var(--ds-text-primary)]">编制明细预览</div>
+            <div className="p-4 grid grid-cols-2 gap-x-6 text-ds-secondary">
+              <Row label="计划名称" value={<span className="font-semibold">{form.name}</span>} />
               <Row label="响应日期" value={<span className="font-mono">{form.responseDate}</span>} />
               <div className="col-span-2 flex justify-between items-start gap-4 border-b border-[var(--ds-border-subtle)] py-2">
                 <span className="text-[var(--ds-text-tertiary)] shrink-0">响应时间段（{form.periods.length} 个）</span>
                 <div className="flex flex-wrap gap-1 justify-end min-w-0">
                   {form.periods.map((p, i) => (
-                    <span key={i} className="bg-[var(--ds-primary-soft)] border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-mono font-bold px-2 py-0.5 rounded-ds-control text-ds-caption">
+                    <span key={i} className="bg-[var(--ds-primary-soft)] border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-mono font-semibold px-2 py-0.5 rounded-ds-control text-ds-caption">
                       {p}
                     </span>
                   ))}
                 </div>
               </div>
-              <Row label="目标削峰负荷" value={<span className="font-mono font-bold text-[var(--ds-primary-text)]">{form.capacity} kW</span>} />
+              <Row label="目标削峰负荷" value={<span className="font-mono font-semibold text-[var(--ds-primary-text)]">{form.capacity} kW</span>} />
               <Row label="目标执行宿主" value={<span>{siteName}</span>} />
               <div className="col-span-2 flex justify-between items-center gap-4 border-b border-[var(--ds-border-subtle)] py-2">
                 <span className="text-[var(--ds-text-tertiary)] shrink-0">补贴单价 / 预估参考收益</span>
-                <span className="font-bold text-ds-warning-text whitespace-nowrap">
+                <span className="font-semibold text-ds-warning-text whitespace-nowrap">
                   ￥{parseFloat(form.price || '0').toFixed(2)} 元/kWh
                   <span className="text-ds-caption text-[var(--ds-text-tertiary)] font-normal ml-2">预计得 ￥{estRevenue.toFixed(2)}</span>
                 </span>
@@ -338,8 +338,8 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
       {/* 上：两张信息卡并排，行数相同（各 6 行），行高统一，分隔线逐行对齐；窄屏自动回到上下排 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
         <div className="rounded-ds-card bg-[var(--ds-bg-subtle)] border border-[var(--ds-border-subtle)] px-3.5 pt-2.5 pb-1">
-          <h4 className="text-xs font-bold text-[var(--ds-text-primary)] border-b border-[var(--ds-border-subtle)] pb-1.5 leading-5">计划明细规格</h4>
-          <Row label="计划名称" title={plan.name} value={<span className="font-bold">{plan.name}</span>} />
+          <h4 className="text-ds-secondary font-semibold text-[var(--ds-text-primary)] border-b border-[var(--ds-border-subtle)] pb-1.5 leading-5">计划明细规格</h4>
+          <Row label="计划名称" title={plan.name} value={<span className="font-semibold">{plan.name}</span>} />
           <Row label="计划形式" value={<Tag cls={PLAN_TYPE_CLS[plan.type]}>{plan.type}</Tag>} />
           <Row label="计划状态" value={<Tag cls={PLAN_STATUS_CLS[plan.status]}>{plan.status}</Tag>} />
           <Row label="响应日期" value={<span className="font-mono">{plan.responseDate}</span>} />
@@ -347,22 +347,22 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
             <span className="text-[var(--ds-text-tertiary)] shrink-0">响应时段</span>
             <div className="flex gap-1 justify-end min-w-0 overflow-x-auto">
               {periods.map((p, i) => (
-                <span key={i} className="bg-ds-surface border border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] px-1.5 py-0.5 rounded-ds-tag text-ds-caption font-mono font-bold whitespace-nowrap shrink-0">
+                <span key={i} className="bg-ds-surface border border-[var(--ds-border-subtle)] text-[var(--ds-text-secondary)] px-1.5 py-0.5 rounded-ds-tag text-ds-caption font-mono font-semibold whitespace-nowrap shrink-0">
                   {p}
                 </span>
               ))}
             </div>
           </div>
-          <Row label="目标削减负荷" value={<span className="font-mono font-bold text-[var(--ds-primary-text)]">{plan.targetCapacity} kW</span>} />
+          <Row label="目标削减负荷" value={<span className="font-mono font-semibold text-[var(--ds-primary-text)]">{plan.targetCapacity} kW</span>} />
         </div>
 
         <div className="rounded-ds-card bg-[var(--ds-bg-subtle)] border border-[var(--ds-border-subtle)] px-3.5 pt-2.5 pb-1">
-          <h4 className="text-xs font-bold text-[var(--ds-text-primary)] border-b border-[var(--ds-border-subtle)] pb-1.5 leading-5">执行结果核算</h4>
+          <h4 className="text-ds-secondary font-semibold text-[var(--ds-text-primary)] border-b border-[var(--ds-border-subtle)] pb-1.5 leading-5">执行结果核算</h4>
           <Row label="基线平均负荷" value={<span className="font-mono">{plan.baselineAvgLoad ? `${plan.baselineAvgLoad} kW` : '--'}</span>} />
-          <Row label="实际响应负荷" value={<span className="font-mono font-bold text-[var(--ds-primary-text)]">{plan.actualCapacity ? `${plan.actualCapacity} kW` : '--'}</span>} />
-          <Row label="响应效率" value={<span className="font-mono font-bold text-ds-secondary-text">{plan.efficiency ? `${plan.efficiency.toFixed(1)}%` : '--'}</span>} />
-          <Row label="参考补贴结余" value={<span className="font-mono font-bold text-ds-warning-text">{plan.profit ? `￥${plan.profit.toFixed(2)}` : '--'}</span>} />
-          <Row label={<span title="响应结束后由 VPP 返回的结算收益" className="cursor-help">实际收益</span>} value={<span className="font-mono font-bold text-[var(--ds-primary-text)]">{plan.actualProfit !== undefined ? `￥${plan.actualProfit.toFixed(2)}` : '--'}</span>} />
+          <Row label="实际响应负荷" value={<span className="font-mono font-semibold text-[var(--ds-primary-text)]">{plan.actualCapacity ? `${plan.actualCapacity} kW` : '--'}</span>} />
+          <Row label="响应效率" value={<span className="font-mono font-semibold text-ds-secondary-text">{plan.efficiency ? `${plan.efficiency.toFixed(1)}%` : '--'}</span>} />
+          <Row label="参考补贴结余" value={<span className="font-mono font-semibold text-ds-warning-text">{plan.profit ? `￥${plan.profit.toFixed(2)}` : '--'}</span>} />
+          <Row label={<span title="响应结束后由 VPP 返回的结算收益" className="cursor-help">实际收益</span>} value={<span className="font-mono font-semibold text-[var(--ds-primary-text)]">{plan.actualProfit !== undefined ? `￥${plan.actualProfit.toFixed(2)}` : '--'}</span>} />
           <Row label="电表户号" value={<span className="font-mono">{plan.meterNo || '手动暂无绑定'}</span>} />
         </div>
       </div>
@@ -370,8 +370,8 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
       {/* 下：负荷曲线，横跨全宽 */}
       <div className="mt-4 rounded-ds-card border border-[var(--ds-border-subtle)] bg-ds-surface px-4 pt-2.5 pb-1.5">
         <div className="flex items-center justify-between gap-3 flex-wrap mb-1">
-          <span className="text-xs font-bold text-[var(--ds-text-primary)]">负荷调度及基线对比曲线（15 分钟粒度）</span>
-          {isPending && <span className="text-ds-caption text-ds-warning-text font-bold animate-pulse">「预估曲线：待次日执行统计」</span>}
+          <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)]">负荷调度及基线对比曲线（15 分钟粒度）</span>
+          {isPending && <span className="text-ds-caption text-ds-warning-text font-semibold animate-pulse">「预估曲线：待次日执行统计」</span>}
         </div>
         <div className="flex items-center gap-4 mb-1 text-ds-caption text-[var(--ds-text-secondary)]">
           <span className="flex items-center gap-1.5">
@@ -471,35 +471,35 @@ export const VppActionModal: React.FC<VppActionProps> = ({
     >
       <div className="space-y-4">
         {/* 摘要 */}
-        <div className="flex justify-between items-center px-3 py-2.5 rounded-ds-block bg-[var(--ds-bg-subtle)] border border-[var(--ds-border-subtle)] text-xs gap-4">
+        <div className="flex justify-between items-center px-3 py-2.5 rounded-ds-block bg-[var(--ds-bg-subtle)] border border-[var(--ds-border-subtle)] text-ds-secondary gap-4">
           <span className="whitespace-nowrap">
             <span className="text-[var(--ds-text-tertiary)]">响应日期：</span>
-            <span className="font-bold text-[var(--ds-text-primary)]">{vpp.responseDate}</span>
+            <span className="font-semibold text-[var(--ds-text-primary)]">{vpp.responseDate}</span>
           </span>
           <span className="whitespace-nowrap">
             <span className="text-[var(--ds-text-tertiary)]">站点：</span>
-            <span className="font-bold text-[var(--ds-text-primary)]">{siteName}</span>
+            <span className="font-semibold text-[var(--ds-text-primary)]">{siteName}</span>
           </span>
           <span className="whitespace-nowrap">
             <span className="text-[var(--ds-text-tertiary)]">电表户号：</span>
-            <span className={`font-mono font-bold ${siteMeterNo ? 'text-ds-secondary-text' : 'text-ds-danger-text'}`}>
+            <span className={`font-mono font-semibold ${siteMeterNo ? 'text-ds-secondary-text' : 'text-ds-danger-text'}`}>
               {siteMeterNo || '【未配置】'}
             </span>
           </span>
         </div>
 
-        <div className="flex justify-between items-center text-xs">
+        <div className="flex justify-between items-center text-ds-secondary">
           <span className="flex items-center gap-1 whitespace-nowrap">
             <span className="text-[var(--ds-text-secondary)]">总响应容量上限：</span>
-            <span className="font-mono font-bold text-[var(--ds-primary-text)] text-sm">{vpp.targetCapacity.toFixed(2)} kW</span>
+            <span className="font-mono font-semibold text-[var(--ds-primary-text)] text-ds-h3">{vpp.targetCapacity.toFixed(2)} kW</span>
           </span>
           <span className="flex items-center gap-1 whitespace-nowrap">
             <span className="text-[var(--ds-text-secondary)]">最高限价：</span>
-            <span className="font-mono font-bold text-ds-warning-text text-sm">￥{vpp.subsidyPrice.toFixed(2)} / kWh</span>
+            <span className="font-mono font-semibold text-ds-warning-text text-ds-h3">￥{vpp.subsidyPrice.toFixed(2)} / kWh</span>
           </span>
           <span className="flex items-center gap-1 whitespace-nowrap">
-            <span className="text-[var(--ds-text-primary)] font-bold">当前总报量：</span>
-            <span className={`font-mono font-bold text-sm ${exceeded ? 'text-ds-danger-text animate-pulse' : 'text-[var(--ds-primary-text)]'}`}>
+            <span className="text-[var(--ds-text-primary)] font-semibold">当前总报量：</span>
+            <span className={`font-mono font-semibold text-ds-h3 ${exceeded ? 'text-ds-danger-text animate-pulse' : 'text-[var(--ds-primary-text)]'}`}>
               {currentSum.toFixed(2)} / {vpp.targetCapacity.toFixed(2)} kW
             </span>
           </span>
@@ -521,7 +521,7 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                 const prcOver = parseFloat(item.price) > vpp.subsidyPrice;
                 return (
                   <tr key={item.timeslot} className="border-b border-[var(--ds-border-subtle)] last:border-b-0 hover:bg-[var(--ds-bg-hover)]">
-                    <td className="py-2 px-3 text-center font-mono font-bold text-[var(--ds-text-tertiary)] text-ds-caption bg-[var(--ds-bg-subtle)]/60">
+                    <td className="py-2 px-3 text-center font-mono font-semibold text-[var(--ds-text-tertiary)] text-ds-caption bg-[var(--ds-bg-subtle)]/60">
                       {displayTimeslot(item.timeslot)}
                     </td>
                     <td className="py-2 px-2">
@@ -541,7 +541,7 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                         />
                         <div className="flex justify-between px-0.5 text-ds-caption">
                           <span className="text-[var(--ds-text-tertiary)]">申报上限</span>
-                          <span className={`font-mono font-bold ${capOver ? 'text-ds-danger-text' : 'text-[var(--ds-text-secondary)]'}`}>{item.maxCapacity.toFixed(2)} kW</span>
+                          <span className={`font-mono font-semibold ${capOver ? 'text-ds-danger-text' : 'text-[var(--ds-text-secondary)]'}`}>{item.maxCapacity.toFixed(2)} kW</span>
                         </div>
                       </div>
                     </td>
@@ -563,7 +563,7 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                         />
                         <div className="flex justify-between px-0.5 text-ds-caption">
                           <span className="text-[var(--ds-text-tertiary)]">最高限价</span>
-                          <span className="font-mono font-bold text-[var(--ds-text-secondary)]">￥{vpp.subsidyPrice.toFixed(2)}</span>
+                          <span className="font-mono font-semibold text-[var(--ds-text-secondary)]">￥{vpp.subsidyPrice.toFixed(2)}</span>
                         </div>
                       </div>
                     </td>
@@ -602,17 +602,17 @@ export const PeriodsModal: React.FC<{
   >
     <div className="space-y-4">
       <div className="rounded-ds-block bg-[var(--ds-bg-subtle)] border border-[var(--ds-border-subtle)] p-3 space-y-2">
-        <Row label="邀约 ID" value={<span className="font-mono font-bold">{id}</span>} />
-        <Row label="计划名称" value={<span className="font-bold text-right max-w-[260px] truncate" title={planName}>{planName}</span>} />
-        <Row label="响应日期" value={<span className="font-mono font-bold">{date}</span>} />
+        <Row label="邀约 ID" value={<span className="font-mono font-semibold">{id}</span>} />
+        <Row label="计划名称" value={<span className="font-semibold text-right max-w-[260px] truncate" title={planName}>{planName}</span>} />
+        <Row label="响应日期" value={<span className="font-mono font-semibold">{date}</span>} />
       </div>
       <div className="space-y-2">
-        <span className="text-xs font-bold text-[var(--ds-text-primary)] block">所有响应时段（{periods.length} 个）</span>
+        <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)] block">所有响应时段（{periods.length} 个）</span>
         <div className="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-1">
           {periods.map((p, i) => (
             <div
               key={i}
-              className="bg-[var(--ds-primary-soft)]/60 border border-[var(--ds-primary-border)] hover:border-[var(--ds-primary-border)] rounded-ds-block py-2 px-3 font-mono text-center text-xs font-bold text-[var(--ds-text-primary)] flex items-center justify-center gap-1.5 transition-colors"
+              className="bg-[var(--ds-primary-soft)]/60 border border-[var(--ds-primary-border)] hover:border-[var(--ds-primary-border)] rounded-ds-block py-2 px-3 font-mono text-center text-ds-secondary font-semibold text-[var(--ds-text-primary)] flex items-center justify-center gap-1.5 transition-colors"
             >
               <Clock className="w-3.5 h-3.5 text-[var(--ds-primary-text)] shrink-0" />
               <span>{p}</span>

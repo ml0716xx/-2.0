@@ -35,12 +35,12 @@ const EventPill = ({
 
   switch (type) {
     case "blue": // 天盈AI智控版
-      bgClass = "bg-indigo-50/95 border-[var(--ds-secondary-border)] text-ds-secondary-text font-black";
+      bgClass = "bg-indigo-50/95 border-[var(--ds-secondary-border)] text-ds-secondary-text font-semibold";
       textClass = "text-ds-secondary-text";
       borderClass = "border-[var(--ds-secondary-border)]";
       break;
     case "green": // AI策略测试
-      bgClass = "bg-emerald-50/95 border-[var(--ds-primary-border)] text-emerald-800 font-black";
+      bgClass = "bg-emerald-50/95 border-[var(--ds-primary-border)] text-emerald-800 font-semibold";
       textClass = "text-emerald-800";
       borderClass = "border-[var(--ds-primary-border)]";
       break;
@@ -65,7 +65,7 @@ const EventPill = ({
       borderClass = "border-ds-border";
       break;
     case "dashed-purple": // AI调度
-      bgClass = "bg-teal-50/95 border-teal-200 text-teal-800 font-extrabold";
+      bgClass = "bg-teal-50/95 border-teal-200 text-teal-800 font-semibold";
       textClass = "text-teal-800";
       borderClass = "border-teal-200 border-dashed";
       break;
@@ -80,7 +80,7 @@ const EventPill = ({
       borderClass = "border-amber-300 border-dashed";
       break;
     case "cyan": // Sunday strategy
-      bgClass = "bg-ds-secondary-soft border-violet-200 text-violet-700 font-extrabold";
+      bgClass = "bg-ds-secondary-soft border-violet-200 text-violet-700 font-semibold";
       textClass = "text-violet-700";
       borderClass = "border-violet-200";
       break;
@@ -109,7 +109,7 @@ const EventPill = ({
         e.stopPropagation();
         if (onClick) onClick();
       }}
-      className={`h-[30px] rounded-[6px] px-3 flex items-center shadow-ds-1 cursor-pointer transition-all mb-2 ${bgClass} ${borderClass} border ${borderLeftStyle} ${
+      className={`h-[30px] rounded-ds-control px-3 flex items-center shadow-ds-1 cursor-pointer transition-all mb-2 ${bgClass} ${borderClass} border ${borderLeftStyle} ${
         !isActive ? "opacity-50 border border-current border-dashed" : ""
       } ${
         isSelected
@@ -124,13 +124,13 @@ const EventPill = ({
       <div className="flex w-full items-center justify-between min-w-0">
         <div className="flex items-center gap-1.5 truncate">
           {!isActive && (
-            <div className="w-1.5 h-1.5 rounded-full border border-current opacity-60"></div>
+            <div className="w-1.5 h-1.5 rounded-ds-pill border border-current opacity-60"></div>
           )}
           {iconNode}
-          <span className="text-xs font-bold truncate">{title}</span>
+          <span className="text-ds-secondary font-semibold truncate">{title}</span>
         </div>
         {tag && (
-          <span className="shrink-0 text-ds-caption font-bold opacity-80 pl-2">
+          <span className="shrink-0 text-ds-caption font-semibold opacity-80 pl-2">
             {tag}
           </span>
         )}
@@ -182,8 +182,8 @@ const DayCell = ({
     <span
       className={
         isToday
-          ? "inline-flex items-center justify-center w-6 h-6 rounded-full bg-ds-primary text-white font-black text-xs"
-          : `text-sm ${outside ? "font-bold text-ds-disabled" : "font-black text-ds-text-primary"}`
+          ? "inline-flex items-center justify-center w-6 h-6 rounded-ds-pill bg-ds-primary text-white font-semibold text-ds-secondary"
+          : `text-ds-h3 ${outside ? "font-semibold text-ds-disabled" : "font-semibold text-ds-text-primary"}`
       }
     >
       {date.slice(8)}
@@ -211,7 +211,7 @@ const DayCell = ({
         <span className={hit ? "text-white" : undefined}>{label}</span>
         {isToday ? (
           <span
-            className={`text-ds-caption font-bold px-1.5 py-0.5 rounded-ds-control flex items-center gap-0.5 shrink-0 ${
+            className={`text-ds-caption font-semibold px-1.5 py-0.5 rounded-ds-control flex items-center gap-0.5 shrink-0 ${
               hit
                 ? "bg-white/20 text-white border border-white/30"
                 : "text-ds-primary-text bg-ds-primary-soft border border-emerald-100"
@@ -220,7 +220,7 @@ const DayCell = ({
             <Bot className="w-2.5 h-2.5" /> 今日调度
           </span>
         ) : (
-          done && <span className={`w-1.5 h-1.5 rounded-full ${hit ? "bg-white/70" : "bg-ds-primary"}`} />
+          done && <span className={`w-1.5 h-1.5 rounded-ds-pill ${hit ? "bg-white/70" : "bg-ds-primary"}`} />
         )}
       </div>
     </div>
@@ -376,13 +376,13 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               <button
                 key={key}
                 onClick={() => setView(key)}
-                className={`relative pb-1 text-2xl font-black tracking-tight transition-colors ${
+                className={`relative pb-1 text-ds-display font-semibold tracking-tight transition-colors ${
                   view === key ? 'text-ds-text-primary' : 'text-ds-disabled hover:text-ds-text-secondary'
                 }`}
               >
                 {label}
                 <span
-                  className={`absolute left-0 right-0 -bottom-1 h-[3px] rounded-full transition-all ${
+                  className={`absolute left-0 right-0 -bottom-1 h-[3px] rounded-ds-pill transition-all ${
                     view === key ? 'bg-ds-primary' : 'bg-transparent'
                   }`}
                 />
@@ -391,7 +391,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
           </div>
           {view === "schedule" && (
             <>
-              <span className="px-2.5 py-1 bg-ds-primary-soft border border-emerald-100 text-ds-primary-text rounded-full text-xs font-black flex items-center gap-1 shadow-ds-1 shadow-ds-1-50 shrink-0">
+              <span className="px-2.5 py-1 bg-ds-primary-soft border border-emerald-100 text-ds-primary-text rounded-ds-pill text-ds-secondary font-semibold flex items-center gap-1 shadow-ds-1 shadow-ds-1-50 shrink-0">
                 <Bot className="w-3.5 h-3.5 text-ds-primary-text animate-pulse" />
                 天盈AI【专业版】
               </span>
@@ -401,7 +401,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                   type="month"
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="bg-transparent text-sm font-bold outline-none text-ds-text-primary w-28 cursor-pointer"
+                  className="bg-transparent text-ds-h3 font-semibold outline-none text-ds-text-primary w-28 cursor-pointer"
                 />
               </div>
             </>
@@ -411,7 +411,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
           <div>
             <button
               onClick={() => setIsBatchOpen((v) => !v)}
-              className={`px-5 py-2 text-sm font-bold rounded-ds-card transition-all ${
+              className={`px-5 py-2 text-ds-h3 font-semibold rounded-ds-card transition-all ${
                 isBatchOpen
                   ? "bg-ds-surface text-ds-primary-text border border-emerald-500 shadow-ds-1"
                   : "bg-ds-primary hover:bg-ds-primary-hover text-white shadow-ds-2 shadow-ds-1-100"
@@ -445,7 +445,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               (day, i) => (
                 <div
                   key={day}
-                  className={`text-center text-ds-body font-bold ${
+                  className={`text-center text-ds-body font-semibold ${
                     i >= 5 ? "text-ds-danger-text" : "text-ds-text-secondary"
                   }`}
                 >
@@ -638,7 +638,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                 {[...Array(7)].map((_, i) => (
                   <div
                     key={i}
-                    className={`rounded-[16px] h-full -mx-1 -my-2 transition-colors ${
+                    className={`rounded-ds-card h-full -mx-1 -my-2 transition-colors ${
                       i === 4
                         ? "border-2 border-emerald-500 bg-emerald-50/10 shadow-[0_0_0_4px_rgba(16,185,129,0.1)]"
                         : "bg-ds-subtle border-2 border-transparent hover:border-ds-border"
@@ -849,7 +849,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
           </div>
 
           {/* 策略来源标注 Bottom Legend */}
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-4 text-xs font-black text-ds-text-secondary shrink-0">
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-4 text-ds-secondary font-semibold text-ds-text-secondary shrink-0">
             <span className="text-ds-text-tertiary">策略来源标注：</span>
             <div className="flex items-center gap-1.5 px-2.5 py-1 bg-ds-secondary-soft border border-indigo-100/50 rounded-ds-block text-ds-secondary-text">
               <Sparkles className="w-3.5 h-3.5 text-ds-secondary-text animate-pulse" />
@@ -860,7 +860,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               <span>天盈AI专业版</span>
             </div>
             <div className="flex items-center gap-1.5 px-2.5 py-1 bg-ds-subtle border border-ds-border rounded-ds-block text-ds-text-secondary">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span className="w-1.5 h-1.5 rounded-ds-pill bg-slate-400"></span>
               <span>自定义/固定策略</span>
             </div>
           </div>
@@ -871,10 +871,10 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               {selStart ? (
                 <>
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="px-2 py-0.5 rounded-ds-control bg-ds-primary text-white text-ds-caption font-bold shrink-0">
+                    <span className="px-2 py-0.5 rounded-ds-control bg-ds-primary text-white text-ds-caption font-semibold shrink-0">
                       已选 {rangeDates.length} 天
                     </span>
-                    <span className="text-ds-secondary font-mono font-bold text-ds-text-primary truncate">
+                    <span className="text-ds-secondary font-mono font-semibold text-ds-text-primary truncate">
                       {selStart.slice(5)} → {(selEnd || selStart).slice(5)}
                     </span>
                     {hitDates.length > 0 && hitDates.length !== rangeDates.length && (
@@ -934,10 +934,10 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
           
           {/* Main Config Sidebar Header */}
           <div className="p-4 pb-3 border-b border-slate-100 shrink-0 flex justify-between items-center">
-            <h3 className="text-base font-black text-ds-text-primary">
+            <h3 className="text-ds-h2 font-semibold text-ds-text-primary">
               策略配置
             </h3>
-            <div className="px-2.5 py-1 bg-ds-secondary-soft text-ds-secondary-text text-xs font-bold rounded-ds-block tracking-tight">
+            <div className="px-2.5 py-1 bg-ds-secondary-soft text-ds-secondary-text text-ds-secondary font-semibold rounded-ds-block tracking-tight">
               2026-07-10
             </div>
           </div>
@@ -950,18 +950,18 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
             <div className="flex border-b border-slate-150 mb-6 items-center">
               <button
                 onClick={() => setConfigTab("ai-run")}
-                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-sm font-black transition-all border-b-2 relative ${
+                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-ds-h3 font-semibold transition-all border-b-2 relative ${
                   configTab === "ai-run"
                     ? "border-emerald-500 text-ds-text-primary"
                     : "border-transparent text-ds-text-tertiary hover:text-ds-text-secondary"
                 }`}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></span>
+                <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse"></span>
                 天盈AI智控版
               </button>
               <button
                 onClick={() => setConfigTab("ai-schedule")}
-                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-sm font-black transition-all border-b-2 ml-6 ${
+                className={`pb-3 flex items-center gap-1.5 cursor-pointer text-ds-h3 font-semibold transition-all border-b-2 ml-6 ${
                   configTab === "ai-schedule"
                     ? "border-emerald-500 text-ds-text-primary"
                     : "border-transparent text-ds-text-tertiary hover:text-ds-text-secondary"
@@ -971,29 +971,29 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
               </button>
               <div className="ml-auto pb-3 flex items-center">
                 <Button variant="tertiary" size="sm" className="w-6 flex items-center justify-center">
-                  <Plus className="w-3.5 h-3.5 font-bold" />
+                  <Plus className="w-3.5 h-3.5 font-semibold" />
                 </Button>
               </div>
             </div>
 
             {/* 策略状态 Section */}
             <div className="flex items-center justify-between mb-6">
-              <span className="text-sm font-black text-ds-text-primary">
+              <span className="text-ds-h3 font-semibold text-ds-text-primary">
                 策略状态
               </span>
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1 text-xs font-black text-ds-primary-text">
-                  <span className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></span>
+                <span className="inline-flex items-center gap-1 text-ds-secondary font-semibold text-ds-primary-text">
+                  <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse"></span>
                   生效中
                 </span>
                 <button 
                   onClick={() => setIsEffective(!isEffective)}
-                  className={`w-12 h-6 rounded-full p-0.5 cursor-pointer transition-all ${
+                  className={`w-12 h-6 rounded-ds-pill p-0.5 cursor-pointer transition-all ${
                     isEffective ? "bg-ds-primary flex justify-end" : "bg-ds-border-2 flex justify-start"
                   }`}
                 >
-                  <div className="w-5 h-5 bg-ds-surface rounded-full flex items-center justify-center shadow-ds-1">
-                    <span className="text-ds-caption font-black text-ds-primary-text">
+                  <div className="w-5 h-5 bg-ds-surface rounded-ds-pill flex items-center justify-center shadow-ds-1">
+                    <span className="text-ds-caption font-semibold text-ds-primary-text">
                       ON
                     </span>
                   </div>
@@ -1004,25 +1004,25 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
             {/* AI elements inside AI schedule details (Only if in ai-schedule tab) */}
             {configTab === "ai-schedule" && (
               <div className="mb-6 p-4 rounded-ds-card border border-emerald-100 bg-emerald-50/20 flex items-center justify-between shadow-ds-1 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-ds-pill blur-xl pointer-events-none"></div>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-ds-card bg-emerald-500/10 flex items-center justify-center text-ds-primary-text relative shrink-0">
                     <Bot className="w-5 h-5 animate-bounce" />
                     <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ds-primary opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ds-primary"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-ds-pill bg-ds-primary opacity-75"></span>
+                      <span className="relative inline-flex rounded-ds-pill h-2.5 w-2.5 bg-ds-primary"></span>
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-ds-text-primary">AI 智能调度算法</h4>
-                    <p className="text-ds-caption font-bold text-ds-primary-text mt-0.5 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></span>
+                    <h4 className="text-ds-secondary font-semibold text-ds-text-primary">AI 智能调度算法</h4>
+                    <p className="text-ds-caption font-semibold text-ds-primary-text mt-0.5 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary animate-pulse"></span>
                       算法正在实时运行中
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-full bg-ds-primary text-white text-ds-caption font-black tracking-wide flex items-center gap-1 shadow-ds-1">
+                  <span className="px-2 py-0.5 rounded-ds-pill bg-ds-primary text-white text-ds-caption font-semibold tracking-wide flex items-center gap-1 shadow-ds-1">
                     已使能
                   </span>
                 </div>
@@ -1040,15 +1040,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段1</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">00:00~04:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段1</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">00:00~04:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot1 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot1 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>充电预留容量: <span className="text-ds-text-primary font-black">20%</span></div>
-                        <div>放电预留容量: <span className="text-ds-text-primary font-black">5%</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>充电预留容量: <span className="text-ds-text-primary font-semibold">20%</span></div>
+                        <div>放电预留容量: <span className="text-ds-text-primary font-semibold">5%</span></div>
                       </div>
                     )}
                   </div>
@@ -1060,15 +1060,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段2</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">04:00~06:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段2</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">04:00~06:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot2 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot2 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>充电预留容量: <span className="text-ds-text-primary font-black">10%</span></div>
-                        <div>放电预留容量: <span className="text-ds-text-primary font-black">10%</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>充电预留容量: <span className="text-ds-text-primary font-semibold">10%</span></div>
+                        <div>放电预留容量: <span className="text-ds-text-primary font-semibold">10%</span></div>
                       </div>
                     )}
                   </div>
@@ -1080,9 +1080,9 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段3</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">06:00~11:00</span>
-                        <span className="ml-2 px-2 py-0.5 rounded-ds-tag bg-ds-primary text-white text-ds-caption font-black leading-none uppercase">
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段3</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">06:00~11:00</span>
+                        <span className="ml-2 px-2 py-0.5 rounded-ds-tag bg-ds-primary text-white text-ds-caption font-semibold leading-none uppercase">
                           正在生效
                         </span>
                       </div>
@@ -1092,15 +1092,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                     {expandedSlots.slot3 && (
                       <div className="p-4 space-y-4 animate-in fade-in duration-200">
                         {/* Parameter Grid */}
-                        <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-xs font-bold text-ds-text-secondary">
+                        <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-ds-secondary font-semibold text-ds-text-secondary">
                           <div>
-                            充电预留容量 <span className="text-ds-text-primary font-black ml-1">-- %</span>
+                            充电预留容量 <span className="text-ds-text-primary font-semibold ml-1">-- %</span>
                           </div>
                           <div>
-                            放电预留容量 <span className="text-ds-text-primary font-black ml-1">50 %</span>
+                            放电预留容量 <span className="text-ds-text-primary font-semibold ml-1">50 %</span>
                           </div>
                           <div className="col-span-2">
-                            可逆流阈值 <span className="text-ds-text-primary font-black ml-1">-10 kW</span>
+                            可逆流阈值 <span className="text-ds-text-primary font-semibold ml-1">-10 kW</span>
                           </div>
                         </div>
 
@@ -1114,24 +1114,24 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                             <div className="w-5 h-5 rounded-ds-control bg-white/20 flex items-center justify-center text-white shrink-0">
                               <Cpu className="w-3 h-3 text-white" />
                             </div>
-                            <span className="text-ds-caption font-black tracking-wide">AI 智能算法排程进行中...</span>
+                            <span className="text-ds-caption font-semibold tracking-wide">AI 智能算法排程进行中...</span>
                           </div>
 
                           {/* Banner Content (15min periods) */}
-                          <div className="p-3 bg-ds-surface space-y-3.5 text-xs">
+                          <div className="p-3 bg-ds-surface space-y-3.5 text-ds-secondary">
                             {/* Sub 1 */}
                             <div className="space-y-1">
-                              <div className="font-mono font-black text-ds-text-primary">06:00~06:15</div>
+                              <div className="font-mono font-semibold text-ds-text-primary">06:00~06:15</div>
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-ds-caption font-black text-ds-text-tertiary">策略1</span>
-                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-black rounded-ds-tag">
+                                  <span className="text-ds-caption font-semibold text-ds-text-tertiary">策略1</span>
+                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-semibold rounded-ds-tag">
                                     峰谷套利
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-1 text-ds-caption">
-                                  <span className="text-ds-text-tertiary font-bold">放电</span>
-                                  <span className="font-black text-ds-text-primary font-mono">93.17 kW</span>
+                                  <span className="text-ds-text-tertiary font-semibold">放电</span>
+                                  <span className="font-semibold text-ds-text-primary font-mono">93.17 kW</span>
                                 </div>
                               </div>
                             </div>
@@ -1140,17 +1140,17 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
 
                             {/* Sub 2 */}
                             <div className="space-y-1">
-                              <div className="font-mono font-black text-ds-text-primary">06:15~06:30</div>
+                              <div className="font-mono font-semibold text-ds-text-primary">06:15~06:30</div>
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-ds-caption font-black text-ds-text-tertiary">策略1</span>
-                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-black rounded-ds-tag">
+                                  <span className="text-ds-caption font-semibold text-ds-text-tertiary">策略1</span>
+                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-semibold rounded-ds-tag">
                                     峰谷套利
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-1 text-ds-caption">
-                                  <span className="text-ds-text-tertiary font-bold">放电</span>
-                                  <span className="font-black text-ds-text-primary font-mono">76.86 kW</span>
+                                  <span className="text-ds-text-tertiary font-semibold">放电</span>
+                                  <span className="font-semibold text-ds-text-primary font-mono">76.86 kW</span>
                                 </div>
                               </div>
                             </div>
@@ -1159,17 +1159,17 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
 
                             {/* Sub 3 */}
                             <div className="space-y-1">
-                              <div className="font-mono font-black text-ds-text-primary">06:30~06:45</div>
+                              <div className="font-mono font-semibold text-ds-text-primary">06:30~06:45</div>
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-ds-caption font-black text-ds-text-tertiary">策略1</span>
-                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-black rounded-ds-tag">
+                                  <span className="text-ds-caption font-semibold text-ds-text-tertiary">策略1</span>
+                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-semibold rounded-ds-tag">
                                     峰谷套利
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-1 text-ds-caption">
-                                  <span className="text-ds-text-tertiary font-bold">放电</span>
-                                  <span className="font-black text-ds-text-primary font-mono">175.34 kW</span>
+                                  <span className="text-ds-text-tertiary font-semibold">放电</span>
+                                  <span className="font-semibold text-ds-text-primary font-mono">175.34 kW</span>
                                 </div>
                               </div>
                             </div>
@@ -1178,17 +1178,17 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
 
                             {/* Sub 4 */}
                             <div className="space-y-1">
-                              <div className="font-mono font-black text-ds-text-primary">06:45~07:00</div>
+                              <div className="font-mono font-semibold text-ds-text-primary">06:45~07:00</div>
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-ds-caption font-black text-ds-text-tertiary">策略1</span>
-                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-black rounded-ds-tag">
+                                  <span className="text-ds-caption font-semibold text-ds-text-tertiary">策略1</span>
+                                  <span className="px-1.5 py-0.5 border border-[var(--ds-info-border)] bg-blue-50/50 text-ds-info-text text-ds-caption font-semibold rounded-ds-tag">
                                     峰谷套利
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-1 text-ds-caption">
-                                  <span className="text-ds-text-tertiary font-bold">放电</span>
-                                  <span className="font-black text-ds-text-primary font-mono">181.25 kW</span>
+                                  <span className="text-ds-text-tertiary font-semibold">放电</span>
+                                  <span className="font-semibold text-ds-text-primary font-mono">181.25 kW</span>
                                 </div>
                               </div>
                             </div>
@@ -1207,15 +1207,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段4</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">11:00~18:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段4</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">11:00~18:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot4 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot4 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>主要策略: <span className="px-1.5 py-0.5 bg-ds-primary-soft text-ds-primary-text font-black rounded-ds-tag">全额消纳</span></div>
-                        <div>放电预留: <span className="text-ds-text-primary font-black">20%</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>主要策略: <span className="px-1.5 py-0.5 bg-ds-primary-soft text-ds-primary-text font-semibold rounded-ds-tag">全额消纳</span></div>
+                        <div>放电预留: <span className="text-ds-text-primary font-semibold">20%</span></div>
                       </div>
                     )}
                   </div>
@@ -1227,15 +1227,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段5</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">18:00~24:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段5</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">18:00~24:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot5 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot5 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>主要策略: <span className="px-1.5 py-0.5 bg-ds-info-soft text-ds-info-text font-black rounded-ds-tag">峰谷套利</span></div>
-                        <div>充电预留: <span className="text-ds-text-primary font-black">30%</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>主要策略: <span className="px-1.5 py-0.5 bg-ds-info-soft text-ds-info-text font-semibold rounded-ds-tag">峰谷套利</span></div>
+                        <div>充电预留: <span className="text-ds-text-primary font-semibold">30%</span></div>
                       </div>
                     )}
                   </div>
@@ -1249,15 +1249,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段1</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">12:00~14:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段1</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">12:00~14:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot1 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot1 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>调度机制: <span className="px-1.5 py-0.5 bg-ds-secondary-soft text-ds-secondary-text font-black rounded-ds-tag">动态增容</span></div>
-                        <div>允许充电偏移量: <span className="text-ds-text-primary font-black">49 kW</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>调度机制: <span className="px-1.5 py-0.5 bg-ds-secondary-soft text-ds-secondary-text font-semibold rounded-ds-tag">动态增容</span></div>
+                        <div>允许充电偏移量: <span className="text-ds-text-primary font-semibold">49 kW</span></div>
                       </div>
                     )}
                   </div>
@@ -1269,15 +1269,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段2</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">14:00~16:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段2</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">14:00~16:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot2 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot2 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>调度机制: <span className="px-1.5 py-0.5 bg-ds-info-soft text-ds-info-text font-black rounded-ds-tag">峰谷套利</span></div>
-                        <div>允许放电偏移量: <span className="text-ds-text-primary font-black">30 kW</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>调度机制: <span className="px-1.5 py-0.5 bg-ds-info-soft text-ds-info-text font-semibold rounded-ds-tag">峰谷套利</span></div>
+                        <div>允许放电偏移量: <span className="text-ds-text-primary font-semibold">30 kW</span></div>
                       </div>
                     )}
                   </div>
@@ -1289,15 +1289,15 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                       className="w-full flex items-center justify-between p-4 bg-ds-subtle hover:bg-ds-subtle transition-colors border-b border-slate-100"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-ds-text-tertiary">时段3</span>
-                        <span className="text-sm font-black text-ds-text-primary font-mono">16:00~18:00</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-tertiary">时段3</span>
+                        <span className="text-ds-h3 font-semibold text-ds-text-primary font-mono">16:00~18:00</span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-ds-text-tertiary transition-transform duration-200 ${expandedSlots.slot3 ? "rotate-180" : ""}`} />
                     </button>
                     {expandedSlots.slot3 && (
-                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-xs text-ds-text-secondary font-bold">
-                        <div>调度机制: <span className="px-1.5 py-0.5 bg-ds-secondary-soft text-ds-secondary-text font-black rounded-ds-tag">动态增容</span></div>
-                        <div>安全预留偏移: <span className="text-ds-text-primary font-black">15 kW</span></div>
+                      <div className="p-4 space-y-2 animate-in fade-in duration-200 text-ds-secondary text-ds-text-secondary font-semibold">
+                        <div>调度机制: <span className="px-1.5 py-0.5 bg-ds-secondary-soft text-ds-secondary-text font-semibold rounded-ds-tag">动态增容</span></div>
+                        <div>安全预留偏移: <span className="text-ds-text-primary font-semibold">15 kW</span></div>
                       </div>
                     )}
                   </div>
@@ -1307,37 +1307,37 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
 
             {/* Preview Timeline - Matching Screenshot with custom circles and segmented timebar */}
             <div className="mt-8 pt-6 border-t border-slate-100 shrink-0">
-              <h4 className="text-xs font-black text-ds-text-secondary mb-3 uppercase tracking-wider">
+              <h4 className="text-ds-secondary font-semibold text-ds-text-secondary mb-3 uppercase tracking-wider">
                 配置预览
               </h4>
               <div className="bg-[var(--ds-bg-subtle)] border border-ds-border rounded-ds-card p-4 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   {/* Left Pill Badges */}
                   <div className="flex items-center gap-1.5">
-                    <span className="px-2 py-0.5 text-ds-caption font-black text-ds-text-secondary bg-ds-surface border border-ds-border rounded-ds-control shadow-ds-1">
+                    <span className="px-2 py-0.5 text-ds-caption font-semibold text-ds-text-secondary bg-ds-surface border border-ds-border rounded-ds-control shadow-ds-1">
                       峰谷套利
                     </span>
-                    <span className="px-2 py-0.5 text-ds-caption font-black text-ds-text-secondary bg-ds-surface border border-ds-border rounded-ds-control shadow-ds-1">
+                    <span className="px-2 py-0.5 text-ds-caption font-semibold text-ds-text-secondary bg-ds-surface border border-ds-border rounded-ds-control shadow-ds-1">
                       需量控制
                     </span>
                   </div>
 
                   {/* Right circular tags */}
-                  <div className="flex items-center gap-1 border border-ds-border bg-ds-surface rounded-full p-0.5 shadow-ds-1">
-                    <span className="w-5 h-5 rounded-full bg-ds-subtle text-ds-text-secondary text-ds-caption font-black flex items-center justify-center border border-ds-border">
+                  <div className="flex items-center gap-1 border border-ds-border bg-ds-surface rounded-ds-pill p-0.5 shadow-ds-1">
+                    <span className="w-5 h-5 rounded-ds-pill bg-ds-subtle text-ds-text-secondary text-ds-caption font-semibold flex items-center justify-center border border-ds-border">
                       峰
                     </span>
-                    <span className="w-5 h-5 rounded-full bg-ds-subtle text-ds-text-secondary text-ds-caption font-black flex items-center justify-center border border-ds-border">
+                    <span className="w-5 h-5 rounded-ds-pill bg-ds-subtle text-ds-text-secondary text-ds-caption font-semibold flex items-center justify-center border border-ds-border">
                       余
                     </span>
-                    <span className="w-5 h-5 rounded-full bg-ds-subtle text-ds-text-secondary text-ds-caption font-black flex items-center justify-center border border-ds-border">
+                    <span className="w-5 h-5 rounded-ds-pill bg-ds-subtle text-ds-text-secondary text-ds-caption font-semibold flex items-center justify-center border border-ds-border">
                       需
                     </span>
                   </div>
                 </div>
 
                 {/* Simulated Segmented Timebar */}
-                <div className="h-2 w-full rounded-full bg-ds-border-2 overflow-hidden flex">
+                <div className="h-2 w-full rounded-ds-pill bg-ds-border-2 overflow-hidden flex">
                   <div className="w-[15%] h-full bg-ds-secondary" title="峰谷套利"></div>
                   <div className="w-[10%] h-full bg-ds-warning" title="需量控制"></div>
                   <div className="w-[20%] h-full bg-ds-primary" title="全额消纳"></div>
@@ -1346,7 +1346,7 @@ const StrategySchedulePage2: React.FC<StrategySchedulePage2Props> = ({
                   <div className="w-[20%] h-full bg-ds-border-2" title="闲置"></div>
                 </div>
 
-                <div className="flex items-center justify-between text-ds-caption font-mono text-ds-text-tertiary font-bold px-0.5">
+                <div className="flex items-center justify-between text-ds-caption font-mono text-ds-text-tertiary font-semibold px-0.5">
                   <span>00:00</span>
                   <span>00:00</span>
                 </div>

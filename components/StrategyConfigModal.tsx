@@ -131,15 +131,15 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-ds-border bg-ds-surface">
           <div>
-            <h2 className="text-lg font-extrabold text-ds-text-primary tracking-tight flex items-center gap-2">
+            <h2 className="text-ds-h1 font-semibold text-ds-text-primary tracking-tight flex items-center gap-2">
               <Settings className="w-5 h-5 text-ds-secondary-text" />
               策略模拟配置与下发
             </h2>
-            <p className="text-xs text-ds-text-tertiary mt-0.5">选择对比基准基础策略，并选择用于模拟的天盈AI策略核心</p>
+            <p className="text-ds-secondary text-ds-text-tertiary mt-0.5">选择对比基准基础策略，并选择用于模拟的天盈AI策略核心</p>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 hover:bg-ds-subtle rounded-full transition-colors text-ds-text-tertiary hover:text-ds-text-secondary"
+            className="p-2 hover:bg-ds-subtle rounded-ds-pill transition-colors text-ds-text-tertiary hover:text-ds-text-secondary"
           >
             <X className="w-5 h-5" />
           </button>
@@ -154,11 +154,11 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
             {/* 1.1 选择/配置基础策略部分 */}
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-                <div className="w-7 h-7 rounded-ds-block bg-ds-info-soft text-ds-info-text flex items-center justify-center font-extrabold text-xs">
+                <div className="w-7 h-7 rounded-ds-block bg-ds-info-soft text-ds-info-text flex items-center justify-center font-semibold text-ds-secondary">
                   1
                 </div>
                 <div>
-                  <h4 className="text-sm font-extrabold text-ds-text-primary">1. 配置 / 选择 基础策略 (对比基准)</h4>
+                  <h4 className="text-ds-h3 font-semibold text-ds-text-primary">1. 配置 / 选择 基础策略 (对比基准)</h4>
                   <p className="text-ds-caption text-ds-text-tertiary">选择作为计算收益提升基准的传统固定物理策略</p>
                 </div>
               </div>
@@ -175,7 +175,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                 >
                   <div className="flex items-center gap-2 mb-1.5">
                     <Settings className={`w-4 h-4 ${baselineType === "configure" ? "text-ds-info-text" : "text-ds-text-tertiary"}`} />
-                    <span className={`text-xs font-bold ${baselineType === "configure" ? "text-ds-info-text" : "text-ds-text-primary"}`}>
+                    <span className={`text-ds-secondary font-semibold ${baselineType === "configure" ? "text-ds-info-text" : "text-ds-text-primary"}`}>
                       在本页面手动配置
                     </span>
                   </div>
@@ -195,7 +195,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                 >
                   <div className="flex items-center gap-2 mb-1.5">
                     <Cpu className={`w-4 h-4 ${baselineType === "select" ? "text-ds-info-text" : "text-ds-text-tertiary"}`} />
-                    <span className={`text-xs font-bold ${baselineType === "select" ? "text-ds-info-text" : "text-ds-text-primary"}`}>
+                    <span className={`text-ds-secondary font-semibold ${baselineType === "select" ? "text-ds-info-text" : "text-ds-text-primary"}`}>
                       选择已创建的自定义策略
                     </span>
                   </div>
@@ -208,7 +208,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
               {/* If choosing to select existing Non-AI strategy */}
               {baselineType === "select" && (
                 <div className="space-y-3 pt-1 animate-in fade-in slide-in-from-top-1 duration-200">
-                  <label className="text-ds-caption font-bold text-ds-text-secondary block">选择已创建的策略模板</label>
+                  <label className="text-ds-caption font-semibold text-ds-text-secondary block">选择已创建的策略模板</label>
                   <div className="relative">
                     <Select
                       value={selectedBaselineStrategy}
@@ -233,7 +233,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
               <div className="space-y-4 animate-in fade-in duration-300">
                 <div className="flex items-center justify-between pb-1">
                   <div>
-                    <h4 className="text-sm font-extrabold text-ds-text-primary">2. 手动配置时段明细</h4>
+                    <h4 className="text-ds-h3 font-semibold text-ds-text-primary">2. 手动配置时段明细</h4>
                     <p className="text-ds-caption text-ds-text-tertiary">配置储能系统各时段的运行参数与策略类型</p>
                   </div>
                   <Button 
@@ -250,7 +250,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                   {customPeriods.map((period, index) => (
                     <div key={period.id} className="bg-ds-surface border border-ds-border rounded-ds-card overflow-hidden shadow-ds-1">
                       <div className="px-4 py-2.5 bg-ds-subtle border-b border-slate-100 flex items-center justify-between">
-                        <span className="text-xs font-bold text-ds-text-primary">运行计划时段 {index + 1}</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-primary">运行计划时段 {index + 1}</span>
                         <div className="flex items-center gap-2">
                           {customPeriods.length > 1 && (
                             <Button 
@@ -268,7 +268,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                       <div className="p-4 space-y-4">
                         {/* Time Period Input */}
                         <div className="flex items-center gap-3">
-                          <label className="text-xs font-bold text-ds-text-secondary min-w-[70px]">适用时段</label>
+                          <label className="text-ds-secondary font-semibold text-ds-text-secondary min-w-[70px]">适用时段</label>
                           <div className="flex items-center gap-2 flex-1">
                             <div className="flex-1 relative">
                               <Input 
@@ -282,7 +282,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                               />
                               <Clock className="w-3.5 h-3.5 text-ds-text-tertiary absolute right-2.5 top-1/2 -translate-y-1/2" />
                             </div>
-                            <span className="text-ds-disabled text-xs">~</span>
+                            <span className="text-ds-disabled text-ds-secondary">~</span>
                             <div className="flex-1 relative">
                               <Input 
                                 type="text" 
@@ -302,7 +302,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           {/* Charge Reserve */}
                           <div>
-                            <label className="text-ds-caption font-bold text-ds-text-secondary block mb-1">充电预留</label>
+                            <label className="text-ds-caption font-semibold text-ds-text-secondary block mb-1">充电预留</label>
                             <div className="relative">
                               <Input 
                                 type="text" 
@@ -323,7 +323,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
 
                           {/* Discharge Reserve */}
                           <div>
-                            <label className="text-ds-caption font-bold text-ds-text-secondary block mb-1">放电预留</label>
+                            <label className="text-ds-caption font-semibold text-ds-text-secondary block mb-1">放电预留</label>
                             <div className="relative">
                               <Input 
                                 type="text" 
@@ -344,7 +344,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
 
                           {/* Reverse Flow */}
                           <div>
-                            <label className="text-ds-caption font-bold text-ds-text-secondary block mb-1">可逆流阈值</label>
+                            <label className="text-ds-caption font-semibold text-ds-text-secondary block mb-1">可逆流阈值</label>
                             <div className="relative">
                               <Input 
                                 type="text" 
@@ -363,7 +363,7 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
 
                         {/* Strategy Type Dropdown */}
                         <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
-                          <label className="text-xs font-bold text-ds-text-secondary min-w-[70px]">策略类型</label>
+                          <label className="text-ds-secondary font-semibold text-ds-text-secondary min-w-[70px]">策略类型</label>
                           <div className="flex-1 flex gap-2 items-center">
                             <div className="flex-1 relative">
                               <Input 
@@ -391,10 +391,10 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
               <div className="space-y-4 animate-in fade-in duration-300">
                 <div className="flex items-center justify-between pb-1">
                   <div>
-                    <h4 className="text-sm font-extrabold text-ds-text-primary">2. 基础策略时段配置详情 (只读)</h4>
+                    <h4 className="text-ds-h3 font-semibold text-ds-text-primary">2. 基础策略时段配置详情 (只读)</h4>
                     <p className="text-ds-caption text-ds-text-tertiary">当前所选自定义策略的运行时间及充放参数详情</p>
                   </div>
-                  <span className="text-ds-caption bg-ds-subtle text-ds-text-secondary border border-ds-border px-2.5 py-1 rounded-ds-control font-bold flex items-center gap-1">
+                  <span className="text-ds-caption bg-ds-subtle text-ds-text-secondary border border-ds-border px-2.5 py-1 rounded-ds-control font-semibold flex items-center gap-1">
                     <Lock className="w-3 h-3 text-ds-text-tertiary" />
                     预设锁定
                   </span>
@@ -404,13 +404,13 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                   {(baselinePeriodsMap[selectedBaselineStrategy] || []).map((period, index) => (
                     <div key={period.id} className="bg-ds-subtle border border-ds-border rounded-ds-card overflow-hidden shadow-ds-1">
                       <div className="px-4 py-2 bg-ds-subtle border-b border-ds-border flex items-center justify-between">
-                        <span className="text-xs font-bold text-ds-text-primary">计划时段 {index + 1}</span>
+                        <span className="text-ds-secondary font-semibold text-ds-text-primary">计划时段 {index + 1}</span>
                       </div>
                       
                       <div className="p-4 space-y-3.5">
                         <div className="flex items-center gap-3">
-                          <span className="text-xs font-bold text-ds-text-secondary min-w-[70px]">适用时段</span>
-                          <div className="flex items-center gap-2 flex-1 font-mono text-xs text-ds-text-primary font-semibold bg-ds-surface border border-ds-border px-3 py-1.5 rounded-ds-block">
+                          <span className="text-ds-secondary font-semibold text-ds-text-secondary min-w-[70px]">适用时段</span>
+                          <div className="flex items-center gap-2 flex-1 font-mono text-ds-secondary text-ds-text-primary font-semibold bg-ds-surface border border-ds-border px-3 py-1.5 rounded-ds-block">
                             <Clock className="w-3.5 h-3.5 text-ds-text-tertiary shrink-0" />
                             <span>{period.startTime}</span>
                             <span className="text-ds-disabled px-1">~</span>
@@ -420,32 +420,32 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
 
                         <div className="grid grid-cols-3 gap-3">
                           <div>
-                            <span className="text-ds-caption font-bold text-ds-text-tertiary block mb-1">充电预留</span>
-                            <div className="bg-ds-surface border border-ds-border rounded-ds-block px-2.5 py-1.5 text-xs font-bold text-ds-text-primary flex items-center justify-between">
+                            <span className="text-ds-caption font-semibold text-ds-text-tertiary block mb-1">充电预留</span>
+                            <div className="bg-ds-surface border border-ds-border rounded-ds-block px-2.5 py-1.5 text-ds-secondary font-semibold text-ds-text-primary flex items-center justify-between">
                               <span>{period.chargeReserve || "0"}%</span>
                               <BatteryCharging className="w-3.5 h-3.5 text-ds-text-tertiary" />
                             </div>
                           </div>
 
                           <div>
-                            <span className="text-ds-caption font-bold text-ds-text-tertiary block mb-1">放电预留</span>
-                            <div className="bg-ds-surface border border-ds-border rounded-ds-block px-2.5 py-1.5 text-xs font-bold text-ds-text-primary flex items-center justify-between">
+                            <span className="text-ds-caption font-semibold text-ds-text-tertiary block mb-1">放电预留</span>
+                            <div className="bg-ds-surface border border-ds-border rounded-ds-block px-2.5 py-1.5 text-ds-secondary font-semibold text-ds-text-primary flex items-center justify-between">
                               <span>{period.dischargeReserve || "0"}%</span>
                               <Battery className="w-3.5 h-3.5 text-ds-text-tertiary" />
                             </div>
                           </div>
 
                           <div>
-                            <span className="text-ds-caption font-bold text-ds-text-tertiary block mb-1">可逆流阈值</span>
-                            <div className="bg-ds-surface border border-ds-border rounded-ds-block px-2.5 py-1.5 text-xs font-bold text-ds-text-primary flex items-center justify-between">
+                            <span className="text-ds-caption font-semibold text-ds-text-tertiary block mb-1">可逆流阈值</span>
+                            <div className="bg-ds-surface border border-ds-border rounded-ds-block px-2.5 py-1.5 text-ds-secondary font-semibold text-ds-text-primary flex items-center justify-between">
                               <span>{period.reverseFlowThreshold || "0"} kW</span>
                             </div>
                           </div>
                         </div>
 
                         <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
-                          <span className="text-xs font-bold text-ds-text-secondary min-w-[70px]">策略类型</span>
-                          <div className="bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-xs font-bold text-ds-text-primary flex-1">
+                          <span className="text-ds-secondary font-semibold text-ds-text-secondary min-w-[70px]">策略类型</span>
+                          <div className="bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 text-ds-secondary font-semibold text-ds-text-primary flex-1">
                             {period.strategies?.[0]?.type || "未设置"}
                           </div>
                         </div>
@@ -460,11 +460,11 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
           {/* 3. AI STRATEGY SELECTION SECTION */}
           <div className="bg-ds-surface p-5 rounded-ds-card border border-slate-150 shadow-[0_2px_8px_rgba(0,0,0,0.01)] space-y-4">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-7 h-7 rounded-ds-block bg-ds-primary-soft text-ds-primary-text flex items-center justify-center font-extrabold text-xs">
+              <div className="w-7 h-7 rounded-ds-block bg-ds-primary-soft text-ds-primary-text flex items-center justify-center font-semibold text-ds-secondary">
                 2
               </div>
               <div>
-                <h4 className="text-sm font-extrabold text-ds-text-primary">2. 选择进行模拟的天盈AI策略</h4>
+                <h4 className="text-ds-h3 font-semibold text-ds-text-primary">2. 选择进行模拟的天盈AI策略</h4>
                 <p className="text-ds-caption text-ds-text-tertiary">选择用于与上述基础策略比对套利的 AI 智能托管算法</p>
               </div>
             </div>
@@ -483,10 +483,10 @@ const StrategyConfigModal: React.FC<StrategyConfigModalProps> = ({ isOpen, onClo
                         : "bg-ds-surface border-ds-border hover:border-ds-border-2 hover:bg-ds-subtle"
                     }`}
                   >
-                    <span className={`text-sm font-bold tracking-tight ${isSelected ? "text-emerald-800" : "text-ds-text-primary"}`}>
+                    <span className={`text-ds-h3 font-semibold tracking-tight ${isSelected ? "text-emerald-800" : "text-ds-text-primary"}`}>
                       {ai.name}
                     </span>
-                    <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all ${
+                    <div className={`w-5 h-5 rounded-ds-pill border flex items-center justify-center transition-all ${
                       isSelected ? "border-emerald-500 bg-ds-primary text-white" : "border-ds-border bg-ds-surface"
                     }`}>
                       {isSelected && <Check className="w-3.5 h-3.5 stroke-[3px]" />}

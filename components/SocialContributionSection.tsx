@@ -7,7 +7,7 @@ const SocialContributionSection: React.FC = () => {
     <div className="apple-card p-5 flex flex-col gap-4">
       <div className="flex items-center gap-2">
         <Leaf className="w-5 h-5 text-ds-primary-text" />
-        <h2 className="text-base font-bold text-ds-text-primary">社会贡献</h2>
+        <h2 className="text-ds-h2 font-semibold text-ds-text-primary">社会贡献</h2>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
@@ -18,10 +18,10 @@ const SocialContributionSection: React.FC = () => {
             <div className="p-1.5 bg-ds-info rounded-ds-block text-white shadow-ds-2 shadow-ds-1-200">
               <Cloud className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-ds-text-secondary">等效减排</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-secondary">等效减排</span>
           </div>
-          <div className="text-2xl font-black text-ds-info-text mb-1">689.21 <span className="text-xs font-normal">kg</span></div>
-          <div className="text-xs text-ds-text-tertiary">二氧化碳减排量</div>
+          <div className="text-ds-display font-semibold text-ds-info-text mb-1">689.21 <span className="text-ds-secondary font-normal">kg</span></div>
+          <div className="text-ds-secondary text-ds-text-tertiary">二氧化碳减排量</div>
         </div>
 
         {/* Trees */}
@@ -31,10 +31,10 @@ const SocialContributionSection: React.FC = () => {
             <div className="p-1.5 bg-ds-primary rounded-ds-block text-white shadow-ds-2 shadow-ds-1-200">
               <TreePine className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-ds-text-secondary">等效植树</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-secondary">等效植树</span>
           </div>
-          <div className="text-2xl font-black text-ds-primary-text mb-1">821 <span className="text-xs font-normal">棵</span></div>
-          <div className="text-xs text-ds-text-tertiary">相当于植树数量</div>
+          <div className="text-ds-display font-semibold text-ds-primary-text mb-1">821 <span className="text-ds-secondary font-normal">棵</span></div>
+          <div className="text-ds-secondary text-ds-text-tertiary">相当于植树数量</div>
         </div>
 
         {/* Coal */}
@@ -44,10 +44,10 @@ const SocialContributionSection: React.FC = () => {
             <div className="p-1.5 bg-ds-warning rounded-ds-block text-white shadow-ds-2 shadow-orange-200">
               <Fuel className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-ds-text-secondary">等效节煤</span>
+            <span className="text-ds-secondary font-semibold text-ds-text-secondary">等效节煤</span>
           </div>
-          <div className="text-2xl font-black text-orange-600 mb-1">312.31 <span className="text-xs font-normal">kg</span></div>
-          <div className="text-xs text-ds-text-tertiary">标准煤节约量</div>
+          <div className="text-ds-display font-semibold text-orange-600 mb-1">312.31 <span className="text-ds-secondary font-normal">kg</span></div>
+          <div className="text-ds-secondary text-ds-text-tertiary">标准煤节约量</div>
         </div>
       </div>
     </div>

@@ -58,7 +58,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
         <div className="w-11 h-11 rounded-ds-card bg-[var(--ds-bg-subtle)] flex items-center justify-center">
           <Zap size={19} className="text-[#B6C1CC]" />
         </div>
-        <div className="text-ds-secondary font-bold text-[var(--ds-text-tertiary)]">三相不平衡治理未启用</div>
+        <div className="text-ds-secondary font-semibold text-[var(--ds-text-tertiary)]">三相不平衡治理未启用</div>
         <div className="text-ds-caption text-[var(--ds-text-tertiary)] text-center leading-relaxed">
           启用后储能按三相独立出力，压降防逆流边界。开关在「策略配置 · 增值服务」。
         </div>
@@ -70,9 +70,9 @@ const PhaseImbalanceValueAdd: React.FC = () => {
     <div className="space-y-3">
       {/* 小结头：四个数，只说结论 */}
       <div className="relative overflow-hidden rounded-ds-card bg-gradient-to-br from-[#3B1F3F] via-[#4A2545] to-[#17705A] text-white px-6 py-5">
-        <div className="absolute -right-8 -top-10 w-40 h-40 rounded-full bg-fuchsia-400/10 blur-2xl" />
+        <div className="absolute -right-8 -top-10 w-40 h-40 rounded-ds-pill bg-fuchsia-400/10 blur-2xl" />
         <div className="relative">
-          <div className="flex items-center gap-2 text-ds-caption text-[#F0C4E8] font-bold">
+          <div className="flex items-center gap-2 text-ds-caption text-[#F0C4E8] font-semibold">
             <Zap size={13} />
             三相不平衡治理 · 本月边界收益
           </div>
@@ -81,7 +81,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
             <div>
               <div className="text-ds-caption text-white/60">当月累计节约电费</div>
               <div className="mt-0.5 flex items-baseline gap-1.5">
-                <span className="text-ds-display font-black font-mono leading-none tracking-tight">
+                <span className="text-ds-display font-semibold font-mono leading-none tracking-tight">
                   ¥{month.totalSaving.toLocaleString()}
                 </span>
                 <span className="text-ds-caption text-white/60">元</span>
@@ -90,7 +90,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
 
             <div className="pb-1">
               <div className="text-ds-caption text-white/60">当月累计释放电量</div>
-              <div className="mt-0.5 text-ds-h2 font-black font-mono leading-none">
+              <div className="mt-0.5 text-ds-h2 font-semibold font-mono leading-none">
                 {month.totalEnergy.toFixed(0)}
                 <span className="text-ds-caption font-normal text-white/60 ml-1">kWh</span>
               </div>
@@ -98,7 +98,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
 
             <div className="pb-1">
               <div className="text-ds-caption text-white/60">释放功率裕量</div>
-              <div className="mt-0.5 text-ds-h2 font-black font-mono leading-none">
+              <div className="mt-0.5 text-ds-h2 font-semibold font-mono leading-none">
                 {release.toFixed(0)}
                 <span className="text-ds-caption font-normal text-white/60 ml-1">kW</span>
               </div>
@@ -106,7 +106,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
 
             <div className="pb-1">
               <div className="text-ds-caption text-white/60">有效治理</div>
-              <div className="mt-0.5 text-ds-h2 font-black font-mono leading-none">
+              <div className="mt-0.5 text-ds-h2 font-semibold font-mono leading-none">
                 {month.activeDays}
                 <span className="text-ds-caption font-normal text-white/60 ml-1">天</span>
               </div>
@@ -115,17 +115,17 @@ const PhaseImbalanceValueAdd: React.FC = () => {
 
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-ds-caption text-white/70">
             <span>
-              防逆流阈值 <span className="font-bold text-white">{cfg.baseline} kW</span>
+              防逆流阈值 <span className="font-semibold text-white">{cfg.baseline} kW</span>
               <span className="text-[#F0C4E8] mx-1">→</span>
-              <span className="font-bold text-white">{cfg.current} kW</span>
+              <span className="font-semibold text-white">{cfg.current} kW</span>
             </span>
             <span>
-              平均不平衡度 <span className="font-bold text-white">{month.avgUbBefore}%</span>
+              平均不平衡度 <span className="font-semibold text-white">{month.avgUbBefore}%</span>
               <span className="text-[#9DECD3] mx-1">→</span>
-              <span className="font-bold text-white">{month.avgUbAfter}%</span>
+              <span className="font-semibold text-white">{month.avgUbAfter}%</span>
             </span>
             <span>
-              累计治理时长 <span className="font-bold text-white">{month.totalHours.toFixed(0)} h</span>
+              累计治理时长 <span className="font-semibold text-white">{month.totalHours.toFixed(0)} h</span>
             </span>
           </div>
         </div>
@@ -134,7 +134,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
       {/* 逐日明细 */}
       <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] p-4">
         <div className="flex items-center justify-between mb-1">
-          <h3 className="text-ds-body font-bold text-[var(--ds-text-primary)]">逐日释放电量 & 节约电费</h3>
+          <h3 className="text-ds-body font-semibold text-[var(--ds-text-primary)]">逐日释放电量 & 节约电费</h3>
           <span className="text-ds-caption text-[var(--ds-text-tertiary)]">单位：kWh / 元</span>
         </div>
         <div style={{ height: 230 }}>
@@ -178,10 +178,10 @@ const PhaseImbalanceValueAdd: React.FC = () => {
           </ResponsiveContainer>
         </div>
         <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed mt-2 pt-2 border-t border-[#F1F4F7]">
-          <span className="font-bold text-[var(--ds-text-secondary)]">分析：</span>
+          <span className="font-semibold text-[var(--ds-text-secondary)]">分析：</span>
           本月有效治理天数 {month.activeDays} 天，累计释放电量{' '}
-          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{month.totalEnergy.toFixed(0)}</span> 度，共累计节约电费{' '}
-          <span className="font-mono font-bold text-[var(--ds-text-primary)]">{month.totalSaving.toLocaleString()}</span> 元。
+          <span className="font-mono font-semibold text-[var(--ds-text-primary)]">{month.totalEnergy.toFixed(0)}</span> 度，共累计节约电费{' '}
+          <span className="font-mono font-semibold text-[var(--ds-text-primary)]">{month.totalSaving.toLocaleString()}</span> 元。
         </p>
       </div>
 
@@ -189,7 +189,7 @@ const PhaseImbalanceValueAdd: React.FC = () => {
       <div className="flex items-start gap-2 rounded-ds-card bg-ds-surface border border-[var(--ds-bg-subtle)] px-4 py-3">
         <Info size={13} className="text-[var(--ds-text-tertiary)] mt-0.5 shrink-0" />
         <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed">
-          <span className="font-bold text-[var(--ds-text-secondary)]">口径说明：</span>
+          <span className="font-semibold text-[var(--ds-text-secondary)]">口径说明：</span>
           以 1 分钟为统计周期，仅在储能充放电、且关口总下网功率低于治理前阈值时核算收益。
           单周期节省功率 = min(治理前阈值 − 关口总下网功率, 最大释放裕量)，节省电量 = 节省功率 × 1/60 h，
           再按该分钟分时电价折算电费，全月逐分钟累加。治理前阈值取本页保存的数值，当前阈值取「公共配置 · 逆流参数」，

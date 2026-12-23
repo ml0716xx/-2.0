@@ -47,11 +47,11 @@ const LegendGroup = ({
   items: { color: string; label: string; dash?: boolean }[];
 }) => (
   <div className="flex items-center gap-2.5">
-    {title && <span className="text-ds-caption font-black text-ds-disabled uppercase tracking-widest">{title}</span>}
+    {title && <span className="text-ds-caption font-semibold text-ds-disabled uppercase tracking-widest">{title}</span>}
     {items.map((it) => (
-      <span key={it.label} className="flex items-center gap-1.5 text-ds-caption font-bold text-ds-text-secondary">
+      <span key={it.label} className="flex items-center gap-1.5 text-ds-caption font-semibold text-ds-text-secondary">
         <span
-          className="w-4 h-0.5 rounded-full"
+          className="w-4 h-0.5 rounded-ds-pill"
           style={{
             background: it.dash
               ? `repeating-linear-gradient(90deg, ${it.color} 0 4px, transparent 4px 7px)`
@@ -70,7 +70,7 @@ const PhaseTooltip = ({ active, payload, label }: any) => {
   const p: PhasePoint = payload[0].payload;
   return (
     <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3.5 py-2.5 min-w-[190px]">
-      <div className="text-ds-caption font-mono font-bold text-ds-text-secondary mb-1.5">{p.t}</div>
+      <div className="text-ds-caption font-mono font-semibold text-ds-text-secondary mb-1.5">{p.t}</div>
       <div className="space-y-1">
         {[
           { label: 'A 相', grid: p.gridA, ess: p.essA, color: PHASE_COLOR.a },
@@ -78,11 +78,11 @@ const PhaseTooltip = ({ active, payload, label }: any) => {
           { label: 'C 相', grid: p.gridC, ess: p.essC, color: PHASE_COLOR.c },
         ].map((r) => (
           <div key={r.label} className="flex items-center justify-between gap-4 text-ds-caption">
-            <span className="flex items-center gap-1.5 font-bold text-ds-text-secondary">
-              <span className="w-2 h-2 rounded-full" style={{ background: r.color }} />
+            <span className="flex items-center gap-1.5 font-semibold text-ds-text-secondary">
+              <span className="w-2 h-2 rounded-ds-pill" style={{ background: r.color }} />
               {r.label}
             </span>
-            <span className="font-mono font-bold text-ds-text-primary">
+            <span className="font-mono font-semibold text-ds-text-primary">
               {r.grid.toFixed(1)}
               <span className="text-ds-caption font-normal text-ds-text-tertiary ml-0.5">kW</span>
               <span className="text-ds-caption font-normal text-ds-text-tertiary ml-1.5">
@@ -94,11 +94,11 @@ const PhaseTooltip = ({ active, payload, label }: any) => {
       </div>
       <div className="mt-1.5 pt-1.5 border-t border-slate-100 space-y-1">
         <div className="flex items-center justify-between text-ds-caption">
-          <span className="flex items-center gap-1.5 font-bold text-fuchsia-600">
-            <span className="w-2 h-2 rounded-full" style={{ background: PHASE_COLOR.ub }} />
+          <span className="flex items-center gap-1.5 font-semibold text-fuchsia-600">
+            <span className="w-2 h-2 rounded-ds-pill" style={{ background: PHASE_COLOR.ub }} />
             不平衡度
           </span>
-          <span className="font-mono font-bold text-fuchsia-600">{p.ub.toFixed(1)}%</span>
+          <span className="font-mono font-semibold text-fuchsia-600">{p.ub.toFixed(1)}%</span>
         </div>
       </div>
     </div>
@@ -123,7 +123,7 @@ const MetricCard = ({
 }) => (
   <div className="bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 px-4 py-3.5">
     <div className="flex items-center justify-between">
-      <span className="text-ds-caption font-bold text-ds-text-tertiary">{label}</span>
+      <span className="text-ds-caption font-semibold text-ds-text-tertiary">{label}</span>
       <span
         className="w-6 h-6 rounded-ds-block flex items-center justify-center shrink-0"
         style={{ background: `${tone}14`, color: tone }}
@@ -132,10 +132,10 @@ const MetricCard = ({
       </span>
     </div>
     <div className="mt-2 flex items-baseline gap-1">
-      <span className="text-ds-display font-black font-mono leading-none" style={{ color: tone }}>
+      <span className="text-ds-display font-semibold font-mono leading-none" style={{ color: tone }}>
         {value}
       </span>
-      <span className="text-ds-caption font-bold text-ds-text-tertiary">{unit}</span>
+      <span className="text-ds-caption font-semibold text-ds-text-tertiary">{unit}</span>
     </div>
     <div className="text-ds-caption text-ds-text-tertiary mt-1.5">{hint}</div>
   </div>
@@ -164,8 +164,8 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
       {/* 顶部：标题 + 日期 */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-base font-black text-ds-text-primary tracking-tight">三相不平衡监控</h2>
-          <span className="px-2 py-0.5 rounded-full bg-ds-warning-soft text-ds-warning-text text-ds-caption font-bold border border-amber-100">
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">三相不平衡监控</h2>
+          <span className="px-2 py-0.5 rounded-ds-pill bg-ds-warning-soft text-ds-warning-text text-ds-caption font-semibold border border-amber-100">
             增值服务
           </span>
           <span className="text-ds-caption text-ds-text-tertiary font-medium">
@@ -177,7 +177,7 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
           <Button onClick={() => shiftDate(-1)} variant="ghost" size="sm">
             <ChevronLeft className="w-3.5 h-3.5" />
           </Button>
-          <span className="text-xs font-bold text-ds-text-primary px-1.5 font-mono">{date}</span>
+          <span className="text-ds-secondary font-semibold text-ds-text-primary px-1.5 font-mono">{date}</span>
           <Button onClick={() => shiftDate(1)} variant="ghost" size="sm">
             <ChevronRight className="w-3.5 h-3.5" />
           </Button>
@@ -190,7 +190,7 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
           <div className="w-12 h-12 rounded-ds-card bg-ds-subtle flex items-center justify-center">
             <Activity size={22} className="text-ds-disabled" />
           </div>
-          <div className="text-sm font-bold text-ds-text-secondary">三相不平衡治理未启用</div>
+          <div className="text-ds-h3 font-semibold text-ds-text-secondary">三相不平衡治理未启用</div>
           <div className="text-ds-caption text-ds-text-tertiary text-center leading-relaxed max-w-sm">
             未启用时储能按总功率均分到三相，不做相间补偿，此处无监测数据。
             <br />
@@ -239,8 +239,8 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
           <div className="bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 p-5">
             <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-1 h-3.5 rounded-full bg-fuchsia-500" />
-                <span className="text-ds-body font-black text-ds-text-primary">当日三相功率与不平衡度</span>
+                <span className="w-1 h-3.5 rounded-ds-pill bg-fuchsia-500" />
+                <span className="text-ds-body font-semibold text-ds-text-primary">当日三相功率与不平衡度</span>
               </div>
               <span className="text-ds-caption text-ds-text-tertiary font-medium">
                 数据更新时间：{date} 23:59:00
@@ -335,7 +335,7 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
             <div className="mt-3 pt-3 border-t border-slate-50 flex items-start gap-2">
               <Info size={13} className="text-ds-disabled mt-0.5 shrink-0" />
               <p className="text-ds-caption text-ds-text-secondary leading-relaxed">
-                <span className="font-bold text-ds-text-secondary">口径说明：</span>
+                <span className="font-semibold text-ds-text-secondary">口径说明：</span>
                 关口功率为正表示从电网取电；储能功率为正表示放电、为负表示充电。
                 不平衡度按国标最大偏差口径：取三相中偏离平均值最大的那一相，偏差 ÷ 三相平均 × 100%。
               </p>
@@ -345,8 +345,8 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
           {/* 本月小结：把监控和经营分析的口径接上 */}
           <div className="bg-ds-surface rounded-ds-card border border-slate-100 shadow-ds-1 px-5 py-4">
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-1 h-3.5 rounded-full bg-ds-warning" />
-              <span className="text-ds-body font-black text-ds-text-primary">本月治理小结</span>
+              <span className="w-1 h-3.5 rounded-ds-pill bg-ds-warning" />
+              <span className="text-ds-body font-semibold text-ds-text-primary">本月治理小结</span>
               <span className="text-ds-caption text-ds-text-tertiary font-medium">
                 收益明细见「经营分析报告 · 增值服务」
               </span>
@@ -359,8 +359,8 @@ const PhaseImbalanceMonitorPage: React.FC = () => {
                 { label: '本月平均不平衡度', value: `${month.avgUbAfter}%`, unit: '' },
               ].map((it) => (
                 <div key={it.label} className="rounded-ds-card bg-ds-subtle border border-slate-100 px-3 py-2.5">
-                  <div className="text-ds-caption font-bold text-ds-text-tertiary">{it.label}</div>
-                  <div className="mt-1 text-ds-h2 font-black font-mono text-ds-text-primary">
+                  <div className="text-ds-caption font-semibold text-ds-text-tertiary">{it.label}</div>
+                  <div className="mt-1 text-ds-h2 font-semibold font-mono text-ds-text-primary">
                     {it.value}
                     {it.unit && <span className="text-ds-caption font-normal text-ds-text-tertiary ml-1">{it.unit}</span>}
                   </div>

@@ -128,13 +128,13 @@ function ChartCard({
   return (
     <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] p-4">
       <div className="flex items-center justify-between mb-1">
-        <h3 className="text-ds-body font-bold text-[var(--ds-text-primary)]">{title}</h3>
+        <h3 className="text-ds-body font-semibold text-[var(--ds-text-primary)]">{title}</h3>
         {unit && <span className="text-ds-caption text-[var(--ds-text-tertiary)]">单位：{unit}</span>}
       </div>
       <div style={{ height }}>{children}</div>
       {note && (
         <p className="text-ds-caption text-[var(--ds-text-secondary)] leading-relaxed mt-2 pt-2 border-t border-[#F1F4F7]">
-          <span className="font-bold text-[var(--ds-text-secondary)]">分析：</span>
+          <span className="font-semibold text-[var(--ds-text-secondary)]">分析：</span>
           {note}
         </p>
       )}
@@ -150,14 +150,14 @@ function MonthlyOverview() {
     <div className="space-y-4">
       <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] px-5 py-4">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-1 h-3.5 rounded-full bg-[var(--ds-primary)]" />
-          <span className="text-ds-body font-bold text-[var(--ds-text-primary)]">站点信息</span>
+          <span className="w-1 h-3.5 rounded-ds-pill bg-[var(--ds-primary)]" />
+          <span className="text-ds-body font-semibold text-[var(--ds-text-primary)]">站点信息</span>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {BIZ_SITE_INFO.map(it => (
             <div key={it.label} className="rounded-ds-block bg-[#FBFCFD] border border-[var(--ds-bg-subtle)] px-3 py-2">
               <div className="text-ds-caption text-[var(--ds-text-tertiary)]">{it.label}</div>
-              <div className="text-ds-body font-bold text-[var(--ds-text-primary)] mt-0.5">{it.value}</div>
+              <div className="text-ds-body font-semibold text-[var(--ds-text-primary)] mt-0.5">{it.value}</div>
             </div>
           ))}
         </div>
@@ -165,7 +165,7 @@ function MonthlyOverview() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] p-4">
-          <h3 className="text-ds-body font-bold text-[var(--ds-text-primary)] mb-1">收益构成</h3>
+          <h3 className="text-ds-body font-semibold text-[var(--ds-text-primary)] mb-1">收益构成</h3>
           <div className="relative" style={{ height: 200 }}>
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -192,7 +192,7 @@ function MonthlyOverview() {
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <div className="text-ds-caption text-[var(--ds-text-tertiary)]">月总收益</div>
-              <div className="text-xl font-black font-mono text-[var(--ds-text-primary)]">
+              <div className="text-ds-display font-semibold font-mono text-[var(--ds-text-primary)]">
                 {fmt(BIZ_REVENUE.totalWan, 2)}
               </div>
               <div className="text-ds-caption text-[var(--ds-text-tertiary)]">万元</div>
@@ -205,7 +205,7 @@ function MonthlyOverview() {
                   <span className="w-2.5 h-2.5 rounded-ds-tag" style={{ background: it.color }} />
                   {it.label}
                 </span>
-                <span className="text-ds-secondary font-mono font-bold text-[var(--ds-text-primary)]">
+                <span className="text-ds-secondary font-mono font-semibold text-[var(--ds-text-primary)]">
                   {fmt(it.valueWan, 2)}
                   <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)] ml-0.5">万元</span>
                 </span>
@@ -236,7 +236,7 @@ function MonthlyOverview() {
                 </span>
               </div>
               <div className="mt-2 flex items-baseline gap-1">
-                <span className="text-ds-display font-black font-mono text-[var(--ds-text-primary)] leading-none">
+                <span className="text-ds-display font-semibold font-mono text-[var(--ds-text-primary)] leading-none">
                   {c.value}
                 </span>
                 <span className="text-ds-caption text-[var(--ds-text-tertiary)]">{c.unit}</span>
@@ -282,7 +282,7 @@ function MonthlyOverview() {
           <div className="w-11 h-11 rounded-ds-card bg-[var(--ds-bg-subtle)] flex items-center justify-center">
             <PlugZap size={20} className="text-[#B6C1CC]" />
           </div>
-          <div className="text-ds-secondary font-bold text-[var(--ds-text-tertiary)]">站点未配置充电桩</div>
+          <div className="text-ds-secondary font-semibold text-[var(--ds-text-tertiary)]">站点未配置充电桩</div>
           <div className="text-ds-caption text-[var(--ds-text-tertiary)]">
             本月充电量 0 kWh、充电收益 0 元，该模块按模板保留
           </div>
@@ -341,7 +341,7 @@ function IndicatorAnalysis() {
         ].map(it => (
           <div key={it.label} className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] px-4 py-3">
             <div className="text-ds-caption text-[var(--ds-text-tertiary)]">{it.label}</div>
-            <div className={`text-lg font-black font-mono mt-1 ${it.tone}`}>
+            <div className={`text-ds-h1 font-semibold font-mono mt-1 ${it.tone}`}>
               {it.value}
               <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)] ml-1">{it.unit}</span>
             </div>
@@ -367,42 +367,42 @@ function AiHeroPresale({
   const g = AI_GAIN;
   return (
     <div className="relative overflow-hidden rounded-ds-card bg-gradient-to-br from-[#1A2A3A] via-[#1E3A46] to-[#17705A] text-white px-6 py-5">
-      <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-[#7BE0C0]/10 blur-2xl" />
+      <div className="absolute -right-10 -top-10 w-44 h-44 rounded-ds-pill bg-[#7BE0C0]/10 blur-2xl" />
       <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-ds-caption text-[#9DECD3] font-bold">
+          <div className="flex items-center gap-2 text-ds-caption text-[#9DECD3] font-semibold">
             <Sparkles size={13} />
             天盈 AI · 本站收益测算
           </div>
-          <div className="mt-2 text-ds-h2 font-bold leading-snug">
+          <div className="mt-2 text-ds-h2 font-semibold leading-snug">
             按本站点历史运行数据回算，AI 智能调度每月可多创收
           </div>
           <div className="mt-1.5 flex items-baseline gap-2.5 flex-wrap">
-            <span className="text-ds-display font-black font-mono leading-none tracking-tight">
+            <span className="text-ds-display font-semibold font-mono leading-none tracking-tight">
               ¥{fmt(g.aiBoost, 0)}
             </span>
-            <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/20 text-[#9DECD3] text-ds-secondary font-bold font-mono">
+            <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/20 text-[#9DECD3] text-ds-secondary font-semibold font-mono">
               提升 {fmt(g.aiBoostPct, 1)}%
             </span>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-ds-caption text-white/75">
             <span>
-              综合度电成本 <span className="font-bold text-white">¥{fmt(g.unitCost, 3)}</span>
+              综合度电成本 <span className="font-semibold text-white">¥{fmt(g.unitCost, 3)}</span>
               <span className="text-[#9DECD3] ml-1">
-                降低 <span className="font-bold">¥{fmt(g.unitCostDelta, 3)}</span>
+                降低 <span className="font-semibold">¥{fmt(g.unitCostDelta, 3)}</span>
               </span>
             </span>
             <span>
-              光伏消纳率 <span className="font-bold text-white">{fmt(g.pv.consumptionRate, 1)}%</span>
+              光伏消纳率 <span className="font-semibold text-white">{fmt(g.pv.consumptionRate, 1)}%</span>
               <span className="text-[#9DECD3] ml-1">
-                提升 <span className="font-bold">{fmt(g.pv.consumptionDelta, 1)} pct</span>
+                提升 <span className="font-semibold">{fmt(g.pv.consumptionDelta, 1)} pct</span>
               </span>
             </span>
           </div>
         </div>
 
         <div className="shrink-0 w-full lg:w-[248px] rounded-ds-card bg-white/8 border border-white/15 p-4">
-          <div className="flex items-center gap-1.5 text-ds-caption text-[#9DECD3] font-bold">
+          <div className="flex items-center gap-1.5 text-ds-caption text-[#9DECD3] font-semibold">
             <Gift size={12} />
             开通即得
           </div>
@@ -454,7 +454,7 @@ function AiCoreCards() {
           </span>
         </div>
         <div className="mt-2 flex items-baseline gap-1">
-          <span className="text-ds-display font-black font-mono text-[var(--ds-text-primary)] leading-none">
+          <span className="text-ds-display font-semibold font-mono text-[var(--ds-text-primary)] leading-none">
             {(g.totalRevenue / 10000).toFixed(2)}
           </span>
           <span className="text-ds-caption text-[var(--ds-text-tertiary)]">万元</span>
@@ -472,10 +472,10 @@ function AiCoreCards() {
           </span>
         </div>
         <div className="mt-2 flex items-baseline gap-1.5">
-          <span className="text-ds-display font-black font-mono text-[#E5484D] leading-none">
+          <span className="text-ds-display font-semibold font-mono text-[#E5484D] leading-none">
             ¥{fmt(g.aiBoost, 0)}
           </span>
-          <span className="text-ds-caption font-bold text-[var(--ds-primary-text)] bg-[#E6F4F0] px-1.5 py-0.5 rounded-ds-tag font-mono">
+          <span className="text-ds-caption font-semibold text-[var(--ds-primary-text)] bg-[#E6F4F0] px-1.5 py-0.5 rounded-ds-tag font-mono">
             +{fmt(g.aiBoostPct, 1)}%
           </span>
         </div>
@@ -489,10 +489,10 @@ function AiCoreCards() {
           </span>
         </div>
         <div className="mt-2 flex items-baseline gap-1.5">
-          <span className="text-ds-display font-black font-mono text-[var(--ds-text-primary)] leading-none">
+          <span className="text-ds-display font-semibold font-mono text-[var(--ds-text-primary)] leading-none">
             ¥{fmt(g.unitCost, 3)}
           </span>
-          <span className="text-ds-caption font-bold text-[var(--ds-primary-text)] bg-[#E6F4F0] px-1.5 py-0.5 rounded-ds-tag font-mono">
+          <span className="text-ds-caption font-semibold text-[var(--ds-primary-text)] bg-[#E6F4F0] px-1.5 py-0.5 rounded-ds-tag font-mono">
             -¥{fmt(g.unitCostDelta, 3)}
           </span>
         </div>
@@ -544,13 +544,13 @@ function AiWings() {
     <div className="bg-ds-surface rounded-ds-card border border-[var(--ds-bg-subtle)] p-4">
       <div className="flex items-start justify-between pb-3 border-b border-[var(--ds-bg-subtle)]">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-5 rounded-full" style={{ background: tone }} />
-          <span className="text-ds-body font-bold text-[var(--ds-text-primary)] flex items-center gap-1.5">
+          <span className="w-1.5 h-5 rounded-ds-pill" style={{ background: tone }} />
+          <span className="text-ds-body font-semibold text-[var(--ds-text-primary)] flex items-center gap-1.5">
             {icon}
             {title}
           </span>
           <span
-            className="px-2 py-0.5 rounded-full text-ds-caption font-bold"
+            className="px-2 py-0.5 rounded-ds-pill text-ds-caption font-semibold"
             style={{ background: `${tone}14`, color: tone }}
           >
             占比 {fmt(share, 1)}%
@@ -558,7 +558,7 @@ function AiWings() {
         </div>
         <div className="text-right">
           <div className="text-ds-caption text-[var(--ds-text-tertiary)]">当月收益</div>
-          <div className="text-ds-h2 font-black font-mono" style={{ color: tone }}>
+          <div className="text-ds-h2 font-semibold font-mono" style={{ color: tone }}>
             {(revenue / 10000).toFixed(2)}
             <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)] ml-0.5">万元</span>
           </div>
@@ -571,15 +571,15 @@ function AiWings() {
         {items.map(it => (
           <div key={it.label} className="rounded-ds-block bg-[#FBFCFD] border border-[var(--ds-bg-subtle)] px-3 py-2.5">
             <div className="flex items-center justify-between gap-1">
-              <span className="text-ds-caption font-bold text-[var(--ds-text-secondary)] truncate">{it.label}</span>
+              <span className="text-ds-caption font-semibold text-[var(--ds-text-secondary)] truncate">{it.label}</span>
               <span
-                className="shrink-0 text-ds-caption font-bold font-mono px-1.5 py-0.5 rounded-ds-tag"
+                className="shrink-0 text-ds-caption font-semibold font-mono px-1.5 py-0.5 rounded-ds-tag"
                 style={{ background: `${tone}14`, color: tone }}
               >
                 {it.delta}
               </span>
             </div>
-            <div className="mt-1.5 text-ds-h2 font-black font-mono text-[var(--ds-text-primary)]">
+            <div className="mt-1.5 text-ds-h2 font-semibold font-mono text-[var(--ds-text-primary)]">
               {it.value}
               {it.unit && <span className="text-ds-caption font-normal text-[var(--ds-text-tertiary)] ml-0.5">{it.unit}</span>}
             </div>
@@ -696,8 +696,8 @@ function VaChapterHead({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="w-1 h-3.5 rounded-full" style={{ background: tone }} />
-      <span className="text-ds-body font-bold text-[var(--ds-text-primary)]">
+      <span className="w-1 h-3.5 rounded-ds-pill" style={{ background: tone }} />
+      <span className="text-ds-body font-semibold text-[var(--ds-text-primary)]">
         {no}、{title}
       </span>
       {hint && <span className="text-ds-caption text-[var(--ds-text-tertiary)]">{hint}</span>}
@@ -752,7 +752,7 @@ function ValueAddTab({ lifecycle, onActivate, onOpenSimReport }: BusinessReportP
   if (perms.length === 0) {
     return (
       <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] bg-ds-surface px-5 py-12 flex flex-col items-center gap-2">
-        <div className="text-ds-body font-bold text-[var(--ds-text-tertiary)]">增值服务未开通</div>
+        <div className="text-ds-body font-semibold text-[var(--ds-text-tertiary)]">增值服务未开通</div>
         <div className="text-ds-caption text-[var(--ds-text-tertiary)] text-center leading-relaxed max-w-[420px]">
           开通后可在此查看 AI 调度增益、限电止损与三项不平衡治理的收益。
         </div>
@@ -813,7 +813,7 @@ export default function BusinessReportPage({
       {/* 页头 */}
       <div className="flex flex-col md:flex-row md:items-center justify-between bg-ds-surface px-6 py-4 rounded-ds-card shadow-[0_2px_8px_rgba(26,42,58,0.06)] border border-[var(--ds-bg-subtle)] gap-4">
         <div className="flex flex-wrap items-center gap-4">
-          <h1 className="text-xl font-bold text-[var(--ds-text-primary)] tracking-tight">经营分析报告</h1>
+          <h1 className="text-ds-display font-semibold text-[var(--ds-text-primary)] tracking-tight">经营分析报告</h1>
 
           <div className="flex items-center gap-2 border border-[var(--ds-bg-subtle)] bg-ds-surface rounded-ds-control px-3 py-1.5">
             <Calendar className="w-4 h-4 text-[var(--ds-text-secondary)]" />
@@ -821,7 +821,7 @@ export default function BusinessReportPage({
               type="month"
               value={period}
               onChange={e => setPeriod(e.target.value)}
-              className="bg-transparent text-sm font-medium outline-none text-[var(--ds-text-primary)] w-28 cursor-pointer"
+              className="bg-transparent text-ds-h3 font-medium outline-none text-[var(--ds-text-primary)] w-28 cursor-pointer"
             />
           </div>
 
@@ -850,9 +850,9 @@ export default function BusinessReportPage({
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`pb-2.5 text-sm font-medium transition-colors relative flex items-center gap-1.5 ${
+              className={`pb-2.5 text-ds-h3 font-medium transition-colors relative flex items-center gap-1.5 ${
                 tab === t.key
-                  ? 'text-[var(--ds-text-primary)] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
+                  ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
                   : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
               }`}
             >
@@ -862,17 +862,17 @@ export default function BusinessReportPage({
                   /* 只给测算权限：报的是回算值，徽标必须带「测算」，不能与实收混用 */
                   <span
                     title="测算多创收 + 三相不平衡治理收益"
-                    className="px-2 py-0.5 rounded-full bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] text-ds-caption font-bold font-mono border border-[#E3E8EE]"
+                    className="px-2 py-0.5 rounded-ds-pill bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] text-ds-caption font-semibold font-mono border border-[#E3E8EE]"
                   >
                     测算 +¥{Math.round(vaTotal).toLocaleString()}
                   </span>
                 ) : (
                   <>
-                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-semibold">
                       {vaPerms.length} 项
                     </span>
                     {/* 合计只加当前展示的章：AI 提升收益 + 限电止损减亏 + 边界收益 */}
-                    <span className="px-2 py-0.5 rounded-full bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-bold font-mono border border-[var(--ds-primary-border)]">
+                    <span className="px-2 py-0.5 rounded-ds-pill bg-[#E8F7F1] text-[var(--ds-primary-text)] text-ds-caption font-semibold font-mono border border-[var(--ds-primary-border)]">
                       合计 +¥{Math.round(vaTotal).toLocaleString()}
                     </span>
                   </>
@@ -885,14 +885,14 @@ export default function BusinessReportPage({
           {tab === 'biz' ? (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <span className="w-1 h-3.5 rounded-full bg-[var(--ds-primary)]" />
-                <span className="text-ds-body font-bold text-[var(--ds-text-primary)]">一、月度经营总览</span>
+                <span className="w-1 h-3.5 rounded-ds-pill bg-[var(--ds-primary)]" />
+                <span className="text-ds-body font-semibold text-[var(--ds-text-primary)]">一、月度经营总览</span>
               </div>
               <MonthlyOverview />
 
               <div className="flex items-center gap-2 pt-2">
-                <span className="w-1 h-3.5 rounded-full bg-[var(--ds-info)]" />
-                <span className="text-ds-body font-bold text-[var(--ds-text-primary)]">二、指标分析</span>
+                <span className="w-1 h-3.5 rounded-ds-pill bg-[var(--ds-info)]" />
+                <span className="text-ds-body font-semibold text-[var(--ds-text-primary)]">二、指标分析</span>
               </div>
               <IndicatorAnalysis />
             </div>

@@ -93,8 +93,8 @@ export default function TianyingSimReportModal({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg font-bold tracking-tight">天盈 AI 站点策略&收益体检报告</h2>
-                <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-bold">
+                <h2 className="text-ds-h1 font-semibold tracking-tight">天盈 AI 站点策略&收益体检报告</h2>
+                <span className="px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/15 border border-[#7BE0C0]/35 text-[#9DECD3] text-ds-caption font-semibold">
                   站点策略体检
                 </span>
               </div>
@@ -109,11 +109,11 @@ export default function TianyingSimReportModal({
             <div className="lg:col-span-2 rounded-ds-card bg-white/8 border border-white/15 px-4 py-3">
               <div className="text-ds-caption text-white/60">基于站点历史负荷与光伏数据回算</div>
               <div className="mt-1 flex items-baseline gap-2 flex-wrap">
-                <span className="text-ds-display font-black font-mono">
+                <span className="text-ds-display font-semibold font-mono">
                   +{fmt(TY_SIM_DELTA.net, 0)}
                 </span>
-                <span className="text-xs text-white/70">元 / 月</span>
-                <span className="ml-1 px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/18 text-[#9DECD3] text-ds-caption font-bold font-mono">
+                <span className="text-ds-secondary text-white/70">元 / 月</span>
+                <span className="ml-1 px-2 py-0.5 rounded-ds-control bg-[#7BE0C0]/18 text-[#9DECD3] text-ds-caption font-semibold font-mono">
                   提升 {fmt(growth, 1)}%
                 </span>
               </div>
@@ -122,8 +122,8 @@ export default function TianyingSimReportModal({
               <div className="text-ds-caption text-white/60">增量主来源</div>
               <div className="mt-1.5 flex items-center gap-2">
                 <Battery size={14} className="text-[#9DECD3]" />
-                <span className="text-sm font-bold">储能收益</span>
-                <span className="font-mono font-black text-[#9DECD3]">
+                <span className="text-ds-h3 font-semibold">储能收益</span>
+                <span className="font-mono font-semibold text-[#9DECD3]">
                   {fmtSigned(storageDiff, 0)}
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default function TianyingSimReportModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-4 py-2.5 rounded-ds-block text-ds-secondary font-bold text-[var(--ds-text-secondary)] hover:bg-[var(--ds-bg-subtle)] transition-colors"
+                className="px-4 py-2.5 rounded-ds-block text-ds-secondary font-semibold text-[var(--ds-text-secondary)] hover:bg-[var(--ds-bg-subtle)] transition-colors"
               >
                 稍后再说
               </button>

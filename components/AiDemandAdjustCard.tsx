@@ -53,7 +53,7 @@ const AiDemandAdjustCard: React.FC = () => {
 
   return (
     <div
-      className={`rounded-[2rem] border p-6 transition-colors ${
+      className={`rounded-ds-pill border p-6 transition-colors ${
         on ? 'border-indigo-100 bg-indigo-50/30' : 'border-slate-100 bg-ds-surface'
       }`}
     >
@@ -67,8 +67,8 @@ const AiDemandAdjustCard: React.FC = () => {
             >
               <Zap className={`w-3.5 h-3.5 ${on ? 'text-white' : 'text-ds-secondary-text'}`} />
             </span>
-            <h3 className="text-sm font-black text-ds-text-primary tracking-tight">AI 需量调整</h3>
-            <span className="px-1.5 py-0.5 rounded-ds-control bg-ds-surface border border-ds-border text-ds-caption font-bold text-ds-text-secondary">
+            <h3 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">AI 需量调整</h3>
+            <span className="px-1.5 py-0.5 rounded-ds-control bg-ds-surface border border-ds-border text-ds-caption font-semibold text-ds-text-secondary">
               与公共配置同步
             </span>
           </div>
@@ -83,13 +83,13 @@ const AiDemandAdjustCard: React.FC = () => {
           role="switch"
           aria-checked={on}
           onClick={toggle}
-          className={`shrink-0 w-12 h-6 rounded-full p-0.5 transition-all flex ${
+          className={`shrink-0 w-12 h-6 rounded-ds-pill p-0.5 transition-all flex ${
             on ? 'bg-ds-secondary justify-end' : 'bg-ds-border-2 justify-start'
           }`}
           title={on ? '关闭后回到动态追需' : '开启 AI 需量调整'}
         >
-          <span className="w-5 h-5 bg-ds-surface rounded-full shadow-ds-1 flex items-center justify-center">
-            <span className={`w-1.5 h-1.5 rounded-full ${on ? 'bg-ds-secondary' : 'bg-ds-border-2'}`} />
+          <span className="w-5 h-5 bg-ds-surface rounded-ds-pill shadow-ds-1 flex items-center justify-center">
+            <span className={`w-1.5 h-1.5 rounded-ds-pill ${on ? 'bg-ds-secondary' : 'bg-ds-border-2'}`} />
           </span>
         </button>
       </div>
@@ -97,9 +97,9 @@ const AiDemandAdjustCard: React.FC = () => {
       {on ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5 pt-5 border-t border-indigo-100/70">
           <div className="space-y-2">
-            <label className="text-ds-caption font-bold text-ds-text-secondary flex items-center gap-1.5">
+            <label className="text-ds-caption font-semibold text-ds-text-secondary flex items-center gap-1.5">
               需量门限基准值
-              <span className="px-1 py-0.2 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text border border-indigo-100 text-ds-caption font-black">
+              <span className="px-1 py-0.2 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text border border-indigo-100 text-ds-caption font-semibold">
                 AI 寻优基准
               </span>
             </label>
@@ -110,7 +110,7 @@ const AiDemandAdjustCard: React.FC = () => {
                 onChange={e => changeBase(e.target.value)}
                 size="lg" wrapperClassName="w-full"
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-ds-secondary font-semibold font-mono text-ds-text-tertiary">
                 kW
               </span>
             </div>
@@ -120,9 +120,9 @@ const AiDemandAdjustCard: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-ds-caption font-bold text-ds-text-secondary flex items-center gap-1.5">
+            <label className="text-ds-caption font-semibold text-ds-text-secondary flex items-center gap-1.5">
               超限阈值基准值
-              <span className="px-1 py-0.2 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text border border-indigo-100 text-ds-caption font-black">
+              <span className="px-1 py-0.2 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text border border-indigo-100 text-ds-caption font-semibold">
                 AI 寻优基准
               </span>
             </label>
@@ -133,13 +133,13 @@ const AiDemandAdjustCard: React.FC = () => {
                 onChange={e => changeOvercap(e.target.value)}
                 size="lg" wrapperClassName="w-full"
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold font-mono text-ds-text-tertiary">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-ds-secondary font-semibold font-mono text-ds-text-tertiary">
                 kW
               </span>
             </div>
             <p className="text-ds-caption text-ds-text-tertiary leading-relaxed pl-1">
               建议取需量门限基准值的 85% ~ 90%，当前 AI 寻优值{' '}
-              <span className="font-mono font-black text-ds-secondary-text">{aiOvercapValue(overcap)} kW</span>
+              <span className="font-mono font-semibold text-ds-secondary-text">{aiOvercapValue(overcap)} kW</span>
             </p>
           </div>
         </div>

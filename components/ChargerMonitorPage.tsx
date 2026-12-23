@@ -96,7 +96,7 @@ const CardShell: React.FC<{ children: React.ReactNode; className?: string }> = (
 /** 数值 + 名称，竖排。null 展示 --，数值字体统一用等宽 */
 const Metric: React.FC<{ label: string; value: string; big?: boolean }> = ({ label, value, big }) => (
   <div className="min-w-0">
-    <div className={`font-mono font-bold text-ds-text-primary leading-tight truncate ${big ? 'text-ds-h1' : 'text-ds-body'}`}>
+    <div className={`font-mono font-semibold text-ds-text-primary leading-tight truncate ${big ? 'text-ds-h1' : 'text-ds-body'}`}>
       {value}
     </div>
     <div className={`text-ds-text-tertiary ${big ? 'text-ds-secondary mt-0.5' : 'text-ds-secondary mt-0.5'}`}>{label}</div>
@@ -116,7 +116,7 @@ const Kv: React.FC<{ label: string; value: string }> = ({ label, value }) => (
 const KvRow: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="flex items-baseline justify-between gap-2 text-ds-secondary leading-[18px]">
     <span className="text-ds-text-tertiary shrink-0">{label}</span>
-    <span className="font-mono font-bold text-ds-text-secondary">{value}</span>
+    <span className="font-mono font-semibold text-ds-text-secondary">{value}</span>
   </div>
 );
 
@@ -156,11 +156,11 @@ const PageTabs: React.FC<{ value: 'realtime' | 'analysis'; onChange: (v: 'realti
         key={t.key}
         onClick={() => onChange(t.key)}
         className={`relative pb-2.5 text-ds-h3 transition-colors ${
-          value === t.key ? 'font-black text-ds-text-primary' : 'font-bold text-ds-text-tertiary hover:text-ds-text-secondary'
+          value === t.key ? 'font-semibold text-ds-text-primary' : 'font-semibold text-ds-text-tertiary hover:text-ds-text-secondary'
         }`}
       >
         {t.label}
-        {value === t.key && <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full bg-ds-primary" />}
+        {value === t.key && <span className="absolute left-0 right-0 -bottom-px h-0.5 rounded-ds-pill bg-ds-primary" />}
       </button>
     ))}
   </div>
@@ -210,7 +210,7 @@ const HistoryModal: React.FC<{ title: string; onClose: () => void }> = ({ title,
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
-          <span className="text-ds-h3 font-black text-ds-text-primary">历史数据</span>
+          <span className="text-ds-h3 font-semibold text-ds-text-primary">历史数据</span>
           <div className="flex items-center gap-3">
             <span className="text-ds-secondary text-ds-text-tertiary">{title}</span>
             <DatePicker
@@ -413,14 +413,14 @@ const Brush: React.FC<{
         }}
       >
         <span
-          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-1.5 h-5 rounded-full bg-ds-primary cursor-ew-resize"
+          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-1.5 h-5 rounded-ds-pill bg-ds-primary cursor-ew-resize"
           onPointerDown={(e) => {
             e.stopPropagation();
             setDrag('l');
           }}
         />
         <span
-          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-1.5 h-5 rounded-full bg-ds-primary cursor-ew-resize"
+          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-1.5 h-5 rounded-ds-pill bg-ds-primary cursor-ew-resize"
           onPointerDown={(e) => {
             e.stopPropagation();
             setDrag('r');
@@ -449,7 +449,7 @@ const StartPie: React.FC<{ title: string; total: number; list: StartStat[]; tone
         </PieChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute left-1/2 top-[106px] -translate-x-1/2 text-center">
-        <div className="font-mono text-ds-display font-black leading-none" style={{ color: tone }}>{total}</div>
+        <div className="font-mono text-ds-display font-semibold leading-none" style={{ color: tone }}>{total}</div>
         <div className="text-ds-caption text-ds-text-tertiary mt-1">累计启动{title}(次)</div>
       </div>
     </div>
@@ -468,7 +468,7 @@ const StartPie: React.FC<{ title: string; total: number; list: StartStat[]; tone
 const Legend: React.FC<{ color: string; label: string; dashed?: boolean }> = ({ color, label, dashed }) => (
   <span className="flex items-center gap-1.5 text-ds-secondary text-ds-text-secondary">
     <span
-      className="w-4 h-0.5 rounded-full"
+      className="w-4 h-0.5 rounded-ds-pill"
       style={{
         background: dashed
           ? `repeating-linear-gradient(90deg, ${color} 0 3px, transparent 3px 6px)`
@@ -491,11 +491,11 @@ const HistoryTooltip = ({ active, payload, label }: any) => {
   ];
   return (
     <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3 py-2 min-w-[180px]">
-      <div className="text-ds-secondary font-mono font-bold text-ds-text-secondary mb-1.5">{label}</div>
+      <div className="text-ds-secondary font-mono font-semibold text-ds-text-secondary mb-1.5">{label}</div>
       {rows.map(([k, v, u]) => (
         <div key={k} className="flex items-center justify-between gap-5 text-ds-secondary leading-5">
           <span className="text-ds-text-secondary">{k}</span>
-          <span className="font-mono font-bold text-ds-text-primary">
+          <span className="font-mono font-semibold text-ds-text-primary">
             {v}
             {v !== '--' && <span className="ml-0.5 font-normal text-ds-text-tertiary">{u}</span>}
           </span>
@@ -646,7 +646,7 @@ const RealtimePanel: React.FC = () => {
       <div className="shrink-0 flex items-center gap-4 px-3 py-1.5 w-fit rounded-ds-block border border-slate-100 bg-ds-surface text-ds-secondary text-ds-text-secondary">
         {STATE_LEGEND.map((s) => (
           <span key={s.key} className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full" style={{ background: s.color }} />
+            <span className="w-2 h-2 rounded-ds-pill" style={{ background: s.color }} />
             {s.label}
           </span>
         ))}
@@ -685,12 +685,12 @@ const RealtimePanel: React.FC = () => {
                     <IconBadge mid>
                       <PileGroupIcon />
                     </IconBadge>
-                    <span className="text-ds-h3 font-bold text-ds-text-primary truncate">充电桩群</span>
+                    <span className="text-ds-h3 font-semibold text-ds-text-primary truncate">充电桩群</span>
                   </div>
                   <HistoryButton title="查看历史数据" onClick={() => setHist('充电桩群')} />
                 </div>
                 <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-mono text-ds-h1 font-black text-ds-text-primary leading-none">
+                  <span className="font-mono text-ds-h1 font-semibold text-ds-text-primary leading-none">
                     {fmt2(gp.outP)}
                   </span>
                   <span className="text-ds-caption text-ds-text-tertiary">kW</span>
@@ -715,14 +715,14 @@ const RealtimePanel: React.FC = () => {
                     <IconBadge mid>
                       <PileIcon />
                     </IconBadge>
-                    <span className="text-ds-h3 font-bold text-ds-text-primary truncate" title={pile.name}>
+                    <span className="text-ds-h3 font-semibold text-ds-text-primary truncate" title={pile.name}>
                       {pile.name}
                     </span>
                   </div>
                   <HistoryButton title="查看历史数据" onClick={() => setHist(pile.name)} />
                 </div>
                 <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-mono text-ds-h1 font-black text-ds-text-primary leading-none">
+                  <span className="font-mono text-ds-h1 font-semibold text-ds-text-primary leading-none">
                     {fmt2(pw.outP)}
                   </span>
                   <span className="text-ds-caption text-ds-text-tertiary">kW</span>
@@ -747,10 +747,10 @@ const RealtimePanel: React.FC = () => {
               <div className="flex items-center justify-between gap-1">
                 <div className="flex items-center gap-1 min-w-0">
                   <span
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    className="w-1.5 h-1.5 rounded-ds-pill shrink-0"
                     style={{ background: GUN_STATE_TONE[gun.state].text }}
                   />
-                  <span className="text-ds-secondary font-bold text-ds-text-primary truncate" title={gun.name}>
+                  <span className="text-ds-secondary font-semibold text-ds-text-primary truncate" title={gun.name}>
                     {gun.name}
                   </span>
                 </div>
@@ -802,7 +802,7 @@ const NodeCard: React.FC<{
 
 const IconBadge: React.FC<{ children: React.ReactNode; small?: boolean; mid?: boolean }> = ({ children, small, mid }) => (
   <span
-    className={`rounded-full bg-ds-primary-soft text-ds-primary-text flex items-center justify-center shrink-0 ${
+    className={`rounded-ds-pill bg-ds-primary-soft text-ds-primary-text flex items-center justify-center shrink-0 ${
       small ? 'w-5 h-5' : mid ? 'w-7 h-7' : 'w-9 h-9'
     }`}
   >
@@ -860,7 +860,7 @@ const PileSelect: React.FC<{
             }}
             variant="ghost" size="sm" className="w-full text-left flex items-center gap-2"
           >
-            <span className={`w-3 h-3 rounded-[3px] border ${all ? 'bg-ds-primary border-emerald-500 flex items-center justify-center' : 'border-ds-border-2'}`}>
+            <span className={`w-3 h-3 rounded-ds-tag border ${all ? 'bg-ds-primary border-emerald-500 flex items-center justify-center' : 'border-ds-border-2'}`}>
               {all && <CheckIcon />}
             </span>
             全部
@@ -874,7 +874,7 @@ const PileSelect: React.FC<{
                 variant="ghost" size="sm" className="w-full text-left flex items-center gap-2"
               >
                 <span
-                  className={`w-3 h-3 rounded-[3px] border flex items-center justify-center ${
+                  className={`w-3 h-3 rounded-ds-tag border flex items-center justify-center ${
                     on ? 'bg-ds-primary border-emerald-500' : 'border-ds-border-2'
                   }`}
                 >
@@ -973,7 +973,7 @@ const AnalysisPanel: React.FC = () => {
   const th = (label: string, k: keyof typeof stats[number], unit?: string, right = true) => (
     <th
       onClick={() => toggleSort(k)}
-      className={`px-2 py-2 font-bold text-ds-text-secondary whitespace-nowrap text-ds-secondary ${right ? 'text-right' : 'text-left'} cursor-pointer select-none`}
+      className={`px-2 py-2 font-semibold text-ds-text-secondary whitespace-nowrap text-ds-secondary ${right ? 'text-right' : 'text-left'} cursor-pointer select-none`}
     >
       <span className="block leading-4">{label}</span>
       {unit && <span className="block leading-4 text-ds-disabled font-normal">({unit})</span>}
@@ -1046,7 +1046,7 @@ const AnalysisPanel: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
         {/* 启动充 / 放电次数分时统计 */}
         <CardShell className="p-4">
-          <div className="text-ds-body font-bold text-ds-text-primary mb-1">启动充 / 放电次数分时统计</div>
+          <div className="text-ds-body font-semibold text-ds-text-primary mb-1">启动充 / 放电次数分时统计</div>
           <div className="grid grid-cols-2 gap-2">
             <StartPie title="充电" total={startStats.total} list={startStats.list} tone={C_OUT} />
             <StartPie title="放电" total={disStartStats.total} list={disStartStats.list} tone={C_DIS} />
@@ -1055,7 +1055,7 @@ const AnalysisPanel: React.FC = () => {
 
         {/* 充电功率趋势 */}
         <CardShell className="p-4">
-          <div className="text-ds-body font-bold text-ds-text-primary mb-1">充放电功率趋势</div>
+          <div className="text-ds-body font-semibold text-ds-text-primary mb-1">充放电功率趋势</div>
           <div className="flex items-center justify-center gap-5 mb-1">
             <Legend color={C_OUT} label="输出功率" />
             <Legend color={C_NEED} label="需求功率" />
@@ -1084,7 +1084,7 @@ const AnalysisPanel: React.FC = () => {
       {/* 充电数据统计 */}
       <CardShell className="pb-2">
         <div className="px-4 pt-3 pb-3 flex items-center justify-between">
-          <span className="text-ds-body font-bold text-ds-text-primary">充放电数据统计</span>
+          <span className="text-ds-body font-semibold text-ds-text-primary">充放电数据统计</span>
           <div className="flex items-center gap-2">
             <span className="text-ds-secondary text-ds-text-secondary">时间颗粒度</span>
             <Select
@@ -1103,13 +1103,13 @@ const AnalysisPanel: React.FC = () => {
           <table className="w-full text-ds-secondary">
             <thead className="sticky top-0 bg-ds-subtle backdrop-blur">
               <tr>
-                <th rowSpan={2} className="px-3 py-2.5 text-left font-bold text-ds-text-secondary whitespace-nowrap">
+                <th rowSpan={2} className="px-3 py-2.5 text-left font-semibold text-ds-text-secondary whitespace-nowrap">
                   时段
                 </th>
-                <th colSpan={7} className="px-2 pt-2.5 pb-1 text-center font-bold whitespace-nowrap border-b border-slate-100" style={{ color: C_OUT }}>
+                <th colSpan={7} className="px-2 pt-2.5 pb-1 text-center font-semibold whitespace-nowrap border-b border-slate-100" style={{ color: C_OUT }}>
                   充电
                 </th>
-                <th colSpan={4} className="px-2 pt-2.5 pb-1 text-center font-bold whitespace-nowrap border-b border-slate-100" style={{ color: C_DIS }}>
+                <th colSpan={4} className="px-2 pt-2.5 pb-1 text-center font-semibold whitespace-nowrap border-b border-slate-100" style={{ color: C_DIS }}>
                   放电
                 </th>
               </tr>
@@ -1182,11 +1182,11 @@ const TrendTooltip = ({ active, payload, label }: any) => {
   ];
   return (
     <div className="bg-white/95 backdrop-blur border border-ds-border rounded-ds-card shadow-ds-2 px-3 py-2 min-w-[180px]">
-      <div className="text-ds-secondary font-mono font-bold text-ds-text-secondary mb-1.5">{label}</div>
+      <div className="text-ds-secondary font-mono font-semibold text-ds-text-secondary mb-1.5">{label}</div>
       {rows.map(([k, v, u]) => (
         <div key={k} className="flex items-center justify-between gap-5 text-ds-secondary leading-5">
           <span className="text-ds-text-secondary">{k}</span>
-          <span className="font-mono font-bold text-ds-text-primary">
+          <span className="font-mono font-semibold text-ds-text-primary">
             {v}
             {v !== '--' && <span className="ml-0.5 font-normal text-ds-text-tertiary">{u}</span>}
           </span>
@@ -1206,8 +1206,8 @@ const ChargerMonitorPage: React.FC = () => {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
-        <h2 className="text-base font-black text-ds-text-primary tracking-tight">充电桩监控</h2>
-        <span className="px-2 py-0.5 rounded-full bg-ds-primary-soft text-ds-primary-text text-ds-caption font-bold border border-emerald-100">
+        <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">充电桩监控</h2>
+        <span className="px-2 py-0.5 rounded-ds-pill bg-ds-primary-soft text-ds-primary-text text-ds-caption font-semibold border border-emerald-100">
           {SITE.name}
         </span>
         <span className="text-ds-secondary text-ds-text-tertiary font-medium">数据取上一个整 1min 刻度内最新一笔，每分钟局部刷新</span>

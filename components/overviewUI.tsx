@@ -54,7 +54,7 @@ export const InfoCell: React.FC<{
 /** 图例：细线段 + 文字，线上是右对齐一行 */
 export const LegendLine: React.FC<{ color: string; label: string }> = ({ color, label }) => (
   <span className="inline-flex items-center gap-1.5 text-ds-caption text-[var(--ds-text-secondary)] whitespace-nowrap">
-    <span className="w-3.5 h-[2px] rounded-full" style={{ background: color }} />
+    <span className="w-3.5 h-[2px] rounded-ds-pill" style={{ background: color }} />
     {label}
   </span>
 );

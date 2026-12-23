@@ -38,13 +38,13 @@ const EnergyRevenueSection: React.FC = () => {
     <div className="apple-card p-5 flex flex-col gap-4 border border-slate-50">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-5 bg-ds-primary rounded-full"></div>
-          <h2 className="text-base font-black text-ds-text-primary tracking-tight">电量趋势与收益分析</h2>
+          <div className="w-1.5 h-5 bg-ds-primary rounded-ds-pill"></div>
+          <h2 className="text-ds-h2 font-semibold text-ds-text-primary tracking-tight">电量趋势与收益分析</h2>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex p-0.5 bg-ds-subtle rounded-ds-block border border-slate-100">
             {['7天', '30天', '本年'].map((t) => (
-              <button key={t} className={`px-4 py-1 text-xs font-bold rounded-ds-control transition-all ${t === '30天' ? 'bg-ds-surface shadow-ds-1 text-ds-primary-text' : 'text-ds-text-tertiary hover:text-ds-text-secondary'}`}>{t}</button>
+              <button key={t} className={`px-4 py-1 text-ds-secondary font-semibold rounded-ds-control transition-all ${t === '30天' ? 'bg-ds-surface shadow-ds-1 text-ds-primary-text' : 'text-ds-text-tertiary hover:text-ds-text-secondary'}`}>{t}</button>
             ))}
           </div>
         </div>
@@ -55,7 +55,7 @@ const EnergyRevenueSection: React.FC = () => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-5 py-1.5 rounded-ds-card text-xs font-black transition-all border ${
+            className={`px-5 py-1.5 rounded-ds-card text-ds-secondary font-semibold transition-all border ${
               activeTab === tab 
                 ? 'bg-slate-900 border-slate-900 text-white shadow-ds-2' 
                 : 'bg-ds-surface border-slate-100 text-ds-text-tertiary hover:border-[var(--ds-primary-border)] hover:text-ds-primary-text'
@@ -69,13 +69,13 @@ const EnergyRevenueSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {metrics.map((metric, idx) => (
           <div key={idx} className={`${metric.bg} rounded-ds-card p-4 border border-white hover:shadow-ds-2 transition-all duration-300 cursor-pointer`}>
-            <div className="flex items-center gap-2 text-ds-caption font-black text-ds-text-tertiary mb-2 uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-ds-caption font-semibold text-ds-text-tertiary mb-2 uppercase tracking-widest">
               <span className={metric.color}>{metric.icon}</span> {metric.label}
             </div>
-            <div className={`text-2xl font-black ${metric.color.includes('slate') ? 'text-ds-text-primary' : metric.color}`}>
-              {metric.value} <span className="text-xs font-normal text-ds-text-tertiary ml-0.5">{metric.unit || ''}</span>
+            <div className={`text-ds-display font-semibold ${metric.color.includes('slate') ? 'text-ds-text-primary' : metric.color}`}>
+              {metric.value} <span className="text-ds-secondary font-normal text-ds-text-tertiary ml-0.5">{metric.unit || ''}</span>
             </div>
-            <div className={`text-ds-caption flex items-center gap-1 mt-2 font-bold ${metric.trend.startsWith('+') ? 'text-ds-primary-text' : 'text-ds-danger-text'}`}>
+            <div className={`text-ds-caption flex items-center gap-1 mt-2 font-semibold ${metric.trend.startsWith('+') ? 'text-ds-primary-text' : 'text-ds-danger-text'}`}>
               <TrendingUp className={`w-3.5 h-3.5 ${metric.trend.startsWith('-') ? 'rotate-180' : ''}`} /> 同比上周期 {metric.trend}
             </div>
           </div>
@@ -86,10 +86,10 @@ const EnergyRevenueSection: React.FC = () => {
         {/* 图表画布区 - 增加底部外边距 */}
         <div className="h-[400px] w-full relative px-12 pb-12">
           {/* Y轴 */}
-          <div className="absolute left-0 top-0 bottom-12 flex flex-col justify-between text-ds-caption text-ds-disabled font-mono font-bold">
+          <div className="absolute left-0 top-0 bottom-12 flex flex-col justify-between text-ds-caption text-ds-disabled font-mono font-semibold">
             {[200, 150, 100, 50, 0].map(v => <span key={v}>{v}</span>)}
           </div>
-          <div className="absolute right-0 top-0 bottom-12 flex flex-col justify-between text-ds-caption text-ds-disabled font-mono font-bold text-right">
+          <div className="absolute right-0 top-0 bottom-12 flex flex-col justify-between text-ds-caption text-ds-disabled font-mono font-semibold text-right">
             {[140, 105, 70, 35, 0].map(v => <span key={v}>{v}</span>)}
           </div>
 
@@ -114,32 +114,32 @@ const EnergyRevenueSection: React.FC = () => {
                   <div className={`w-full ${legend[0].color} rounded-t-sm transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h1}%` }}></div>
                   {legend.length > 2 && <div className={`w-full ${legend[1].color} rounded-ds-tag transition-all duration-200 ${isHovered ? 'brightness-110' : ''}`} style={{ height: `${h2}%` }}></div>}
                   
-                  <div className={`absolute -bottom-8 text-ds-caption font-black tracking-tighter ${isHovered ? 'text-ds-text-primary' : 'text-ds-disabled'}`}>{day}</div>
+                  <div className={`absolute -bottom-8 text-ds-caption font-semibold tracking-tighter ${isHovered ? 'text-ds-text-primary' : 'text-ds-disabled'}`}>{day}</div>
 
                   {isHovered && (
                     <div className="absolute bottom-[105%] left-1/2 -translate-x-1/2 z-50 w-56 bg-slate-900/95 backdrop-blur-xs border border-slate-700 shadow-ds-2 rounded-ds-card p-4 pointer-events-none animate-in fade-in">
-                      <div className="text-ds-caption font-black text-ds-text-tertiary border-b border-slate-800 pb-2 mb-3 flex items-center justify-between uppercase tracking-widest">
+                      <div className="text-ds-caption font-semibold text-ds-text-tertiary border-b border-slate-800 pb-2 mb-3 flex items-center justify-between uppercase tracking-widest">
                         <span>3月{day} 详情报告</span>
                         <ChevronRight className="w-3 h-3 text-ds-primary-text" />
                       </div>
                       <div className="space-y-3">
                         <div className="flex justify-between items-center">
-                          <span className="text-ds-caption text-ds-text-secondary font-bold">估算收益</span>
-                          <span className="text-sm font-black text-ds-primary-text">¥{(80 + Math.random() * 40).toFixed(2)}</span>
+                          <span className="text-ds-caption text-ds-text-secondary font-semibold">估算收益</span>
+                          <span className="text-ds-h3 font-semibold text-ds-primary-text">¥{(80 + Math.random() * 40).toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-ds-caption text-ds-text-secondary font-bold">{legend[0].label.split('(')[0]}</span>
-                          <span className="text-sm font-black text-slate-100">{(120 + Math.random() * 60).toFixed(1)} <span className="text-ds-caption font-normal opacity-40">kWh</span></span>
+                          <span className="text-ds-caption text-ds-text-secondary font-semibold">{legend[0].label.split('(')[0]}</span>
+                          <span className="text-ds-h3 font-semibold text-slate-100">{(120 + Math.random() * 60).toFixed(1)} <span className="text-ds-caption font-normal opacity-40">kWh</span></span>
                         </div>
                         {legend.length > 2 && (
                           <div className="flex justify-between items-center">
-                            <span className="text-ds-caption text-ds-text-secondary font-bold">{legend[1].label.split('(')[0]}</span>
-                            <span className="text-sm font-black text-slate-100">{(60 + Math.random() * 40).toFixed(1)} <span className="text-ds-caption font-normal opacity-40">kWh</span></span>
+                            <span className="text-ds-caption text-ds-text-secondary font-semibold">{legend[1].label.split('(')[0]}</span>
+                            <span className="text-ds-h3 font-semibold text-slate-100">{(60 + Math.random() * 40).toFixed(1)} <span className="text-ds-caption font-normal opacity-40">kWh</span></span>
                           </div>
                         )}
                         <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-ds-caption">
-                          <span className="text-ds-text-secondary uppercase tracking-tighter font-bold italic">分析</span>
-                          <span className="text-ds-primary-text font-black">+4.2% ↑</span>
+                          <span className="text-ds-text-secondary uppercase tracking-tighter font-semibold italic">分析</span>
+                          <span className="text-ds-primary-text font-semibold">+4.2% ↑</span>
                         </div>
                       </div>
                     </div>
@@ -163,13 +163,13 @@ const EnergyRevenueSection: React.FC = () => {
             <div key={idx} className="flex items-center gap-3">
               {item.isLine ? (
                 <div className="flex items-center">
-                  <div className={`w-8 h-[2px] ${item.color} rounded-full`}></div>
-                  <div className={`w-2 h-2 rounded-full ${item.color} -ml-5 border-2 border-white`}></div>
+                  <div className={`w-8 h-[2px] ${item.color} rounded-ds-pill`}></div>
+                  <div className={`w-2 h-2 rounded-ds-pill ${item.color} -ml-5 border-2 border-white`}></div>
                 </div>
               ) : (
                 <div className={`w-3.5 h-3.5 rounded-ds-tag ${item.color} shadow-ds-1`}></div>
               )}
-              <span className="text-xs text-ds-text-secondary font-black tracking-wide uppercase">{item.label}</span>
+              <span className="text-ds-secondary text-ds-text-secondary font-semibold tracking-wide uppercase">{item.label}</span>
             </div>
           ))}
         </div>

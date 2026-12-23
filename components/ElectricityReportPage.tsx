@@ -486,7 +486,7 @@ export const ElectricityReportPage: React.FC = () => {
       <div className="flex items-center gap-8 px-6 pt-3 border-b border-[var(--ds-border-subtle)]">
         <button
           onClick={() => handleTabChange('microgrid')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
             activeTab === 'microgrid'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -496,7 +496,7 @@ export const ElectricityReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('grid')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
             activeTab === 'grid'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -506,7 +506,7 @@ export const ElectricityReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('pv')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
             activeTab === 'pv'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -516,7 +516,7 @@ export const ElectricityReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('ess')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
             activeTab === 'ess'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -526,7 +526,7 @@ export const ElectricityReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('ev')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
             activeTab === 'ev'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -536,7 +536,7 @@ export const ElectricityReportPage: React.FC = () => {
         </button>
         <button
           onClick={() => handleTabChange('load')}
-          className={`pb-2.5 text-sm font-medium transition-colors relative cursor-pointer ${
+          className={`pb-2.5 text-ds-h3 font-medium transition-colors relative cursor-pointer ${
             activeTab === 'load'
               ? 'text-[var(--ds-text-primary)] font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--ds-primary)]'
               : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)]'
@@ -549,7 +549,7 @@ export const ElectricityReportPage: React.FC = () => {
       {/* Query Filter Toolbar */}
       <div className="p-4 flex flex-wrap items-center justify-between gap-4">
         {/* Left Form Controls */}
-        <div className="flex flex-wrap items-center gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-4 text-ds-secondary">
           {/* 统计指标 */}
           <div className="flex items-center gap-2">
             <span className="text-[var(--ds-text-secondary)] whitespace-nowrap">统计指标:</span>
@@ -643,7 +643,7 @@ export const ElectricityReportPage: React.FC = () => {
       <div className="overflow-x-auto border-t border-[var(--ds-border-subtle)]">
         {/* ===================== TAB 1: 总电量 (微网) ===================== */}
         {activeTab === 'microgrid' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1280px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1280px]">
             <thead>
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
@@ -714,7 +714,7 @@ export const ElectricityReportPage: React.FC = () => {
 
         {/* ===================== TAB 2: 电网 ===================== */}
         {activeTab === 'grid' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1480px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1480px]">
             <thead>
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
@@ -795,7 +795,7 @@ export const ElectricityReportPage: React.FC = () => {
 
         {/* ===================== TAB 3: 光伏 ===================== */}
         {activeTab === 'pv' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1600px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1600px]">
             <thead>
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
@@ -888,7 +888,7 @@ export const ElectricityReportPage: React.FC = () => {
 
         {/* ===================== TAB 4: 储能 ===================== */}
         {activeTab === 'ess' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1280px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1280px]">
             <thead>
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
@@ -968,7 +968,7 @@ export const ElectricityReportPage: React.FC = () => {
 
         {/* ===================== TAB 5: 充电站 ===================== */}
         {activeTab === 'ev' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[1280px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[1280px]">
             <thead>
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
@@ -1035,7 +1035,7 @@ export const ElectricityReportPage: React.FC = () => {
 
         {/* ===================== TAB 6: 负载 ===================== */}
         {activeTab === 'load' && (
-          <table className="w-full text-xs text-left border-collapse min-w-[900px]">
+          <table className="w-full text-ds-secondary text-left border-collapse min-w-[900px]">
             <thead>
               <tr className="bg-[var(--ds-bg-subtle)] border-b border-[var(--ds-border-subtle)] text-[var(--ds-text-primary)] font-medium">
                 <th rowSpan={2} className="py-2.5 px-3 text-center border-r border-[var(--ds-border-subtle)] w-36">时间</th>
@@ -1081,7 +1081,7 @@ export const ElectricityReportPage: React.FC = () => {
       </div>
 
       {/* Pagination Bar */}
-      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ds-text-secondary)] border-t border-[var(--ds-border-subtle)]">
+      <div className="p-4 flex flex-wrap items-center justify-between gap-4 text-ds-secondary text-[var(--ds-text-secondary)] border-t border-[var(--ds-border-subtle)]">
         <div>
           共 {totalRecords} 条记录 第{currentPage}/{Math.max(1, totalPages)}页
         </div>
@@ -1099,7 +1099,7 @@ export const ElectricityReportPage: React.FC = () => {
               <button
                 key={pageNum}
                 onClick={() => setCurrentPage(pageNum)}
-                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-xs transition-colors cursor-pointer ${
+                className={`w-7 h-7 flex items-center justify-center rounded-ds-control text-ds-secondary transition-colors cursor-pointer ${
                   currentPage === pageNum
                     ? 'border border-[var(--ds-primary-border)] text-[var(--ds-primary-text)] font-medium bg-ds-surface'
                     : 'border border-[var(--ds-border-default)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-primary-border)] bg-ds-surface'

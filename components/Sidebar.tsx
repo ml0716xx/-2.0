@@ -132,7 +132,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
   if (compact) {
     return (
       <aside className="w-[72px] apple-glass border-r border-black/[0.06] flex flex-col h-screen sticky top-0 shrink-0 items-center py-3 gap-1">
-        <div className="w-9 h-9 bg-[var(--ds-bg-elevated)] rounded-[10px] flex items-center justify-center text-[var(--ds-primary-text)] shrink-0 mb-1">
+        <div className="w-9 h-9 bg-[var(--ds-bg-elevated)] rounded-ds-card flex items-center justify-center text-[var(--ds-primary-text)] shrink-0 mb-1">
           <Settings className="w-5 h-5" />
         </div>
         <Button
@@ -167,10 +167,10 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
   return (
     <aside className="w-[var(--ds-sidebar-width)] apple-glass border-r border-ds-border flex flex-col h-screen sticky top-0 shrink-0">
       <div className="p-6 flex items-center gap-3">
-        <div className="w-9 h-9 bg-[var(--ds-bg-elevated)] rounded-[10px] flex items-center justify-center text-[var(--ds-primary-text)] shadow-ds-1">
+        <div className="w-9 h-9 bg-[var(--ds-bg-elevated)] rounded-ds-card flex items-center justify-center text-[var(--ds-primary-text)] shadow-ds-1">
           <Settings className="w-5 h-5 animate-spin-slow" />
         </div>
-        <span className="text-lg font-semibold text-[var(--ds-text-primary)] tracking-tight">智能微网</span>
+        <span className="text-ds-h1 font-semibold text-[var(--ds-text-primary)] tracking-tight">智能微网</span>
         {onToggleCompact && (
           <Button
             onClick={() => onToggleCompact(true)}
@@ -206,7 +206,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
                   <span className={`${activePage === item.name ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)] group-hover:text-[var(--ds-text-primary)]'}`}>
                     {item.icon}
                   </span>
-                  <span className="text-sm font-medium">{item.name}</span>
+                  <span className="text-ds-h3 font-medium">{item.name}</span>
                 </div>
                 {item.hasSub && (
                   <ChevronDown className={`w-4 h-4 transition-transform ${openMenus[item.name] ? 'rotate-180' : ''}`} />
@@ -226,7 +226,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
                         <div key={sub.name}>
                           <button
                             onClick={() => toggleBranch(branchKey)}
-                            className={`w-full flex items-center justify-between pl-12 pr-3 py-2 text-sm rounded-ds-card transition-all ${
+                            className={`w-full flex items-center justify-between pl-12 pr-3 py-2 text-ds-h3 rounded-ds-card transition-all ${
                               childActive && !opened
                                 ? 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-medium'
                                 : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)]'
@@ -246,7 +246,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
                                 <button
                                   key={leaf}
                                   onClick={() => onNavigate(leaf)}
-                                  className={`w-full text-left pl-16 pr-3 py-2 text-sm rounded-ds-card transition-all ${
+                                  className={`w-full text-left pl-16 pr-3 py-2 text-ds-h3 rounded-ds-card transition-all ${
                                     activePage === leaf
                                       ? 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-medium'
                                       : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)]'
@@ -265,7 +265,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
                       <button
                         key={sub}
                         onClick={() => onNavigate(sub)}
-                        className={`w-full text-left pl-12 py-2 text-sm rounded-ds-card transition-all ${
+                        className={`w-full text-left pl-12 py-2 text-ds-h3 rounded-ds-card transition-all ${
                           activePage === sub 
                             ? 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-medium' 
                             : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-subtle)]'
@@ -285,7 +285,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate, activePage, compact = fal
       <div className="mt-auto p-6 border-t border-black/[0.06]">
         <div className="flex items-center gap-2 text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] cursor-pointer mb-2">
           <HelpCircle className="w-4 h-4" />
-          <span className="text-xs">智能微网服务中心</span>
+          <span className="text-ds-secondary">智能微网服务中心</span>
         </div>
         <p className="text-ds-caption text-[var(--ds-text-tertiary)]">版权所有 2011-2025</p>
       </div>

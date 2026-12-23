@@ -67,7 +67,7 @@ const StrategySchedulePage: React.FC = () => {
       textClass: 'text-[#064E3B]',
       topClass: 'top-14',
       heightClass: 'h-8',
-      roundedClass: 'rounded-full',
+      roundedClass: 'rounded-ds-pill',
     },
     {
       id: 2,
@@ -114,10 +114,10 @@ const StrategySchedulePage: React.FC = () => {
     <div className="flex flex-col h-full min-h-[800px] bg-ds-subtle rounded-ds-card shadow-ds-1 border border-ds-border overflow-hidden">
       {/* Top Navigation Tabs */}
       <div className="flex items-center px-6 pt-4">
-        <h1 className="text-2xl font-black text-ds-text-primary mr-8">策略排期</h1>
+        <h1 className="text-ds-display font-semibold text-ds-text-primary mr-8">策略排期</h1>
         <div className="flex items-center gap-2 bg-ds-surface border border-ds-border rounded-ds-block px-4 py-2 cursor-pointer hover:border-blue-500 transition-colors shadow-ds-1 mr-auto">
           <CalendarIcon className="w-4 h-4 text-ds-info-text" />
-          <span className="text-sm font-bold text-ds-text-primary">2026年4月</span>
+          <span className="text-ds-h3 font-semibold text-ds-text-primary">2026年4月</span>
           <ChevronDown className="w-4 h-4 text-ds-text-tertiary" />
         </div>
         <div className="flex items-center gap-3">
@@ -138,7 +138,7 @@ const StrategySchedulePage: React.FC = () => {
               {/* Days of week */}
               <div className="grid grid-cols-7 mb-2">
                 {['周一', '周二', '周三', '周四', '周五', '周六', '周日'].map((day, i) => (
-                  <div key={day} className={`py-4 text-center text-sm font-bold ${i >= 5 ? 'text-ds-info-text' : 'text-ds-text-secondary'}`}>
+                  <div key={day} className={`py-4 text-center text-ds-h3 font-semibold ${i >= 5 ? 'text-ds-info-text' : 'text-ds-text-secondary'}`}>
                     {day}
                   </div>
                 ))}
@@ -162,15 +162,15 @@ const StrategySchedulePage: React.FC = () => {
                           {isToday ? (
                             <div className="absolute -inset-2 bg-ds-surface rounded-ds-card border-2 border-blue-100 shadow-[0_8px_30px_rgba(59,130,246,0.15)] z-10 p-4 flex flex-col pointer-events-none">
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-lg font-black text-ds-info-text">{day.date.toString().padStart(2, '0')}</span>
-                                <span className="px-2 py-0.5 bg-ds-info text-white text-ds-caption font-bold rounded-full flex items-center gap-1">
-                                  <div className="w-1 h-1 bg-ds-surface rounded-full"></div>
+                                <span className="text-ds-h1 font-semibold text-ds-info-text">{day.date.toString().padStart(2, '0')}</span>
+                                <span className="px-2 py-0.5 bg-ds-info text-white text-ds-caption font-semibold rounded-ds-pill flex items-center gap-1">
+                                  <div className="w-1 h-1 bg-ds-surface rounded-ds-pill"></div>
                                   运行中
                                 </span>
                               </div>
                             </div>
                           ) : (
-                            <span className={`text-sm font-bold ${day.isPrevMonth || day.isNextMonth ? 'text-ds-disabled' : 'text-ds-text-primary'}`}>
+                            <span className={`text-ds-h3 font-semibold ${day.isPrevMonth || day.isNextMonth ? 'text-ds-disabled' : 'text-ds-text-primary'}`}>
                               {day.date.toString().padStart(2, '0')}
                             </span>
                           )}
@@ -192,7 +192,7 @@ const StrategySchedulePage: React.FC = () => {
                           width: `calc(${block.span} * (100% / 7) - 16px)`
                         }}
                       >
-                        <span className={`text-xs font-bold ${block.textClass} truncate`}>{block.name}</span>
+                        <span className={`text-ds-secondary font-semibold ${block.textClass} truncate`}>{block.name}</span>
                       </div>
                     ))}
                   </div>
@@ -205,15 +205,15 @@ const StrategySchedulePage: React.FC = () => {
           <div className="flex-1 bg-ds-surface rounded-ds-card border border-ds-border flex flex-col overflow-hidden shadow-ds-1">
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-slate-50">
-              <h2 className="text-lg font-black text-ds-text-primary">策略配置</h2>
-              <span className="text-sm font-bold text-ds-info-text bg-ds-info-soft px-3 py-1 rounded-full">2026-04-{selectedDate.toString().padStart(2, '0')}</span>
+              <h2 className="text-ds-h1 font-semibold text-ds-text-primary">策略配置</h2>
+              <span className="text-ds-h3 font-semibold text-ds-info-text bg-ds-info-soft px-3 py-1 rounded-ds-pill">2026-04-{selectedDate.toString().padStart(2, '0')}</span>
             </div>
 
             {/* Tabs */}
             <div className="flex items-center border-b border-slate-50 px-4 pt-2">
               <div className="flex items-center gap-2 px-4 py-3 border-b-2 border-blue-500 cursor-pointer">
-                <div className="w-1.5 h-1.5 rounded-full bg-ds-info"></div>
-                <span className="text-sm font-bold text-ds-info-text">
+                <div className="w-1.5 h-1.5 rounded-ds-pill bg-ds-info"></div>
+                <span className="text-ds-h3 font-semibold text-ds-info-text">
                   {selectedStrategyId === 1 ? '春季高效 V2.1' : 
                    selectedStrategyId === 2 ? '削峰填谷 连续策略' : 
                    selectedStrategyId === 3 ? '备用策略' : '系统维护'}
@@ -227,15 +227,15 @@ const StrategySchedulePage: React.FC = () => {
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
               {/* Status */}
               <div className="flex items-center justify-between">
-                <span className="text-base font-bold text-ds-text-primary">策略状态</span>
+                <span className="text-ds-h2 font-semibold text-ds-text-primary">策略状态</span>
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-ds-primary"></div>
-                    <span className="text-sm font-bold text-ds-primary-text">生效中</span>
+                    <div className="w-1.5 h-1.5 rounded-ds-pill bg-ds-primary"></div>
+                    <span className="text-ds-h3 font-semibold text-ds-primary-text">生效中</span>
                   </div>
-                  <div className="w-12 h-6 bg-ds-primary rounded-full relative cursor-pointer flex items-center px-1 shadow-inner">
-                    <span className="text-ds-caption text-white font-black ml-1">ON</span>
-                    <div className="w-4 h-4 bg-ds-surface rounded-full absolute right-1 shadow-ds-1"></div>
+                  <div className="w-12 h-6 bg-ds-primary rounded-ds-pill relative cursor-pointer flex items-center px-1 shadow-inner">
+                    <span className="text-ds-caption text-white font-semibold ml-1">ON</span>
+                    <div className="w-4 h-4 bg-ds-surface rounded-ds-pill absolute right-1 shadow-ds-1"></div>
                   </div>
                 </div>
               </div>
@@ -248,38 +248,38 @@ const StrategySchedulePage: React.FC = () => {
                       {/* Block Header */}
                       <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center gap-4">
-                          <span className="font-bold text-ds-text-primary text-base">时段3</span>
+                          <span className="font-semibold text-ds-text-primary text-ds-h2">时段3</span>
                           <span className="text-ds-primary-text font-medium">10:00~15:00</span>
-                          <span className="px-3 py-1 bg-ds-primary text-white text-xs font-bold rounded-full shadow-ds-1 shadow-ds-1-200">正在生效</span>
+                          <span className="px-3 py-1 bg-ds-primary text-white text-ds-secondary font-semibold rounded-ds-pill shadow-ds-1 shadow-ds-1-200">正在生效</span>
                         </div>
                         <ChevronDown className="w-5 h-5 text-ds-text-tertiary" />
                       </div>
 
                       {/* Capacity */}
-                      <div className="flex items-center gap-16 text-sm text-ds-text-secondary mb-8 pb-6 border-b border-ds-border border-dashed">
-                        <div>充电预留容量 <span className="font-bold text-ds-text-primary ml-2">-- %</span></div>
-                        <div>放电预留容量 <span className="font-bold text-ds-text-primary ml-2">0 %</span></div>
+                      <div className="flex items-center gap-16 text-ds-h3 text-ds-text-secondary mb-8 pb-6 border-b border-ds-border border-dashed">
+                        <div>充电预留容量 <span className="font-semibold text-ds-text-primary ml-2">-- %</span></div>
+                        <div>放电预留容量 <span className="font-semibold text-ds-text-primary ml-2">0 %</span></div>
                       </div>
 
                       {/* Strategy 1 */}
                       <div className="mb-8">
                         <div className="flex items-center gap-4 mb-4">
-                          <span className="text-sm font-bold text-ds-text-primary">策略1</span>
-                          <span className="px-3 py-1 border border-emerald-500 text-ds-primary-text text-xs font-bold rounded-ds-tag">全额消纳</span>
+                          <span className="text-ds-h3 font-semibold text-ds-text-primary">策略1</span>
+                          <span className="px-3 py-1 border border-emerald-500 text-ds-primary-text text-ds-secondary font-semibold rounded-ds-tag">全额消纳</span>
                         </div>
-                        <div className="text-sm text-ds-text-secondary">
-                          允许放电偏移量 <span className="font-bold text-ds-text-primary ml-2">40 kW</span>
+                        <div className="text-ds-h3 text-ds-text-secondary">
+                          允许放电偏移量 <span className="font-semibold text-ds-text-primary ml-2">40 kW</span>
                         </div>
                       </div>
 
                       {/* Strategy 2 */}
                       <div className="mb-8">
                         <div className="flex items-center gap-4 mb-4">
-                          <span className="text-sm font-bold text-ds-text-primary">策略2</span>
-                          <span className="px-3 py-1 border border-blue-500 text-ds-info-text text-xs font-bold rounded-ds-tag">峰谷套利</span>
+                          <span className="text-ds-h3 font-semibold text-ds-text-primary">策略2</span>
+                          <span className="px-3 py-1 border border-blue-500 text-ds-info-text text-ds-secondary font-semibold rounded-ds-tag">峰谷套利</span>
                         </div>
                         <div className="bg-ds-surface border border-ds-border rounded-ds-block overflow-hidden">
-                          <table className="w-full text-sm">
+                          <table className="w-full text-ds-h3">
                             <thead className="bg-ds-subtle text-ds-text-secondary">
                               <tr>
                                 <th className="py-3 px-4 text-left font-medium border-b border-ds-border">适用时段</th>
@@ -301,11 +301,11 @@ const StrategySchedulePage: React.FC = () => {
                       {/* Strategy 3 */}
                       <div>
                         <div className="flex items-center gap-4 mb-4">
-                          <span className="text-sm font-bold text-ds-text-primary">策略3</span>
-                          <span className="px-3 py-1 border border-amber-400 text-amber-500 text-xs font-bold rounded-ds-tag">需量控制</span>
+                          <span className="text-ds-h3 font-semibold text-ds-text-primary">策略3</span>
+                          <span className="px-3 py-1 border border-amber-400 text-amber-500 text-ds-secondary font-semibold rounded-ds-tag">需量控制</span>
                         </div>
-                        <div className="text-sm text-ds-text-secondary">
-                          允许充电偏移量 <span className="font-bold text-ds-text-primary ml-2">50 kW</span>
+                        <div className="text-ds-h3 text-ds-text-secondary">
+                          允许充电偏移量 <span className="font-semibold text-ds-text-primary ml-2">50 kW</span>
                         </div>
                       </div>
                     </div>
@@ -313,10 +313,10 @@ const StrategySchedulePage: React.FC = () => {
 
                   {/* Configuration Preview */}
                   <div>
-                    <h3 className="text-base font-bold text-ds-text-primary mb-6">配置预览</h3>
+                    <h3 className="text-ds-h2 font-semibold text-ds-text-primary mb-6">配置预览</h3>
                     <div className="relative pt-6 pb-8">
                       {/* Timeline Track */}
-                      <div className="absolute top-10 left-0 right-0 h-1 bg-ds-border-2 rounded-full"></div>
+                      <div className="absolute top-10 left-0 right-0 h-1 bg-ds-border-2 rounded-ds-pill"></div>
                       
                       {/* Time Labels */}
                       <div className="absolute top-14 left-0 text-ds-caption text-ds-text-tertiary font-medium">00:00</div>
@@ -325,37 +325,37 @@ const StrategySchedulePage: React.FC = () => {
                       {/* Blocks */}
                       <div className="relative flex items-center justify-between z-10 w-full px-2">
                         <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 shadow-ds-1">
-                          <span className="text-xs font-bold text-ds-text-primary whitespace-nowrap">峰谷套利</span>
+                          <span className="text-ds-secondary font-semibold text-ds-text-primary whitespace-nowrap">峰谷套利</span>
                         </div>
                         <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-block px-3 py-1.5 shadow-ds-1">
-                          <span className="text-xs font-bold text-ds-text-primary whitespace-nowrap">需量控制</span>
+                          <span className="text-ds-secondary font-semibold text-ds-text-primary whitespace-nowrap">需量控制</span>
                         </div>
                         
-                        <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-full px-2 py-1.5 shadow-ds-1">
-                          <div className="text-ds-caption font-bold text-ds-text-primary whitespace-nowrap">全额...</div>
+                        <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-pill px-2 py-1.5 shadow-ds-1">
+                          <div className="text-ds-caption font-semibold text-ds-text-primary whitespace-nowrap">全额...</div>
                         </div>
-                        <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-full px-2 py-1.5 shadow-ds-1">
-                          <div className="text-ds-caption font-bold text-ds-text-primary whitespace-nowrap">需量...</div>
-                        </div>
-
-                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-full px-2 py-1.5">
-                          <div className="w-4 h-4 rounded-full bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-bold text-ds-text-secondary">全</div>
-                          <div className="w-4 h-4 rounded-full bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-bold text-ds-text-secondary">峰</div>
-                          <div className="w-4 h-4 rounded-full bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-bold text-ds-text-secondary">需</div>
+                        <div className="flex items-center gap-1 bg-ds-surface border border-ds-border rounded-ds-pill px-2 py-1.5 shadow-ds-1">
+                          <div className="text-ds-caption font-semibold text-ds-text-primary whitespace-nowrap">需量...</div>
                         </div>
 
-                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-full px-2 py-1.5">
-                          <div className="text-ds-caption font-bold text-ds-text-secondary">+2</div>
+                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-ds-pill px-2 py-1.5">
+                          <div className="w-4 h-4 rounded-ds-pill bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-semibold text-ds-text-secondary">全</div>
+                          <div className="w-4 h-4 rounded-ds-pill bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-semibold text-ds-text-secondary">峰</div>
+                          <div className="w-4 h-4 rounded-ds-pill bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-semibold text-ds-text-secondary">需</div>
                         </div>
 
-                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-full px-2 py-1.5">
-                          <div className="w-4 h-4 rounded-full bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-bold text-ds-text-secondary">全</div>
-                          <div className="w-4 h-4 rounded-full bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-bold text-ds-text-secondary">峰</div>
-                          <div className="w-4 h-4 rounded-full bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-bold text-ds-text-secondary">需</div>
+                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-ds-pill px-2 py-1.5">
+                          <div className="text-ds-caption font-semibold text-ds-text-secondary">+2</div>
+                        </div>
+
+                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-ds-pill px-2 py-1.5">
+                          <div className="w-4 h-4 rounded-ds-pill bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-semibold text-ds-text-secondary">全</div>
+                          <div className="w-4 h-4 rounded-ds-pill bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-semibold text-ds-text-secondary">峰</div>
+                          <div className="w-4 h-4 rounded-ds-pill bg-ds-surface border border-ds-border flex items-center justify-center text-ds-caption font-semibold text-ds-text-secondary">需</div>
                         </div>
                         
-                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-full px-2 py-1.5">
-                          <div className="text-ds-caption font-bold text-ds-text-secondary">+2</div>
+                        <div className="flex items-center gap-1 bg-ds-subtle border border-ds-border rounded-ds-pill px-2 py-1.5">
+                          <div className="text-ds-caption font-semibold text-ds-text-secondary">+2</div>
                         </div>
                       </div>
                     </div>

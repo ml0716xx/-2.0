@@ -52,17 +52,17 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
       >
         <div className="flex items-center flex-wrap gap-2 mb-2.5">
           <span
-            className="px-2 py-0.5 rounded-ds-control text-ds-caption font-black border bg-ds-surface"
+            className="px-2 py-0.5 rounded-ds-control text-ds-caption font-semibold border bg-ds-surface"
             style={{ color: P.accent.color, borderColor: P.accent.border }}
           >
             天盈AI{AI_TIER_LABEL[P.tier]}
           </span>
-          <span className="text-ds-caption font-bold text-[var(--ds-text-tertiary)]">
+          <span className="text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">
             未开通 · 开通后可查看本档调度参数并下发至站点
           </span>
         </div>
 
-        <h3 className="text-xl font-black tracking-tight" style={{ color: P.accent.color }}>
+        <h3 className="text-ds-display font-semibold tracking-tight" style={{ color: P.accent.color }}>
           {P.tagline}
         </h3>
         <p className="text-ds-body text-[var(--ds-text-secondary)] leading-relaxed mt-2.5 max-w-3xl">{P.pitch}</p>
@@ -78,12 +78,12 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
               <React.Fragment key={l.tier}>
                 {i > 0 && <ChevronRight className="w-3 h-3 text-ds-disabled shrink-0" />}
                 <span
-                  className={`text-ds-caption ${on ? 'font-black' : 'font-medium text-[var(--ds-text-tertiary)]'}`}
+                  className={`text-ds-caption ${on ? 'font-semibold' : 'font-medium text-[var(--ds-text-tertiary)]'}`}
                   style={on ? { color: P.accent.color } : undefined}
                 >
                   {AI_TIER_LABEL[l.tier]}
                 </span>
-                <span className={`text-ds-caption ${on ? 'font-bold text-[var(--ds-text-secondary)]' : 'text-[#B6C1CC]'}`}>
+                <span className={`text-ds-caption ${on ? 'font-semibold text-[var(--ds-text-secondary)]' : 'text-[#B6C1CC]'}`}>
                   {l.note}
                 </span>
               </React.Fragment>
@@ -95,8 +95,8 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
       {/* 核心能力 */}
       <div>
         <div className="flex items-center gap-2 mb-2.5">
-          <span className="w-1 h-3.5 rounded-full" style={{ background: P.accent.color }} />
-          <span className="text-ds-body font-black text-[var(--ds-text-primary)]">这档能做什么</span>
+          <span className="w-1 h-3.5 rounded-ds-pill" style={{ background: P.accent.color }} />
+          <span className="text-ds-body font-semibold text-[var(--ds-text-primary)]">这档能做什么</span>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {P.highlights.map(h => {
@@ -113,7 +113,7 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-ds-body font-black text-[var(--ds-text-primary)]">{h.title}</div>
+                  <div className="text-ds-body font-semibold text-[var(--ds-text-primary)]">{h.title}</div>
                   <p className="text-ds-secondary text-[var(--ds-text-secondary)] leading-relaxed mt-0.5">{h.desc}</p>
                 </div>
               </div>
@@ -124,12 +124,12 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
 
       {/* 规格：只写可核对的实现事实，不写收益 */}
       <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] bg-[#FBFCFD] px-4 py-3">
-        <div className="text-ds-caption font-black text-[var(--ds-text-tertiary)] mb-2.5">规格</div>
+        <div className="text-ds-caption font-semibold text-[var(--ds-text-tertiary)] mb-2.5">规格</div>
         <div className="flex flex-wrap gap-x-10 gap-y-2.5">
           {P.specs.map(s => (
             <div key={s.label}>
               <div className="text-ds-caption text-[var(--ds-text-tertiary)]">{s.label}</div>
-              <div className="text-ds-secondary font-bold text-[var(--ds-text-primary)] mt-0.5">{s.value}</div>
+              <div className="text-ds-secondary font-semibold text-[var(--ds-text-primary)] mt-0.5">{s.value}</div>
             </div>
           ))}
         </div>
@@ -137,7 +137,7 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
 
       {/* 适合的站点 */}
       <div className="rounded-ds-card border border-[var(--ds-bg-subtle)] px-4 py-3.5">
-        <div className="text-ds-caption font-black text-[var(--ds-text-tertiary)] mb-2">适合这些站点</div>
+        <div className="text-ds-caption font-semibold text-[var(--ds-text-tertiary)] mb-2">适合这些站点</div>
         <ul className="space-y-1.5">
           {P.fitFor.map(f => (
             <li key={f} className="flex items-start gap-2 text-ds-secondary text-[var(--ds-text-secondary)] leading-relaxed">
@@ -151,7 +151,7 @@ export default function AiTierPromo({ tier }: { tier: AiTier; onActivate?: () =>
       {/* 划边界：本档不包含什么 */}
       {P.notIncluded && (
         <div className="flex items-start gap-2 rounded-ds-card border border-[var(--ds-bg-subtle)] bg-[#FBFCFD] px-4 py-3">
-          <span className="text-ds-caption font-black text-[var(--ds-text-tertiary)] shrink-0 mt-0.5">不包含</span>
+          <span className="text-ds-caption font-semibold text-[var(--ds-text-tertiary)] shrink-0 mt-0.5">不包含</span>
           <p className="text-ds-secondary text-[var(--ds-text-secondary)] leading-relaxed">{P.notIncluded}</p>
         </div>
       )}

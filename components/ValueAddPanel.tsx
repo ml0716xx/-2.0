@@ -44,12 +44,12 @@ const Switch = ({
     aria-checked={checked}
     aria-label={label}
     onClick={onChange}
-    className={`relative w-12 h-6 rounded-full transition-colors shrink-0 ${
+    className={`relative w-12 h-6 rounded-ds-pill transition-colors shrink-0 ${
       checked ? 'bg-ds-primary' : 'bg-ds-border-2'
     }`}
   >
     <span
-      className={`absolute top-0.5 w-5 h-5 rounded-full bg-ds-surface shadow-ds-1 transition-all ${
+      className={`absolute top-0.5 w-5 h-5 rounded-ds-pill bg-ds-surface shadow-ds-1 transition-all ${
         checked ? 'left-[26px]' : 'left-0.5'
       }`}
     />
@@ -60,8 +60,8 @@ const Switch = ({
 /** 分组标题 */
 const SectionTitle = ({ title, desc }: { title: string; desc: string }) => (
   <div className="flex items-center gap-2 mb-3">
-    <span className="w-1 h-3.5 rounded-full bg-ds-primary" />
-    <span className="text-ds-body font-black text-ds-text-primary tracking-tight">{title}</span>
+    <span className="w-1 h-3.5 rounded-ds-pill bg-ds-primary" />
+    <span className="text-ds-body font-semibold text-ds-text-primary tracking-tight">{title}</span>
     <span className="text-ds-caption text-ds-text-tertiary font-medium">{desc}</span>
   </div>
 );
@@ -106,12 +106,12 @@ const ValueAddPanel: React.FC = () => {
         {/* 页头 */}
         <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-50">
           <div>
-            <h3 className="text-sm font-black text-ds-text-primary tracking-tight">增值服务</h3>
+            <h3 className="text-ds-h3 font-semibold text-ds-text-primary tracking-tight">增值服务</h3>
             <p className="text-ds-caption text-ds-text-tertiary font-medium mt-1 leading-relaxed">
               站点已启用的增值能力与参数。关闭某一项后，对应的算法不参与策略计算，监控页与经营分析报告同步停止统计。
             </p>
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-ds-block bg-ds-primary-soft text-ds-primary-text text-ds-caption font-bold border border-emerald-100">
+          <span className="shrink-0 px-2.5 py-1 rounded-ds-block bg-ds-primary-soft text-ds-primary-text text-ds-caption font-semibold border border-emerald-100">
             已启用 {[ecoThreshold.trim() !== '', cfg.on].filter(Boolean).length} / 2 项
           </span>
         </div>
@@ -122,15 +122,15 @@ const ValueAddPanel: React.FC = () => {
 
           <div className="rounded-ds-card border border-slate-100 bg-ds-subtle px-4 py-3.5">
             <div className="flex items-center gap-2">
-              <span className="text-ds-body font-bold text-ds-text-primary">峰谷套利配置</span>
-              <span className="px-1.5 py-0.5 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text text-ds-caption font-bold">
+              <span className="text-ds-body font-semibold text-ds-text-primary">峰谷套利配置</span>
+              <span className="px-1.5 py-0.5 rounded-ds-tag bg-ds-secondary-soft text-ds-secondary-text text-ds-caption font-semibold">
                 人工智能领域
               </span>
             </div>
 
             {/* 经济性阈值：没填就显示 ---，和线上的空值态一致 */}
             <div className="mt-3 flex items-center gap-3">
-              <span className="text-ds-caption font-bold text-ds-text-secondary w-[72px] shrink-0">经济性阈值</span>
+              <span className="text-ds-caption font-semibold text-ds-text-secondary w-[72px] shrink-0">经济性阈值</span>
               <div className="relative w-[160px]">
                 <Input
                   type="number"
@@ -140,7 +140,7 @@ const ValueAddPanel: React.FC = () => {
                   onChange={(e) => changeThreshold(e.target.value)}
                   size="lg" wrapperClassName="w-full" className="!pr-14"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-bold">
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-semibold">
                   元/kWh
                 </span>
               </div>
@@ -163,11 +163,11 @@ const ValueAddPanel: React.FC = () => {
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className={`text-ds-body font-bold ${cfg.on ? 'text-ds-text-primary' : 'text-ds-text-tertiary'}`}>
+                  <span className={`text-ds-body font-semibold ${cfg.on ? 'text-ds-text-primary' : 'text-ds-text-tertiary'}`}>
                     三相不平衡治理
                   </span>
                   {cfg.on && release > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-fuchsia-50 text-fuchsia-500 text-ds-caption font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-fuchsia-50 text-fuchsia-500 text-ds-caption font-semibold">
                       释放 {release.toFixed(0)} kW 裕量
                     </span>
                   )}
@@ -187,7 +187,7 @@ const ValueAddPanel: React.FC = () => {
             {cfg.on && (
               <div className="mt-3.5 pt-3.5 border-t border-slate-100 flex items-end gap-3 flex-wrap">
                 <div className="shrink-0">
-                  <div className="text-ds-caption font-bold text-ds-text-secondary mb-1.5">治理前阈值</div>
+                  <div className="text-ds-caption font-semibold text-ds-text-secondary mb-1.5">治理前阈值</div>
                   <div className="relative w-[124px]">
                     <Input
                       type="number"
@@ -199,17 +199,17 @@ const ValueAddPanel: React.FC = () => {
                       }}
                       size="lg" wrapperClassName="w-full" className="!pr-10"
                     />
-                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-bold">
+                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ds-caption text-ds-text-tertiary font-semibold">
                       kW
                     </span>
                   </div>
                 </div>
 
-                <span className="pb-2 text-ds-caption text-ds-disabled font-bold">→</span>
+                <span className="pb-2 text-ds-caption text-ds-disabled font-semibold">→</span>
 
                 <div className="shrink-0">
-                  <div className="text-ds-caption font-bold text-ds-text-secondary mb-1.5">当前阈值</div>
-                  <div className="w-[124px] rounded-ds-block bg-ds-subtle border border-slate-100 px-3 py-[7px] text-sm font-bold text-ds-text-secondary font-mono">
+                  <div className="text-ds-caption font-semibold text-ds-text-secondary mb-1.5">当前阈值</div>
+                  <div className="w-[124px] rounded-ds-block bg-ds-subtle border border-slate-100 px-3 py-[7px] text-ds-h3 font-semibold text-ds-text-secondary font-mono">
                     {cfg.current}
                     <span className="text-ds-caption font-normal text-ds-text-tertiary ml-1">kW</span>
                   </div>
@@ -217,11 +217,11 @@ const ValueAddPanel: React.FC = () => {
 
                 <div className="pb-1.5 flex items-center gap-2">
                   {release > 0 ? (
-                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-fuchsia-50 text-fuchsia-500 text-ds-caption font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-fuchsia-50 text-fuchsia-500 text-ds-caption font-semibold">
                       压降 {release.toFixed(0)} kW
                     </span>
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-ds-danger-soft text-ds-danger-text text-ds-caption font-bold">
+                    <span className="px-1.5 py-0.5 rounded-ds-tag bg-ds-danger-soft text-ds-danger-text text-ds-caption font-semibold">
                       当前阈值不低于治理前，无释放裕量
                     </span>
                   )}
@@ -231,7 +231,7 @@ const ValueAddPanel: React.FC = () => {
                   type="button"
                   onClick={saveBaseline}
                   disabled={!dirty}
-                  className={`ml-auto mb-0.5 px-3.5 py-1.5 rounded-ds-block text-ds-caption font-bold transition-colors ${
+                  className={`ml-auto mb-0.5 px-3.5 py-1.5 rounded-ds-block text-ds-caption font-semibold transition-colors ${
                     dirty
                       ? 'bg-ds-primary text-white hover:bg-ds-primary-hover'
                       : 'bg-ds-subtle text-ds-disabled cursor-not-allowed'
