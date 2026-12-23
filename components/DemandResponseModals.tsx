@@ -311,9 +311,92 @@ const Row: React.FC<{ label: React.ReactNode; value: React.ReactNode; title?: st
    2. 计划详情 + 负荷曲线
    ========================================================================== */
 
+const hhmmToMin = (s: string): number => {
+  const [h, m] = s.split(':').map(Number);
+  return h * 60 + m;
+};
+
+/**
+ * 1 分钟粒度生成「基线负荷曲线 / 实际负荷曲线 / 目标响应容量」。
+ * 目标响应容量 = 基线平均负荷 - 目标削减负荷，作为响应时段内的负荷上限；
+ * 实际负荷在响应时段内收敛到该上限以下，并保留轻微上下浮动。
+ */
+function buildMinuteLoadCurve(plan: DrPlan) {
+  const firstPeriod = splitPeriods(plan.responsePeriod)[0] ?? '14:00-16:00';
+  const match = firstPeriod.match(/^(\d{2}:\d{2})-(\d{2}:\d{2})$/);
+  const [sStr, eStr] = match ? [match[1], match[2]] : ['14:00', '16:00'];
+  const start = hhmmToMin(sStr);
+  const endRaw = hhmmToMin(eStr);
+  const end = endRaw > start ? endRaw : start + 60;
+  const pad = 15;
+  const from = Math.max(0, start - pad);
+  const to = Math.min(24 * 60, end + pad);
+
+  const base = plan.baselineAvgLoad || 200;
+  const cap = Math.max(10, base - plan.targetCapacity);
+  const actualLevel = plan.avgLoad !== undefined ? Math.min(plan.avgLoad, cap) : cap - Math.max(2, cap * 0.015);
+
+  const baselineAt = (t: number) =>
+    base + 18 * Math.sin((t - start) / 90) + 6 * Math.sin(t / 19) + 2 * Math.sin(t * 2.1);
+
+  const actualAt = (t: number) => {
+    const b = baselineAt(t);
+    if (t < start || t > end) return b;
+    const ripple = 2.2 * Math.sin(t * 1.7) + 1.1 * Math.cos(t * 0.8);
+    return Math.min(cap - 0.5, actualLevel + ripple);
+  };
+
+  const baseline: Array<{ t: number; v: number }> = [];
+  const actual: Array<{ t: number; v: number }> = [];
+  for (let t = from; t <= to; t += 1) {
+    baseline.push({ t, v: baselineAt(t) });
+    actual.push({ t, v: actualAt(t) });
+  }
+
+  const maxVal = Math.max(...baseline.map((p) => p.v), ...actual.map((p) => p.v));
+  const yMin = Math.max(0, Math.floor((cap - 60) / 50) * 50);
+  const yMax = Math.ceil((maxVal + 20) / 50) * 50;
+
+  const X0 = 56;
+  const X1 = 620;
+  const Y0 = 16;
+  const Y1 = 148;
+  const xOf = (t: number) => X0 + ((t - from) / (to - from)) * (X1 - X0);
+  const yOf = (v: number) => Y1 - ((v - yMin) / (yMax - yMin)) * (Y1 - Y0);
+  const toPath = (pts: Array<{ t: number; v: number }>) =>
+    pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xOf(p.t).toFixed(1)} ${yOf(p.v).toFixed(1)}`).join(' ');
+
+  const step = to - from <= 180 ? 30 : 60;
+  const tickSet = new Set<number>();
+  for (let t = Math.ceil(from / step) * step; t <= to; t += step) tickSet.add(t);
+  tickSet.add(start);
+  tickSet.add(end);
+  const ticks = [...tickSet].sort((a, b) => a - b);
+  const fmtTime = (t: number) =>
+    `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+
+  return {
+    baselinePath: toPath(baseline),
+    actualPath: toPath(actual),
+    capY: yOf(cap),
+    capLabel: Math.round(cap),
+    startX: xOf(start),
+    endX: xOf(end),
+    X0,
+    X1,
+    Y0,
+    Y1,
+    gridVals: [0, 1, 2, 3].map((i) => yMin + ((yMax - yMin) * i) / 3),
+    yOf,
+    ticks: ticks.map((t) => ({ x: xOf(t), label: fmtTime(t), emphasis: t === start || t === end })),
+    pointCount: baseline.length,
+  };
+}
+
 export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = ({ plan, onClose }) => {
   const periods = splitPeriods(plan.responsePeriod);
   const isPending = plan.status === '待执行';
+  const curve = buildMinuteLoadCurve(plan);
 
   return (
     <DrModal
@@ -363,42 +446,56 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
       {/* 下：负荷曲线，横跨全宽 */}
       <div className="mt-4 rounded-ds-card border border-[var(--ds-border-subtle)] bg-ds-surface px-4 pt-2.5 pb-1.5">
         <div className="flex items-center justify-between gap-3 flex-wrap mb-1">
-          <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)]">负荷调度及基线对比曲线（15 分钟粒度）</span>
+          <span className="text-ds-secondary font-semibold text-[var(--ds-text-primary)]">负荷调度及基线对比曲线（1 分钟粒度）</span>
           {isPending && <span className="text-ds-caption text-ds-warning-text font-semibold animate-pulse">「预估曲线：待次日执行统计」</span>}
         </div>
-        <div className="flex items-center gap-4 mb-1 text-ds-caption text-[var(--ds-text-secondary)]">
+        <div className="flex items-center gap-4 mb-1 text-ds-caption text-[var(--ds-text-secondary)] flex-wrap">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-0.5 bg-slate-400 inline-block rounded-ds-tag" />
+            <span className="w-3 h-0.5 bg-[var(--ds-text-tertiary)] inline-block rounded-ds-tag" />
             基线负荷曲线
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-3 h-0.5 bg-[var(--ds-primary)] inline-block rounded-ds-tag" />
-            实际调频负荷
+            实际负荷曲线
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 border-t border-dashed border-rose-400 inline-block" />
-            响应目标电网峰值
+            <span className="w-3 border-t border-dashed border-[var(--ds-danger)] inline-block" />
+            目标响应容量（{curve.capLabel} kW）
           </span>
         </div>
 
-        {/* 用当前原型的浅色底替代源项目的深色底。按宽度等比缩放，不拉伸 */}
-        <svg viewBox="0 12 500 138" className="w-full h-auto max-h-[150px] mx-auto">
-          {[20, 60, 100].map((y) => (
-            <line key={y} x1="40" y1={y} x2="480" y2={y} stroke="var(--ds-border-subtle)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <svg viewBox="0 0 640 178" className="w-full h-auto max-h-[180px] mx-auto">
+          {curve.gridVals.map((v) => (
+            <g key={v}>
+              <line
+                x1={curve.X0} y1={curve.yOf(v)} x2={curve.X1} y2={curve.yOf(v)}
+                stroke="var(--ds-border-subtle)" strokeWidth="1" vectorEffect="non-scaling-stroke"
+              />
+              <text x={curve.X0 - 6} y={curve.yOf(v) + 3} fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="end">
+                {Math.round(v)} kW
+              </text>
+            </g>
           ))}
-          <line x1="240" y1="100" x2="340" y2="100" stroke="var(--ds-danger)" strokeWidth="1.5" strokeDasharray="3,3" vectorEffect="non-scaling-stroke" />
-          <path d="M 40 110 Q 100 80 150 70 T 250 50 T 320 60 T 400 90 T 480 120" fill="none" stroke="var(--ds-text-tertiary)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-          <path d="M 40 110 Q 100 81 150 72 T 240 76 L 250 110 L 330 110 L 340 74 T 400 91 T 480 121" fill="none" stroke="var(--ds-primary-border)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-
-          <text x="40" y="145" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="middle">00:00</text>
-          <text x="140" y="145" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="middle">08:00</text>
-          <text x="240" y="145" fill="var(--ds-primary)" fontSize="8" textAnchor="middle" fontWeight="bold">14:00 (开始)</text>
-          <text x="340" y="145" fill="var(--ds-primary)" fontSize="8" textAnchor="middle" fontWeight="bold">16:00 (结束)</text>
-          <text x="430" y="145" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="middle">20:00</text>
-          <text x="480" y="145" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="middle">24:00</text>
-          <text x="32" y="24" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="end">500kW</text>
-          <text x="32" y="64" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="end">300kW</text>
-          <text x="32" y="104" fill="var(--ds-text-tertiary)" fontSize="8" textAnchor="end">100kW</text>
+          <line x1={curve.startX} y1={curve.Y0} x2={curve.startX} y2={curve.Y1} stroke="var(--ds-primary-border)" strokeWidth="1" strokeDasharray="2,3" vectorEffect="non-scaling-stroke" />
+          <line x1={curve.endX} y1={curve.Y0} x2={curve.endX} y2={curve.Y1} stroke="var(--ds-primary-border)" strokeWidth="1" strokeDasharray="2,3" vectorEffect="non-scaling-stroke" />
+          <line
+            x1={curve.X0} y1={curve.capY} x2={curve.X1} y2={curve.capY}
+            stroke="var(--ds-danger)" strokeWidth="1.5" strokeDasharray="4,3" vectorEffect="non-scaling-stroke"
+          />
+          <path d={curve.baselinePath} fill="none" stroke="var(--ds-text-tertiary)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+          <path d={curve.actualPath} fill="none" stroke="var(--ds-primary)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          {curve.ticks.map((tick) => (
+            <text
+              key={tick.label + tick.x.toFixed(1)}
+              x={tick.x} y="166"
+              fill={tick.emphasis ? 'var(--ds-primary-text)' : 'var(--ds-text-tertiary)'}
+              fontSize="8"
+              fontWeight={tick.emphasis ? 'bold' : 'normal'}
+              textAnchor="middle"
+            >
+              {tick.label}
+            </text>
+          ))}
         </svg>
       </div>
     </DrModal>
