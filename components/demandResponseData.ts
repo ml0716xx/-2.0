@@ -102,10 +102,14 @@ export interface DrPlan {
 
 /* ------------------------------- 站点 ------------------------------- */
 
+/**
+ * 与全局 Header 的站点下拉保持同一套（站点 #0241 / #0242 / #0243）。
+ * 页内不再单独放站点选择，站点跟随 Header。
+ */
 export const DR_SITES: DrSite[] = [
   {
-    id: 'dr_site_01',
-    name: '康达新材料-1#站',
+    id: 'site_0241',
+    name: '站点 #0241 (上海总部)',
     meterNo: '9510048231',
     capacity: 500,
     currentLoad: 215.4,
@@ -114,19 +118,29 @@ export const DR_SITES: DrSite[] = [
     currentActiveStrategy: '天盈AI智控版 1',
   },
   {
+    id: 'site_0242',
+    name: '站点 #0242 (杭州分部)',
+    meterNo: '9510048232',
+    capacity: 800,
+    currentLoad: 412.8,
+    storageSoc: 62,
+    address: '浙江省杭州市滨江区',
+    currentActiveStrategy: '天盈AI智控版 1',
+  },
+  {
     // 故意留空户号，用来演示「未维护电表户号时无法同意邀约」
-    id: 'dr_site_02',
-    name: '红星生产二站',
+    id: 'site_0243',
+    name: '站点 #0243 (苏州工厂)',
     meterNo: '',
     capacity: 1200,
     currentLoad: 780.2,
     storageSoc: 82,
-    address: '江苏省扬州市广陵区红星工业园B区',
+    address: '江苏省苏州市吴中区',
     currentActiveStrategy: '未应用策略',
   },
 ];
 
-/** 演示默认站点：有户号，方便走通完整流程 */
+/** 项目默认站点：与全局 Header 的默认站点一致 */
 export const DEFAULT_DR_SITE = DR_SITES[0];
 
 /* ---------------------------- VPP 邀约 ---------------------------- */

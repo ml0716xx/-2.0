@@ -39,16 +39,25 @@ interface HeaderProps {
   onOpenSimReport?: () => void;
   /** 演示用：手动切生命周期。不传则不显示切换入口 */
   onSwitchLifecycle?: (l: Lifecycle) => void;
+  /** 当前站点。由 App 持有并下发给各页面，不传时 Header 自己兜底为默认站点 */
+  currentSite?: string;
+  onSiteChange?: (site: string) => void;
 }
+
+/** 全局 Header 的站点下拉列表。各页面需要站点信息时以此为唯一来源 */
+export const GLOBAL_SITES = ['站点 #0241 (上海总部)', '站点 #0242 (杭州分部)', '站点 #0243 (苏州工厂)'];
+export const DEFAULT_GLOBAL_SITE = GLOBAL_SITES[0];
 
 const Header: React.FC<HeaderProps> = ({
   lifecycle,
   onNavigate,
   onOpenSimReport,
   onSwitchLifecycle,
+  currentSite = DEFAULT_GLOBAL_SITE,
+  onSiteChange,
 }) => {
   const [time, setTime] = useState(new Date());
-  const [currentSite, setCurrentSite] = useState('站点 #0241 (上海总部)');
+  const [fallbackSite, setFallbackSite] = useState(DEFAULT_GLOBAL_SITE);
   const [isNotifyOpen, setIsNotifyOpen] = useState(false);
   /** 已读集合。会话内有效，刷新即回到默认未读态 */
   const [readIds, setReadIds] = useState<string[]>([]);
@@ -108,11 +117,16 @@ const Header: React.FC<HeaderProps> = ({
             <ChevronDown className="w-4 h-4 text-[#8e8e93] group-hover:rotate-180 transition-transform" />
           </button>
           <div className="apple-glass absolute top-full right-0 mt-2 w-56 shadow-[var(--apple-shadow-3)] rounded-2xl p-2 hidden group-hover:block z-50">
-            {['站点 #0241 (上海总部)', '站点 #0242 (杭州分部)', '站点 #0243 (苏州工厂)'].map((site) => (
+            {GLOBAL_SITES.map((site) => (
               <button
                 key={site}
-                onClick={() => setCurrentSite(site)}
-                className="w-full text-left px-3 py-2 text-sm text-[#424245] hover:bg-[#e9f8f0] hover:text-[#00b578] rounded-[10px] transition-colors"
+                onClick={() => {
+                  if (onSiteChange) onSiteChange(site);
+                  else setFallbackSite(site);
+                }}
+                className={`w-full text-left px-3 py-2 text-sm rounded-[10px] transition-colors ${
+                  site === currentSite ? 'bg-[#e9f8f0] text-[#00b578] font-semibold' : 'text-[#424245] hover:bg-[#e9f8f0] hover:text-[#00b578]'
+                }`}
               >
                 {site}
               </button>

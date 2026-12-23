@@ -7,7 +7,7 @@ import StatsCard from './components/StatsCard';
 import RevenueCard from './components/RevenueCard';
 import AlarmPanel from './components/AlarmPanel';
 import StrategyPanel from './components/StrategyPanel';
-import Header from './components/Header';
+import Header, { DEFAULT_GLOBAL_SITE } from './components/Header';
 import WeatherPanel from './components/WeatherPanel';
 import EnergyRevenueSection from './components/EnergyRevenueSection';
 import StrategyMonitorPage from './components/StrategyMonitorPage';
@@ -58,6 +58,8 @@ const App: React.FC = () => {
 
   /** 客户生命周期：未开通（无权限） → 正式运行（有权限） */
   const [lifecycle, setLifecycle] = useState<Lifecycle>('presale');
+  /** 全局当前站点。Header 切换，各页面按需读取 */
+  const [globalSite, setGlobalSite] = useState(DEFAULT_GLOBAL_SITE);
   /** 《天盈 AI 站点策略&收益体检报告》弹窗 */
   const [isSimReportOpen, setIsSimReportOpen] = useState(false);
   /** 开通的扫码弹层 */
@@ -206,7 +208,7 @@ const App: React.FC = () => {
       return <RevenueReportPage />;
     }
     if (currentPage === '需求响应') {
-      return <DemandResponsePage />;
+      return <DemandResponsePage siteName={globalSite} />;
     }
     if (currentPage === '算法监控') {
       return <AlgorithmMonitoringPage />;
@@ -393,6 +395,8 @@ const App: React.FC = () => {
           onNavigate={setCurrentPage}
           onOpenSimReport={() => setIsSimReportOpen(true)}
           onSwitchLifecycle={setLifecycle}
+          currentSite={globalSite}
+          onSiteChange={setGlobalSite}
         />
 
         {renderContent()}
