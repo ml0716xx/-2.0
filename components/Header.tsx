@@ -108,9 +108,9 @@ const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center flex-wrap justify-center gap-4">
+      <div className="flex items-center justify-end gap-3 md:flex-nowrap shrink-0">
         {/* 站点切换下拉框 */}
-        <div className="relative group">
+        <div className="relative group shrink-0">
           <button className="flex items-center gap-2 apple-inset px-4 py-2 text-ds-h3 font-medium text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-hover)]">
             <MapPin className="w-4 h-4 text-[var(--ds-primary-text)]" />
             <span className="max-w-[150px] truncate">{currentSite}</span>
@@ -135,7 +135,7 @@ const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-1">
           {/* 演示用：手动切生命周期，核对三种状态下的页面形态 */}
           {onSwitchLifecycle && (
-            <div className="mr-1.5">
+            <div className="mr-1.5 shrink-0">
               <LifecyclePreviewPanel lifecycle={lifecycle} onSwitch={onSwitchLifecycle} />
             </div>
           )}

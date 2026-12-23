@@ -366,13 +366,19 @@ const App: React.FC = () => {
     return <MicrogridScreenPage onExit={() => setCurrentPage('单站总览')} />;
   }
 
+  // 多站总览需要完整侧栏，不允许自动收缩为图标栏
+  const handleNavigate = (page: string) => {
+    if (page === '多站总览') setNavCompact(false);
+    setCurrentPage(page);
+  };
+
   return (
     <div className="flex min-h-screen bg-[var(--ds-bg-canvas)]">
       {/* Left Sidebar */}
       <Sidebar
-        onNavigate={setCurrentPage}
+        onNavigate={handleNavigate}
         activePage={currentPage}
-        compact={navCompact && ['单站总览', '多站总览', '站点概览'].includes(currentPage)}
+        compact={navCompact && ['单站总览', '站点概览'].includes(currentPage)}
         onToggleCompact={setNavCompact}
       />
 
@@ -381,7 +387,7 @@ const App: React.FC = () => {
         {/* Top Header（消息中心随生命周期变化，故需透传 lifecycle 与跳转能力） */}
         <Header
           lifecycle={lifecycle}
-          onNavigate={setCurrentPage}
+          onNavigate={handleNavigate}
           onOpenSimReport={() => setIsSimReportOpen(true)}
           onSwitchLifecycle={setLifecycle}
           currentSite={globalSite}

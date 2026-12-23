@@ -64,13 +64,13 @@ const LifecyclePreviewPanel: React.FC<{
       <Button
         type="button"
         onClick={() => setOpen(true)}
-        variant="tertiary" size="sm" className="flex items-center gap-1.5"
+        variant="tertiary" size="sm" className="shrink-0 !px-2.5"
         title="演示用：切换客户生命周期，查看不同状态下的页面"
       >
-        <SlidersHorizontal size={12} className="text-ds-text-tertiary" />
+        <SlidersHorizontal size={12} className="text-ds-text-tertiary shrink-0" />
         状态预览
-        <span className="flex items-center gap-1 pl-1.5 ml-0.5 border-l border-ds-border">
-          <span className="w-1.5 h-1.5 rounded-ds-pill" style={{ backgroundColor: current.color }} />
+        <span className="inline-flex items-center gap-1 pl-1.5 ml-1 border-l border-ds-border shrink-0 whitespace-nowrap">
+          <span className="w-1.5 h-1.5 rounded-ds-pill shrink-0" style={{ backgroundColor: current.color }} />
           {current.label}
         </span>
       </Button>

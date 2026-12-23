@@ -65,7 +65,7 @@ export const Button: React.FC<DSButtonProps> = ({
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={cx(
-        'inline-flex items-center justify-center h-[var(--ds-control-height)] px-3',
+        'inline-flex items-center justify-center shrink-0 h-[var(--ds-control-height)] px-3',
         'rounded-ds-control border text-ds-body whitespace-nowrap',
         'transition-colors duration-150 cursor-pointer select-none',
         'focus:outline-none focus:ring-2 focus:ring-[var(--ds-focus-ring)] focus:ring-offset-1 focus:ring-offset-ds-surface',
@@ -78,7 +78,7 @@ export const Button: React.FC<DSButtonProps> = ({
       {...rest}
     >
       {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" /> : icon}
-      {children && <span>{children}</span>}
+      {children && <span className="inline-flex items-center gap-1 whitespace-nowrap">{children}</span>}
     </button>
   );
 };
