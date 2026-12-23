@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    《天盈 AI 站点策略&收益体检报告》· 正文（可复用）
    --------------------------------------------------------------------------
@@ -439,39 +439,39 @@ export default function TianyingSimReportBody({
         </div>
 
         <div className="overflow-hidden rounded-ds-block border border-[var(--ds-bg-subtle)] mb-3">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-[#FBFCFD]">
-                <th className="text-left px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">指标</th>
-                <th className="text-right px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">实际运行</th>
-                <th className="text-right px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
-                <th className="text-right px-3 py-2 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">绝对差</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table className="w-full">
+            <THead>
+              <TR className="bg-[#FBFCFD]">
+                <TH className="text-left text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">指标</TH>
+                <TH className="text-right text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">实际运行</TH>
+                <TH className="text-right text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">天盈AI策略</TH>
+                <TH className="text-right text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">绝对差</TH>
+              </TR>
+            </THead>
+            <TBody>
               {caseDay.rows.map(r => {
                 const diff = r.sim - r.real;
                 return (
-                  <tr key={r.name} className="border-t border-[var(--ds-bg-subtle)]">
-                    <td className="px-3 py-2 text-ds-secondary text-[var(--ds-text-primary)] whitespace-nowrap">{r.name}</td>
-                    <td className="px-3 py-2 text-right text-ds-secondary font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
+                  <TR key={r.name} className="border-t border-[var(--ds-bg-subtle)]">
+                    <TD className="text-ds-secondary text-[var(--ds-text-primary)] whitespace-nowrap">{r.name}</TD>
+                    <TD className="text-right text-ds-secondary font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
                       {fmt(r.real, 0)}
-                    </td>
-                    <td className="px-3 py-2 text-right text-ds-secondary font-mono font-semibold text-[var(--ds-text-primary)] whitespace-nowrap">
+                    </TD>
+                    <TD className="text-right text-ds-secondary font-mono font-semibold text-[var(--ds-text-primary)] whitespace-nowrap">
                       {fmt(r.sim, 0)}
-                    </td>
-                    <td
+                    </TD>
+                    <TD
                       className={`px-3 py-2 text-right text-ds-secondary font-mono font-semibold whitespace-nowrap ${
                         diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)]'
                       }`}
                     >
                       {fmtSigned(diff, 0)}
-                    </td>
-                  </tr>
+                    </TD>
+                  </TR>
                 );
               })}
-            </tbody>
-          </table>
+            </TBody>
+          </Table>
         </div>
       </Section>
 
@@ -572,47 +572,47 @@ export default function TianyingSimReportBody({
                   <span className="w-1 h-3 rounded-ds-pill bg-[var(--ds-primary)] shrink-0" />
                   <span className="text-ds-caption font-semibold text-[var(--ds-text-secondary)]">{g}</span>
                 </div>
-                <table className="w-full">
-                  <thead>
-                    <tr className="bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)]">
-                      <th className="text-left px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">指标</th>
-                      <th className="text-right px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">实际运行</th>
-                      <th className="text-right px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">天盈AI策略</th>
-                      <th className="text-right px-3 py-1.5 text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">绝对差</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="w-full">
+                  <THead>
+                    <TR className="bg-[#FBFCFD] border-b border-[var(--ds-bg-subtle)]">
+                      <TH className="text-left text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">指标</TH>
+                      <TH className="text-right text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">实际运行</TH>
+                      <TH className="text-right text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">天盈AI策略</TH>
+                      <TH className="text-right text-ds-caption font-semibold text-[var(--ds-text-tertiary)]">绝对差</TH>
+                    </TR>
+                  </THead>
+                  <TBody>
                     {rows.map(r => {
                       const diff = r.sim - r.real;
                       const isTotal = r.item === '总收益';
                       return (
-                        <tr key={r.item} className={`border-t border-[var(--ds-bg-subtle)] ${isTotal ? 'bg-[#F4FBF8]' : ''}`}>
-                          <td
+                        <TR key={r.item} className={`border-t border-[var(--ds-bg-subtle)] ${isTotal ? 'bg-[#F4FBF8]' : ''}`}>
+                          <TD
                             className={`px-3 py-1.5 text-ds-caption whitespace-nowrap ${
                               isTotal ? 'font-semibold text-[var(--ds-text-primary)]' : 'text-[var(--ds-text-primary)]'
                             }`}
                           >
                             {r.item}
                             <span className="text-ds-caption text-[var(--ds-text-tertiary)] ml-1">{r.unit}</span>
-                          </td>
-                          <td className="px-3 py-1.5 text-right text-ds-caption font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
+                          </TD>
+                          <TD className="text-right text-ds-caption font-mono text-[var(--ds-text-secondary)] whitespace-nowrap">
                             {fmt(r.real, r.dec)}
-                          </td>
-                          <td className="px-3 py-1.5 text-right text-ds-caption font-mono font-semibold text-[var(--ds-text-primary)] whitespace-nowrap">
+                          </TD>
+                          <TD className="text-right text-ds-caption font-mono font-semibold text-[var(--ds-text-primary)] whitespace-nowrap">
                             {fmt(r.sim, r.dec)}
-                          </td>
-                          <td
+                          </TD>
+                          <TD
                             className={`px-3 py-1.5 text-right text-ds-caption font-mono font-semibold whitespace-nowrap ${
                               diff > 0 ? 'text-[#E5484D]' : diff < 0 ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-tertiary)]'
                             }`}
                           >
                             {Math.abs(diff) < 10 ** -r.dec / 2 ? '—' : fmtSigned(diff, r.dec)}
-                          </td>
-                        </tr>
+                          </TD>
+                        </TR>
                       );
                     })}
-                  </tbody>
-                </table>
+                  </TBody>
+                </Table>
 
                 {/* 增量归因已上移到第 2 段，跟着「钱」走；这里保留纯明细账 */}
               </div>

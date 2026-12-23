@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 import React, { useState, useMemo, useEffect } from "react";
 import { 
   BarChart3, 
@@ -1998,50 +1998,50 @@ const AlgorithmMonitoringPage: React.FC = () => {
           </div>
           
           <div className="overflow-x-auto relative">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="bg-ds-subtle border-b border-slate-100">
-                  <th className="px-6 py-3 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pl-8">执行时间</th>
-                  <th className="px-4 py-3 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest text-center">策略类型</th>
-                  <th className="px-4 py-3 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">建议动作</th>
-                  <th className="px-8 py-3 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pr-12">触发原因/描述</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table className="w-full text-left">
+              <THead>
+                <TR className="bg-ds-subtle border-b border-slate-100">
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pl-8">执行时间</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest text-center">策略类型</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">建议动作</TH>
+                  <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest pr-12">触发原因/描述</TH>
+                </TR>
+              </THead>
+              <TBody>
                 {strategyEvents.map((row, i) => {
                   const rowSpan = getRowSpan(i);
                   return (
-                    <tr 
+                    <TR 
                       key={i} 
                       className="border-b border-slate-50 hover:bg-indigo-50/10 transition-colors group cursor-pointer"
                       onMouseEnter={() => setHighlightRange({ start: row.startTime, end: row.endTime })}
                       onMouseLeave={() => setHighlightRange(null)}
                     >
                       {rowSpan > 0 && (
-                        <td 
+                        <TD 
                           rowSpan={rowSpan} 
-                          className="px-6 py-4 text-ds-secondary font-semibold text-ds-text-primary font-mono tracking-tight border-r border-slate-100 pl-8 bg-ds-subtle text-center align-middle"
+                          className="text-ds-secondary font-semibold text-ds-text-primary font-mono tracking-tight border-r border-slate-100 pl-8 bg-ds-subtle text-center align-middle"
                         >
                           {row.startTime} - {row.endTime}
-                        </td>
+                        </TD>
                       )}
-                      <td className="px-4 py-3 text-center">
+                      <TD className="text-center">
                         <span className={`text-ds-caption font-semibold px-2.5 py-1 rounded-ds-pill transition-all bg-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-50 text-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-600 border border-${row.color === 'indigo' ? 'indigo' : row.color === 'rose' ? 'rose' : row.color === 'slate' ? 'slate' : row.color === 'emerald' ? 'emerald' : 'amber'}-100 shadow-ds-1 shadow-${row.color}-50`}>
                           {row.type}
                         </span>
-                      </td>
-                      <td className="px-4 py-3">
+                      </TD>
+                      <TD>
                         <div className="flex items-center gap-2">
                           <Zap className={`w-3.5 h-3.5 text-${row.action.includes('充电') ? 'emerald' : row.action.includes('放电') ? 'rose' : 'slate'}-500`} />
                           <span className="text-ds-secondary font-semibold text-ds-text-primary">{row.action}</span>
                         </div>
-                      </td>
-                      <td className="px-8 py-3 text-ds-caption text-ds-text-secondary leading-relaxed font-medium pr-12 max-w-md">{row.reason}</td>
-                    </tr>
+                      </TD>
+                      <TD className="text-ds-caption text-ds-text-secondary leading-relaxed font-medium pr-12 max-w-md">{row.reason}</TD>
+                    </TR>
                   );
                 })}
-              </tbody>
-            </table>
+              </TBody>
+            </Table>
           </div>
         </div>
       </div>

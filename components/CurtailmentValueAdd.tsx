@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    限电止损（增值特性）· 展示组件
    --------------------------------------------------------------------------
@@ -546,34 +546,34 @@ export default function CurtailmentValueAdd() {
                     <span className="text-ds-caption text-[var(--ds-text-secondary)]">采样间隔: 15分钟</span>
                   </div>
                   <div className="overflow-x-auto rounded-ds-card border border-[var(--ds-bg-subtle)]">
-                    <table className="w-full text-left text-ds-secondary">
-                      <thead className="bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] font-semibold border-b border-[var(--ds-bg-subtle)]">
-                        <tr>
-                          <th className="py-2 px-3">时间</th>
-                          <th className="py-2 px-3">理论出力 (kWh)</th>
-                          <th className="py-2 px-3">实际消纳 (kWh)</th>
-                          <th className="py-2 px-3">削减/入储量 (kWh)</th>
-                          <th className="py-2 px-3">分时电价 (元/kWh)</th>
-                          <th className="py-2 px-3 text-right">止损增益 (元)</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#EAEDF2]">
+                    <Table className="w-full text-left text-ds-secondary">
+                      <THead className="bg-[var(--ds-bg-subtle)] text-[var(--ds-text-secondary)] font-semibold border-b border-[var(--ds-bg-subtle)]">
+                        <TR>
+                          <TH>时间</TH>
+                          <TH>理论出力 (kWh)</TH>
+                          <TH>实际消纳 (kWh)</TH>
+                          <TH>削减/入储量 (kWh)</TH>
+                          <TH>分时电价 (元/kWh)</TH>
+                          <TH className="text-right">止损增益 (元)</TH>
+                        </TR>
+                      </THead>
+                      <TBody className="divide-y divide-[#EAEDF2]">
                         {points96.slice(44, 57).map((p, idx) => (
-                          <tr key={`point-${idx}`} className="hover:bg-[var(--ds-bg-subtle)]">
-                            <td className="py-1.5 px-3 font-semibold text-[var(--ds-text-primary)]">{p.time}</td>
-                            <td className="py-1.5 px-3 font-mono text-[var(--ds-text-secondary)]">{p.theoreticalGen}</td>
-                            <td className="py-1.5 px-3 font-mono font-semibold text-[var(--ds-primary-text)]">{p.actualGen}</td>
-                            <td className="py-1.5 px-3 font-mono font-semibold text-[var(--ds-warning-text)]">{p.curtailedGen}</td>
-                            <td className={`py-1.5 px-3 font-mono font-semibold ${p.tariff < 0 ? "text-red-600" : "text-[var(--ds-text-primary)]"}`}>
+                          <TR key={`point-${idx}`} className="hover:bg-[var(--ds-bg-subtle)]">
+                            <TD className="font-semibold text-[var(--ds-text-primary)]">{p.time}</TD>
+                            <TD className="font-mono text-[var(--ds-text-secondary)]">{p.theoreticalGen}</TD>
+                            <TD className="font-mono font-semibold text-[var(--ds-primary-text)]">{p.actualGen}</TD>
+                            <TD className="font-mono font-semibold text-[var(--ds-warning-text)]">{p.curtailedGen}</TD>
+                            <TD className={`py-1.5 px-3 font-mono font-semibold ${p.tariff < 0 ? "text-red-600" : "text-[var(--ds-text-primary)]"}`}>
                               {p.tariff < 0 ? `-¥${Math.abs(p.tariff)}` : `¥${p.tariff}`}
-                            </td>
-                            <td className="py-1.5 px-3 font-mono font-semibold text-[var(--ds-primary-text)] text-right">
+                            </TD>
+                            <TD className="font-mono font-semibold text-[var(--ds-primary-text)] text-right">
                               +¥{p.lossSaved}
-                            </td>
-                          </tr>
+                            </TD>
+                          </TR>
                         ))}
-                      </tbody>
-                    </table>
+                      </TBody>
+                    </Table>
                   </div>
                 </div>
 

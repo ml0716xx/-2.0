@@ -1,4 +1,4 @@
-import { Button, Input, Select } from '../design-system/components';
+import { Button, Input, Select, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    监控中心 · 设备监控
    --------------------------------------------------------------------------
@@ -978,44 +978,44 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
         </div>
       ) : (
         <div className="shrink-0 overflow-auto rounded-ds-card border border-slate-100">
-          <table className="w-full text-ds-body">
-            <thead>
-              <tr className="bg-ds-subtle">
-                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary">控制名称</th>
-                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary whitespace-nowrap w-[120px]">
+          <Table className="w-full text-ds-body">
+            <THead>
+              <TR className="bg-ds-subtle">
+                <TH className="text-left font-semibold text-ds-text-secondary">控制名称</TH>
+                <TH className="text-left font-semibold text-ds-text-secondary whitespace-nowrap w-[120px]">
                   绑定 DO 口
-                </th>
-                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary whitespace-nowrap w-[170px]">
+                </TH>
+                <TH className="text-left font-semibold text-ds-text-secondary whitespace-nowrap w-[170px]">
                   当前状态
-                </th>
-                <th className="text-left px-4 py-2 font-semibold text-ds-text-secondary">执行动作</th>
-                <th className="text-right px-4 py-2 font-semibold text-ds-text-secondary whitespace-nowrap w-[96px]">
+                </TH>
+                <TH className="text-left font-semibold text-ds-text-secondary">执行动作</TH>
+                <TH className="text-right font-semibold text-ds-text-secondary whitespace-nowrap w-[96px]">
                   操作
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TH>
+              </TR>
+            </THead>
+            <TBody>
               {sorted.map((c) => {
                 const isHigh = c.state === 'high';
                 const current = isHigh ? c.high : c.low;
                 return (
-                  <tr key={c.id} className="border-t border-slate-50 hover:bg-ds-subtle">
-                    <td className="px-4 py-2.5">
+                  <TR key={c.id} className="border-t border-slate-50 hover:bg-ds-subtle">
+                    <TD>
                       <span
                         title={c.name}
                         className="block max-w-[190px] truncate font-semibold text-ds-text-primary"
                       >
                         {c.name}
                       </span>
-                    </td>
+                    </TD>
 
-                    <td className="px-4 py-2.5">
+                    <TD>
                       <span className="font-mono font-semibold text-ds-text-secondary px-1.5 py-[1px] rounded-ds-tag bg-ds-subtle border border-slate-100">
                         {c.port}
                       </span>
-                    </td>
+                    </TD>
 
-                    <td className="px-4 py-2.5">
+                    <TD>
                       <span className="flex items-center gap-1.5 min-w-0">
                         <span
                           className={`w-1.5 h-1.5 rounded-ds-pill shrink-0 ${
@@ -1037,9 +1037,9 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                           </span>
                         )}
                       </span>
-                    </td>
+                    </TD>
 
-                    <td className="px-4 py-2.5">
+                    <TD>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => applyLevel(c, 'high')}
@@ -1062,9 +1062,9 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                           {c.low}
                         </button>
                       </div>
-                    </td>
+                    </TD>
 
-                    <td className="px-4 py-2.5">
+                    <TD>
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           onClick={() => openEdit(c)}
@@ -1081,12 +1081,12 @@ const DoControlPanel: React.FC<{ device: DeviceNode }> = ({ device }) => {
                           <Trash2 size={13} />
                         </Button>
                       </div>
-                    </td>
-                  </tr>
+                    </TD>
+                  </TR>
                 );
               })}
-            </tbody>
-          </table>
+            </TBody>
+          </Table>
         </div>
       )}
 
@@ -1776,16 +1776,16 @@ const ComparePanel: React.FC = () => {
             <>
               <div className="flex-1 min-h-0 overflow-auto">
                 {/* auto 布局：列少时各列自动摊平铺满，列多时靠 minWidth 触发横向滚动 */}
-                <table className="w-full text-ds-body">
-                  <thead>
-                    <tr className="bg-ds-subtle">
-                      <th className="sticky left-0 bg-ds-subtle text-left px-3 py-2 font-semibold text-ds-text-secondary whitespace-nowrap">
+                <Table className="w-full text-ds-body">
+                  <THead>
+                    <TR className="bg-ds-subtle">
+                      <TH className="sticky left-0 bg-ds-subtle text-left font-semibold text-ds-text-secondary whitespace-nowrap">
                         日期时间
-                      </th>
+                      </TH>
                       {appliedPoints.map((p) => (
-                        <th
+                        <TH
                           key={p.key}
-                          className="text-left px-3 py-2 font-semibold text-ds-text-secondary whitespace-nowrap"
+                          className="text-left font-semibold text-ds-text-secondary whitespace-nowrap"
                         >
                           <div className="text-ds-label text-ds-text-tertiary font-normal">{p.deviceName}</div>
                           <div>
@@ -1796,33 +1796,33 @@ const ComparePanel: React.FC = () => {
                               </span>
                             )}
                           </div>
-                        </th>
+                        </TH>
                       ))}
-                    </tr>
-                  </thead>
-                  <tbody>
+                    </TR>
+                  </THead>
+                  <TBody>
                     {rowsOfPage.map((idx) => (
-                      <tr key={idx} className="border-t border-slate-50 hover:bg-ds-subtle">
-                        <td className="sticky left-0 bg-ds-surface px-3 py-[5px] font-mono text-ds-text-secondary whitespace-nowrap">
+                      <TR key={idx} className="border-t border-slate-50 hover:bg-ds-subtle">
+                        <TD className="sticky left-0 bg-ds-surface font-mono text-ds-text-secondary whitespace-nowrap">
                           {compareRowTime(applied.from, idx)}
-                        </td>
+                        </TD>
                         {appliedPoints.map((p) => {
                           const text = compareCellText(p.point, idx);
                           return (
-                            <td
+                            <TD
                               key={p.key}
                               className={`px-3 py-[5px] font-mono ${
                                 text === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
                               }`}
                             >
                               {text}
-                            </td>
+                            </TD>
                           );
                         })}
-                      </tr>
+                      </TR>
                     ))}
-                  </tbody>
-                </table>
+                  </TBody>
+                </Table>
               </div>
 
               {/* 分页 */}

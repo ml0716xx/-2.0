@@ -1,4 +1,4 @@
-import { Button, LinkButton } from '../design-system/components';
+import { Button, LinkButton, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 import React from 'react';
 import { Plus, Sparkles, Edit, Copy, Trash2, Layers } from 'lucide-react';
 
@@ -79,28 +79,28 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
         </div>
       ) : (
         <div className="rounded-ds-card border border-slate-100 overflow-hidden">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="bg-ds-subtle border-b border-slate-100">
-                <th className="px-5 py-3 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest whitespace-nowrap">
+          <Table className="w-full text-left">
+            <THead>
+              <TR className="bg-ds-subtle border-b border-slate-100">
+                <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest whitespace-nowrap">
                   策略名称
-                </th>
-                <th className="px-5 py-3 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest whitespace-nowrap text-right">
+                </TH>
+                <TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest whitespace-nowrap text-right">
                   操作
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-50">
+                </TH>
+              </TR>
+            </THead>
+            <TBody className="divide-y divide-slate-50">
               {strategies.map((s) => (
-                <tr
+                <TR
                   key={s.id}
                   onClick={() => onOpen(s.id)}
                   className="group hover:bg-ds-subtle cursor-pointer transition-colors"
                 >
-                  <td className="px-5 py-4">
+                  <TD>
                     <span className="text-ds-h3 font-semibold text-ds-text-primary truncate">{s.name}</span>
-                  </td>
-                  <td className="px-5 py-4">
+                  </TD>
+                  <TD>
                     <div className="flex items-center justify-end gap-0.5" onClick={(e) => e.stopPropagation()}>
                       <LinkButton
                         onClick={() => onOpen(s.id)}
@@ -123,11 +123,11 @@ const ControlTierPanel: React.FC<ControlTierPanelProps> = ({
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>
-                  </td>
-                </tr>
+                  </TD>
+                </TR>
               ))}
-            </tbody>
-          </table>
+            </TBody>
+          </Table>
         </div>
       )}
     </div>

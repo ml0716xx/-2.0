@@ -1,4 +1,4 @@
-import { Button, Input, Select } from '../design-system/components';
+import { Button, Input, Select, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { 
@@ -1219,15 +1219,15 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                             </div>
                           </div>
                           <div className="bg-ds-surface rounded-ds-card border border-ds-border overflow-hidden shadow-ds-1">
-                            <table className="w-full text-left">
-                              <thead><tr className="bg-ds-subtle border-b border-ds-border"><th className="px-6 py-5 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">适用时段</th><th className="px-6 py-5 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">调度模式</th><th className="px-6 py-5 text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">执行功率</th>{isEditing && <th className="px-6 py-5 text-center">操作</th>}</tr></thead>
-                              <tbody className="divide-y divide-slate-50">{block.subPeriods.map((p, idx) => (
-                                <tr key={idx} className="group hover:bg-ds-subtle">
-                                  <td className="px-6 py-5 text-ds-h3 font-semibold text-ds-text-primary font-mono">{p.start} ~ {p.end}</td>
-                                  <td className="px-6 py-5"><span className="px-4 py-1.5 rounded-ds-card text-ds-caption font-semibold uppercase bg-ds-info-soft text-ds-info-text border border-blue-100">{p.type}模式</span></td>
-                                  <td className="px-6 py-5 text-ds-h3 font-mono font-semibold text-ds-text-primary">{p.power.toFixed(1)} kW</td>
+                            <Table className="w-full text-left">
+                              <THead><TR className="bg-ds-subtle border-b border-ds-border"><TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">适用时段</TH><TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">调度模式</TH><TH className="text-ds-caption font-semibold text-ds-text-tertiary uppercase tracking-widest">执行功率</TH>{isEditing && <TH className="text-center">操作</TH>}</TR></THead>
+                              <TBody className="divide-y divide-slate-50">{block.subPeriods.map((p, idx) => (
+                                <TR key={idx} className="group hover:bg-ds-subtle">
+                                  <TD className="text-ds-h3 font-semibold text-ds-text-primary font-mono">{p.start} ~ {p.end}</TD>
+                                  <TD><span className="px-4 py-1.5 rounded-ds-card text-ds-caption font-semibold uppercase bg-ds-info-soft text-ds-info-text border border-blue-100">{p.type}模式</span></TD>
+                                  <TD className="text-ds-h3 font-mono font-semibold text-ds-text-primary">{p.power.toFixed(1)} kW</TD>
                                   {isEditing && (
-                                    <td className="px-6 py-5 text-center">
+                                    <TD className="text-center">
                                       <div className="flex items-center justify-center gap-2">
                                         <Button onClick={() => {
                                           const newSub = [...block.subPeriods];
@@ -1238,11 +1238,11 @@ const StrategyConfigPage: React.FC<StrategyConfigPageProps> = ({
                                           updateBlockValue(block.id, 'subPeriods', block.subPeriods.filter((_, i) => i !== idx));
                                         }} variant="ghost" size="sm"><Trash2 className="w-4 h-4" /></Button>
                                       </div>
-                                    </td>
+                                    </TD>
                                   )}
-                                </tr>
-                              ))}</tbody>
-                            </table>
+                                </TR>
+                              ))}</TBody>
+                            </Table>
                           </div>
                         </div>
                       )}

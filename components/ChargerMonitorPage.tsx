@@ -1,4 +1,4 @@
-import { Button, DatePicker, LinkButton, Select } from '../design-system/components';
+import { Button, DatePicker, LinkButton, Select, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    系统监控 · 充电桩监控
    --------------------------------------------------------------------------
@@ -971,7 +971,7 @@ const AnalysisPanel: React.FC = () => {
   };
 
   const th = (label: string, k: keyof typeof stats[number], unit?: string, right = true) => (
-    <th
+    <TH
       onClick={() => toggleSort(k)}
       className={`px-2 py-2 font-semibold text-ds-text-secondary whitespace-nowrap text-ds-secondary ${right ? 'text-right' : 'text-left'} cursor-pointer select-none`}
     >
@@ -980,7 +980,7 @@ const AnalysisPanel: React.FC = () => {
       {sortKey === k && (
         <span className="text-ds-primary-text">{sortAsc ? '↑' : '↓'}</span>
       )}
-    </th>
+    </TH>
   );
 
   /** group 用来做两层表头：充电 7 列 / 放电 4 列，二级表头不再重复「充电 / 放电」 */
@@ -1100,44 +1100,44 @@ const AnalysisPanel: React.FC = () => {
         </div>
 
         <div className="overflow-auto max-h-[420px]">
-          <table className="w-full text-ds-secondary">
-            <thead className="sticky top-0 bg-ds-subtle backdrop-blur">
-              <tr>
-                <th rowSpan={2} className="px-3 py-2.5 text-left font-semibold text-ds-text-secondary whitespace-nowrap">
+          <Table className="w-full text-ds-secondary">
+            <THead className="sticky top-0 bg-ds-subtle backdrop-blur">
+              <TR>
+                <TH rowSpan={2} className="text-left font-semibold text-ds-text-secondary whitespace-nowrap">
                   时段
-                </th>
-                <th colSpan={7} className="px-2 pt-2.5 pb-1 text-center font-semibold whitespace-nowrap border-b border-slate-100" style={{ color: C_OUT }}>
+                </TH>
+                <TH colSpan={7} className="text-center font-semibold whitespace-nowrap border-b border-slate-100" style={{ color: C_OUT }}>
                   充电
-                </th>
-                <th colSpan={4} className="px-2 pt-2.5 pb-1 text-center font-semibold whitespace-nowrap border-b border-slate-100" style={{ color: C_DIS }}>
+                </TH>
+                <TH colSpan={4} className="text-center font-semibold whitespace-nowrap border-b border-slate-100" style={{ color: C_DIS }}>
                   放电
-                </th>
-              </tr>
-              <tr>
+                </TH>
+              </TR>
+              <TR>
                 {COLUMNS.filter((c) => c.key !== 'from').map((c) => th(c.label, c.key, c.unit) as React.ReactElement)}
-              </tr>
-            </thead>
-            <tbody>
+              </TR>
+            </THead>
+            <TBody>
               {pageRows.map((r) => (
-                <tr key={r.label} className="border-t border-slate-50 hover:bg-ds-subtle">
-                  <td className="px-3 py-2 text-ds-text-secondary font-mono whitespace-nowrap">{r.label}</td>
+                <TR key={r.label} className="border-t border-slate-50 hover:bg-ds-subtle">
+                  <TD className="text-ds-text-secondary font-mono whitespace-nowrap">{r.label}</TD>
                   {COLUMNS.filter((c) => c.key !== 'from').map((c) => {
                     const v = r[c.key];
                     return typeof v === 'number' && c.unit === '次' ? String(v) : fmt2(v as number | null);
                   }).map((v, i) => (
-                    <td
+                    <TD
                       key={i}
                       className={`px-2 py-2 text-right font-mono whitespace-nowrap ${
                         v === '--' ? 'text-ds-disabled' : 'text-ds-text-primary'
                       }`}
                     >
                       {v}
-                    </td>
+                    </TD>
                   ))}
-                </tr>
+                </TR>
               ))}
-            </tbody>
-          </table>
+            </TBody>
+          </Table>
         </div>
 
         <div className="px-4 py-2 flex items-center justify-between text-ds-secondary text-ds-text-secondary">

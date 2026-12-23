@@ -1,3 +1,4 @@
+import { TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    需求响应 · 弹窗集合
    --------------------------------------------------------------------------
@@ -507,24 +508,24 @@ export const VppActionModal: React.FC<VppActionProps> = ({
 
         {/* 分段表 */}
         <div className="rounded-ds-block border border-[var(--ds-border-subtle)] overflow-hidden max-h-[320px] overflow-y-auto">
-          <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 bg-[var(--ds-bg-subtle)]">
-              <tr className="text-ds-caption font-medium text-[var(--ds-text-secondary)] border-b border-[var(--ds-border-subtle)]">
-                <th className="py-2.5 px-3 text-center w-1/4">时间段</th>
-                <th className="py-2.5 px-3 text-center w-3/8">申报量 (kW)</th>
-                <th className="py-2.5 px-3 text-center w-3/8">申报价格 (元/kWh)</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table className="w-full text-left border-collapse">
+            <THead className="sticky top-0 bg-[var(--ds-bg-subtle)]">
+              <TR className="text-ds-caption font-medium text-[var(--ds-text-secondary)] border-b border-[var(--ds-border-subtle)]">
+                <TH className="text-center w-1/4">时间段</TH>
+                <TH className="text-center w-3/8">申报量 (kW)</TH>
+                <TH className="text-center w-3/8">申报价格 (元/kWh)</TH>
+              </TR>
+            </THead>
+            <TBody>
               {intervals.map((item) => {
                 const capOver = parseFloat(item.capacity) > item.maxCapacity;
                 const prcOver = parseFloat(item.price) > vpp.subsidyPrice;
                 return (
-                  <tr key={item.timeslot} className="border-b border-[var(--ds-border-subtle)] last:border-b-0 hover:bg-[var(--ds-bg-hover)]">
-                    <td className="py-2 px-3 text-center font-mono font-semibold text-[var(--ds-text-tertiary)] text-ds-caption bg-[var(--ds-bg-subtle)]/60">
+                  <TR key={item.timeslot} className="border-b border-[var(--ds-border-subtle)] last:border-b-0 hover:bg-[var(--ds-bg-hover)]">
+                    <TD className="text-center font-mono font-semibold text-[var(--ds-text-tertiary)] text-ds-caption bg-[var(--ds-bg-subtle)]/60">
                       {displayTimeslot(item.timeslot)}
-                    </td>
-                    <td className="py-2 px-2">
+                    </TD>
+                    <TD>
                       <div className="flex flex-col gap-1">
                         <input
                           type="number"
@@ -544,8 +545,8 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                           <span className={`font-mono font-semibold ${capOver ? 'text-ds-danger-text' : 'text-[var(--ds-text-secondary)]'}`}>{item.maxCapacity.toFixed(2)} kW</span>
                         </div>
                       </div>
-                    </td>
-                    <td className="py-2 px-2">
+                    </TD>
+                    <TD>
                       <div className="flex flex-col gap-1">
                         <input
                           type="number"
@@ -566,12 +567,12 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                           <span className="font-mono font-semibold text-[var(--ds-text-secondary)]">￥{vpp.subsidyPrice.toFixed(2)}</span>
                         </div>
                       </div>
-                    </td>
-                  </tr>
+                    </TD>
+                  </TR>
                 );
               })}
-            </tbody>
-          </table>
+            </TBody>
+          </Table>
         </div>
       </div>
     </DrModal>

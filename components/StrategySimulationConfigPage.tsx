@@ -1,4 +1,4 @@
-import { Button, Select } from '../design-system/components';
+import { Button, Select, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 import React, { useState } from "react";
 import { 
   ArrowLeft, Plus, Trash2, Check, AlertCircle, 
@@ -1169,22 +1169,22 @@ export const StrategySimulationConfigPage: React.FC<StrategySimulationConfigPage
                         {/* If Arbitrage with TimeRange, Mode, Power (kW) Table */}
                         {sub.type === "arbitrage" ? (
                           <div className="border border-slate-100 rounded-ds-block overflow-hidden">
-                            <table className="w-full text-left text-ds-secondary">
-                              <thead className="bg-[var(--ds-bg-subtle)] text-ds-text-tertiary font-normal border-b border-slate-100">
-                                <tr>
-                                  <th className="px-4 py-2 font-normal">适用时段</th>
-                                  <th className="px-4 py-2 font-normal">充放电模式</th>
-                                  <th className="px-4 py-2 font-normal">充放电功率(kW)</th>
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-slate-100">
-                                <tr className="text-ds-text-primary font-medium">
-                                  <td className="px-4 py-2 font-mono">{sub.timeRange || period.timeRange}</td>
-                                  <td className="px-4 py-2">{sub.mode || "放电"}</td>
-                                  <td className="px-4 py-2 font-mono">{sub.power || "130"}</td>
-                                </tr>
-                              </tbody>
-                            </table>
+                            <Table className="w-full text-left text-ds-secondary">
+                              <THead className="bg-[var(--ds-bg-subtle)] text-ds-text-tertiary font-normal border-b border-slate-100">
+                                <TR>
+                                  <TH className="font-normal">适用时段</TH>
+                                  <TH className="font-normal">充放电模式</TH>
+                                  <TH className="font-normal">充放电功率(kW)</TH>
+                                </TR>
+                              </THead>
+                              <TBody className="divide-y divide-slate-100">
+                                <TR className="text-ds-text-primary font-medium">
+                                  <TD className="font-mono">{sub.timeRange || period.timeRange}</TD>
+                                  <TD>{sub.mode || "放电"}</TD>
+                                  <TD className="font-mono">{sub.power || "130"}</TD>
+                                </TR>
+                              </TBody>
+                            </Table>
                           </div>
                         ) : sub.type === "demand" ? (
                           /* Demand Control Parameters */

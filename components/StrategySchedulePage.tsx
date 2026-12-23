@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 import React, { useState } from 'react';
 import { Calendar as CalendarIcon, ChevronDown, Plus, Check } from 'lucide-react';
 
@@ -279,22 +279,22 @@ const StrategySchedulePage: React.FC = () => {
                           <span className="px-3 py-1 border border-blue-500 text-ds-info-text text-ds-secondary font-semibold rounded-ds-tag">峰谷套利</span>
                         </div>
                         <div className="bg-ds-surface border border-ds-border rounded-ds-block overflow-hidden">
-                          <table className="w-full text-ds-h3">
-                            <thead className="bg-ds-subtle text-ds-text-secondary">
-                              <tr>
-                                <th className="py-3 px-4 text-left font-medium border-b border-ds-border">适用时段</th>
-                                <th className="py-3 px-4 text-left font-medium border-b border-ds-border">充放电模式</th>
-                                <th className="py-3 px-4 text-left font-medium border-b border-ds-border">充放电功率(kW)</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td className="py-4 px-4 text-ds-text-primary">10:00 ~ 15:00</td>
-                                <td className="py-4 px-4 text-ds-text-primary">充电</td>
-                                <td className="py-4 px-4 text-ds-text-primary">50</td>
-                              </tr>
-                            </tbody>
-                          </table>
+                          <Table className="w-full text-ds-h3">
+                            <THead className="bg-ds-subtle text-ds-text-secondary">
+                              <TR>
+                                <TH className="text-left font-medium border-b border-ds-border">适用时段</TH>
+                                <TH className="text-left font-medium border-b border-ds-border">充放电模式</TH>
+                                <TH className="text-left font-medium border-b border-ds-border">充放电功率(kW)</TH>
+                              </TR>
+                            </THead>
+                            <TBody>
+                              <TR>
+                                <TD className="text-ds-text-primary">10:00 ~ 15:00</TD>
+                                <TD className="text-ds-text-primary">充电</TD>
+                                <TD className="text-ds-text-primary">50</TD>
+                              </TR>
+                            </TBody>
+                          </Table>
                         </div>
                       </div>
 

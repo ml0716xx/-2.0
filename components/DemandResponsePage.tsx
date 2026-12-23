@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    需求响应 · 主页面
    --------------------------------------------------------------------------
@@ -43,11 +43,7 @@ import {
   INPUT,
   SELECT,
   LABEL,
-  TH,
-  TD,
   TD_NUM,
-  TABLE_HEAD,
-  TABLE_ROW,
   ToastType,
   splitPeriods,
   isTimeOverlapping,
@@ -517,60 +513,60 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
           {/* 计划表 */}
           <div className={`${SECTION_CARD} overflow-hidden`}>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className={TABLE_HEAD}>
-                  <tr>
-                    <th className={TH + ' text-center'}>序号</th>
-                    <th className={TH}>计划名称</th>
-                    <th className={TH}>创建类型</th>
-                    <th className={TH}>响应日期</th>
-                    <th className={TH}>响应时段</th>
-                    <th className={TH + ' text-right'}>目标响应容量 (kW)</th>
-                    <th className={TH + ' text-right'}>基线平均负荷 (kW)</th>
-                    <th className={TH + ' text-right'}>基线最大负荷 (kW)</th>
-                    <th className={TH + ' text-right'}>实际响应容量 (kW)</th>
-                    <th className={TH + ' text-right'}>响应平均负荷 (kW)</th>
-                    <th className={TH + ' text-right'}>响应最大负荷 (kW)</th>
-                    <th className={TH + ' text-right'}>响应效率 (%)</th>
-                    <th className={TH + ' text-right'}>参考收益 (元)</th>
-                    <th className={TH + ' text-right'} title="响应结束后由 VPP 返回的结算收益">实际收益 (元)</th>
-                    <th className={TH + ' text-center'}>操作</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table className="w-full text-left border-collapse">
+                <THead>
+                  <TR>
+                    <TH className="text-center">序号</TH>
+                    <TH>计划名称</TH>
+                    <TH>创建类型</TH>
+                    <TH>响应日期</TH>
+                    <TH>响应时段</TH>
+                    <TH className="text-right">目标响应容量 (kW)</TH>
+                    <TH className="text-right">基线平均负荷 (kW)</TH>
+                    <TH className="text-right">基线最大负荷 (kW)</TH>
+                    <TH className="text-right">实际响应容量 (kW)</TH>
+                    <TH className="text-right">响应平均负荷 (kW)</TH>
+                    <TH className="text-right">响应最大负荷 (kW)</TH>
+                    <TH className="text-right">响应效率 (%)</TH>
+                    <TH className="text-right">参考收益 (元)</TH>
+                    <TH className="text-right" title="响应结束后由 VPP 返回的结算收益">实际收益 (元)</TH>
+                    <TH className="text-center">操作</TH>
+                  </TR>
+                </THead>
+                <TBody>
                   {filteredPlans.length === 0 ? (
-                    <tr>
-                      <td colSpan={15} className="py-12 text-center text-ds-secondary text-[var(--ds-text-tertiary)]">
+                    <TR>
+                      <TD colSpan={15} className="py-12 text-center text-ds-secondary text-[var(--ds-text-tertiary)]">
                         没有匹配的需求响应计划
-                      </td>
-                    </tr>
+                      </TD>
+                    </TR>
                   ) : (
                     filteredPlans.map((plan, idx) => {
                       const periods = splitPeriods(plan.responsePeriod);
                       const isVpp = plan.type === DrPlanType.VPP;
                       return (
-                        <tr key={plan.id} className={TABLE_ROW}>
-                          <td className={TD + ' text-center text-[var(--ds-text-tertiary)]'}>{idx + 1}</td>
-                          <td className={TD + ' font-semibold max-w-[260px] truncate'} title={plan.name}>
+                        <TR key={plan.id}>
+                          <TD className="text-center text-ds-text-3">{idx + 1}</TD>
+                          <TD className="font-semibold max-w-[260px] truncate" title={plan.name}>
                             {plan.name}
-                          </td>
-                          <td className={TD}>
+                          </TD>
+                          <TD>
                             <Tag cls={PLAN_TYPE_CLS[plan.type]}>{plan.type}</Tag>
-                          </td>
-                          <td className={TD + ' font-mono'}>{plan.responseDate}</td>
-                          <td className={TD + ' whitespace-nowrap min-w-[120px]'}>
+                          </TD>
+                          <TD className="font-mono">{plan.responseDate}</TD>
+                          <TD className="min-w-[120px]">
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: plan.id, planName: plan.name, date: plan.responseDate, periods })} />
-                          </td>
-                          <td className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.targetCapacity.toFixed(2)}</td>
-                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineAvgLoad.toFixed(2)}</td>
-                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineMaxLoad.toFixed(2)}</td>
-                          <td className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.actualCapacity !== undefined ? plan.actualCapacity.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.avgLoad !== undefined ? plan.avgLoad.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</td>
-                          <td className={TD_NUM + ' font-semibold text-ds-warning-text'}>{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</td>
-                          <td className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</td>
-                          <td className={TD + ' text-center'}>
+                          </TD>
+                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.targetCapacity.toFixed(2)}</TD>
+                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineAvgLoad.toFixed(2)}</TD>
+                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineMaxLoad.toFixed(2)}</TD>
+                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.actualCapacity !== undefined ? plan.actualCapacity.toFixed(2) : '--'}</TD>
+                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.avgLoad !== undefined ? plan.avgLoad.toFixed(2) : '--'}</TD>
+                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</TD>
+                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</TD>
+                          <TD className={TD_NUM + ' font-semibold text-ds-warning-text'}>{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</TD>
+                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</TD>
+                          <TD className={TD + ' text-center'}>
                             <div className="flex items-center justify-center gap-2">
                               <button onClick={() => setPlanDetail(plan)} className={BTN_LINK}>
                                 查看详情
@@ -584,13 +580,13 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                                 删除
                               </button>
                             </div>
-                          </td>
-                        </tr>
+                          </TD>
+                        </TR>
                       );
                     })
                   )}
-                </tbody>
-              </table>
+                </TBody>
+              </Table>
             </div>
           </div>
         </>
@@ -632,51 +628,51 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
           {/* 邀约表 */}
           <div className={`${SECTION_CARD} overflow-hidden`}>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className={TABLE_HEAD}>
-                  <tr>
-                    <th className={TH}>邀约 ID</th>
-                    <th className={TH}>计划名称</th>
-                    <th className={TH}>响应日期</th>
-                    <th className={TH}>响应时段</th>
-                    <th className={TH + ' text-right'}>目标容量 (kW)</th>
-                    <th className={TH + ' text-right'}>补贴价格 (元/kWh)</th>
-                    <th className={TH + ' text-right'}>预估/参考收益</th>
-                    <th className={TH + ' text-center'}>截止确认</th>
-                    <th className={TH + ' text-center'}>状态</th>
-                    <th className={TH + ' text-center'}>调度操作</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table className="w-full text-left border-collapse">
+                <THead>
+                  <TR>
+                    <TH>邀约 ID</TH>
+                    <TH>计划名称</TH>
+                    <TH>响应日期</TH>
+                    <TH>响应时段</TH>
+                    <TH className="text-right">目标容量 (kW)</TH>
+                    <TH className="text-right">补贴价格 (元/kWh)</TH>
+                    <TH className="text-right">预估/参考收益</TH>
+                    <TH className="text-center">截止确认</TH>
+                    <TH className="text-center">状态</TH>
+                    <TH className="text-center">调度操作</TH>
+                  </TR>
+                </THead>
+                <TBody>
                   {filteredInvitations.length === 0 ? (
-                    <tr>
-                      <td colSpan={10} className="py-12 text-center text-ds-secondary text-[var(--ds-text-tertiary)]">
+                    <TR>
+                      <TD colSpan={10} className="py-12 text-center text-ds-secondary text-[var(--ds-text-tertiary)]">
                         没有匹配的调度邀约
-                      </td>
-                    </tr>
+                      </TD>
+                    </TR>
                   ) : (
                     filteredInvitations.map((vpp) => {
                       const periods = splitPeriods(vpp.responsePeriod);
                       return (
-                        <tr key={vpp.id} className={TABLE_ROW}>
-                          <td className={TD + ' font-mono font-semibold text-[var(--ds-text-secondary)]'}>{vpp.id}</td>
-                          <td className={TD + ' font-semibold max-w-[260px] truncate'} title={vpp.planName}>
+                        <TR key={vpp.id}>
+                          <TD className={TD + ' font-mono font-semibold text-[var(--ds-text-secondary)]'}>{vpp.id}</TD>
+                          <TD className="font-semibold max-w-[260px] truncate" title={vpp.planName}>
                             {vpp.planName}
-                          </td>
-                          <td className={TD + ' font-mono'}>{vpp.responseDate}</td>
-                          <td className={TD + ' whitespace-nowrap min-w-[120px]'}>
+                          </TD>
+                          <TD className="font-mono">{vpp.responseDate}</TD>
+                          <TD className="min-w-[120px]">
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: vpp.id, planName: vpp.planName, date: vpp.responseDate, periods })} />
-                          </td>
-                          <td className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{vpp.targetCapacity.toFixed(2)}</td>
-                          <td className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>￥{vpp.subsidyPrice.toFixed(2)}</td>
-                          <td className={TD_NUM + ' font-semibold text-ds-secondary-text'}>￥{vpp.refRevenue.toFixed(2)}</td>
-                          <td className={TD + ' text-center font-mono text-ds-caption text-[var(--ds-text-tertiary)]'}>{vpp.expiryTime}</td>
-                          <td className={TD + ' text-center'}>
+                          </TD>
+                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{vpp.targetCapacity.toFixed(2)}</TD>
+                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>￥{vpp.subsidyPrice.toFixed(2)}</TD>
+                          <TD className={TD_NUM + ' font-semibold text-ds-secondary-text'}>￥{vpp.refRevenue.toFixed(2)}</TD>
+                          <TD className={TD + ' text-center font-mono text-ds-caption text-[var(--ds-text-tertiary)]'}>{vpp.expiryTime}</TD>
+                          <TD className={TD + ' text-center'}>
                             <Tag cls={VPP_STATUS_CLS[vpp.status]} pulse={vpp.status === VppStatus.PENDING_CONFIRM}>
                               {vpp.status}
                             </Tag>
-                          </td>
-                          <td className={TD + ' text-center'}>
+                          </TD>
+                          <TD className={TD + ' text-center'}>
                             {vpp.status === VppStatus.PENDING_CONFIRM ? (
                               <div className="flex items-center justify-center gap-1.5">
                                 <button
@@ -725,13 +721,13 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                             ) : (
                               <span className="font-mono text-ds-caption text-[var(--ds-text-tertiary)]">-- 已确认 --</span>
                             )}
-                          </td>
-                        </tr>
+                          </TD>
+                        </TR>
                       );
                     })
                   )}
-                </tbody>
-              </table>
+                </TBody>
+              </Table>
             </div>
           </div>
         </>

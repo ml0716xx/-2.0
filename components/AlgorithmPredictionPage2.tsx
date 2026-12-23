@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
@@ -1664,22 +1664,22 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
           </div>
 
           <div className="w-full overflow-x-auto">
-            <table className="w-full text-left text-ds-h3 text-ds-text-secondary">
-              <thead className="bg-ds-subtle border-b border-slate-100 text-ds-text-secondary font-semibold">
-                <tr>
-                  <th className="px-6 py-4 w-[15%] whitespace-nowrap">
+            <Table className="w-full text-left text-ds-h3 text-ds-text-secondary">
+              <THead className="bg-ds-subtle border-b border-slate-100 text-ds-text-secondary font-semibold">
+                <TR>
+                  <TH className="w-[15%] whitespace-nowrap">
                     执行时间
-                  </th>
-                  <th className="px-6 py-4 w-[15%] whitespace-nowrap">
+                  </TH>
+                  <TH className="w-[15%] whitespace-nowrap">
                     策略类型
-                  </th>
-                  <th className="px-6 py-4 w-[15%] whitespace-nowrap">
+                  </TH>
+                  <TH className="w-[15%] whitespace-nowrap">
                     建议动作
-                  </th>
-                  <th className="px-6 py-4 w-[55%]">触发原因/描述</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-50">
+                  </TH>
+                  <TH className="w-[55%]">触发原因/描述</TH>
+                </TR>
+              </THead>
+              <TBody className="divide-y divide-slate-50">
                 {generatedStrategies.map((s, i) => {
                   let typePill = (
                     <span className="px-2 py-1 bg-ds-subtle text-ds-text-secondary rounded-ds-control text-ds-caption font-semibold border border-ds-border">
@@ -1718,7 +1718,7 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                   }
 
                   return (
-                    <tr
+                    <TR
                       key={i}
                       className="hover:bg-ds-subtle transition-colors"
                       onMouseEnter={() =>
@@ -1729,10 +1729,10 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                       }
                       onMouseLeave={() => setHoveredTimeRange(null)}
                     >
-                      <td className="px-6 py-4 font-semibold text-ds-text-primary whitespace-nowrap">
+                      <TD className="font-semibold text-ds-text-primary whitespace-nowrap">
                         {s.time}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      </TD>
+                      <TD className="whitespace-nowrap">
                         {visibleSeries.bess ? (
                           typePill
                         ) : (
@@ -1740,18 +1740,18 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                             平段待机
                           </span>
                         )}
-                      </td>
-                      <td className="px-6 py-4 font-semibold text-ds-text-primary whitespace-nowrap">
+                      </TD>
+                      <TD className="font-semibold text-ds-text-primary whitespace-nowrap">
                         {visibleSeries.bess ? s.action : "待机"}
-                      </td>
-                      <td className="px-6 py-4 text-ds-text-secondary leading-relaxed text-ds-secondary">
+                      </TD>
+                      <TD className="text-ds-text-secondary leading-relaxed text-ds-secondary">
                         {s.desc}
-                      </td>
-                    </tr>
+                      </TD>
+                    </TR>
                   );
                 })}
-              </tbody>
-            </table>
+              </TBody>
+            </Table>
           </div>
         </div>
       </div>
@@ -1918,39 +1918,39 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
               <Clock className="w-4 h-4 text-ds-text-secondary" />
               综合策略运行与 AI 优化日志
             </h3>
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-100 bg-ds-subtle">
-                  <th className="p-3 font-semibold text-ds-text-secondary text-ds-secondary rounded-tl-lg w-32">
+            <Table className="w-full text-left border-collapse">
+              <THead>
+                <TR className="border-b border-slate-100 bg-ds-subtle">
+                  <TH className="font-semibold text-ds-text-secondary text-ds-secondary rounded-tl-lg w-32">
                     执行时间
-                  </th>
-                  <th className="p-3 font-semibold text-ds-text-secondary text-ds-secondary w-24">
+                  </TH>
+                  <TH className="font-semibold text-ds-text-secondary text-ds-secondary w-24">
                     策略类型
-                  </th>
-                  <th className="p-3 font-semibold text-ds-text-secondary text-ds-secondary w-48">
+                  </TH>
+                  <TH className="font-semibold text-ds-text-secondary text-ds-secondary w-48">
                     传统模式
-                  </th>
-                  <th className="p-3 font-semibold text-purple-600 text-ds-secondary bg-purple-50/50 w-48">
+                  </TH>
+                  <TH className="font-semibold text-purple-600 text-ds-secondary bg-purple-50/50 w-48">
                     天盈AI策略动作
-                  </th>
-                  <th className="p-3 font-semibold text-ds-primary-text text-ds-secondary w-32">
+                  </TH>
+                  <TH className="font-semibold text-ds-primary-text text-ds-secondary w-32">
                     优化效果预估
-                  </th>
-                  <th className="p-3 font-semibold text-ds-text-secondary text-ds-secondary rounded-tr-lg">
+                  </TH>
+                  <TH className="font-semibold text-ds-text-secondary text-ds-secondary rounded-tr-lg">
                     触发原因/描述
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
+                  </TH>
+                </TR>
+              </THead>
+              <TBody>
                 {getDailyLogs(selectedDay).map((log, idx) => (
-                  <tr
+                  <TR
                     key={idx}
                     className="border-b border-slate-50 hover:bg-ds-subtle transition-colors"
                   >
-                    <td className="p-3 text-ds-secondary font-medium text-ds-text-primary">
+                    <TD className="text-ds-secondary font-medium text-ds-text-primary">
                       {log.time}
-                    </td>
-                    <td className="p-3">
+                    </TD>
+                    <TD>
                       <span
                         className={`inline-flex items-center px-1.5 py-0.5 rounded-ds-tag text-ds-caption font-semibold ${
                           log.type === "峰谷套利"
@@ -1964,16 +1964,16 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                       >
                         {log.type}
                       </span>
-                    </td>
-                    <td className="p-3 text-ds-secondary text-ds-text-secondary">
+                    </TD>
+                    <TD className="text-ds-secondary text-ds-text-secondary">
                       {log.originalAction}
-                    </td>
-                    <td
+                    </TD>
+                    <TD
                       className={`p-3 text-ds-secondary font-medium ${log.aiImpact !== "-" ? "text-purple-700 bg-purple-50/30" : "text-ds-text-secondary"}`}
                     >
                       {log.aiAction}
-                    </td>
-                    <td
+                    </TD>
+                    <TD
                       className={`p-3 text-ds-secondary font-semibold ${log.aiImpact !== "-" ? "text-ds-primary-text" : "text-ds-text-tertiary font-normal"}`}
                     >
                       <div className="flex flex-col">
@@ -1984,12 +1984,12 @@ const AlgorithmPredictionPage2: React.FC<AlgorithmPredictionPage2Props> = ({
                           </span>
                         )}
                       </div>
-                    </td>
-                    <td className="p-3 text-ds-secondary text-ds-text-secondary">{log.desc}</td>
-                  </tr>
+                    </TD>
+                    <TD className="text-ds-secondary text-ds-text-secondary">{log.desc}</TD>
+                  </TR>
                 ))}
-              </tbody>
-            </table>
+              </TBody>
+            </Table>
           </div>
         </div>
       )}

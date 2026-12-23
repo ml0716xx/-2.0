@@ -1,4 +1,4 @@
-import { Button } from '../design-system/components';
+import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
@@ -1619,22 +1619,22 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
 
           {/* Strategy Details Table */}
           <div className="w-full overflow-x-auto">
-            <table className="w-full text-left text-ds-h3 text-ds-text-secondary">
-              <thead className="bg-ds-subtle border-b border-slate-100 text-ds-text-secondary font-semibold">
-                <tr>
-                  <th className="px-6 py-4 w-[15%] whitespace-nowrap">
+            <Table className="w-full text-left text-ds-h3 text-ds-text-secondary">
+              <THead className="bg-ds-subtle border-b border-slate-100 text-ds-text-secondary font-semibold">
+                <TR>
+                  <TH className="w-[15%] whitespace-nowrap">
                     执行时间
-                  </th>
-                  <th className="px-6 py-4 w-[15%] whitespace-nowrap">
+                  </TH>
+                  <TH className="w-[15%] whitespace-nowrap">
                     策略类型
-                  </th>
-                  <th className="px-6 py-4 w-[15%] whitespace-nowrap">
+                  </TH>
+                  <TH className="w-[15%] whitespace-nowrap">
                     建议动作
-                  </th>
-                  <th className="px-6 py-4 w-[55%]">触发原因/描述</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-50">
+                  </TH>
+                  <TH className="w-[55%]">触发原因/描述</TH>
+                </TR>
+              </THead>
+              <TBody className="divide-y divide-slate-50">
                 {generatedStrategies.map((s, i) => {
                   let typePill = (
                     <span className="px-2 py-1 bg-ds-subtle text-ds-text-secondary rounded-ds-control text-ds-caption font-semibold border border-ds-border">
@@ -1673,7 +1673,7 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                   }
 
                   return (
-                    <tr
+                    <TR
                       key={i}
                       className="hover:bg-ds-subtle transition-colors"
                       onMouseEnter={() =>
@@ -1684,10 +1684,10 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                       }
                       onMouseLeave={() => setHoveredTimeRange(null)}
                     >
-                      <td className="px-6 py-4 font-semibold text-ds-text-primary whitespace-nowrap">
+                      <TD className="font-semibold text-ds-text-primary whitespace-nowrap">
                         {s.time}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      </TD>
+                      <TD className="whitespace-nowrap">
                         {visibleSeries.bess ? (
                           typePill
                         ) : (
@@ -1695,18 +1695,18 @@ const AlgorithmPredictionPage: React.FC<AlgorithmPredictionPageProps> = ({
                             平段待机
                           </span>
                         )}
-                      </td>
-                      <td className="px-6 py-4 font-semibold text-ds-text-primary whitespace-nowrap">
+                      </TD>
+                      <TD className="font-semibold text-ds-text-primary whitespace-nowrap">
                         {visibleSeries.bess ? s.action : "待机"}
-                      </td>
-                      <td className="px-6 py-4 text-ds-text-secondary leading-relaxed text-ds-secondary">
+                      </TD>
+                      <TD className="text-ds-text-secondary leading-relaxed text-ds-secondary">
                         {s.desc}
-                      </td>
-                    </tr>
+                      </TD>
+                    </TR>
                   );
                 })}
-              </tbody>
-            </table>
+              </TBody>
+            </Table>
           </div>
         </div>
       </div>
