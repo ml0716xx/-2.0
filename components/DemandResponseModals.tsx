@@ -1,4 +1,4 @@
-import { TBody, TD, TH, THead, TR, Table } from '../design-system/components';
+import { Button, Input, Select, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    需求响应 · 弹窗集合
    --------------------------------------------------------------------------
@@ -14,12 +14,6 @@ import { AlertTriangle, Info, FileText, Clock, CheckCircle2, RefreshCw } from 'l
 import { DrPlan, DrPlanType, VppInvitation, PLAN_STATUS_CLS, PLAN_TYPE_CLS } from './demandResponseData';
 import {
   DrModal,
-  BTN_PRIMARY,
-  BTN_SECONDARY,
-  BTN_DANGER,
-  INPUT,
-  INPUT_MONO,
-  SELECT,
   LABEL,
   Tag,
   displayTimeslot,
@@ -100,16 +94,16 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
   const footer = (
     <>
       {form.step === 2 && (
-        <button onClick={() => patch({ step: 1 })} className={BTN_SECONDARY}>
+        <Button onClick={() => patch({ step: 1 })} variant="tertiary">
           上一步
-        </button>
+        </Button>
       )}
-      <button onClick={onClose} className={BTN_SECONDARY}>
+      <Button onClick={onClose} variant="tertiary">
         取消
-      </button>
-      <button onClick={form.step === 1 ? onNext : onSave} className={BTN_PRIMARY}>
+      </Button>
+      <Button onClick={form.step === 1 ? onNext : onSave} variant="primary">
         {form.step === 1 ? '下一步' : '立即创建下发'}
-      </button>
+      </Button>
     </>
   );
 
@@ -161,13 +155,13 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               <label className={LABEL}>
                 <span className="text-ds-danger-text">*</span>计划名称
               </label>
-              <input
+              <Input
                 type="text"
                 value={form.name}
                 maxLength={8}
                 onChange={(e) => patch({ name: e.target.value })}
                 placeholder="8 位字，限中英文及数字"
-                className={INPUT}
+                
               />
             </div>
 
@@ -175,27 +169,27 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               <label className={LABEL}>
                 <span className="text-ds-danger-text">*</span>响应类型
               </label>
-              <select disabled className={SELECT + ' w-full bg-[var(--ds-bg-subtle)] text-[var(--ds-text-tertiary)] cursor-not-allowed'}>
+              <Select disabled className="w-full bg-[var(--ds-bg-subtle)] text-[var(--ds-text-tertiary)] cursor-not-allowed">
                 <option>约定需求响应</option>
-              </select>
+              </Select>
             </div>
 
             <div className="space-y-1.5">
               <label className={LABEL}>
                 <span className="text-ds-danger-text">*</span>邀约日期
               </label>
-              <input type="date" value={form.inviteDate} onChange={(e) => patch({ inviteDate: e.target.value })} className={INPUT + ' font-mono'} />
+              <Input type="date" value={form.inviteDate} onChange={(e) => patch({ inviteDate: e.target.value })} className="font-mono" />
             </div>
 
             <div className="space-y-1.5">
               <label className={LABEL}>
                 <span className="text-ds-danger-text">*</span>响应日期
               </label>
-              <input
+              <Input
                 type="date"
                 value={form.responseDate}
                 onChange={(e) => patch({ responseDate: e.target.value })}
-                className={INPUT + ' font-mono'}
+                className="font-mono"
               />
             </div>
 
@@ -210,18 +204,18 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
 
               <div className="flex items-center gap-2 bg-ds-surface rounded-ds-block border border-[var(--ds-border-subtle)] p-2">
                 <span className="text-ds-secondary text-[var(--ds-text-tertiary)] shrink-0">开始</span>
-                <input
+                <Input
                   type="time"
                   value={form.startTime}
                   onChange={(e) => patchTime({ startTime: e.target.value })}
-                  className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
+                  className="!w-32 shrink-0 font-mono text-center py-1.5"
                 />
                 <span className="text-ds-secondary text-[var(--ds-text-tertiary)] shrink-0">至</span>
-                <input
+                <Input
                   type="time"
                   value={form.endTime}
                   onChange={(e) => patchTime({ endTime: e.target.value })}
-                  className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
+                  className="!w-32 shrink-0 font-mono text-center py-1.5"
                 />
                 <span className="ml-auto text-ds-caption text-[var(--ds-primary-text)] font-mono font-semibold shrink-0">
                   {form.startTime && form.endTime && form.startTime < form.endTime
@@ -235,12 +229,12 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               <label className={LABEL}>
                 <span className="text-ds-danger-text">*</span>目标响应容量 (kW)
               </label>
-              <input
+              <Input
                 type="number"
                 value={form.capacity}
                 onChange={(e) => patch({ capacity: e.target.value })}
                 placeholder="请输入目标响应容量"
-                className={INPUT + ' font-mono font-semibold'}
+                className="font-mono font-semibold"
               />
             </div>
 
@@ -248,13 +242,13 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               <label className={LABEL}>
                 <span className="text-ds-danger-text">*</span>补贴价格 (元/kWh)
               </label>
-              <input
+              <Input
                 type="number"
                 step="0.01"
                 value={form.price}
                 onChange={(e) => patch({ price: e.target.value })}
                 placeholder="请输入补贴单价"
-                className={INPUT + ' font-mono'}
+                className="font-mono"
               />
             </div>
           </div>
@@ -331,9 +325,9 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
       className="!max-h-[94vh]"
       icon={<FileText className="w-4 h-4 text-[var(--ds-primary-text)]" />}
       footer={
-        <button onClick={onClose} className={BTN_PRIMARY}>
+        <Button onClick={onClose} variant="primary">
           我知道了
-        </button>
+        </Button>
       }
     >
       {/* 上：两张信息卡并排，行数相同（各 6 行），行高统一，分隔线逐行对齐；窄屏自动回到上下排 */}
@@ -458,15 +452,15 @@ export const VppActionModal: React.FC<VppActionProps> = ({
       icon={<CheckCircle2 className="w-4 h-4 text-[var(--ds-primary-text)]" />}
       footer={
         <>
-          <button onClick={onClose} className={BTN_SECONDARY}>
+          <Button onClick={onClose} variant="tertiary">
             取消
-          </button>
-          <button onClick={onReject} className={BTN_DANGER}>
+          </Button>
+          <Button onClick={onReject} variant="destructive">
             拒绝该邀约
-          </button>
-          <button onClick={onConfirm} className={BTN_PRIMARY}>
+          </Button>
+          <Button onClick={onConfirm} variant="primary">
             确认参与响应
-          </button>
+          </Button>
         </>
       }
     >
@@ -527,17 +521,11 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                     </TD>
                     <TD>
                       <div className="flex flex-col gap-1">
-                        <input
+                        <Input
                           type="number"
                           value={item.capacity}
                           onChange={(e) => setIntervals((prev) => prev.map((d) => (d.timeslot === item.timeslot ? { ...d, capacity: e.target.value } : d)))}
-                          className={
-                            INPUT_MONO +
-                            ' py-1.5 ' +
-                            (capOver
-                              ? 'border-rose-300 text-ds-danger-text bg-rose-50/30 focus:border-rose-500 focus:ring-rose-500/15'
-                              : '')
-                          }
+                          className={'font-mono font-semibold text-center' + (capOver ? ' !text-ds-danger-text' : '')}
                           placeholder="请输入报量"
                         />
                         <div className="flex justify-between px-0.5 text-ds-caption">
@@ -548,18 +536,12 @@ export const VppActionModal: React.FC<VppActionProps> = ({
                     </TD>
                     <TD>
                       <div className="flex flex-col gap-1">
-                        <input
+                        <Input
                           type="number"
                           step="0.01"
                           value={item.price}
                           onChange={(e) => setIntervals((prev) => prev.map((d) => (d.timeslot === item.timeslot ? { ...d, price: e.target.value } : d)))}
-                          className={
-                            INPUT_MONO +
-                            ' py-1.5 ' +
-                            (prcOver
-                              ? 'border-rose-300 text-ds-danger-text bg-rose-50/30 focus:border-rose-500 focus:ring-rose-500/15'
-                              : '')
-                          }
+                          className={'font-mono font-semibold text-center' + (prcOver ? ' !text-ds-danger-text' : '')}
                           placeholder="请输入报价"
                         />
                         <div className="flex justify-between px-0.5 text-ds-caption">
@@ -596,9 +578,9 @@ export const PeriodsModal: React.FC<{
     width="max-w-md"
     icon={<Clock className="w-4 h-4 text-[var(--ds-primary-text)]" />}
     footer={
-      <button onClick={onClose} className={BTN_PRIMARY}>
+      <Button onClick={onClose} variant="primary">
         关闭
-      </button>
+      </Button>
     }
   >
     <div className="space-y-4">

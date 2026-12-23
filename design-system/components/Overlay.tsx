@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { cx } from './shared';
+import { Button } from './Button';
 
 export interface DSModalProps {
   open: boolean;
@@ -81,14 +82,9 @@ export const Modal: React.FC<DSModalProps> = ({
                 {subtitle && <p className="ds-secondary mt-0.5">{subtitle}</p>}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="关闭"
-              className="p-1 rounded-ds-control text-ds-text-3 hover:bg-ds-hover hover:text-ds-text transition-colors cursor-pointer"
-            >
+            <Button variant="ghost" size="sm" iconOnly onClick={onClose} aria-label="关闭">
               <X className="w-4 h-4" />
-            </button>
+            </Button>
           </div>
         )}
         <div className="px-5 py-4 overflow-y-auto flex-1">{children}</div>
@@ -160,14 +156,9 @@ export const Drawer: React.FC<DSDrawerProps> = ({
             {title && <h3 className="ds-h2">{title}</h3>}
             {subtitle && <p className="ds-secondary mt-0.5">{subtitle}</p>}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="关闭"
-            className="p-1 rounded-ds-control text-ds-text-3 hover:bg-ds-hover hover:text-ds-text cursor-pointer"
-          >
+          <Button variant="ghost" size="sm" iconOnly onClick={onClose} aria-label="关闭">
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {footer && (
@@ -219,26 +210,22 @@ export const Dropdown: React.FC<DSDropdownProps> = ({ trigger, items, align = 'l
           )}
         >
           {items.map((item) => (
-            <button
+            <Button
               key={item.key}
-              type="button"
               role="menuitem"
+              variant="ghost"
               disabled={item.disabled}
+              className={cx(
+                '!w-full !justify-start !h-auto !px-2.5 !py-1.5',
+                item.danger ? 'text-ds-danger-text hover:!bg-ds-danger-soft' : 'text-ds-text'
+              )}
               onClick={() => {
                 item.onSelect();
                 setOpen(false);
               }}
-              className={cx(
-                'w-full text-left px-2.5 py-1.5 rounded-ds-control text-ds-body transition-colors cursor-pointer',
-                'focus:outline-none focus:ring-2 focus:ring-[var(--ds-focus-ring)]',
-                'disabled:opacity-45 disabled:cursor-not-allowed',
-                item.danger
-                  ? 'text-ds-danger-text hover:bg-ds-danger-soft'
-                  : 'text-ds-text hover:bg-ds-hover'
-              )}
             >
               {item.label}
-            </button>
+            </Button>
           ))}
         </div>
       )}

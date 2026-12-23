@@ -1,4 +1,4 @@
-import { Button, TBody, TD, TH, THead, TR, Table } from '../design-system/components';
+import { Button, DatePicker, Input, LinkButton, Select, TBody, TD, TDNum, TH, THead, TR, Table } from '../design-system/components';
 /* ==========================================================================
    需求响应 · 主页面
    --------------------------------------------------------------------------
@@ -37,13 +37,7 @@ import {
   DrToast,
   DrConfirm,
   Tag,
-  BTN_PRIMARY,
-  BTN_SECONDARY,
-  BTN_LINK,
-  INPUT,
-  SELECT,
   LABEL,
-  TD_NUM,
   ToastType,
   splitPeriods,
   isTimeOverlapping,
@@ -474,39 +468,39 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
         <>
           {/* 筛选条 */}
           <div className={`${SECTION_CARD} p-4 flex flex-wrap items-center gap-3 text-ds-secondary`}>
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[var(--ds-text-tertiary)] absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+            <div>
+              <Input
                 value={searchPlanName}
                 onChange={(e) => setSearchPlanName(e.target.value)}
                 placeholder="搜索计划名称"
-                className={INPUT + ' pl-8 w-52'}
+                prefix={<Search className="w-3.5 h-3.5" />}
+                wrapperClassName="w-52"
               />
             </div>
             <div className="flex items-center gap-1.5">
               <span className={LABEL}>响应日期</span>
-              <input type="date" value={searchDateStart} onChange={(e) => setSearchDateStart(e.target.value)} className={INPUT + ' w-36'} />
+              <DatePicker value={searchDateStart} onChange={(e) => setSearchDateStart(e.target.value)} className="w-36" />
               <span className="text-[#c7c7cc]">~</span>
-              <input type="date" value={searchDateEnd} onChange={(e) => setSearchDateEnd(e.target.value)} className={INPUT + ' w-36'} />
+              <DatePicker value={searchDateEnd} onChange={(e) => setSearchDateEnd(e.target.value)} className="w-36" />
             </div>
-            <button onClick={handleResetFilters} className={BTN_SECONDARY}>
+            <Button onClick={handleResetFilters} variant="tertiary">
               <RotateCcw className="w-3.5 h-3.5" />
               重置
-            </button>
+            </Button>
             <div className="ml-auto flex items-center gap-3">
               <span className="text-[var(--ds-text-tertiary)]">
                 共 <strong className="text-[var(--ds-text-primary)]">{filteredPlans.length}</strong> 条
               </span>
-              <button
+              <Button
                 onClick={() => {
                   setPlanForm(emptyPlanForm());
                   setShowPlanForm(true);
                 }}
-                className={BTN_PRIMARY}
+                variant="primary"
               >
                 <Plus className="w-3.5 h-3.5" />
                 新增计划
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -557,20 +551,20 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                           <TD className="min-w-[120px]">
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: plan.id, planName: plan.name, date: plan.responseDate, periods })} />
                           </TD>
-                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.targetCapacity.toFixed(2)}</TD>
-                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineAvgLoad.toFixed(2)}</TD>
-                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.baselineMaxLoad.toFixed(2)}</TD>
-                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.actualCapacity !== undefined ? plan.actualCapacity.toFixed(2) : '--'}</TD>
-                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.avgLoad !== undefined ? plan.avgLoad.toFixed(2) : '--'}</TD>
-                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</TD>
-                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</TD>
-                          <TD className={TD_NUM + ' font-semibold text-ds-warning-text'}>{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</TD>
-                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</TD>
-                          <TD className={TD + ' text-center'}>
+                          <TDNum className="font-semibold text-ds-primary-text">{plan.targetCapacity.toFixed(2)}</TDNum>
+                          <TDNum className="text-ds-text-2">{plan.baselineAvgLoad.toFixed(2)}</TDNum>
+                          <TDNum className="text-ds-text-2">{plan.baselineMaxLoad.toFixed(2)}</TDNum>
+                          <TDNum className="font-semibold text-ds-primary-text">{plan.actualCapacity !== undefined ? plan.actualCapacity.toFixed(2) : '--'}</TDNum>
+                          <TDNum className="text-ds-text-2">{plan.avgLoad !== undefined ? plan.avgLoad.toFixed(2) : '--'}</TDNum>
+                          <TDNum className="text-ds-text-2">{plan.maxLoad !== undefined ? plan.maxLoad.toFixed(2) : '--'}</TDNum>
+                          <TDNum className="font-semibold text-ds-primary-text">{plan.efficiency !== undefined ? plan.efficiency.toFixed(2) + ' %' : '--'}</TDNum>
+                          <TDNum className="font-semibold text-ds-warning-text">{plan.profit !== undefined ? '￥' + plan.profit.toFixed(2) : '--'}</TDNum>
+                          <TDNum className="font-semibold text-ds-primary-text">{plan.actualProfit !== undefined ? '￥' + plan.actualProfit.toFixed(2) : '--'}</TDNum>
+                          <TD className="text-center">
                             <div className="flex items-center justify-center gap-2">
-                              <button onClick={() => setPlanDetail(plan)} className={BTN_LINK}>
+                              <LinkButton onClick={() => setPlanDetail(plan)}>
                                 查看详情
-                              </button>
+                              </LinkButton>
                               <button
                                 onClick={() => handleDeletePlan(plan.id)}
                                 disabled={isVpp}
@@ -597,13 +591,13 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
           {/* 筛选条 */}
           <div className={`${SECTION_CARD} p-4 flex flex-wrap items-center gap-3 text-ds-secondary`}>
             <label className={LABEL}>状态筛选</label>
-            <select value={filterVppStatus} onChange={(e) => setFilterVppStatus(e.target.value)} className={SELECT}>
+            <Select value={filterVppStatus} onChange={(e) => setFilterVppStatus(e.target.value)}>
               {['全部', ...Object.values(VppStatus)].map((s) => (
                 <option key={s} value={s}>
                   {s}
                 </option>
               ))}
-            </select>
+            </Select>
             {!selectedSite.meterNo && (
               <span className="text-ds-caption text-ds-danger-text bg-ds-danger-soft border border-[var(--ds-danger-border)] px-2.5 py-1 rounded-ds-block">
                 该站点未维护电表户号，无法参与 VPP 调度
@@ -618,10 +612,10 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                   </>
                 )}
               </span>
-              <button onClick={handleResetAll} className={BTN_SECONDARY}>
+              <Button onClick={handleResetAll} variant="tertiary">
                 <RotateCcw className="w-3.5 h-3.5" />
                 重置邀约操作状态
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -663,16 +657,16 @@ const DemandResponsePage: React.FC<DemandResponsePageProps> = ({ siteName = DEFA
                           <TD className="min-w-[120px]">
                             <PeriodsCell periods={periods} onClick={() => setPeriodsToShow({ id: vpp.id, planName: vpp.planName, date: vpp.responseDate, periods })} />
                           </TD>
-                          <TD className={TD_NUM + ' font-semibold text-[var(--ds-primary-text)]'}>{vpp.targetCapacity.toFixed(2)}</TD>
-                          <TD className={TD_NUM + ' text-[var(--ds-text-secondary)]'}>￥{vpp.subsidyPrice.toFixed(2)}</TD>
-                          <TD className={TD_NUM + ' font-semibold text-ds-secondary-text'}>￥{vpp.refRevenue.toFixed(2)}</TD>
+                          <TDNum className="font-semibold text-ds-primary-text">{vpp.targetCapacity.toFixed(2)}</TDNum>
+                          <TDNum className="text-ds-text-2">￥{vpp.subsidyPrice.toFixed(2)}</TDNum>
+                          <TDNum className="font-semibold text-ds-secondary-text">￥{vpp.refRevenue.toFixed(2)}</TDNum>
                           <TD className={TD + ' text-center font-mono text-ds-caption text-[var(--ds-text-tertiary)]'}>{vpp.expiryTime}</TD>
-                          <TD className={TD + ' text-center'}>
+                          <TD className="text-center">
                             <Tag cls={VPP_STATUS_CLS[vpp.status]} pulse={vpp.status === VppStatus.PENDING_CONFIRM}>
                               {vpp.status}
                             </Tag>
                           </TD>
-                          <TD className={TD + ' text-center'}>
+                          <TD className="text-center">
                             {vpp.status === VppStatus.PENDING_CONFIRM ? (
                               <div className="flex items-center justify-center gap-1.5">
                                 <button

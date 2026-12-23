@@ -11,9 +11,8 @@ import React from 'react';
 import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
 import { Modal } from '../design-system/components/Overlay';
 import { Badge } from '../design-system/components/Feedback';
-import {
-  DS_CONTROL, DS_TH, DS_TD, DS_TD_NUM, DS_TABLE_HEAD, DS_TR, DS_TONE_CLS,
-} from '../design-system/components/shared';
+import { DS_TONE_CLS } from '../design-system/components/shared';
+import { Button } from '../design-system/components/Button';
 
 /* ------------------------------ 弹窗壳（复用公共 Modal） ------------------------------ */
 
@@ -53,27 +52,9 @@ export const DrModal: React.FC<ModalProps> = ({
   </Modal>
 );
 
-/* ------------------------------ 按钮样式常量（对齐公共 Button） ------------------------------ */
+/* ------------------------------ 表单标签（按钮/输入/表格一律用公共组件） ------------------------------ */
 
-export const BTN_PRIMARY = 'px-4 py-2 text-ds-secondary font-semibold text-ds-inverse bg-ds-primary hover:bg-ds-primary-hover rounded-ds-control shadow-ds-1 transition-colors cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none';
-export const BTN_SECONDARY = 'px-4 py-2 text-ds-secondary font-medium text-ds-text-2 bg-ds-surface hover:bg-ds-hover border border-ds-border-2 rounded-ds-control transition-colors cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none';
-export const BTN_DANGER = 'px-4 py-2 text-ds-secondary font-semibold text-ds-inverse bg-ds-danger hover:bg-ds-danger-hover rounded-ds-control shadow-ds-1 transition-colors cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none';
-export const BTN_LINK = 'text-ds-secondary text-ds-primary-text hover:underline font-medium cursor-pointer disabled:text-ds-disabled disabled:no-underline disabled:cursor-not-allowed';
-
-/* ------------------------------ 表单控件（对齐公共 Input / Select） ------------------------------ */
-
-export const INPUT = DS_CONTROL + ' w-full py-2';
-export const INPUT_MONO = INPUT + ' font-mono font-semibold text-center';
-export const SELECT = DS_CONTROL + ' w-full py-2 cursor-pointer';
 export const LABEL = 'text-ds-label text-ds-text-2 flex items-center gap-1';
-
-/* ------------------------------ 表格（对齐公共 Table） ------------------------------ */
-
-export const TH = DS_TH;
-export const TD = DS_TD;
-export const TD_NUM = DS_TD_NUM;
-export const TABLE_HEAD = DS_TABLE_HEAD;
-export const TABLE_ROW = DS_TR;
 
 /* ------------------------------ Tag（复用公共 Badge） ------------------------------ */
 
@@ -132,8 +113,8 @@ export const DrConfirm: React.FC<ConfirmBoxProps> = ({ title, message, confirmTe
     }
     footer={
       <>
-        <button onClick={onCancel} className={BTN_SECONDARY}>取消</button>
-        <button onClick={onConfirm} className={danger ? BTN_DANGER : BTN_PRIMARY}>{confirmText}</button>
+        <Button variant="tertiary" onClick={onCancel}>取消</Button>
+        <Button variant={danger ? "destructive" : "primary"} onClick={onConfirm}>{confirmText}</Button>
       </>
     }
   >
