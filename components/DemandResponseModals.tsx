@@ -9,7 +9,7 @@
    ========================================================================== */
 
 import React, { useMemo } from 'react';
-import { AlertTriangle, Info, FileText, Clock, CheckCircle2, Plus, RefreshCw } from 'lucide-react';
+import { AlertTriangle, Info, FileText, Clock, CheckCircle2, Plus, RefreshCw, X } from 'lucide-react';
 import { DrPlan, DrPlanType, VppInvitation, PLAN_TYPE_CLS } from './demandResponseData';
 import {
   DrModal,
@@ -108,9 +108,9 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
   );
 
   return (
-    <DrModal title="新增约定式削峰需求响应计划" onClose={onClose} width="max-w-3xl" footer={footer}>
+    <DrModal title="新增约定式削峰需求响应计划" onClose={onClose} width="max-w-3xl" className="!max-h-[94vh]" footer={footer}>
       {/* 步骤指示器 */}
-      <div className="flex items-center justify-center gap-0 py-3 mb-5">
+      <div className="flex items-center justify-center gap-0 py-1 mb-4">
         {[
           { n: 1, label: '基本信息' },
           { n: 2, label: '调度参数预览' },
@@ -142,7 +142,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
       )}
 
       {form.step === 1 ? (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {form.error && (
             <div className="px-3 py-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -150,7 +150,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <div className="space-y-1.5">
               <label className={LABEL}>
                 <span className="text-rose-500">*</span>计划名称
@@ -169,7 +169,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               <label className={LABEL}>
                 <span className="text-rose-500">*</span>响应类型
               </label>
-              <select disabled className={SELECT + ' bg-[#fafafa] text-[#8e8e93] cursor-not-allowed'}>
+              <select disabled className={SELECT + ' w-full bg-[#fafafa] text-[#8e8e93] cursor-not-allowed'}>
                 <option>约定需求响应</option>
               </select>
             </div>
@@ -194,7 +194,7 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
             </div>
 
             {/* 时段列表 */}
-            <div className="col-span-2 rounded-lg border border-[#e8e8e8] bg-[#fafafa] p-3 space-y-2">
+            <div className="col-span-2 rounded-lg border border-[#e8e8e8] bg-[#fafafa] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <label className={LABEL}>
                   <span className="text-rose-500">*</span>响应时段列表
@@ -204,43 +204,43 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               </div>
 
               <div className="flex items-center gap-2 bg-white rounded-lg border border-[#e8e8e8] p-2">
-                <span className="text-xs text-[#8e8e93]">开始</span>
+                <span className="text-xs text-[#8e8e93] shrink-0">开始</span>
                 <input
                   type="time"
                   value={form.startTime}
                   onChange={(e) => patch({ startTime: e.target.value })}
-                  className={INPUT + ' font-mono text-center w-28 py-1.5'}
+                  className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
                 />
-                <span className="text-xs text-[#8e8e93]">结束</span>
+                <span className="text-xs text-[#8e8e93] shrink-0">结束</span>
                 <input
                   type="time"
                   value={form.endTime}
                   onChange={(e) => patch({ endTime: e.target.value })}
-                  className={INPUT + ' font-mono text-center w-28 py-1.5'}
+                  className={INPUT + ' !w-32 shrink-0 font-mono text-center py-1.5'}
                 />
-                <button onClick={onAddPeriod} className={BTN_PRIMARY + ' ml-auto py-1.5'}>
+                <button onClick={onAddPeriod} className={BTN_PRIMARY + ' ml-auto py-1.5 shrink-0 self-center'}>
                   <Plus className="w-3.5 h-3.5" />
                   添加时段
                 </button>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 min-h-[40px] bg-white rounded-lg border border-[#e8e8e8] p-2">
+              <div className="flex flex-wrap gap-1.5 min-h-[34px] bg-white rounded-lg border border-[#e8e8e8] px-2 py-1.5">
                 {form.periods.length === 0 ? (
                   <span className="text-[11px] text-[#8e8e93] italic self-center pl-1">暂无时段，请于上方选择并点击「添加时段」</span>
                 ) : (
                   form.periods.map((p, i) => (
                     <span
                       key={`${p}-${i}`}
-                      className="flex items-center gap-1 bg-[#e9f8f0] border border-[#b8e6d2] text-[#00B578] font-mono font-bold px-2 py-0.5 rounded-md text-[11px]"
+                      className="inline-flex items-center gap-1 bg-[#e9f8f0] border border-[#b8e6d2] text-[#00B578] font-mono font-bold pl-2 pr-1 py-0.5 rounded-md text-[11px]"
                     >
                       <span>{p}</span>
                       <button
                         type="button"
                         onClick={() => onRemovePeriod(i)}
-                        className="text-[#00B578] hover:text-rose-600 cursor-pointer"
-                        title="移除"
+                        className="inline-flex items-center justify-center w-4 h-4 rounded hover:bg-rose-50 text-[#00B578] hover:text-rose-600 transition-colors cursor-pointer"
+                        title="移除该时段"
                       >
-                        ×
+                        <X className="w-3 h-3" />
                       </button>
                     </span>
                   ))
@@ -293,12 +293,12 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
           {/* 编制明细预览 */}
           <div className="rounded-xl border border-[#e8e8e8] overflow-hidden">
             <div className="px-4 py-3 bg-[#fafafa] border-b border-[#e8e8e8] text-xs font-bold text-[#1d1d1f]">编制明细预览</div>
-            <div className="p-4 grid grid-cols-2 gap-y-3 gap-x-6 text-xs">
+            <div className="p-4 grid grid-cols-2 gap-x-6 text-xs">
               <Row label="计划名称" value={<span className="font-bold">{form.name}</span>} />
               <Row label="响应日期" value={<span className="font-mono">{form.responseDate}</span>} />
-              <div className="col-span-2 flex justify-between items-start border-b border-[#f2f2f7] pb-2">
-                <span className="text-[#8e8e93]">响应时间段（{form.periods.length} 个）</span>
-                <div className="flex flex-wrap gap-1 justify-end max-w-[420px]">
+              <div className="col-span-2 flex justify-between items-start gap-4 border-b border-[#f2f2f7] py-2">
+                <span className="text-[#8e8e93] shrink-0">响应时间段（{form.periods.length} 个）</span>
+                <div className="flex flex-wrap gap-1 justify-end min-w-0">
                   {form.periods.map((p, i) => (
                     <span key={i} className="bg-[#e9f8f0] border border-[#b8e6d2] text-[#00B578] font-mono font-bold px-2 py-0.5 rounded-md text-[10px]">
                       {p}
@@ -308,9 +308,9 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
               </div>
               <Row label="目标削峰负荷" value={<span className="font-mono font-bold text-[#00B578]">{form.capacity} kW</span>} />
               <Row label="目标执行宿主" value={<span>{siteName}</span>} />
-              <div className="col-span-2 flex justify-between border-b border-[#f2f2f7] pb-2">
-                <span className="text-[#8e8e93]">补贴单价 / 预估参考收益</span>
-                <span className="font-bold text-amber-700">
+              <div className="col-span-2 flex justify-between items-center gap-4 border-b border-[#f2f2f7] py-2">
+                <span className="text-[#8e8e93] shrink-0">补贴单价 / 预估参考收益</span>
+                <span className="font-bold text-amber-700 whitespace-nowrap">
                   ￥{parseFloat(form.price || '0').toFixed(2)} 元/kWh
                   <span className="text-[10px] text-[#8e8e93] font-normal ml-2">预计得 ￥{estRevenue.toFixed(2)}</span>
                 </span>
@@ -323,10 +323,12 @@ export const PlanFormModal: React.FC<PlanFormProps> = ({
   );
 };
 
-const Row: React.FC<{ label: string; value: React.ReactNode }> = ({ label, value }) => (
-  <div className="flex justify-between border-b border-[#f2f2f7] pb-2">
-    <span className="text-[#8e8e93]">{label}</span>
-    {value}
+const Row: React.FC<{ label: string; value: React.ReactNode; title?: string }> = ({ label, value, title }) => (
+  <div className="flex justify-between items-center gap-3 border-b border-[#f2f2f7] h-[28px] leading-5">
+    <span className="text-[#8e8e93] shrink-0">{label}</span>
+    <span className="min-w-0 text-right truncate" title={title}>
+      {value}
+    </span>
   </div>
 );
 
@@ -342,6 +344,8 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
     <DrModal
       title="需求响应计划详情 & 负荷核算曲线"
       onClose={onClose}
+      width="max-w-4xl"
+      className="!max-h-[94vh]"
       icon={<FileText className="w-4 h-4 text-[#00B578]" />}
       footer={
         <button onClick={onClose} className={BTN_PRIMARY}>
@@ -349,17 +353,18 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
         </button>
       }
     >
-      <div className="grid grid-cols-2 gap-4">
-        <div className="rounded-xl bg-[#fafafa] border border-[#e8e8e8] p-3.5 space-y-2.5">
-          <h4 className="text-xs font-bold text-[#1d1d1f] border-b border-[#e8e8e8] pb-2">计划明细规格</h4>
-          <Row label="计划名称" value={<span className="font-bold">{plan.name}</span>} />
+      {/* 上：两张信息卡并排，行数相同（各 5 行），行高统一，分隔线逐行对齐；窄屏自动回到上下排 */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+        <div className="rounded-xl bg-[#fafafa] border border-[#e8e8e8] px-3.5 pt-2.5 pb-1">
+          <h4 className="text-xs font-bold text-[#1d1d1f] border-b border-[#e8e8e8] pb-1.5 leading-5">计划明细规格</h4>
+          <Row label="计划名称" title={plan.name} value={<span className="font-bold">{plan.name}</span>} />
           <Row label="计划形式" value={<Tag cls={PLAN_TYPE_CLS[plan.type]}>{plan.type}</Tag>} />
           <Row label="响应日期" value={<span className="font-mono">{plan.responseDate}</span>} />
-          <div className="flex justify-between items-start gap-2">
-            <span className="text-[#8e8e93]">响应时段</span>
-            <div className="flex flex-wrap gap-1 justify-end max-w-[200px]">
+          <div className="flex justify-between items-center gap-3 border-b border-[#f2f2f7] h-[28px] leading-5" title={periods.join('、')}>
+            <span className="text-[#8e8e93] shrink-0">响应时段</span>
+            <div className="flex gap-1 justify-end min-w-0 overflow-x-auto">
               {periods.map((p, i) => (
-                <span key={i} className="bg-white border border-[#e8e8e8] text-[#595959] px-1.5 py-0.5 rounded text-[10px] font-mono font-bold">
+                <span key={i} className="bg-white border border-[#e8e8e8] text-[#595959] px-1.5 py-0.5 rounded text-[10px] font-mono font-bold whitespace-nowrap shrink-0">
                   {p}
                 </span>
               ))}
@@ -368,8 +373,8 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
           <Row label="目标削减负荷" value={<span className="font-mono font-bold text-[#00B578]">{plan.targetCapacity} kW</span>} />
         </div>
 
-        <div className="rounded-xl bg-[#fafafa] border border-[#e8e8e8] p-3.5 space-y-2.5">
-          <h4 className="text-xs font-bold text-[#1d1d1f] border-b border-[#e8e8e8] pb-2">执行结果核算</h4>
+        <div className="rounded-xl bg-[#fafafa] border border-[#e8e8e8] px-3.5 pt-2.5 pb-1">
+          <h4 className="text-xs font-bold text-[#1d1d1f] border-b border-[#e8e8e8] pb-1.5 leading-5">执行结果核算</h4>
           <Row label="基线平均负荷" value={<span className="font-mono">{plan.baselineAvgLoad ? `${plan.baselineAvgLoad} kW` : '--'}</span>} />
           <Row label="实际响应负荷" value={<span className="font-mono font-bold text-[#00B578]">{plan.actualCapacity ? `${plan.actualCapacity} kW` : '--'}</span>} />
           <Row label="响应效率" value={<span className="font-mono font-bold text-indigo-600">{plan.efficiency ? `${plan.efficiency.toFixed(1)}%` : '--'}</span>} />
@@ -378,46 +383,46 @@ export const PlanDetailModal: React.FC<{ plan: DrPlan; onClose: () => void }> = 
         </div>
       </div>
 
-      {/* 负荷曲线 */}
-      <div className="mt-5 space-y-2">
-        <span className="text-xs font-bold text-[#1d1d1f]">负荷调度及基线对比曲线（15 分钟粒度）</span>
-        <div className="rounded-xl border border-[#e8e8e8] bg-white p-4">
-          <div className="flex items-center gap-4 mb-3 text-[10px] text-[#6e6e73]">
-            <span className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-slate-400 inline-block rounded" />
-              基线负荷曲线
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-[#00B578] inline-block rounded" />
-              实际调频负荷
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-3 border-t border-dashed border-rose-400 inline-block" />
-              响应目标电网峰值
-            </span>
-            {isPending && <span className="text-amber-600 font-bold ml-auto animate-pulse">「预估曲线：待次日执行统计」</span>}
-          </div>
-
-          {/* 用当前原型的浅色底替代源项目的深色底 */}
-          <svg viewBox="0 0 500 150" className="w-full h-36">
-            {[20, 60, 100, 130].map((y) => (
-              <line key={y} x1="40" y1={y} x2="480" y2={y} stroke="#e8e8e8" strokeWidth="1" />
-            ))}
-            <line x1="240" y1="100" x2="340" y2="100" stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="3,3" />
-            <path d="M 40 110 Q 100 80 150 70 T 250 50 T 320 60 T 400 90 T 480 120" fill="none" stroke="#94a3b8" strokeWidth="2" />
-            <path d="M 40 110 Q 100 81 150 72 T 240 76 L 250 110 L 330 110 L 340 74 T 400 91 T 480 121" fill="none" stroke="#00B578" strokeWidth="2.5" />
-
-            <text x="40" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">00:00</text>
-            <text x="140" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">08:00</text>
-            <text x="240" y="145" fill="#00B578" fontSize="8" textAnchor="middle" fontWeight="bold">14:00 (开始)</text>
-            <text x="340" y="145" fill="#00B578" fontSize="8" textAnchor="middle" fontWeight="bold">16:00 (结束)</text>
-            <text x="430" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">20:00</text>
-            <text x="480" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">24:00</text>
-            <text x="32" y="24" fill="#8e8e93" fontSize="8" textAnchor="end">500kW</text>
-            <text x="32" y="64" fill="#8e8e93" fontSize="8" textAnchor="end">300kW</text>
-            <text x="32" y="104" fill="#8e8e93" fontSize="8" textAnchor="end">100kW</text>
-          </svg>
+      {/* 下：负荷曲线，横跨全宽 */}
+      <div className="mt-4 rounded-xl border border-[#e8e8e8] bg-white px-4 pt-2.5 pb-1.5">
+        <div className="flex items-center justify-between gap-3 flex-wrap mb-1">
+          <span className="text-xs font-bold text-[#1d1d1f]">负荷调度及基线对比曲线（15 分钟粒度）</span>
+          {isPending && <span className="text-[10px] text-amber-600 font-bold animate-pulse">「预估曲线：待次日执行统计」</span>}
         </div>
+        <div className="flex items-center gap-4 mb-1 text-[10px] text-[#6e6e73]">
+          <span className="flex items-center gap-1.5">
+            <span className="w-3 h-0.5 bg-slate-400 inline-block rounded" />
+            基线负荷曲线
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-3 h-0.5 bg-[#00B578] inline-block rounded" />
+            实际调频负荷
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-3 border-t border-dashed border-rose-400 inline-block" />
+            响应目标电网峰值
+          </span>
+        </div>
+
+        {/* 用当前原型的浅色底替代源项目的深色底。按宽度等比缩放，不拉伸 */}
+        <svg viewBox="0 12 500 138" className="w-full h-auto max-h-[150px] mx-auto">
+          {[20, 60, 100].map((y) => (
+            <line key={y} x1="40" y1={y} x2="480" y2={y} stroke="#e8e8e8" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          ))}
+          <line x1="240" y1="100" x2="340" y2="100" stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="3,3" vectorEffect="non-scaling-stroke" />
+          <path d="M 40 110 Q 100 80 150 70 T 250 50 T 320 60 T 400 90 T 480 120" fill="none" stroke="#94a3b8" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          <path d="M 40 110 Q 100 81 150 72 T 240 76 L 250 110 L 330 110 L 340 74 T 400 91 T 480 121" fill="none" stroke="#00B578" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+
+          <text x="40" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">00:00</text>
+          <text x="140" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">08:00</text>
+          <text x="240" y="145" fill="#00B578" fontSize="8" textAnchor="middle" fontWeight="bold">14:00 (开始)</text>
+          <text x="340" y="145" fill="#00B578" fontSize="8" textAnchor="middle" fontWeight="bold">16:00 (结束)</text>
+          <text x="430" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">20:00</text>
+          <text x="480" y="145" fill="#8e8e93" fontSize="8" textAnchor="middle">24:00</text>
+          <text x="32" y="24" fill="#8e8e93" fontSize="8" textAnchor="end">500kW</text>
+          <text x="32" y="64" fill="#8e8e93" fontSize="8" textAnchor="end">300kW</text>
+          <text x="32" y="104" fill="#8e8e93" fontSize="8" textAnchor="end">100kW</text>
+        </svg>
       </div>
     </DrModal>
   );

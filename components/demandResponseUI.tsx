@@ -21,9 +21,11 @@ interface ModalProps {
   footer?: React.ReactNode;
   /** 头部图标，默认不显示 */
   icon?: React.ReactNode;
+  /** 追加到弹窗外壳的类名，例如需要更高的弹窗时传 max-h-[92vh] */
+  className?: string;
 }
 
-export const DrModal: React.FC<ModalProps> = ({ title, subtitle, onClose, width = 'max-w-2xl', children, footer, icon }) => {
+export const DrModal: React.FC<ModalProps> = ({ title, subtitle, onClose, width = 'max-w-2xl', children, footer, icon, className }) => {
   // Esc 关闭
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,7 +38,7 @@ export const DrModal: React.FC<ModalProps> = ({ title, subtitle, onClose, width 
   return (
     <div className="fixed inset-0 z-[80] bg-slate-900/50 flex items-center justify-center p-4" onClick={onClose}>
       <div
-        className={`bg-white rounded-2xl shadow-2xl ${width} w-full max-h-[88vh] flex flex-col overflow-hidden`}
+        className={`bg-white rounded-2xl shadow-2xl ${width} w-full max-h-[88vh] flex flex-col overflow-hidden ${className ?? ''}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-4 border-b border-[#e8e8e8] flex items-start justify-between gap-3 shrink-0">
