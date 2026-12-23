@@ -1,181 +1,291 @@
 /* ==========================================================================
-   电价配置 · 数据层
+   电价配置 · 数据层（对齐生产口径）
    --------------------------------------------------------------------------
-   对齐生产口径：
-     · 分时类型固定 5 档：尖峰 / 高峰 / 平段 / 低谷 / 深谷
-     · 每套电价按「生效日期」存一版 24 小时逐小时配置（0 点 ~ 23 点，共 24 格）
-     · 图表与右侧「当前电价详情」均按所选日期取对应版本，逐小时阶梯展示
+   · 分时类型 5 档：尖峰 / 高峰 / 平段 / 低谷 / 深谷
+   · 每个版本按「适用日期区间」管理（startDate ~ endDate），24 小时分时 + 五档电价
+   · 趋势曲线为 15 分钟粒度（96 点）：实际结算电价（绿实线） / 预测结算电价（蓝虚线）
    ========================================================================== */
 
 export type TouType = '尖峰' | '高峰' | '平段' | '低谷' | '深谷';
 
 export const TOU_TYPES: TouType[] = ['尖峰', '高峰', '平段', '低谷', '深谷'];
 
-/** 分时类型配色：与收益报表 / 充电桩监控的分时口径保持一致 */
+/** 分时类型徽标配色（与收益报表 / 充电桩监控分时口径一致） */
 export const TOU_TYPE_CLS: Record<TouType, string> = {
   尖峰: 'bg-ds-danger-soft text-ds-danger-text border-[var(--ds-danger-border)]',
   高峰: 'bg-ds-warning-soft text-ds-warning-text border-[var(--ds-warning-border)]',
-  平段: 'bg-ds-info-soft text-ds-info-text border-[var(--ds-info-border)]',
-  低谷: 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] border-[var(--ds-primary-border)]',
+  平段: 'bg-[var(--ds-primary-soft)] text-ds-primary-text border-[var(--ds-primary-border)]',
+  低谷: 'bg-ds-info-soft text-ds-info-text border-[var(--ds-info-border)]',
   深谷: 'bg-ds-secondary-soft text-ds-secondary-text border-[var(--ds-secondary-border)]',
 };
 
-/** 分时类型在 24 小时网格里的底色（用于选区可视化，比 Tag 更浅） */
-export const TOU_CELL_CLS: Record<TouType, string> = {
-  尖峰: 'bg-ds-danger-soft',
-  高峰: 'bg-ds-warning-soft',
-  平段: 'bg-ds-info-soft',
-  低谷: 'bg-[var(--ds-primary-soft)]',
-  深谷: 'bg-ds-secondary-soft',
-};
-
 export interface TouVersion {
-  /** 生效日期 YYYY-MM-DD */
-  effectDate: string;
-  /** 24 格，下标 = 小时，值为该小时的分时类型 */
+  id: string;
+  /** 适用日期区间（含首尾） */
+  startDate: string;
+  endDate: string;
+  /** 24 小时分时，下标 = 小时 */
   hours: TouType[];
-  /** 各档电价 元/kWh */
+  /** 五档电价 元/kWh */
   prices: Record<TouType, number>;
-  /** 最后修改时间 */
   updatedAt: string;
 }
 
-export interface TouStat {
-  label: string;
-  timeRange: string;
+export interface TouRow {
+  type: TouType;
+  /** 如 07:00~09:00、19:00~21:00 */
+  ranges: string;
   price: number;
 }
 
-/** 合并后的连续时段 */
-export interface TouSegment {
-  type: TouType;
-  from: number;
-  to: number;
-}
+/* ------------------------------ 构造工具 ------------------------------ */
 
-/* ---------------------------- 种子数据 ---------------------------- */
-
-/** 生产示例：2026-12-01 ~ 12-31 生效版本 */
-export const SEED_HOURS_1201: TouType[] = [
-  // 0-7 低谷
-  '低谷', '低谷', '低谷', '低谷', '低谷', '低谷', '低谷', '低谷',
-  // 8-9 平段，10-11 高峰
-  '平段', '平段', '高峰', '高峰',
-  // 12-18 尖峰
-  '尖峰', '尖峰', '尖峰', '尖峰', '尖峰', '尖峰', '尖峰',
-  // 19-22 高峰，23 低谷
-  '高峰', '高峰', '高峰', '高峰', '低谷',
-];
-
-/** 生产示例：2026-11-01 ~ 11-30 生效版本 */
-export const SEED_HOURS_1101: TouType[] = [
-  '低谷', '低谷', '低谷', '低谷', '低谷', '低谷', '低谷', '低谷',
-  '平段', '平段', '平段', '平段',
-  '高峰', '高峰', '高峰', '高峰', '高峰', '高峰', '高峰',
-  '尖峰', '尖峰', '尖峰', '尖峰',
-  '低谷',
-];
-
-/** 生产示例：2026-07-01 ~ 07-31 生效版本（含深谷） */
-export const SEED_HOURS_0701: TouType[] = [
-  '低谷', '低谷', '低谷', '低谷', '低谷', '低谷',
-  '深谷', '深谷',
-  '平段', '平段', '平段', '平段',
-  '尖峰', '尖峰', '尖峰', '尖峰',
-  '平段', '平段',
-  '高峰', '高峰', '高峰', '高峰', '高峰',
-  '低谷',
-];
-
-export const INITIAL_TOU_VERSIONS: TouVersion[] = [
-  {
-    effectDate: '2026-12-01',
-    hours: SEED_HOURS_1201,
-    prices: { 尖峰: 1.1868, 高峰: 1.0423, 平段: 0.6661, 低谷: 0.3234, 深谷: 0.2207 },
-    updatedAt: '2026-11-30 23:00:42',
-  },
-  {
-    effectDate: '2026-11-01',
-    hours: SEED_HOURS_1101,
-    prices: { 尖峰: 1.1964, 高峰: 1.0511, 平段: 0.6711, 低谷: 0.3255, 深谷: 0.2235 },
-    updatedAt: '2026-10-31 23:00:04',
-  },
-  {
-    effectDate: '2026-07-01',
-    hours: SEED_HOURS_0701,
-    prices: { 尖峰: 1.2126, 高峰: 1.0584, 平段: 0.6801, 低谷: 0.3298, 深谷: 0.2296 },
-    updatedAt: '2026-06-30 22:00:00',
-  },
-];
-
-/* ---------------------------- 工具函数 ---------------------------- */
-
-const pad2 = (n: number) => String(n).padStart(2, '0');
-
-const fmtHour = (h: number) => `${pad2(h)}:00`;
-
-/** 按生效日期倒序：最新版本在最前 */
-export const sortVersionsDesc = (list: TouVersion[]) =>
-  [...list].sort((a, b) => (a.effectDate < b.effectDate ? 1 : a.effectDate > b.effectDate ? -1 : 0));
-
-/**
- * 取某天生效的电价版本：生效日期 <= 当天，且取其中最近的一版。
- * 早于最早一版生效日期时返回 null（当天没有电价数据）。
- */
-export const versionForDate = (versions: TouVersion[], date: string): TouVersion | null => {
-  if (!date) return null;
-  const hit = sortVersionsDesc(versions).find((v) => v.effectDate <= date);
-  return hit ?? null;
-};
-
-/** 把 24 格连续同类型的小时合并成时段段 */
-export const mergeHours = (hours: TouType[]): TouSegment[] => {
-  const out: TouSegment[] = [];
-  hours.forEach((t, h) => {
-    const last = out[out.length - 1];
-    if (last && last.type === t) last.to = h + 1;
-    else out.push({ type: t, from: h, to: h + 1 });
-  });
+/** 用「[起, 止, 类型]」段落构造 24 小时分时表，保证长度恒为 24 */
+const seg = (list: Array<[number, number, TouType]>): TouType[] => {
+  const out: TouType[] = Array(24).fill('平段');
+  for (const [from, to, t] of list) {
+    for (let h = from; h < to; h += 1) out[h] = t;
+  }
   return out;
 };
 
-/** 时段范围文案，如 08:00-10:00 */
-export const rangeText = (from: number, to: number) => `${fmtHour(from)}-${fmtHour(to)}`;
+const fmtHour = (h: number) => `${String(h).padStart(2, '0')}:00`;
 
-/** 某分时类型在当天出现的时段范围（多段用「、」拼接），未出现返回 -- */
-export const typeRanges = (hours: TouType[], type: TouType) => {
-  const mine = mergeHours(hours).filter((s) => s.type === type);
-  return mine.length ? mine.map((s) => rangeText(s.from, s.to)).join('、') : '--';
+/** 某分时类型在 24 小时里的时段文案，多段用「、」连接，如 07:00~09:00、19:00~21:00 */
+export const typeRangesText = (hours: TouType[], type: TouType): string => {
+  const segs: Array<[number, number]> = [];
+  hours.forEach((t, h) => {
+    if (t !== type) return;
+    const last = segs[segs.length - 1];
+    if (last && last[1] === h) last[1] = h + 1;
+    else segs.push([h, h + 1]);
+  });
+  return segs.map(([a, b]) => `${fmtHour(a)}~${fmtHour(b)}`).join('、');
 };
 
-/** 图表点：每小时两个点（起/止），形成标准阶梯 */
-export interface PricePoint {
-  /** 0~24，直接当数值型 X 轴 */
-  hour: number;
-  price: number;
-  touType: TouType;
+/** 把 24 小时拆成表格行：固定顺序 尖峰→高峰→平段→低谷→深谷，只保留出现过的类型 */
+export const buildRows = (v: TouVersion): TouRow[] =>
+  TOU_TYPES.filter((t) => v.hours.includes(t)).map((t) => ({
+    type: t,
+    ranges: typeRangesText(v.hours, t),
+    price: v.prices[t],
+  }));
+
+/* ------------------------------ 种子数据 ------------------------------ */
+
+export const INITIAL_TOU_VERSIONS: TouVersion[] = [
+  {
+    id: 'tou_2026_12',
+    startDate: '2026-12-01',
+    endDate: '2026-12-31',
+    hours: seg([
+      [0, 2, '平段'],
+      [2, 6, '低谷'],
+      [6, 7, '平段'],
+      [7, 9, '高峰'],
+      [9, 10, '平段'],
+      [10, 11, '低谷'],
+      [11, 14, '深谷'],
+      [14, 15, '低谷'],
+      [15, 16, '平段'],
+      [16, 19, '尖峰'],
+      [19, 21, '高峰'],
+      [21, 24, '平段'],
+    ]),
+    prices: { 尖峰: 1.1969, 高峰: 1.0429, 平段: 0.6831, 低谷: 0.3234, 深谷: 0.2207 },
+    updatedAt: '2026-11-30 23:00:42',
+  },
+  {
+    id: 'tou_2026_11',
+    startDate: '2026-11-01',
+    endDate: '2026-11-30',
+    hours: seg([
+      [0, 9, '平段'],
+      [9, 11, '低谷'],
+      [11, 14, '深谷'],
+      [14, 15, '低谷'],
+      [15, 16, '平段'],
+      [16, 17, '高峰'],
+      [17, 20, '尖峰'],
+      [20, 22, '高峰'],
+      [22, 24, '平段'],
+    ]),
+    prices: { 尖峰: 1.1264, 高峰: 0.984, 平段: 0.6511, 低谷: 0.3186, 深谷: 0.2235 },
+    updatedAt: '2026-10-31 23:00:44',
+  },
+  {
+    id: 'tou_2026_07',
+    startDate: '2026-07-01',
+    endDate: '2026-07-31',
+    hours: seg([
+      [0, 9, '平段'],
+      [9, 11, '低谷'],
+      [11, 14, '深谷'],
+      [14, 15, '低谷'],
+      [15, 16, '平段'],
+      [16, 17, '高峰'],
+      [17, 20, '尖峰'],
+      [20, 22, '高峰'],
+      [22, 24, '平段'],
+    ]),
+    prices: { 尖峰: 1.0736, 高峰: 0.942, 平段: 0.621, 低谷: 0.304, 深谷: 0.208 },
+    updatedAt: '2026-06-30 23:00:00',
+  },
+];
+
+/* ------------------------------ 查询 ------------------------------ */
+
+/** 按起始日期倒序 */
+export const sortVersionsDesc = (list: TouVersion[]) =>
+  [...list].sort((a, b) => (a.startDate < b.startDate ? 1 : a.startDate > b.startDate ? -1 : 0));
+
+/** 某天生效的版本：startDate <= 当天 <= endDate */
+export const versionForDate = (versions: TouVersion[], date: string): TouVersion | null =>
+  versions.find((v) => v.startDate <= date && date <= v.endDate) ?? null;
+
+/* ------------------------------ 趋势曲线（15 分钟粒度） ------------------------------ */
+
+export interface PriceCurvePoint {
+  /** 0~95，15 分钟一格 */
+  i: number;
+  /** HH:MM */
+  time: string;
+  actual: number;
+  forecast: number;
 }
 
-/** 生成 24 小时电价阶梯曲线 */
-export const buildPriceStep = (version: TouVersion | null): PricePoint[] => {
-  const pts: PricePoint[] = [];
-  if (!version) return pts;
-  for (let h = 0; h < 24; h += 1) {
-    const t = version.hours[h];
-    pts.push({ hour: h, price: version.prices[t], touType: t });
-    pts.push({ hour: h + 1, price: version.prices[t], touType: t });
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+/** 槽位 → HH:MM */
+export const slotTime = (i: number) => `${pad2(Math.floor(i / 4))}:${pad2((i % 4) * 15)}`;
+
+/** 槽位 → 15:15-15:30 这样的时段文案（结束可到 24:00） */
+export const slotRangeText = (i: number) => `${slotTime(i)}-${slotTime(i + 1)}`;
+
+/** 线性插值锚点表：[[小时, 价格], ...] */
+const interp = (anchors: Array<[number, number]>, hour: number): number => {
+  for (let k = 1; k < anchors.length; k += 1) {
+    const [h0, p0] = anchors[k - 1];
+    const [h1, p1] = anchors[k];
+    if (hour <= h1) return p0 + ((p1 - p0) * (hour - h0)) / (h1 - h0 || 1);
   }
-  return pts;
+  return anchors[anchors.length - 1][1];
 };
 
-/** 取某小时的分时类型 */
-export const touAt = (version: TouVersion, hour: number): TouType => version.hours[hour] ?? '平段';
+/** 电网购电 · 市场化电价曲线锚点（元/kWh） */
+const MARKET_ANCHORS: Array<[number, number]> = [
+  [0, 0.37], [2, 0.36], [4, 0.42], [6, 0.5], [7, 0.5], [8, 0.53], [9, 0.52], [10, 0.48],
+  [11, 0.4], [12, 0.34], [13, 0.37], [14, 0.4], [15, 0.62], [16, 0.8], [16.5, 0.86],
+  [17, 0.62], [18, 0.52], [19, 0.5], [20, 0.47], [21, 0.45], [22, 0.41], [24, 0.39],
+];
 
-/* ---------------------------- 校验 ---------------------------- */
+/** 光伏售电 · 预测电价曲线锚点 */
+const PV_ANCHORS: Array<[number, number]> = [
+  [0, 0.39], [2, 0.38], [4, 0.4], [6, 0.44], [7, 0.48], [8, 0.5], [8.5, 0.5017], [9, 0.46],
+  [10, 0.44], [11, 0.43], [12, 0.42], [14, 0.41], [15, 0.416], [16, 0.4], [18, 0.41],
+  [20, 0.43], [22, 0.4], [23, 0.36], [24, 0.3476],
+];
 
-/** 保存前校验：24 格必填、电价需为数值 */
-export const validateVersion = (v: TouVersion): string | null => {
-  if (v.hours.length !== 24 || v.hours.some((h) => !h)) return '24 小时分时配置不完整';
-  if (TOU_TYPES.some((t) => Number.isNaN(Number(v.prices[t])))) return '电价需为有效数值';
+const round4 = (n: number) => Math.round(n * 10000) / 10000;
+
+/** 市场化 / 光伏售电曲线：锚点插值 + 细波动，模拟 15 分钟粒度结算价与预测价 */
+const buildMarketCurve = (anchors: Array<[number, number]>): PriceCurvePoint[] => {
+  const out: PriceCurvePoint[] = [];
+  for (let i = 0; i < 96; i += 1) {
+    const min = i * 15;
+    const hour = min / 60;
+    const base = interp(anchors, hour);
+    const actual = base + 0.008 * Math.sin(min * 0.11) + 0.004 * Math.sin(min * 0.31);
+    const forecast = base + 0.03 * Math.sin(min * 0.07 + 1.3) + 0.012 * Math.cos(min * 0.19);
+    out.push({
+      i,
+      time: slotTime(i),
+      actual: round4(Math.max(0.05, actual)),
+      forecast: round4(Math.max(0.05, forecast)),
+    });
+  }
+  return out;
+};
+
+export type CurveMode = 'fixed' | 'market';
+
+/**
+ * 生成趋势曲线：
+ * · fixed：固定分时，按版本 24 小时分时电价阶梯展开到 15 分钟；无版本返回 null
+ * · market：市场化电价（电网购电）或预测电价（光伏售电），恒有数据
+ */
+export const buildPriceCurve = (
+  versions: TouVersion[],
+  date: string,
+  mode: CurveMode,
+  tab: 'grid' | 'pv'
+): PriceCurvePoint[] | null => {
+  if (tab === 'pv') return buildMarketCurve(PV_ANCHORS);
+  if (mode === 'market') return buildMarketCurve(MARKET_ANCHORS);
+  const v = versionForDate(versions, date);
+  if (!v) return null;
+  const out: PriceCurvePoint[] = [];
+  for (let i = 0; i < 96; i += 1) {
+    const min = i * 15;
+    const base = v.prices[v.hours[Math.floor(min / 60)]];
+    out.push({
+      i,
+      time: slotTime(i),
+      actual: round4(base + 0.004 * Math.sin(min * 0.13)),
+      forecast: round4(base + 0.015 * Math.sin(min * 0.09 + 0.8)),
+    });
+  }
+  return out;
+};
+
+/* ------------------------------ 价格详情统计 ------------------------------ */
+
+export interface PriceStat {
+  /** 15 分钟时段，如 15:15-15:30 */
+  range: string;
+  price: number;
+}
+
+export interface PriceSummary {
+  current: PriceStat;
+  max: PriceStat;
+  min: PriceStat;
+}
+
+/** 从曲线计算 当前时段 / 今日最高 / 今日最低（按实际结算电价） */
+export const summarizeCurve = (curve: PriceCurvePoint[], now: Date): PriceSummary => {
+  const slot = Math.min(95, Math.floor((now.getHours() * 60 + now.getMinutes()) / 15));
+  let maxI = 0;
+  let minI = 0;
+  curve.forEach((p, idx) => {
+    if (p.actual > curve[maxI].actual) maxI = idx;
+    if (p.actual < curve[minI].actual) minI = idx;
+  });
+  return {
+    current: { range: slotRangeText(slot), price: curve[slot].actual },
+    max: { range: slotRangeText(maxI), price: curve[maxI].actual },
+    min: { range: slotRangeText(minI), price: curve[minI].actual },
+  };
+};
+
+/* ------------------------------ 保存校验 ------------------------------ */
+
+export interface TouDraft {
+  id?: string;
+  startDate: string;
+  endDate: string;
+  hours: Array<TouType | null>;
+  prices: Record<TouType, number>;
+}
+
+export const validateDraft = (d: TouDraft, versions: TouVersion[]): string | null => {
+  if (!d.startDate || !d.endDate) return '请选择适用日期';
+  if (d.startDate > d.endDate) return '开始日期不能晚于结束日期';
+  if (d.hours.some((h) => !h)) return '24 小时分时未配置完整';
+  if (TOU_TYPES.some((t) => !(Number(d.prices[t]) > 0))) return '五档电价需填写大于 0 的数值';
+  const overlap = versions.find(
+    (v) => v.id !== d.id && v.startDate <= d.endDate && d.startDate <= v.endDate
+  );
+  if (overlap) return `适用日期与已有配置（${overlap.startDate}~${overlap.endDate}）重叠`;
   return null;
 };
