@@ -3,10 +3,10 @@
    --------------------------------------------------------------------------
    结构：
      · Tab：电网购电 / 光伏售电
-     · 24 小时电价趋势：15 分钟粒度，实际结算电价（绿实线）+ 预测结算电价（蓝虚线），
-       电网购电可切「固定分时 / 市场化电价」，日期可前后翻
+     · 24 小时电价趋势：15 分钟粒度，市场化/光伏售电为实际结算电价（绿实线）+ 预测结算电价（蓝虚线），
+       固定分时模式仅一条实线「固定分时电价（参考）」；电网购电可切「固定分时 / 市场化电价」，日期可前后翻
      · 当前价格详情：当前时段价格 / 今日最高价 / 今日最低价（15 分钟时段）
-     · 固定分时电价：自动同步电价开关 + 新增电价配置；按适用日期区间分组，
+     · 代理购电电价（参考）：自动同步电价开关 + 新增电价配置；按适用日期区间分组，
        每组 尖峰/高峰/平段/低谷/深谷 逐行，列 适用时段、电价、更新时间、操作（编辑/删除）
      · 电价配置抽屉：适用日期区间 + 5 类 × 24 小时矩阵（点击/拖动选时段）+ 五档电价
    ========================================================================== */
@@ -44,16 +44,16 @@ const shiftDate = (ymd: string, delta: number): string => {
   return fmtYmd(new Date(y, m - 1, d + delta));
 };
 
-/** Y 轴刻度：0 ~ ceil(max/0.2)*0.2，步长 0.2 */
-const yScaleOf = (curve: PriceCurvePoint[]) => {
-  const maxVal = Math.max(...curve.map((p) => Math.max(p.actual, p.forecast)));
+/** Y 轴刻度：0 ~ ceil(max/0.2)*0.2，步长 0.2；单线模式只取 actual */
+const yScaleOf = (curve: PriceCurvePoint[], single: boolean) => {
+  const maxVal = Math.max(...curve.map((p) => (single ? p.actual : Math.max(p.actual, p.forecast))));
   const top = Math.max(0.8, Math.ceil((maxVal - 0.001) / 0.2) * 0.2);
   const ticks: number[] = [];
   for (let v = 0; v <= top + 0.001; v += 0.2) ticks.push(Math.round(v * 10) / 10);
   return { top, ticks };
 };
 
-const CurveTooltip = ({ active, payload }: any) => {
+const CurveTooltip = ({ active, payload, single }: any) => {
   if (!active || !payload?.length) return null;
   const p = payload[0]?.payload as PriceCurvePoint | undefined;
   if (!p) return null;
@@ -63,17 +63,19 @@ const CurveTooltip = ({ active, payload }: any) => {
       <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
         <span className="flex items-center gap-1.5 text-ds-text-secondary">
           <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-primary)' }} />
-          实际结算电价
+          {single ? '固定分时电价（参考）' : '实际结算电价'}
         </span>
         <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.actual)}</span>
       </div>
-      <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
-        <span className="flex items-center gap-1.5 text-ds-text-secondary">
-          <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-info)' }} />
-          预测结算电价
-        </span>
-        <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.forecast)}</span>
-      </div>
+      {!single && (
+        <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
+          <span className="flex items-center gap-1.5 text-ds-text-secondary">
+            <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-info)' }} />
+            预测结算电价
+          </span>
+          <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.forecast)}</span>
+        </div>
+      )}
     </div>
   );
 };
@@ -88,7 +90,8 @@ const PriceTrendCard: React.FC<{
   onModeChange: (m: CurveMode) => void;
   showModeToggle: boolean;
 }> = ({ curve, date, onDateChange, mode, onModeChange, showModeToggle }) => {
-  const scale = useMemo(() => (curve ? yScaleOf(curve) : null), [curve]);
+  const single = showModeToggle && mode === 'fixed';
+  const scale = useMemo(() => (curve ? yScaleOf(curve, single) : null), [curve, single]);
 
   return (
     <div className={cx(SECTION_CARD, 'p-5 flex flex-col min-w-0')}>
@@ -148,15 +151,17 @@ const PriceTrendCard: React.FC<{
               <span className="w-4 h-0.5" style={{ backgroundColor: 'var(--ds-primary)' }} />
               <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-primary)' }} />
             </span>
-            实际结算电价
+            {single ? '固定分时电价（参考）' : '实际结算电价'}
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className="inline-flex items-center">
-              <span className="w-4 border-t border-dashed" style={{ borderColor: 'var(--ds-info)' }} />
-              <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-info)' }} />
+          {!single && (
+            <span className="flex items-center gap-1.5">
+              <span className="inline-flex items-center">
+                <span className="w-4 border-t border-dashed" style={{ borderColor: 'var(--ds-info)' }} />
+                <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-info)' }} />
+              </span>
+              预测结算电价
             </span>
-            预测结算电价
-          </span>
+          )}
         </div>
       </div>
 
@@ -164,7 +169,7 @@ const PriceTrendCard: React.FC<{
         <EmptyState
           icon={<Plus className="w-6 h-6" />}
           title="该日期暂无电价配置"
-          description="请选择已有适用版本的日期，或点击固定分时电价右上角新增配置"
+          description="请选择已有适用版本的日期，或点击代理购电电价（参考）右上角新增配置"
         />
       ) : (
         <div className="min-w-0">
@@ -191,14 +196,18 @@ const PriceTrendCard: React.FC<{
                 width={40}
                 tickFormatter={(v: number) => v.toFixed(1)}
               />
-              <ReTooltip content={<CurveTooltip />} />
+              <ReTooltip content={<CurveTooltip single={single} />} />
+              {!single && (
+                <Line
+                  type="linear" dataKey="forecast" name="预测结算电价"
+                  stroke="var(--ds-info)" strokeWidth={1.4} strokeDasharray="4 3"
+                  dot={false} isAnimationActive={false}
+                />
+              )}
               <Line
-                type="linear" dataKey="forecast" name="预测结算电价"
-                stroke="var(--ds-info)" strokeWidth={1.4} strokeDasharray="4 3"
-                dot={false} isAnimationActive={false}
-              />
-              <Line
-                type="linear" dataKey="actual" name="实际结算电价"
+                type="linear"
+                dataKey="actual"
+                name={single ? '固定分时电价（参考）' : '实际结算电价'}
                 stroke="var(--ds-primary)" strokeWidth={1.8}
                 dot={false} isAnimationActive={false}
               />
@@ -244,7 +253,7 @@ const PriceDetailCard: React.FC<{ summary: PriceSummary | null; date: string }> 
   );
 };
 
-/* ------------------------------ 固定分时电价表 ------------------------------ */
+/* ------------------------------ 代理购电电价（参考）表 ------------------------------ */
 
 const TariffTable: React.FC<{
   versions: TouVersion[];
@@ -259,7 +268,7 @@ const TariffTable: React.FC<{
   return (
     <div className={cx(SECTION_CARD, 'overflow-hidden')}>
       <div className="flex items-center justify-between gap-3 px-4 py-3 flex-wrap">
-        <span className="text-ds-h3 font-semibold text-ds-text">固定分时电价</span>
+        <span className="text-ds-h3 font-semibold text-ds-text">代理购电电价（参考）</span>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <span className="text-ds-secondary text-ds-text-tertiary">自动同步电价</span>
@@ -611,7 +620,7 @@ const TariffConfigPage: React.FC = () => {
       {confirmDel && (
         <DrConfirm
           title="删除电价配置"
-          message={`确认删除 ${confirmDel.startDate}~${confirmDel.endDate} 的电价配置？删除后该区间不再有固定分时电价。`}
+          message={`确认删除 ${confirmDel.startDate}~${confirmDel.endDate} 的电价配置？删除后该区间不再有代理购电电价（参考）。`}
           confirmText="删除"
           danger
           onCancel={() => setConfirmDel(null)}
