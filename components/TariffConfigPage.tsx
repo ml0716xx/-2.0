@@ -4,9 +4,9 @@
    结构：
      · Tab：电网购电 / 光伏售电
      · 24 小时电价趋势：15 分钟粒度，市场化/光伏售电为实际结算电价（绿实线）+ 预测结算电价（蓝虚线），
-       参考基础电价模式仅一条实线「参考基础电价」；电网购电可切「参考基础电价 / 市场化电价」，日期可前后翻
+       参考分时电价模式仅一条实线「参考分时电价」；电网购电可切「参考分时电价 / 市场化电价」，日期可前后翻
      · 当前价格详情：当前时段价格 / 今日最高价 / 今日最低价（15 分钟时段）
-     · 参考基础电价：自动同步电价开关 + 新增电价配置；按适用日期区间分组，
+     · 参考分时电价：自动同步电价开关 + 新增电价配置；按适用日期区间分组，
        每组 尖峰/高峰/平段/低谷/深谷 逐行，列 适用时段、电价、更新时间、操作（编辑/删除）
      · 电价配置抽屉：适用日期区间 + 5 类 × 24 小时矩阵（点击/拖动选时段）+ 五档电价
    ========================================================================== */
@@ -63,7 +63,7 @@ const CurveTooltip = ({ active, payload, single }: any) => {
       <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
         <span className="flex items-center gap-1.5 text-ds-text-secondary">
           <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-primary)' }} />
-          {single ? '参考基础电价' : '实际结算电价'}
+          {single ? '参考分时电价' : '实际结算电价'}
         </span>
         <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.actual)}</span>
       </div>
@@ -120,7 +120,7 @@ const PriceTrendCard: React.FC<{
         {showModeToggle ? (
           <div className="inline-flex items-center rounded-ds-control border border-ds-primary overflow-hidden">
             {([
-              { key: 'fixed', label: '参考基础电价' },
+              { key: 'fixed', label: '参考分时电价' },
               { key: 'market', label: '市场化电价' },
             ] as Array<{ key: CurveMode; label: string }>).map((m) => {
               const active = mode === m.key;
@@ -151,7 +151,7 @@ const PriceTrendCard: React.FC<{
               <span className="w-4 h-0.5" style={{ backgroundColor: 'var(--ds-primary)' }} />
               <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-primary)' }} />
             </span>
-            {single ? '参考基础电价' : '实际结算电价'}
+            {single ? '参考分时电价' : '实际结算电价'}
           </span>
           {!single && (
             <span className="flex items-center gap-1.5">
@@ -169,7 +169,7 @@ const PriceTrendCard: React.FC<{
         <EmptyState
           icon={<Plus className="w-6 h-6" />}
           title="该日期暂无电价配置"
-          description="请选择已有适用版本的日期，或点击参考基础电价右上角新增配置"
+          description="请选择已有适用版本的日期，或点击参考分时电价右上角新增配置"
         />
       ) : (
         <div className="min-w-0">
@@ -207,7 +207,7 @@ const PriceTrendCard: React.FC<{
               <Line
                 type="linear"
                 dataKey="actual"
-                name={single ? '参考基础电价' : '实际结算电价'}
+                name={single ? '参考分时电价' : '实际结算电价'}
                 stroke="var(--ds-primary)" strokeWidth={1.8}
                 dot={false} isAnimationActive={false}
               />
@@ -253,7 +253,7 @@ const PriceDetailCard: React.FC<{ summary: PriceSummary | null; date: string }> 
   );
 };
 
-/* ------------------------------ 参考基础电价表 ------------------------------ */
+/* ------------------------------ 参考分时电价表 ------------------------------ */
 
 const TariffTable: React.FC<{
   versions: TouVersion[];
@@ -268,7 +268,7 @@ const TariffTable: React.FC<{
   return (
     <div className={cx(SECTION_CARD, 'overflow-hidden')}>
       <div className="flex items-center justify-between gap-3 px-4 py-3 flex-wrap">
-        <span className="text-ds-h3 font-semibold text-ds-text">参考基础电价</span>
+        <span className="text-ds-h3 font-semibold text-ds-text">参考分时电价</span>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <span className="text-ds-secondary text-ds-text-tertiary">自动同步电价</span>
@@ -620,7 +620,7 @@ const TariffConfigPage: React.FC = () => {
       {confirmDel && (
         <DrConfirm
           title="删除电价配置"
-          message={`确认删除 ${confirmDel.startDate}~${confirmDel.endDate} 的电价配置？删除后该区间不再有参考基础电价。`}
+          message={`确认删除 ${confirmDel.startDate}~${confirmDel.endDate} 的电价配置？删除后该区间不再有参考分时电价。`}
           confirmText="删除"
           danger
           onCancel={() => setConfirmDel(null)}
