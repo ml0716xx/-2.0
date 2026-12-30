@@ -49,7 +49,9 @@ const shiftDate = (ymd: string, delta: number): string => {
 /** Y 轴刻度：0 ~ ceil(max/0.2)*0.2，步长 0.2；单线模式取 actual 与 real */
 const yScaleOf = (curve: PriceCurvePoint[], single: boolean) => {
   const maxVal = Math.max(...curve.map((p) => (
-    single ? Math.max(p.actual, p.real ?? 0) : Math.max(p.actual, p.forecast)
+    single
+      ? Math.max(p.hasReference === false ? 0 : p.actual, p.real ?? 0)
+      : Math.max(p.actual, p.forecast)
   )));
   const top = Math.max(0.8, Math.ceil((maxVal - 0.001) / 0.2) * 0.2);
   const ticks: number[] = [];
@@ -64,13 +66,15 @@ const CurveTooltip = ({ active, payload, single }: any) => {
   return (
     <div className="bg-ds-elevated border border-ds-border rounded-ds-block shadow-ds-2 px-3 py-2 min-w-[168px]">
       <div className="text-ds-caption font-mono text-ds-text-secondary mb-1">{slotRangeText(p.i)}</div>
-      <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
-        <span className="flex items-center gap-1.5 text-ds-text-secondary">
-          <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-primary)' }} />
-          {single ? '参考分时电价' : '实际结算电价'}
-        </span>
-        <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.actual)}</span>
-      </div>
+      {(p.hasReference !== false || !single) && (
+        <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
+          <span className="flex items-center gap-1.5 text-ds-text-secondary">
+            <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-primary)' }} />
+            {single ? '参考分时电价' : '实际结算电价'}
+          </span>
+          <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.actual)}</span>
+        </div>
+      )}
       {single ? (
         p.real !== undefined && (
           <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
@@ -106,6 +110,7 @@ const PriceTrendCard: React.FC<{
 }> = ({ curve, date, onDateChange, mode, onModeChange, showModeToggle }) => {
   const single = showModeToggle && mode === 'fixed';
   const hasReal = single && !!curve?.some((p) => p.real !== undefined);
+  const hasRef = single && !!curve?.some((p) => p.hasReference !== false);
   const scale = useMemo(() => (curve ? yScaleOf(curve, single) : null), [curve, single]);
 
   return (
@@ -161,13 +166,15 @@ const PriceTrendCard: React.FC<{
         )}
 
         <div className="flex items-center gap-4 text-ds-caption text-ds-text-secondary">
-          <span className="flex items-center gap-1.5">
-            <span className="inline-flex items-center">
-              <span className="w-4 h-0.5" style={{ backgroundColor: 'var(--ds-primary)' }} />
-              <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-primary)' }} />
+          {(!single || hasRef) && (
+            <span className="flex items-center gap-1.5">
+              <span className="inline-flex items-center">
+                <span className="w-4 h-0.5" style={{ backgroundColor: 'var(--ds-primary)' }} />
+                <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-primary)' }} />
+              </span>
+              {single ? '参考分时电价' : '实际结算电价'}
             </span>
-            {single ? '参考分时电价' : '实际结算电价'}
-          </span>
+          )}
           {single ? (
             hasReal && (
               <span className="flex items-center gap-1.5">
@@ -229,13 +236,15 @@ const PriceTrendCard: React.FC<{
                   dot={false} isAnimationActive={false}
                 />
               )}
-              <Line
-                type="linear"
-                dataKey="actual"
-                name={single ? '参考分时电价' : '实际结算电价'}
-                stroke="var(--ds-primary)" strokeWidth={1.8}
-                dot={false} isAnimationActive={false}
-              />
+              {(!single || hasRef) && (
+                <Line
+                  type="linear"
+                  dataKey="actual"
+                  name={single ? '参考分时电价' : '实际结算电价'}
+                  stroke="var(--ds-primary)" strokeWidth={1.8}
+                  dot={false} isAnimationActive={false}
+                />
+              )}
               {hasReal && (
                 <Line
                   type="stepAfter"

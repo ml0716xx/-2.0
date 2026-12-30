@@ -152,8 +152,10 @@ export interface PriceCurvePoint {
   time: string;
   actual: number;
   forecast: number;
-  /** 来自真实电费账单的 48 点结算电价（按半小时展开），仅参考分时模式有值 */
+  /** 来自真实电费账单的分时结算电价（按 24/48 点展开），仅参考分时模式有值 */
   real?: number;
+  /** false 表示该日期无参考分时版本，仅展示真实电价线 */
+  hasReference?: boolean;
 }
 
 /** 从真实电费账单解析出的用户结算电价 */
@@ -261,18 +263,20 @@ export const buildPriceCurve = (
   if (tab === 'pv') return buildMarketCurve(PV_ANCHORS);
   if (mode === 'market') return buildMarketCurve(MARKET_ANCHORS);
   const v = versionForDate(versions, date);
-  if (!v) return null;
+  // 该日期无参考分时版本时：若有对应月份的用户结算电价，仍输出真实电价曲线
+  if (!v && !settlement) return null;
   const out: PriceCurvePoint[] = [];
   for (let i = 0; i < 96; i += 1) {
     const min = i * 15;
-    const base = v.prices[v.hours[Math.floor(min / 60)]];
+    const base = v ? v.prices[v.hours[Math.floor(min / 60)]] : 0;
     const real = settlement?.points?.[Math.floor(i / (96 / settlement.points.length))];
     out.push({
       i,
       time: slotTime(i),
-      actual: round4(base + 0.004 * Math.sin(min * 0.13)),
-      forecast: round4(base + 0.015 * Math.sin(min * 0.09 + 0.8)),
+      actual: v ? round4(base + 0.004 * Math.sin(min * 0.13)) : 0,
+      forecast: v ? round4(base + 0.015 * Math.sin(min * 0.09 + 0.8)) : 0,
       ...(real !== undefined ? { real: round4(real) } : {}),
+      hasReference: !!v,
     });
   }
   return out;
@@ -292,19 +296,23 @@ export interface PriceSummary {
   min: PriceStat;
 }
 
-/** 从曲线计算 当前时段 / 今日最高 / 今日最低（按实际结算电价） */
+/** 曲线主值：无参考分时版本时取真实电价 */
+const curvePrimary = (p: PriceCurvePoint): number =>
+  p.hasReference === false && p.real !== undefined ? p.real : p.actual;
+
+/** 从曲线计算 当前时段 / 今日最高 / 今日最低（按实际结算电价/真实电价） */
 export const summarizeCurve = (curve: PriceCurvePoint[], now: Date): PriceSummary => {
   const slot = Math.min(95, Math.floor((now.getHours() * 60 + now.getMinutes()) / 15));
   let maxI = 0;
   let minI = 0;
   curve.forEach((p, idx) => {
-    if (p.actual > curve[maxI].actual) maxI = idx;
-    if (p.actual < curve[minI].actual) minI = idx;
+    if (curvePrimary(p) > curvePrimary(curve[maxI])) maxI = idx;
+    if (curvePrimary(p) < curvePrimary(curve[minI])) minI = idx;
   });
   return {
-    current: { range: slotRangeText(slot), price: curve[slot].actual },
-    max: { range: slotRangeText(maxI), price: curve[maxI].actual },
-    min: { range: slotRangeText(minI), price: curve[minI].actual },
+    current: { range: slotRangeText(slot), price: curvePrimary(curve[slot]) },
+    max: { range: slotRangeText(maxI), price: curvePrimary(curve[maxI]) },
+    min: { range: slotRangeText(minI), price: curvePrimary(curve[minI]) },
   };
 };
 

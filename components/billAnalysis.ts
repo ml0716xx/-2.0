@@ -128,62 +128,108 @@ const fillGaps = <T,>(values: Array<T | null>, fallback: T): T[] =>
     return fallback;
   });
 
-/** 尝试从 CSV 提取分时电价：格式 时间[,电价][,分时类型]，自动识别 24 / 48 点 */
-const parseCsv = async (
+/** 从 CSV / PDF 提取的文本行中解析分时电价：支持「时刻,电价,类型」与「起止时段 类型 电价」 */
+const parseBillText = (
+  text: string
+): { granularity: Granularity; points: number[]; labels: Array<TouType | null> } | null => {
+  const byHourP: Array<number | null> = Array(24).fill(null);
+  const byHourL: Array<TouType | null> = Array(24).fill(null);
+  const byHalfP: Array<number | null> = Array(48).fill(null);
+  const byHalfL: Array<TouType | null> = Array(48).fill(null);
+  let hourRows = 0;
+  let halfRows = 0;
+
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const times = [...line.matchAll(/(\d{1,2})[:：](\d{2})/g)].map((m) => Number(m[1]) * 60 + Number(m[2]));
+    if (!times.length) continue;
+    const priceStr = (line.match(/\d+\.\d{1,4}/g) ?? []).find((s) => {
+      const n = Number(s);
+      return n > 0 && n < 20;
+    });
+    if (!priceStr) continue;
+    const price = round4(Number(priceStr));
+    const type = (line.match(/(尖峰|高峰|平段|低谷|深谷)/)?.[0] as TouType | undefined) ?? null;
+    const [start, ...rest] = times;
+    const end = rest.find((t) => t > start);
+
+    if (end !== undefined) {
+      // 时段区间（如 08:00-12:00 高峰 1.0429），展开到每个半小时槽位
+      for (let m = start; m < Math.min(end, 1440); m += 30) {
+        const slot = Math.floor(m / 30);
+        byHalfP[slot] = price;
+        byHalfL[slot] = type;
+        halfRows += 1;
+      }
+      if (start % 60 === 0 && end % 60 === 0) {
+        for (let m = start; m < Math.min(end, 1440); m += 60) {
+          const h = m / 60;
+          byHourP[h] = price;
+          byHourL[h] = type;
+          hourRows += 1;
+        }
+      }
+      continue;
+    }
+
+    if (start >= 1440) continue;
+    if (start % 60 === 0) {
+      const h = start / 60;
+      byHourP[h] = price;
+      byHourL[h] = type;
+      hourRows += 1;
+    }
+    const slot = Math.floor(start / 30);
+    byHalfP[slot] = price;
+    byHalfL[slot] = type;
+    halfRows += 1;
+  }
+
+  // 仅整点行且达到 18 小时以上 → 按 24 点（60 分钟粒度）处理
+  if (hourRows >= 18 && hourRows === halfRows) {
+    return { granularity: 24, points: fillGaps(byHourP, 0.5), labels: fillGaps(byHourL, null) };
+  }
+  if (halfRows >= 24) {
+    return { granularity: 48, points: fillGaps(byHalfP, 0.5), labels: fillGaps(byHalfL, null) };
+  }
+  return null;
+};
+
+/** 使用 pdfjs-dist 在浏览器内提取 PDF 文本层（按行重组） */
+const extractPdfText = async (file: File): Promise<string> => {
+  const [pdfjs, workerMod] = await Promise.all([
+    import('pdfjs-dist'),
+    import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+  ]);
+  pdfjs.GlobalWorkerOptions.workerSrc = workerMod.default;
+  const data = new Uint8Array(await file.arrayBuffer());
+  const doc = await pdfjs.getDocument({ data }).promise;
+  const parts: string[] = [];
+  for (let p = 1; p <= doc.numPages; p += 1) {
+    const page = await doc.getPage(p);
+    const content = await page.getTextContent();
+    const lines = new Map<number, string[]>();
+    content.items.forEach((item) => {
+      if (!('str' in item)) return;
+      const y = Math.round(item.transform[5]);
+      const arr = lines.get(y) ?? [];
+      arr.push(item.str);
+      lines.set(y, arr);
+    });
+    parts.push([...lines.entries()].sort((a, b) => b[0] - a[0]).map(([, arr]) => arr.join(' ')).join('\n'));
+  }
+  await doc.destroy();
+  return parts.join('\n');
+};
+
+/** 从 CSV / TXT / PDF 账单中提取分时电价 */
+const parseBillFile = async (
   file: File
 ): Promise<{ granularity: Granularity; points: number[]; labels: Array<TouType | null> } | null> => {
-  if (!/\.(csv|txt)$/i.test(file.name)) return null;
   try {
-    const text = await file.text();
-    const byHourP: Array<number | null> = Array(24).fill(null);
-    const byHourL: Array<TouType | null> = Array(24).fill(null);
-    const byHalfP: Array<number | null> = Array(48).fill(null);
-    const byHalfL: Array<TouType | null> = Array(48).fill(null);
-    let hourRows = 0;
-    let halfRows = 0;
-
-    for (const raw of text.split(/\r?\n/)) {
-      const cells = raw.split(/[,\t;]+/).map((s) => s.trim()).filter(Boolean);
-      if (cells.length < 2) continue;
-      const timeCell = cells.find((c) => /^\d{1,2}:\d{2}/.test(c));
-      if (!timeCell) continue;
-      const m = timeCell.match(/^(\d{1,2}):(\d{2})/);
-      if (!m) continue;
-      const [hh, mm] = [Number(m[1]), Number(m[2])];
-      const priceCell = cells.find((c) => /^\d+(\.\d+)?$/.test(c) && c !== timeCell);
-      if (!priceCell) continue;
-      const price = Number(priceCell);
-      if (!(price > 0 && price < 20)) continue;
-      const typeCell = cells.find((c) => (TOU_SET as string[]).includes(c)) as TouType | undefined;
-      const minute = hh * 60 + mm;
-      if (minute >= 1440) continue;
-      if (mm === 0 && hh >= 0 && hh < 24) {
-        byHourP[hh] = round4(price);
-        byHourL[hh] = typeCell ?? null;
-        hourRows += 1;
-      }
-      const slot = Math.floor(minute / 30);
-      byHalfP[slot] = round4(price);
-      byHalfL[slot] = typeCell ?? null;
-      halfRows += 1;
-    }
-
-    // 仅整点行且达到 18 小时以上 → 按 24 点（60 分钟粒度）处理
-    if (hourRows >= 18 && hourRows === halfRows) {
-      return {
-        granularity: 24,
-        points: fillGaps(byHourP, 0.5),
-        labels: fillGaps(byHourL, null),
-      };
-    }
-    if (halfRows >= 24) {
-      return {
-        granularity: 48,
-        points: fillGaps(byHalfP, 0.5),
-        labels: fillGaps(byHalfL, null),
-      };
-    }
-    return null;
+    const text = /\.pdf$/i.test(file.name) ? await extractPdfText(file) : await file.text();
+    return parseBillText(text);
   } catch {
     return null;
   }
@@ -197,7 +243,7 @@ export const analyzeElectricityBill = async (
   onStage: (index: number, status: 'running' | 'done') => void,
   granularity: Granularity = 48
 ): Promise<BillAnalysisResult> => {
-  const parsed = file ? await parseCsv(file) : null;
+  const parsed = file ? await parseBillFile(file) : null;
   for (let i = 0; i < ANALYSIS_STAGES.length; i += 1) {
     onStage(i, 'running');
     await wait(520);
@@ -225,7 +271,7 @@ export const analyzeElectricityBill = async (
     skillName: '电费账单电价提取 skill',
     fromFile: !!parsed,
     sourceNote: parsed
-      ? `已从账单文件提取时间—电价明细，按 ${g} 点（${stepText}粒度）对齐`
-      : `已按账单模板解析 ${g} 点电价（${stepText}粒度，原型演示：接入后端大模型后自动解析 PDF / 图片）`,
+      ? `已从${/pdf$/i.test(file?.name ?? '') ? 'PDF' : '账单文件'}提取时间—电价明细，按 ${g} 点（${stepText}粒度）对齐`
+      : `未在账单中识别到可解析的分时电价文本，已按模板解析 ${g} 点（${stepText}粒度；扫描件/图片需接入后端大模型 OCR）`,
   };
 };
