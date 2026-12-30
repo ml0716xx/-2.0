@@ -429,9 +429,8 @@ const SettlementBillCard: React.FC<{
   active: SettlementBill | null;
   activeMonth: string;
   onMonthChange: (m: string) => void;
-  onUpload: () => void;
   onDelete: () => void;
-}> = ({ bills, active, activeMonth, onMonthChange, onUpload, onDelete }) => {
+}> = ({ bills, active, activeMonth, onMonthChange, onDelete }) => {
   const months = useMemo(
     () => [...new Set(bills.map((b) => b.billMonth))].sort().reverse(),
     [bills]
@@ -465,9 +464,6 @@ const SettlementBillCard: React.FC<{
             aria-label="用户结算电价月份"
             options={months.map((m) => ({ label: m, value: m }))}
           />
-          <Button variant="tertiary" size="sm" onClick={onUpload}>
-            <FileUp className="w-3.5 h-3.5" />上传电费账单
-          </Button>
           {active && (
             <Button variant="tertiary" size="sm" onClick={onDelete}>
               <Trash2 className="w-3.5 h-3.5" />删除
@@ -478,7 +474,7 @@ const SettlementBillCard: React.FC<{
 
       {!active ? (
         <div className="rounded-ds-block bg-ds-subtle px-3.5 py-6 text-center text-ds-body text-ds-text-tertiary">
-          {activeMonth} 暂无用户结算电价，可点击「上传电费账单」新增，或切换其他月份查看
+          {activeMonth} 暂无用户结算电价，可在下方「参考分时电价」右上角上传账单，或切换其他月份查看
         </div>
       ) : (
         <>
@@ -823,7 +819,6 @@ const TariffConfigPage: React.FC = () => {
           active={activeBill}
           activeMonth={activeMonth}
           onMonthChange={setDateInMonth}
-          onUpload={() => setBillModalOpen(true)}
           onDelete={() => setConfirmDelBill(true)}
         />
       )}
