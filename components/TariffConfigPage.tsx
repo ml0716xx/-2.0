@@ -16,9 +16,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis,
 } from 'recharts';
-import { ChevronLeft, ChevronRight, FileText, FileUp, Plus, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, FileUp, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import {
-  Badge, Button, DatePicker, EmptyState, Input, LinkButton, Switch, Table,
+  Badge, Button, DatePicker, EmptyState, Input, LinkButton, Select as DSSelect, Switch, Table,
   TBody, TD, TDNum, TH, THead, TR,
 } from '../design-system/components';
 import { Drawer } from '../design-system/components/Overlay';
@@ -29,7 +29,7 @@ import { BillAnalysisModal } from './BillAnalysisModal';
 import {
   INITIAL_TOU_VERSIONS, TOU_TYPES, TOU_TYPE_CLS, TouDraft, TouType, TouVersion, SettlementBill,
   buildRows, buildPriceCurve, summarizeCurve, sortVersionsDesc, validateDraft,
-  CurveMode, PriceCurvePoint, PriceSummary, slot48RangeText, slotRangeText,
+  CurveMode, PriceCurvePoint, PriceSummary, slotPointRangeText, slotRangeText,
 } from './tariffData';
 
 /* ------------------------------ 工具 ------------------------------ */
@@ -396,16 +396,17 @@ const hhmmToMin = (s: string): number => {
   return h * 60 + m;
 };
 
-/** 峰谷时段 → 48 点分时类型标签 */
-const periodLabels = (periods: SettlementBill['periods']): Array<TouType | null> => {
-  const labels: Array<TouType | null> = Array(48).fill(null);
+/** 峰谷时段 → 24/48 点分时类型标签 */
+const periodLabels = (periods: SettlementBill['periods'], count: 24 | 48): Array<TouType | null> => {
+  const labels: Array<TouType | null> = Array(count).fill(null);
+  const step = 1440 / count;
   periods.forEach((p) => {
     const [a, b] = p.ranges.split('~');
     if (!a || !b) return;
     const from = hhmmToMin(a);
     const to = hhmmToMin(b);
-    for (let i = 0; i < 48; i += 1) {
-      const m = i * 30;
+    for (let i = 0; i < count; i += 1) {
+      const m = i * step;
       if (m >= from && m < to) labels[i] = p.type;
     }
   });
@@ -415,104 +416,137 @@ const periodLabels = (periods: SettlementBill['periods']): Array<TouType | null>
 /* ------------------------------ 用户结算电价（真实账单） ------------------------------ */
 
 const SettlementBillCard: React.FC<{
-  bill: SettlementBill;
+  bills: SettlementBill[];
+  active: SettlementBill | null;
+  activeMonth: string;
+  onMonthChange: (m: string) => void;
   onUpload: () => void;
   onDelete: () => void;
-}> = ({ bill, onUpload, onDelete }) => {
-  const labels = useMemo(() => periodLabels(bill.periods), [bill.periods]);
+}> = ({ bills, active, activeMonth, onMonthChange, onUpload, onDelete }) => {
+  const months = useMemo(
+    () => [...new Set(bills.map((b) => b.billMonth))].sort().reverse(),
+    [bills]
+  );
+  const labels = useMemo(
+    () => (active ? periodLabels(active.periods, active.granularity) : []),
+    [active]
+  );
+  const stepText = active?.granularity === 24 ? '60 分钟' : '30 分钟';
+  const rows = active?.granularity === 24 ? [0] : [0, 1];
+
   return (
     <div className={cx(SECTION_CARD, 'p-5 flex flex-col gap-4')}>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-ds-h3 font-semibold text-ds-text">用户结算电价</span>
-          <Badge className="bg-ds-warning-soft text-ds-warning-text border-[var(--ds-warning-border)]">
-            来自真实账单
-          </Badge>
+          {active && (
+            <Badge className="bg-ds-warning-soft text-ds-warning-text border-[var(--ds-warning-border)]">
+              来自真实账单
+            </Badge>
+          )}
           <span className="text-ds-caption text-ds-text-tertiary">区别于参考分时电价，用于实际结算核对</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-ds-secondary text-ds-text-tertiary">月份</span>
+          <DSSelect
+            size="sm"
+            value={activeMonth}
+            onChange={(e) => onMonthChange(e.target.value)}
+            wrapperClassName="w-[132px]"
+            aria-label="用户结算电价月份"
+            options={months.map((m) => ({ label: m, value: m }))}
+          />
           <Button variant="tertiary" size="sm" onClick={onUpload}>
-            <FileUp className="w-3.5 h-3.5" />重新上传
+            <FileUp className="w-3.5 h-3.5" />上传电费账单
           </Button>
-          <Button variant="tertiary" size="sm" onClick={onDelete}>
-            <Trash2 className="w-3.5 h-3.5" />删除
-          </Button>
+          {active && (
+            <Button variant="tertiary" size="sm" onClick={onDelete}>
+              <Trash2 className="w-3.5 h-3.5" />删除
+            </Button>
+          )}
         </div>
       </div>
 
-      <div className="flex items-center gap-4 flex-wrap rounded-ds-block bg-ds-subtle px-3.5 py-2.5 text-ds-caption text-ds-text-secondary">
-        <span className="flex items-center gap-1.5 min-w-0">
-          <FileText className="w-3.5 h-3.5 text-ds-primary-text shrink-0" />
-          <span className="truncate">{bill.fileName}</span>
-        </span>
-        <span>账单月份 {bill.billMonth}</span>
-        <span>48 点（30 分钟粒度）</span>
-        <span>{bill.periods.length} 个峰谷时段</span>
-        <span className="flex items-center gap-1">
-          <Sparkles className="w-3 h-3 text-ds-primary-text" />
-          {bill.skillName} · 置信度 {bill.confidence}%
-        </span>
-        <span className="ml-auto font-mono">{bill.analyzedAt}</span>
-      </div>
-
-      {bill.periods.length > 0 && (
-        <div>
-          <div className="text-ds-label font-semibold text-ds-text mb-2">识别的峰谷时段</div>
-          <div className="flex flex-wrap gap-2">
-            {bill.periods.map((p) => (
-              <div
-                key={`${p.type}-${p.ranges}`}
-                className="flex items-center gap-2 rounded-ds-control border border-ds-border bg-ds-surface px-2.5 py-1.5"
-              >
-                <Badge className={cx('!px-1.5 !py-0', TOU_TYPE_CLS[p.type])}>{p.type}</Badge>
-                <span className="text-ds-caption font-mono text-ds-text-secondary">{p.ranges}</span>
-                <span className="text-ds-caption font-mono font-semibold text-ds-text">¥{fmtMoney(p.price)}</span>
-              </div>
-            ))}
+      {!active ? (
+        <div className="rounded-ds-block bg-ds-subtle px-3.5 py-6 text-center text-ds-body text-ds-text-tertiary">
+          {activeMonth} 暂无用户结算电价，可点击「上传电费账单」新增，或切换其他月份查看
+        </div>
+      ) : (
+        <>
+          <div className="flex items-center gap-4 flex-wrap rounded-ds-block bg-ds-subtle px-3.5 py-2.5 text-ds-caption text-ds-text-secondary">
+            <span className="flex items-center gap-1.5 min-w-0">
+              <FileText className="w-3.5 h-3.5 text-ds-primary-text shrink-0" />
+              <span className="truncate">{active.fileName}</span>
+            </span>
+            <span>账单月份 {active.billMonth}</span>
+            <span>{active.granularity} 点（{stepText}粒度）</span>
+            <span>{active.periods.length} 个峰谷时段</span>
+            <span className="ml-auto font-mono">{active.analyzedAt}</span>
           </div>
-        </div>
-      )}
 
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-ds-label font-semibold text-ds-text">48 点电价明细（元/kWh）</span>
-          <span className="text-ds-caption text-ds-text-tertiary">00:00 – 24:00，每 30 分钟一点 · 已叠加至「参考分时电价」趋势曲线</span>
-        </div>
-        <div className="grid grid-cols-[44px_repeat(24,minmax(0,1fr))] border-l border-t border-ds-border-subtle">
-          <div className="h-6 border-r border-b border-ds-border-subtle" />
-          {HOURS_24.map((h) => (
-            <div
-              key={`hh-${h}`}
-              className="h-6 flex items-center justify-center text-ds-caption font-mono text-ds-text-tertiary border-r border-b border-ds-border-subtle"
-            >
-              {pad2(h)}
-            </div>
-          ))}
-          {[0, 1].map((half) => (
-            <React.Fragment key={`half-${half}`}>
-              <div className="h-8 flex items-center justify-center text-ds-caption text-ds-text-tertiary border-r border-b border-ds-border-subtle">
-                {half === 0 ? '00分' : '30分'}
-              </div>
-              {HOURS_24.map((h) => {
-                const idx = h * 2 + half;
-                const type = labels[idx];
-                return (
+          {active.periods.length > 0 && (
+            <div>
+              <div className="text-ds-label font-semibold text-ds-text mb-2">识别的峰谷时段</div>
+              <div className="flex flex-wrap gap-2">
+                {active.periods.map((p) => (
                   <div
-                    key={`b-${half}-${h}`}
-                    title={`${slot48RangeText(idx)}${type ? ` · ${type}` : ''} · ¥${fmtMoney(bill.points[idx])}`}
-                    className={cx(
-                      'h-8 flex items-center justify-center text-[11px] font-mono border-r border-b border-ds-border-subtle',
-                      type ? CELL_BG[type] : 'bg-ds-surface'
-                    )}
+                    key={`${p.type}-${p.ranges}`}
+                    className="flex items-center gap-2 rounded-ds-control border border-ds-border bg-ds-surface px-2.5 py-1.5"
                   >
-                    {fmtMoney(bill.points[idx])}
+                    <Badge className={cx('!px-1.5 !py-0', TOU_TYPE_CLS[p.type])}>{p.type}</Badge>
+                    <span className="text-ds-caption font-mono text-ds-text-secondary">{p.ranges}</span>
                   </div>
-                );
-              })}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="text-ds-label font-semibold text-ds-text">
+                {active.granularity} 点电价明细（元/kWh）
+              </span>
+              <span className="text-ds-caption text-ds-text-tertiary">
+                00:00 – 24:00，每 {stepText} 一点 · 已叠加至「参考分时电价」趋势曲线
+              </span>
+            </div>
+            <div className="grid grid-cols-[44px_repeat(24,minmax(0,1fr))] border-l border-t border-ds-border-subtle">
+              <div className="h-6 border-r border-b border-ds-border-subtle" />
+              {HOURS_24.map((h) => (
+                <div
+                  key={`hh-${h}`}
+                  className="h-6 flex items-center justify-center text-ds-caption font-mono text-ds-text-tertiary border-r border-b border-ds-border-subtle"
+                >
+                  {pad2(h)}
+                </div>
+              ))}
+              {rows.map((half) => (
+                <React.Fragment key={`half-${half}`}>
+                  <div className="h-8 flex items-center justify-center text-ds-caption text-ds-text-tertiary border-r border-b border-ds-border-subtle">
+                    {active.granularity === 24 ? '电价' : half === 0 ? '00分' : '30分'}
+                  </div>
+                  {HOURS_24.map((h) => {
+                    const idx = active.granularity === 24 ? h : h * 2 + half;
+                    const type = labels[idx];
+                    return (
+                      <div
+                        key={`b-${half}-${h}`}
+                        title={`${slotPointRangeText(active.granularity, idx)}${type ? ` · ${type}` : ''} · ¥${fmtMoney(active.points[idx])}`}
+                        className={cx(
+                          'h-8 flex items-center justify-center text-[11px] font-mono border-r border-b border-ds-border-subtle',
+                          type ? CELL_BG[type] : 'bg-ds-surface'
+                        )}
+                      >
+                        {fmtMoney(active.points[idx])}
+                      </div>
+                    );
+                  })}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
@@ -681,7 +715,7 @@ const TariffConfigPage: React.FC = () => {
   const [mode, setMode] = useState<CurveMode>('market');
   const [autoSync, setAutoSync] = useState(true);
   const [draft, setDraft] = useState<TouDraft | null>(null);
-  const [settlement, setSettlement] = useState<SettlementBill | null>(null);
+  const [settlements, setSettlements] = useState<SettlementBill[]>([]);
   const [billModalOpen, setBillModalOpen] = useState(false);
   const [confirmDelBill, setConfirmDelBill] = useState(false);
   const [toast, setToast] = useState<{ type: ToastType; text: string } | null>(null);
@@ -693,9 +727,21 @@ const TariffConfigPage: React.FC = () => {
     window.setTimeout(() => setToast(null), 3200);
   };
 
+  const activeMonth = date.slice(0, 7);
+  const activeBill = useMemo(
+    () => settlements.find((s) => s.billMonth === activeMonth) ?? null,
+    [settlements, activeMonth]
+  );
+  const setDateInMonth = (ym: string) => {
+    const [y, m] = ym.split('-').map(Number);
+    if (!y || !m) return;
+    const day = Math.min(Number(date.slice(8, 10)) || 1, new Date(y, m, 0).getDate());
+    setDate(`${ym}-${pad2(day)}`);
+  };
+
   const curve = useMemo(
-    () => buildPriceCurve(versions, date, mode, tab, settlement),
-    [versions, date, mode, tab, settlement]
+    () => buildPriceCurve(versions, date, mode, tab, activeBill),
+    [versions, date, mode, tab, activeBill]
   );
   const summary = useMemo(() => (curve ? summarizeCurve(curve, now) : null), [curve, now]);
 
@@ -762,9 +808,12 @@ const TariffConfigPage: React.FC = () => {
         <PriceDetailCard summary={summary} date={date} />
       </div>
 
-      {tab === 'grid' && settlement && (
+      {tab === 'grid' && settlements.length > 0 && (
         <SettlementBillCard
-          bill={settlement}
+          bills={settlements}
+          active={activeBill}
+          activeMonth={activeMonth}
+          onMonthChange={setDateInMonth}
           onUpload={() => setBillModalOpen(true)}
           onDelete={() => setConfirmDelBill(true)}
         />
@@ -790,9 +839,10 @@ const TariffConfigPage: React.FC = () => {
           open
           onClose={() => setBillModalOpen(false)}
           onConfirm={(bill) => {
-            setSettlement(bill);
+            setSettlements((prev) => [...prev.filter((s) => s.billMonth !== bill.billMonth), bill]);
+            setDateInMonth(bill.billMonth);
             setMode('fixed');
-            notify('用户结算电价已应用，真实电价曲线已叠加至参考分时电价');
+            notify(`${bill.billMonth} 用户结算电价已应用，真实电价曲线已叠加至参考分时电价`);
           }}
         />
       )}
@@ -800,14 +850,14 @@ const TariffConfigPage: React.FC = () => {
       {confirmDelBill && (
         <DrConfirm
           title="删除用户结算电价"
-          message="确认删除已解析的真实电费账单与 48 点用户结算电价？参考分时电价不受影响。"
+          message={`确认删除 ${activeMonth} 的真实电费账单与用户结算电价？参考分时电价不受影响。`}
           confirmText="删除"
           danger
           onCancel={() => setConfirmDelBill(false)}
           onConfirm={() => {
-            setSettlement(null);
+            setSettlements((prev) => prev.filter((s) => s.billMonth !== activeMonth));
             setConfirmDelBill(false);
-            notify('用户结算电价已删除', 'info');
+            notify(`${activeMonth} 用户结算电价已删除`, 'info');
           }}
         />
       )}

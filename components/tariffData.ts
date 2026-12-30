@@ -169,7 +169,9 @@ export interface SettlementBill {
   fileName: string;
   billMonth: string;
   analyzedAt: string;
-  /** 一天 48 点（30 分钟粒度）电价，索引 i = 00:00 + i*30min */
+  /** 点数：48 = 30 分钟粒度，24 = 60 分钟粒度（部分省份按小时发布） */
+  granularity: 24 | 48;
+  /** 电价数组，索引 i = 00:00 + i*(1440/granularity) min */
   points: number[];
   /** 识别出的峰谷时段 */
   periods: BillPricePeriod[];
@@ -186,10 +188,11 @@ export const slotTime = (i: number) => `${pad2(Math.floor(i / 4))}:${pad2((i % 4
 /** 槽位 → 15:15-15:30 这样的时段文案（结束可到 24:00） */
 export const slotRangeText = (i: number) => `${slotTime(i)}-${slotTime(i + 1)}`;
 
-/** 48 点半小时槽位 → 00:00-00:30 这样的时段文案（结束可到 24:00） */
-export const slot48RangeText = (i: number): string => {
-  const from = i * 30;
-  const to = from + 30;
+/** 24 / 48 点槽位 → 00:00-00:30 或 00:00-01:00 这样的时段文案（结束可到 24:00） */
+export const slotPointRangeText = (count: 24 | 48, i: number): string => {
+  const step = 1440 / count;
+  const from = i * step;
+  const to = from + step;
   const fmt = (m: number) => (m >= 1440 ? '24:00' : `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`);
   return `${fmt(from)}-${fmt(to)}`;
 };
@@ -244,7 +247,7 @@ export type CurveMode = 'fixed' | 'market';
 /**
  * 生成趋势曲线：
  * · fixed：参考分时电价，按版本 24 小时分时电价阶梯展开到 15 分钟；无版本返回 null
- *   若已上传并确认真实电费账单，在每条曲线点上附加 real（48 点半小时电价展开），
+ *   若已上传并确认真实电费账单，在每条曲线点上附加 real（24/48 点按粒度展开），
  *   供「参考分时电价」视图叠加真实电价曲线
  * · market：市场化电价（电网购电）或预测电价（光伏售电），恒有数据
  */
@@ -263,7 +266,7 @@ export const buildPriceCurve = (
   for (let i = 0; i < 96; i += 1) {
     const min = i * 15;
     const base = v.prices[v.hours[Math.floor(min / 60)]];
-    const real = settlement?.points?.[Math.floor(i / 2)];
+    const real = settlement?.points?.[Math.floor(i / (96 / settlement.points.length))];
     out.push({
       i,
       time: slotTime(i),
