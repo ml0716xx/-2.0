@@ -4,9 +4,10 @@
    结构：
      · Tab：电网购电 / 光伏售电
      · 24 小时电价趋势：15 分钟粒度，市场化/光伏售电为实际结算电价（绿实线）+ 预测结算电价（蓝虚线），
-       参考分时电价模式仅一条实线「参考分时电价」；电网购电可切「参考分时电价 / 市场化电价」，日期可前后翻
+       参考分时电价模式为一条「参考分时电价」实线；上传并确认真实电费账单后，叠加一条「真实电价」曲线
      · 当前价格详情：当前时段价格 / 今日最高价 / 今日最低价（15 分钟时段）
-     · 参考分时电价：自动同步电价开关 + 新增电价配置；按适用日期区间分组，
+     · 用户结算电价：上传真实电费账单，经大模型 + skill 解析 48 点电价与峰谷时段，确认后展示
+     · 参考分时电价：自动同步电价开关 + 新增电价配置 + 上传电费账单入口；按适用日期区间分组，
        每组 尖峰/高峰/平段/低谷/深谷 逐行，列 适用时段、电价、更新时间、操作（编辑/删除）
      · 电价配置抽屉：适用日期区间 + 5 类 × 24 小时矩阵（点击/拖动选时段）+ 五档电价
    ========================================================================== */
@@ -15,7 +16,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis,
 } from 'recharts';
-import { ChevronLeft, ChevronRight, Plus, RefreshCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, FileUp, Plus, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
 import {
   Badge, Button, DatePicker, EmptyState, Input, LinkButton, Switch, Table,
   TBody, TD, TDNum, TH, THead, TR,
@@ -24,10 +25,11 @@ import { Drawer } from '../design-system/components/Overlay';
 import { cx } from '../design-system/components/shared';
 import { Tabs } from '../design-system/components/Tabs';
 import { DrConfirm, DrToast, ToastType } from './demandResponseUI';
+import { BillAnalysisModal } from './BillAnalysisModal';
 import {
-  INITIAL_TOU_VERSIONS, TOU_TYPES, TOU_TYPE_CLS, TouDraft, TouType, TouVersion,
+  INITIAL_TOU_VERSIONS, TOU_TYPES, TOU_TYPE_CLS, TouDraft, TouType, TouVersion, SettlementBill,
   buildRows, buildPriceCurve, summarizeCurve, sortVersionsDesc, validateDraft,
-  CurveMode, PriceCurvePoint, PriceSummary, slotRangeText,
+  CurveMode, PriceCurvePoint, PriceSummary, slot48RangeText, slotRangeText,
 } from './tariffData';
 
 /* ------------------------------ 工具 ------------------------------ */
@@ -44,9 +46,11 @@ const shiftDate = (ymd: string, delta: number): string => {
   return fmtYmd(new Date(y, m - 1, d + delta));
 };
 
-/** Y 轴刻度：0 ~ ceil(max/0.2)*0.2，步长 0.2；单线模式只取 actual */
+/** Y 轴刻度：0 ~ ceil(max/0.2)*0.2，步长 0.2；单线模式取 actual 与 real */
 const yScaleOf = (curve: PriceCurvePoint[], single: boolean) => {
-  const maxVal = Math.max(...curve.map((p) => (single ? p.actual : Math.max(p.actual, p.forecast))));
+  const maxVal = Math.max(...curve.map((p) => (
+    single ? Math.max(p.actual, p.real ?? 0) : Math.max(p.actual, p.forecast)
+  )));
   const top = Math.max(0.8, Math.ceil((maxVal - 0.001) / 0.2) * 0.2);
   const ticks: number[] = [];
   for (let v = 0; v <= top + 0.001; v += 0.2) ticks.push(Math.round(v * 10) / 10);
@@ -67,7 +71,17 @@ const CurveTooltip = ({ active, payload, single }: any) => {
         </span>
         <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.actual)}</span>
       </div>
-      {!single && (
+      {single ? (
+        p.real !== undefined && (
+          <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
+            <span className="flex items-center gap-1.5 text-ds-text-secondary">
+              <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-warning)' }} />
+              真实电价（用户结算）
+            </span>
+            <span className="font-mono font-semibold text-ds-text">{fmtMoney(p.real)}</span>
+          </div>
+        )
+      ) : (
         <div className="flex items-center justify-between gap-4 text-ds-caption leading-5">
           <span className="flex items-center gap-1.5 text-ds-text-secondary">
             <span className="w-2 h-2 rounded-ds-pill shrink-0" style={{ backgroundColor: 'var(--ds-info)' }} />
@@ -91,6 +105,7 @@ const PriceTrendCard: React.FC<{
   showModeToggle: boolean;
 }> = ({ curve, date, onDateChange, mode, onModeChange, showModeToggle }) => {
   const single = showModeToggle && mode === 'fixed';
+  const hasReal = single && !!curve?.some((p) => p.real !== undefined);
   const scale = useMemo(() => (curve ? yScaleOf(curve, single) : null), [curve, single]);
 
   return (
@@ -153,7 +168,17 @@ const PriceTrendCard: React.FC<{
             </span>
             {single ? '参考分时电价' : '实际结算电价'}
           </span>
-          {!single && (
+          {single ? (
+            hasReal && (
+              <span className="flex items-center gap-1.5">
+                <span className="inline-flex items-center">
+                  <span className="w-4 h-0.5" style={{ backgroundColor: 'var(--ds-warning)' }} />
+                  <span className="w-2 h-2 rounded-ds-pill -ml-1" style={{ backgroundColor: 'var(--ds-warning)' }} />
+                </span>
+                真实电价（用户结算）
+              </span>
+            )
+          ) : (
             <span className="flex items-center gap-1.5">
               <span className="inline-flex items-center">
                 <span className="w-4 border-t border-dashed" style={{ borderColor: 'var(--ds-info)' }} />
@@ -211,6 +236,15 @@ const PriceTrendCard: React.FC<{
                 stroke="var(--ds-primary)" strokeWidth={1.8}
                 dot={false} isAnimationActive={false}
               />
+              {hasReal && (
+                <Line
+                  type="stepAfter"
+                  dataKey="real"
+                  name="真实电价（用户结算）"
+                  stroke="var(--ds-warning)" strokeWidth={2}
+                  dot={false} isAnimationActive={false}
+                />
+              )}
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -262,7 +296,8 @@ const TariffTable: React.FC<{
   onDelete: (v: TouVersion) => void;
   autoSync: boolean;
   onAutoSyncChange: (v: boolean) => void;
-}> = ({ versions, onCreate, onEdit, onDelete, autoSync, onAutoSyncChange }) => {
+  onUploadBill: () => void;
+}> = ({ versions, onCreate, onEdit, onDelete, autoSync, onAutoSyncChange, onUploadBill }) => {
   const ordered = useMemo(() => sortVersionsDesc(versions), [versions]);
 
   return (
@@ -274,6 +309,10 @@ const TariffTable: React.FC<{
             <span className="text-ds-secondary text-ds-text-tertiary">自动同步电价</span>
             <Switch checked={autoSync} onChange={onAutoSyncChange} />
           </div>
+          <Button variant="tertiary" size="sm" onClick={onUploadBill}>
+            <FileUp className="w-3.5 h-3.5" />
+            上传电费账单
+          </Button>
           <Button variant="primary" size="sm" onClick={onCreate}>
             <Plus className="w-3.5 h-3.5" />
             新增电价配置
@@ -351,6 +390,132 @@ const CELL_BG: Record<TouType, string> = {
 };
 
 const HOURS_24 = Array.from({ length: 24 }, (_, h) => h);
+
+const hhmmToMin = (s: string): number => {
+  const [h, m] = s.split(':').map(Number);
+  return h * 60 + m;
+};
+
+/** 峰谷时段 → 48 点分时类型标签 */
+const periodLabels = (periods: SettlementBill['periods']): Array<TouType | null> => {
+  const labels: Array<TouType | null> = Array(48).fill(null);
+  periods.forEach((p) => {
+    const [a, b] = p.ranges.split('~');
+    if (!a || !b) return;
+    const from = hhmmToMin(a);
+    const to = hhmmToMin(b);
+    for (let i = 0; i < 48; i += 1) {
+      const m = i * 30;
+      if (m >= from && m < to) labels[i] = p.type;
+    }
+  });
+  return labels;
+};
+
+/* ------------------------------ 用户结算电价（真实账单） ------------------------------ */
+
+const SettlementBillCard: React.FC<{
+  bill: SettlementBill;
+  onUpload: () => void;
+  onDelete: () => void;
+}> = ({ bill, onUpload, onDelete }) => {
+  const labels = useMemo(() => periodLabels(bill.periods), [bill.periods]);
+  return (
+    <div className={cx(SECTION_CARD, 'p-5 flex flex-col gap-4')}>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-ds-h3 font-semibold text-ds-text">用户结算电价</span>
+          <Badge className="bg-ds-warning-soft text-ds-warning-text border-[var(--ds-warning-border)]">
+            来自真实账单
+          </Badge>
+          <span className="text-ds-caption text-ds-text-tertiary">区别于参考分时电价，用于实际结算核对</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="tertiary" size="sm" onClick={onUpload}>
+            <FileUp className="w-3.5 h-3.5" />重新上传
+          </Button>
+          <Button variant="tertiary" size="sm" onClick={onDelete}>
+            <Trash2 className="w-3.5 h-3.5" />删除
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4 flex-wrap rounded-ds-block bg-ds-subtle px-3.5 py-2.5 text-ds-caption text-ds-text-secondary">
+        <span className="flex items-center gap-1.5 min-w-0">
+          <FileText className="w-3.5 h-3.5 text-ds-primary-text shrink-0" />
+          <span className="truncate">{bill.fileName}</span>
+        </span>
+        <span>账单月份 {bill.billMonth}</span>
+        <span>48 点（30 分钟粒度）</span>
+        <span>{bill.periods.length} 个峰谷时段</span>
+        <span className="flex items-center gap-1">
+          <Sparkles className="w-3 h-3 text-ds-primary-text" />
+          {bill.skillName} · 置信度 {bill.confidence}%
+        </span>
+        <span className="ml-auto font-mono">{bill.analyzedAt}</span>
+      </div>
+
+      {bill.periods.length > 0 && (
+        <div>
+          <div className="text-ds-label font-semibold text-ds-text mb-2">识别的峰谷时段</div>
+          <div className="flex flex-wrap gap-2">
+            {bill.periods.map((p) => (
+              <div
+                key={`${p.type}-${p.ranges}`}
+                className="flex items-center gap-2 rounded-ds-control border border-ds-border bg-ds-surface px-2.5 py-1.5"
+              >
+                <Badge className={cx('!px-1.5 !py-0', TOU_TYPE_CLS[p.type])}>{p.type}</Badge>
+                <span className="text-ds-caption font-mono text-ds-text-secondary">{p.ranges}</span>
+                <span className="text-ds-caption font-mono font-semibold text-ds-text">¥{fmtMoney(p.price)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="text-ds-label font-semibold text-ds-text">48 点电价明细（元/kWh）</span>
+          <span className="text-ds-caption text-ds-text-tertiary">00:00 – 24:00，每 30 分钟一点 · 已叠加至「参考分时电价」趋势曲线</span>
+        </div>
+        <div className="grid grid-cols-[44px_repeat(24,minmax(0,1fr))] border-l border-t border-ds-border-subtle">
+          <div className="h-6 border-r border-b border-ds-border-subtle" />
+          {HOURS_24.map((h) => (
+            <div
+              key={`hh-${h}`}
+              className="h-6 flex items-center justify-center text-ds-caption font-mono text-ds-text-tertiary border-r border-b border-ds-border-subtle"
+            >
+              {pad2(h)}
+            </div>
+          ))}
+          {[0, 1].map((half) => (
+            <React.Fragment key={`half-${half}`}>
+              <div className="h-8 flex items-center justify-center text-ds-caption text-ds-text-tertiary border-r border-b border-ds-border-subtle">
+                {half === 0 ? '00分' : '30分'}
+              </div>
+              {HOURS_24.map((h) => {
+                const idx = h * 2 + half;
+                const type = labels[idx];
+                return (
+                  <div
+                    key={`b-${half}-${h}`}
+                    title={`${slot48RangeText(idx)}${type ? ` · ${type}` : ''} · ¥${fmtMoney(bill.points[idx])}`}
+                    className={cx(
+                      'h-8 flex items-center justify-center text-[11px] font-mono border-r border-b border-ds-border-subtle',
+                      type ? CELL_BG[type] : 'bg-ds-surface'
+                    )}
+                  >
+                    {fmtMoney(bill.points[idx])}
+                  </div>
+                );
+              })}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const TariffDrawer: React.FC<{
   draft: TouDraft;
@@ -516,6 +681,9 @@ const TariffConfigPage: React.FC = () => {
   const [mode, setMode] = useState<CurveMode>('market');
   const [autoSync, setAutoSync] = useState(true);
   const [draft, setDraft] = useState<TouDraft | null>(null);
+  const [settlement, setSettlement] = useState<SettlementBill | null>(null);
+  const [billModalOpen, setBillModalOpen] = useState(false);
+  const [confirmDelBill, setConfirmDelBill] = useState(false);
   const [toast, setToast] = useState<{ type: ToastType; text: string } | null>(null);
   const [confirmDel, setConfirmDel] = useState<TouVersion | null>(null);
   const now = useMemo(() => new Date(), []);
@@ -525,7 +693,10 @@ const TariffConfigPage: React.FC = () => {
     window.setTimeout(() => setToast(null), 3200);
   };
 
-  const curve = useMemo(() => buildPriceCurve(versions, date, mode, tab), [versions, date, mode, tab]);
+  const curve = useMemo(
+    () => buildPriceCurve(versions, date, mode, tab, settlement),
+    [versions, date, mode, tab, settlement]
+  );
   const summary = useMemo(() => (curve ? summarizeCurve(curve, now) : null), [curve, now]);
 
   const openCreate = () => setDraft({
@@ -591,6 +762,14 @@ const TariffConfigPage: React.FC = () => {
         <PriceDetailCard summary={summary} date={date} />
       </div>
 
+      {tab === 'grid' && settlement && (
+        <SettlementBillCard
+          bill={settlement}
+          onUpload={() => setBillModalOpen(true)}
+          onDelete={() => setConfirmDelBill(true)}
+        />
+      )}
+
       {tab === 'grid' && (
         <TariffTable
           versions={versions}
@@ -601,6 +780,34 @@ const TariffConfigPage: React.FC = () => {
           onAutoSyncChange={(v) => {
             setAutoSync(v);
             notify(v ? '已开启自动同步电价' : '已关闭自动同步电价', 'info');
+          }}
+          onUploadBill={() => setBillModalOpen(true)}
+        />
+      )}
+
+      {billModalOpen && (
+        <BillAnalysisModal
+          open
+          onClose={() => setBillModalOpen(false)}
+          onConfirm={(bill) => {
+            setSettlement(bill);
+            setMode('fixed');
+            notify('用户结算电价已应用，真实电价曲线已叠加至参考分时电价');
+          }}
+        />
+      )}
+
+      {confirmDelBill && (
+        <DrConfirm
+          title="删除用户结算电价"
+          message="确认删除已解析的真实电费账单与 48 点用户结算电价？参考分时电价不受影响。"
+          confirmText="删除"
+          danger
+          onCancel={() => setConfirmDelBill(false)}
+          onConfirm={() => {
+            setSettlement(null);
+            setConfirmDelBill(false);
+            notify('用户结算电价已删除', 'info');
           }}
         />
       )}

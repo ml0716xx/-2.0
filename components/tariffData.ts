@@ -152,6 +152,30 @@ export interface PriceCurvePoint {
   time: string;
   actual: number;
   forecast: number;
+  /** 来自真实电费账单的 48 点结算电价（按半小时展开），仅参考分时模式有值 */
+  real?: number;
+}
+
+/** 从真实电费账单解析出的用户结算电价 */
+export interface BillPricePeriod {
+  type: TouType;
+  /** 如 07:00~09:00、19:00~21:00 */
+  ranges: string;
+  price: number;
+}
+
+export interface SettlementBill {
+  id: string;
+  fileName: string;
+  billMonth: string;
+  analyzedAt: string;
+  /** 一天 48 点（30 分钟粒度）电价，索引 i = 00:00 + i*30min */
+  points: number[];
+  /** 识别出的峰谷时段 */
+  periods: BillPricePeriod[];
+  /** 解析 skill 名称 */
+  skillName: string;
+  confidence: number;
 }
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
@@ -161,6 +185,14 @@ export const slotTime = (i: number) => `${pad2(Math.floor(i / 4))}:${pad2((i % 4
 
 /** 槽位 → 15:15-15:30 这样的时段文案（结束可到 24:00） */
 export const slotRangeText = (i: number) => `${slotTime(i)}-${slotTime(i + 1)}`;
+
+/** 48 点半小时槽位 → 00:00-00:30 这样的时段文案（结束可到 24:00） */
+export const slot48RangeText = (i: number): string => {
+  const from = i * 30;
+  const to = from + 30;
+  const fmt = (m: number) => (m >= 1440 ? '24:00' : `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`);
+  return `${fmt(from)}-${fmt(to)}`;
+};
 
 /** 线性插值锚点表：[[小时, 价格], ...] */
 const interp = (anchors: Array<[number, number]>, hour: number): number => {
@@ -211,14 +243,17 @@ export type CurveMode = 'fixed' | 'market';
 
 /**
  * 生成趋势曲线：
- * · fixed：固定分时，按版本 24 小时分时电价阶梯展开到 15 分钟；无版本返回 null
+ * · fixed：参考分时电价，按版本 24 小时分时电价阶梯展开到 15 分钟；无版本返回 null
+ *   若已上传并确认真实电费账单，在每条曲线点上附加 real（48 点半小时电价展开），
+ *   供「参考分时电价」视图叠加真实电价曲线
  * · market：市场化电价（电网购电）或预测电价（光伏售电），恒有数据
  */
 export const buildPriceCurve = (
   versions: TouVersion[],
   date: string,
   mode: CurveMode,
-  tab: 'grid' | 'pv'
+  tab: 'grid' | 'pv',
+  settlement?: SettlementBill | null
 ): PriceCurvePoint[] | null => {
   if (tab === 'pv') return buildMarketCurve(PV_ANCHORS);
   if (mode === 'market') return buildMarketCurve(MARKET_ANCHORS);
@@ -228,11 +263,13 @@ export const buildPriceCurve = (
   for (let i = 0; i < 96; i += 1) {
     const min = i * 15;
     const base = v.prices[v.hours[Math.floor(min / 60)]];
+    const real = settlement?.points?.[Math.floor(i / 2)];
     out.push({
       i,
       time: slotTime(i),
       actual: round4(base + 0.004 * Math.sin(min * 0.13)),
       forecast: round4(base + 0.015 * Math.sin(min * 0.09 + 0.8)),
+      ...(real !== undefined ? { real: round4(real) } : {}),
     });
   }
   return out;
